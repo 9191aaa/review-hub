@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程期末复习导航</title>
+<style>
+:root{
+  --bg:#f4f6fa; --paper:#ffffff; --ink:#1a2233; --muted:#5d6779; --line:#d9dfea;
+  --accent:#2f5d8a; --accent-soft:#e3ecf6; --hot:#d9480f; --hot-soft:#fdeee6;
+  --ok:#2b8a3e; --ok-soft:#e6f4ea;
+  --display:"Songti SC","Noto Serif SC",Georgia,serif;
+  --body:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161f; --paper:#1a202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3445;
+    --accent:#7fb0e0; --accent-soft:#22324a; --hot:#ff8a4c; --hot-soft:#3a2418;
+    --ok:#69c47f; --ok-soft:#1d3324; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.7 var(--body);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.86;z-index:-1}
+.wrap{max-width:960px;margin:0 auto;padding:44px 18px 72px}
+header{margin-bottom:28px}
+.kicker{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:10px;
+}
+h1{font:700 30px/1.25 var(--display);margin:0 0 8px;letter-spacing:.01em}
+.sub{margin:0;color:var(--muted);font-size:14.5px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:24px}
+.card{
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:20px 20px 18px;text-decoration:none;color:inherit;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.card:hover{
+  transform:translateY(-2px);border-color:var(--accent);
+  box-shadow:0 8px 24px rgba(26,34,51,.08);
+}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{
+  font-size:12px;padding:2px 9px;border-radius:999px;
+  background:var(--bg);color:var(--muted);border:1px solid var(--line);
+}
+.tag.accent{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:500}
+.card h2{font:700 20px/1.3 var(--display);margin:0 0 8px}
+.card p{margin:0 0 16px;color:var(--muted);font-size:13.8px}
+.go{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--accent);font-weight:600;font-size:14px;
+}
+.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+footer{
+  margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="kicker">在线复习站 · 电脑与手机均可用</span>
+    <h1>课程期末复习导航</h1>
+    <p class="sub">收录线性代数、宏观经济学与运筹学三门课程的整理讲义、题型讲解与自测题库。点开对应卡片即可直接开始复习，无需登录。</p>
+  </header>
+
+  <section class="grid" aria-label="课程列表">
+    <a class="card" href="./xiandai/">
+      <div>
+        <div class="tag-row">
+          <span class="tag accent">数学基础</span>
+          <span class="tag">第 1–6 章 + 题库</span>
+        </div>
+        <h2>线性代数 I 复习</h2>
+        <p>包含各章核心概念、步骤拆解、教材与期中刷题题库，支持暗色模式与分题练习。</p>
+      </div>
+      <span class="go">进入线性代数复习 →</span>
+    </a>
+
+    <a class="card" href="./hongjing/">
+      <div>
+        <div class="tag-row">
+          <span class="tag accent">经济核心</span>
+          <span class="tag">期末全梳理</span>
+        </div>
+        <h2>宏观经济学期末复习</h2>
+        <p>整理宏观经济学核心模型、公式推导、图形分析与期末高频考点，适合考前系统过一遍。</p>
+      </div>
+      <span class="go">进入宏观经济学复习 →</span>
+    </a>
+
+    <a class="card" href="./yunchouxue/">
+      <div>
+        <div class="tag-row">
+          <span class="tag accent">管科专业</span>
+          <span class="tag">总复习版</span>
+        </div>
+        <h2>运筹学总复习</h2>
+        <p>覆盖线性规划、单纯形法、对偶灵敏度、运输问题与典型题型梳理（仅供复习参考）。</p>
+      </div>
+      <span class="go">进入运筹学复习 →</span>
+    </a>
+  </section>
+
+  <footer>
+    <span>提示：单页内容较大时首次打开可能需要 1–3 秒加载公式渲染。</span>
+    <span>内容仅作课程学习与考前复习参考</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线性代数 I 复习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 方向：蓝图纸 + 课本批注。蓝色是“讲解”，橙色是“这一步变了的地方”。 */
+:root{
+  --bg:#f4f6fa; --paper:#ffffff; --ink:#1a2233; --muted:#5d6779; --line:#d9dfea;
+  --accent:#2f5d8a; --accent-soft:#e3ecf6; --hot:#d9480f; --hot-soft:#fdeee6;
+  --ok:#2b8a3e; --ok-soft:#e6f4ea; --no:#c92a2a; --no-soft:#fbe9e9; --rev:#b7791f; --rev-soft:#fbf1df;
+  --display:"Noto Serif SC","Songti SC",serif; --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161f; --paper:#1a202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3445;
+  --accent:#7fb0e0; --accent-soft:#22324a; --hot:#ff8a4c; --hot-soft:#3a2418;
+  --ok:#69c47f; --ok-soft:#1d3324; --no:#ff7a7a; --no-soft:#3a1f22; --rev:#e8b860; --rev-soft:#3a2f1a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#12161f; --paper:#1a202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3445;
+  --accent:#7fb0e0; --accent-soft:#22324a; --hot:#ff8a4c; --hot-soft:#3a2418;
+  --ok:#69c47f; --ok-soft:#1d3324; --no:#ff7a7a; --no-soft:#3a1f22; --rev:#e8b860; --rev-soft:#3a2f1a; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.75 var(--body);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.86;z-index:-1}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font:700 26px/1.2 var(--display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+.chip b{font-variant-numeric:tabular-nums}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.no{background:var(--no-soft);color:var(--no);border-color:transparent}
+.chip.rev{background:var(--rev-soft);color:var(--rev);border-color:transparent}
+.chip.src{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.notice{background:var(--hot-soft);border-left:3px solid var(--hot);padding:8px 12px;border-radius:6px;font-size:13.5px;margin:0 0 14px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:6px}
+nav.tabs a{padding:8px 12px;border-radius:8px 8px 0 0;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;margin-bottom:-2px;border-bottom:2px solid transparent}
+nav.tabs a.on{color:var(--accent);border-bottom-color:var(--accent);background:var(--paper)}
+nav.tabs a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 12px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .pill.on{color:#0e1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.on{color:#0e1420}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font:700 19px/1.3 var(--display);margin:0 0 6px}
+.card h3{font:600 15.5px/1.4 var(--body);margin:14px 0 6px;color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.prose p,.prose li{max-width:68ch}
+.prose ul,.prose ol{padding-left:22px;margin:6px 0}
+.steps-list li{margin:3px 0}
+.mn{font:600 16px/1.6 var(--display);background:var(--accent-soft);padding:10px 14px;border-radius:8px;color:var(--accent)}
+.pit li::marker{content:"✗ ";color:var(--no)}
+.player{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.player .stage{padding:12px 14px;min-height:150px;overflow-x:auto}
+.player .prev{opacity:.38;font-size:.85em;border-bottom:1px dashed var(--line);margin-bottom:6px;padding-bottom:4px}
+.player .say{background:var(--accent-soft);padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}
+.player .ctrl{display:flex;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.counter{margin-left:auto;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--hot);transition:width .25s}
+.prob{border-left:3px solid var(--accent);padding:6px 12px;margin:6px 0 10px;background:var(--bg);border-radius:0 6px 6px 0;overflow-x:auto}
+.quiz .q{margin:14px 0 6px;font-weight:500}
+.quiz .opts{display:grid;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer;overflow-x:auto}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.why{font-size:13.5px;margin-top:6px;padding:8px 12px;border-radius:8px;background:var(--bg)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select{font:inherit;font-size:13.5px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.qhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qhead .ref{font-weight:700}
+.qbody{overflow-x:auto}
+details{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+details>summary{cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:500}
+details[open]>summary{margin-bottom:6px}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.status .btn.on-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.status .btn.on-no{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.status .btn.on-rev{background:var(--rev-soft);border-color:var(--rev);color:var(--rev)}
+.mine{background:var(--no-soft);border-left:3px solid var(--no);padding:6px 12px;border-radius:0 6px 6px 0;font-size:13.5px;margin-top:8px}
+.exam{background:var(--ok-soft);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:8px}
+.tf{display:flex;gap:8px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.sync{font-size:12px;color:var(--muted)}
+.fig{display:flex;justify-content:center;padding:4px 0}
+.fig svg{max-width:100%;height:auto}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:var(--ok)}
+.secs{list-style:none;padding:0;margin:6px 0 0}.secs li{padding:6px 0;border-top:1px dashed var(--line)}.secs li:first-child{border-top:0}
+.secs label{cursor:pointer}.secs input{accent-color:var(--ok);margin-right:4px}.secs a{color:var(--accent)}
+.tw{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--accent-soft);color:var(--accent)}
+.tbl tbody th{background:var(--bg);font-weight:600;white-space:nowrap}
+.opt:disabled{cursor:default;color:var(--ink)}
+mjx-container{max-width:100%}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){h1{font-size:22px}.card{padding:12px}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],
+  macros:{iddots:'{\\kern3mu\\raise1mu{.}\\kern3mu\\raise6mu{.}\\kern3mu\\raise12mu{.}}'}},
+  svg:{fontCache:'global'},options:{ignoreHtmlClass:'mj-skip'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();window.__mjReady=true;document.dispatchEvent(new Event('mj-ready'));}}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>线性代数 I 复习</h1>
+      <div class="sub">吕楹 · 2026–2027 第 1 学期 · 同济第七版第 1–6 章 · 课件 20 讲 · 习题一至六 · 两套往年期中卷</div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <p class="notice" id="notice"><b>总复习版</b>：覆盖课本第 1–6 章全部小节。“全书框架”逐节对照讲解和题目，并汇总跨章结论；题库加入两套往年期中卷和课本习题，第 6 章是新增内容。</p>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+  <p class="sync" id="sync"></p>
+</div>
+<script src="lessons-1-2.js"></script>
+<script src="lessons-3.js"></script>
+<script src="lessons-4-5.js"></script>
+<script src="lessons-6.js"></script>
+<script src="bank-1-2.js"></script>
+<script src="bank-3.js"></script>
+<script src="bank-4-5.js"></script>
+<script src="bank-6.js"></script>
+<script src="bank-book.js"></script>
+<script src="bank-mid.js"></script>
+<script src="overview.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
