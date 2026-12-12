@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>军事理论期末复习 · 厦门大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* 安静的练习册风格 · 与 review-hub 保持统一：单列 max-width 860px、白纸+墨蓝、绿对红错、暗色自适应+手动切换 */
+:root{
+  --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
+  --accent:#2C4F9E; --accent-soft:#E1E7F6; --basic:#EEF0F5;
+  --plus:#1B7652; --plus-soft:#E1F1E8; --minus:#B5432D; --minus-soft:#F8E6E1;
+  --warn:#9A5B13; --warn-soft:#FDF1DF;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+    --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734;
+    --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+    --warn:#E7B56B; --warn-soft:#362916;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+  --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734;
+  --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+  --warn:#E7B56B; --warn-soft:#362916;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  font-size:15.5px; line-height:1.75; overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));
+}
+main{max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:20px}
+h1,h2,h3{font-family:var(--font-display); text-wrap:balance; line-height:1.35; margin:0}
+h1{font-size:1.8rem}
+h2{font-size:1.28rem; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body); font-size:.75rem; font-weight:600; letter-spacing:.04em; color:var(--accent); border:1px solid var(--accent); border-radius:4px; padding:0 8px; line-height:1.6}
+h3{font-size:1.02rem; font-family:var(--font-body); font-weight:700}
+p{margin:0; max-width:72ch}
+.lede{color:var(--muted); font-size:.95rem}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:3px}
+
+/* top bar & header */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:2px}
+.backlink{
+  display:inline-flex; align-items:center; gap:6px; font-size:.9rem; font-weight:600;
+  color:var(--accent); padding:5px 11px; border-radius:8px; border:1px solid var(--line);
+  background:var(--paper); min-height:38px;
+}
+.backlink:hover{border-color:var(--accent); text-decoration:none}
+.top-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.exam-badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600;
+  color:var(--warn); background:var(--warn-soft); border:1px solid var(--warn);
+  border-radius:999px; padding:4px 12px; font-family:var(--font-num);
+}
+header{display:flex; flex-direction:column; gap:8px; border-bottom:1px solid var(--line); padding-bottom:16px}
+.eyebrow{font-size:.84rem; color:var(--muted)}
+
+/* sticky nav */
+nav.lessons{
+  display:flex; gap:8px; overflow-x:auto; padding:8px 0 8px;
+  -webkit-overflow-scrolling:touch; position:sticky; top:0; z-index:10;
+  background:var(--bg); border-bottom:1px solid var(--grid);
+}
+nav.lessons button{flex:0 0 auto; white-space:nowrap}
+
+/* buttons */
+button{
+  font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line);
+  border-radius:8px; padding:7px 14px; cursor:pointer; line-height:1.4; min-height:38px;
+  transition:border-color .15s ease, background .15s ease;
+}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+button.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700}
+button:disabled{opacity:.42; cursor:default}
+button.sm{padding:4px 10px; font-size:.86rem; min-height:34px}
+button.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+button.primary:hover{opacity:.92}
+
+/* cards & callouts */
+section.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:10px;
+  padding:20px 20px; display:flex; flex-direction:column; gap:14px; min-width:0;
+}
+.verse{border-left:3px solid var(--accent); padding:10px 14px; background:var(--accent-soft); border-radius:0 6px 6px 0; font-weight:500}
+.verse p+p{margin-top:4px}
+.focus{border:1px solid var(--accent); background:var(--accent-soft); border-radius:8px; padding:11px 14px}
+.focus b{color:var(--accent)}
+.plain{border:1px dashed var(--plus); background:var(--plus-soft); border-radius:8px; padding:10px 14px}
+.plain b{color:var(--plus)}
+.warnbox{border:1px solid var(--warn); background:var(--warn-soft); border-radius:8px; padding:10px 14px; font-size:.93rem}
+.warnbox b{color:var(--warn)}
+.calc{background:var(--basic); border:1px solid var(--line); border-radius:8px; padding:10px 14px; overflow-x:auto; line-height:1.65; min-width:0}
+.calc p+p{margin-top:6px}
+ul.pit, ol.rules{margin:0; padding-left:1.35em; max-width:72ch}
+ul.pit li, ol.rules li{margin:5px 0}
+.star{color:var(--minus); font-weight:700; margin-right:3px}
+.upd{display:inline-block; font-size:.74rem; font-weight:700; color:var(--warn); background:var(--warn-soft); border:1px solid var(--warn); border-radius:4px; padding:0 5px; margin-left:4px; vertical-align:1px}
+.coretag{display:inline-block; font-size:.74rem; font-weight:700; color:var(--minus); background:var(--minus-soft); border:1px solid var(--minus); border-radius:4px; padding:0 5px; margin-right:4px; vertical-align:1px}
+.num{font-family:var(--font-num); font-weight:600; color:var(--accent)}
+.ok{color:var(--plus); font-weight:700}
+.neg{color:var(--minus); font-weight:700}
+.dim{color:var(--muted)}
+
+/* tables */
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; min-width:0}
+table{border-collapse:collapse; width:100%; font-size:.92rem}
+th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:var(--basic); font-weight:600; white-space:nowrap}
+td.c, th.c{text-align:center}
+td.mono{font-family:var(--font-num); font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.hi td{background:var(--accent-soft)}
+
+/* grids */
+.kgrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+.kcard{border:1px solid var(--line); border-radius:9px; padding:13px 14px; display:flex; flex-direction:column; gap:7px; min-width:0; background:var(--bg)}
+.klabel{font-size:.82rem; font-weight:700; color:var(--accent)}
+.klabel.bad{color:var(--minus)}
+.klabel.good{color:var(--plus)}
+.map{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:10px}
+.map button{text-align:left; display:flex; flex-direction:column; gap:4px; padding:12px 14px; height:100%}
+.map button b{font-family:var(--font-display); font-size:1.02rem}
+.map button .mmeta{font-size:.82rem; color:var(--muted)}
+.map button .mprog{font-size:.8rem; font-family:var(--font-num); color:var(--accent); margin-top:auto; padding-top:4px}
+
+/* progress bar */
+.statrow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.statbox{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px; text-align:center}
+.statbox .sv{font-family:var(--font-num); font-size:1.35rem; font-weight:700; color:var(--accent)}
+.statbox .sv.ok{color:var(--plus)}
+.statbox .sv.no{color:var(--minus)}
+.statbox .sl{font-size:.8rem; color:var(--muted)}
+.pbar{height:10px; background:var(--basic); border:1px solid var(--line); border-radius:999px; overflow:hidden; display:flex}
+.pbar .seg-ok{background:var(--plus); height:100%; transition:width .25s ease}
+.pbar .seg-no{background:var(--minus); height:100%; transition:width .25s ease}
+
+/* stepper */
+.stepper{display:flex; flex-direction:column; gap:12px; border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--bg)}
+.vars{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.ftitle{text-align:center; font-weight:700; color:var(--accent); font-size:.96rem}
+.stage{min-height:92px; display:flex; flex-direction:column; gap:10px; justify-content:center; min-width:0}
+.note{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 14px}
+.note p+p,.note p+ul,.note ul+p{margin-top:6px}
+.note ul{margin:4px 0 0; padding-left:1.25em}
+.ctrl{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.ctrl .count{font-family:var(--font-num); color:var(--muted); font-size:.9rem; text-align:center}
+.ctrl .nx{justify-self:end}
+.ctrl .pr{justify-self:start}
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:center}
+.chain span{border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:4px 10px; font-size:.9rem}
+.chain span.hi{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:700}
+.chain span.rd{border-color:var(--minus); background:var(--minus-soft); color:var(--minus); font-weight:700}
+.chain span.gn{border-color:var(--plus); background:var(--plus-soft); color:var(--plus); font-weight:700}
+.chain i{font-style:normal; color:var(--muted); font-weight:700}
+
+/* quiz */
+.quiz{display:flex; flex-direction:column; gap:11px; border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--bg)}
+.qhead{display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); font-size:.86rem; flex-wrap:wrap}
+.qtext{font-weight:600; font-size:.98rem}
+.opts{display:flex; flex-direction:column; gap:8px}
+.opts button{text-align:left; padding:9px 14px; display:flex; gap:8px; align-items:flex-start}
+.opts button.sel{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600}
+.opts button.right{background:var(--plus-soft); border-color:var(--plus); color:var(--ink); font-weight:600}
+.opts button.wrong{background:var(--minus-soft); border-color:var(--minus); color:var(--ink)}
+.explain{border-left:3px solid var(--plus); background:var(--plus-soft); padding:9px 13px; border-radius:0 6px 6px 0; font-size:.93rem}
+.explain.bad{border-left-color:var(--minus); background:var(--minus-soft)}
+.qnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+
+/* drill & essay */
+.chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.chip{padding:4px 11px; border-radius:999px; font-size:.86rem; min-height:34px}
+.dbar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px}
+.plist{display:flex; flex-direction:column; gap:8px}
+.prow{display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:left; padding:10px 14px; width:100%}
+.prow .pt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.prow .pm{display:flex; align-items:center; gap:6px; flex:0 0 auto; flex-wrap:wrap; justify-content:flex-end}
+.pill{font-size:.76rem; padding:1px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.pill.ok{background:var(--plus-soft); border-color:var(--plus); color:var(--plus); font-weight:600}
+.pill.no{background:var(--minus-soft); border-color:var(--minus); color:var(--minus); font-weight:600}
+.pill.tp{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600}
+.mark{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.mark .mk-ok.on{background:var(--plus-soft); border-color:var(--plus); color:var(--plus); font-weight:700}
+.mark .mk-no.on{background:var(--minus-soft); border-color:var(--minus); color:var(--minus); font-weight:700}
+details.ansbox{border:1px dashed var(--line); border-radius:8px; padding:10px 14px; background:var(--bg)}
+details.ansbox summary{cursor:pointer; color:var(--accent); font-weight:600; list-style:none}
+details.ansbox summary::-webkit-details-marker{display:none}
+details.ansbox .ansbody{margin-top:10px; display:flex; flex-direction:column; gap:8px}
+.essay-card{border:1px solid var(--line); border-radius:10px; padding:15px 16px; background:var(--paper); display:flex; flex-direction:column; gap:10px}
+.essay-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap}
+.essay-kw{font-size:.88rem; color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:6px 10px; font-weight:500}
+
+@media (max-width:720px){
+  .kgrid{grid-template-columns:minmax(0,1fr)}
+  .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  section.card{padding:16px 14px}
+  h1{font-size:1.48rem}
+  .prow{flex-direction:column; align-items:flex-start}
+  th,td{padding:6px 8px; font-size:.87rem}
+  .stepper,.quiz{padding:11px}
+}
+@media print{
+  nav.lessons, .topbar button, .backlink, .no-print{display:none!important}
+  body{background:#fff; color:#000; padding:0}
+  section.card{border:1px solid #bbb; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="backlink" href="../">← 复习导航</a>
+    <div class="top-right">
+      <span class="exam-badge">2027-01-06 10:30–12:30 · 庄汉水楼（南强二）401</span>
+      <button type="button" id="themeBtn" class="sm" aria-label="切换明暗主题">🌓 主题</button>
+    </div>
+  </div>
+  <header>
+    <div class="eyebrow">厦门大学 · 马克思主义学院 · 2026-2027(1) 公共必修（2学分/32学时）</div>
+    <h1>军事理论期末复习</h1>
+    <p class="lede">按《普通高等学校军事课教学大纲》五大模块拆解：每章提供「核心高频表 → 分步速记动画 → 易混辨析 → 随堂自测」，另配 10 道简答论述模板、60 道刷题库与考前数字法条总卡。所有进度保存在本地浏览器。</p>
+  </header>
+  <nav class="lessons" id="lessons" aria-label="复习模块导航"></nav>
+  <div id="view" style="display:flex;flex-direction:column;gap:20px"></div>
+</main>
+
+<script>
+(() => {
+const STORE_KEY = 'review_hub_junli_v1';
+const THEME_KEY = 'review_hub_junli_theme';
+
+/* ---------- 持久化状态 ---------- */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        drill: p.drill || {},      // id -> 'ok' | 'no'
+        essay: p.essay || {},      // id -> 'ok' | 'no'
+        quizDone: p.quizDone || {} // modId -> { right, total }
+      };
+    }
+  } catch (e) {}
+  return { drill: {}, essay: {}, quizDone: {} };
+}
+let STATE = loadState();
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+
+/* ---------- 主题切换 ---------- */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  if (t === 'dark' || t === 'light') {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    try { localStorage.removeItem(THEME_KEY); } catch (e) {}
+  }
+  const cur = document.documentElement.getAttribute('data-theme');
+  const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  themeBtn.textContent = isDark ? '☀ 亮色' : '🌙 暗色';
+}
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  applyTheme(savedTheme || '');
+} catch (e) { applyTheme(''); }
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  applyTheme(isDark ? 'light' : 'dark');
+});
+
+/* ---------- 工具函数 ---------- */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function chainHTML(items) {
+  return '<div class="chain">' + items.map((it, idx) => {
+    const cls = it.c ? ' class="' + it.c + '"' : '';
+    const arrow = idx < items.length - 1 ? '<i>→</i>' : '';
+    return '<span' + cls + '>' + it.t + '</span>' + arrow;
+  }).join('') + '</div>';
+}
+
+/* ---------- 五大模块知识数据 ---------- */
+const MODULES = [
+  {
+    id: 'm1',
+    num: 1,
+    short: '1. 中国国防',
+    title: '模块一：中国国防',
+    sub: '国防概述 · 国防法规 · 国防建设 · 武装力量 · 国防动员',
+    intro: '本模块是选择题和简答题的“头号分仓”，重点考<b>法律修订年份、国防领导职权划分、中国武装力量体制、军兵种最新调整（2024）以及国防动员核心内容</b>。记住一条主线：国防以国家为主体、以防务为核心、依法治军、平战结合。',
+    focus: '★ 统考必背：Defense 4大基本类型、国防法(2020修/2021施行)、兵役法(2021修“志愿兵为主体”)、国防教育法(2001/2024修，全民国防教育日=9月第3个周六)、三结合武装力量体制、4军种+4兵种新格局、国防动员核心=武装力量动员。',
+    rows: [
+      ['★ 国防基本要素', '主体：国家；目的：捍卫主权、统一、领土完整和安全；手段：以军事为主，配合政治/经济/外交/科技/教育；对象：侵略和颠覆。', '单选/判断'],
+      ['★ 国防四大类型', '扩张型（美）、<b>自卫型（中国）</b>、联盟型（一元如北约/美日，多元如原华约）、中立型（瑞士：和平中立/全民皆兵）。', '单选/多选'],
+      ['★ 新时代国防政策', '性质：<b>防御性国防政策</b>；根本目标：坚决捍卫国家主权、安全、发展利益；鲜明特征：永不称霸、永不扩张、永不谋求势力范围。', '单选/简答'],
+      ['★ 古代国防史与教训', '夏朝（前2070年）出现国家与国防；兵制：西周兵民合一→秦汉征兵→隋唐府兵/募兵→明卫所→清八旗绿营。清末“有国无防”：经济发展是基础，政治开明是根本，国家统一民族团结是关键。', '单选/简答'],
+      ['★ 核心国防法规', '《国防法》1997颁布/<b>2020.12.26修订/2021.1.1施行</b>；《兵役法》<b>2021.8.20修订/2021.10.1施行</b>；《国防教育法》2001颁布/<b>2024.9.13修订/2024.9.21施行</b>；《国防动员法》2010.7.1施行；《反分裂国家法》2005.3.14。', '单选高频'],
+      ['★ 兵役制度重大变化', '1984/1998旧法：以义务兵为主体；<b>2021年新《兵役法》改为：以志愿兵役为主体的志愿兵役与义务兵役相结合的兵役制度</b>！义务兵服现役期限仍为 <b>2年</b>。', '极易错单选'],
+      ['★ 国防领导职权', '全国人大：决定战争与和平；全国人大常委会：决定总动员/局部动员/战争状态；国家主席：宣布战争状态、发布动员令；国务院：领导管理国防建设事业；中央军委：领导全国武装力量。', '高频匹配'],
+      ['★ 武装力量“三结合”', '由<b>中国人民解放军</b>（现役部队+预备役部队）、<b>中国人民武装警察部队</b>、<b>民兵</b>组成。2018.1.1起武警归中央军委建制；2020.7.1起预备役部队纳入军队领导指挥体系。', '单选/多选'],
+      ['★ 战区与军兵种格局', '“军委管总、战区主战、军种主建”。五大战区（2016.2.1）：东/南/西/北/中部战区。<span class="upd">2024.4.19更新</span> 撤销战略支援部队番号，形成<b>4军种（陆、海、空、火箭军）+ 4兵种（军事航天、网络空间、信息支援、联勤保障部队）</b>。', '最新热点'],
+      ['★ 国防动员核心与原则', '<b>核心：武装力量动员</b>；其他：国民经济动员、人民防空动员、交通战备动员、政治动员等。原则：<b>平战结合、军民结合、寓军于民</b>。', '单选/简答']
+    ],
+    steppers: [
+      {
+        name: '拆解1：国防领导职权“不串线”',
+        steps: [
+          {
+            title: '第 1 步：先把五大最高机关分两组',
+            visual: chainHTML([{t:'决定权：全国人大 / 常委会',c:'hi'},{t:'宣布权：国家主席',c:'gn'},{t:'执行建设：国务院',c:''},{t:'统兵打仗：中央军委',c:'rd'}]),
+            note: '<p>考题最爱把“谁决定战争状态、谁宣布战争状态、谁领导武装力量、谁领导国防建设”混在一起考。先记住一句话：<b>人大定大事，主席发令宣，国务院搞建设，军委管打仗</b>。</p>'
+          },
+          {
+            title: '第 2 步：全国人大 vs 全国人大常委会',
+            visual: chainHTML([{t:'全国人大：决定战争与和平',c:'hi'},{t:'全国人大常委会：决定战争状态 + 总动员/局部动员',c:'rd'}]),
+            note: '<p>全国人大每年只开一次全会，负责宏观的<b>“战争与和平”</b>；常委会常年运转，负责闭会期间的<b>“决定战争状态”</b>以及<b>“决定全国总动员或局部动员”</b>。</p>'
+          },
+          {
+            title: '第 3 步：国家主席的“宣布/发布”动作',
+            visual: chainHTML([{t:'根据人大/常委会决定',c:''},{t:'国家主席：宣布战争状态 + 发布动员令',c:'gn'}]),
+            note: '<p>做题盯紧动词！看到<b>“决定”</b>找全国人大/常委会；看到<b>“宣布”“发布”</b>立刻选<b>国家主席</b>！</p>'
+          },
+          {
+            title: '第 4 步：国务院 vs 中央军委',
+            visual: chainHTML([{t:'国务院：领导和管理国防建设事业（经费/科工/动员/民兵预备役建设等）',c:''},{t:'中央军委：领导全国武装力量（统率指挥）',c:'rd'}]),
+            note: '<p>关键区分：<b>国务院管“国防建设事业”</b>（钱、厂、交通、民防、征兵组织），<b>中央军委管“全国武装力量”</b>（指挥解放军、武警、民兵作战与建军）。</p>'
+          }
+        ]
+      },
+      {
+        name: '拆解2：军改与2024军兵种新格局',
+        steps: [
+          {
+            title: '第 1 步：先背12字领导指挥总原则',
+            visual: chainHTML([{t:'军委管总',c:'rd'},{t:'战区主战',c:'hi'},{t:'军种主建',c:'gn'}]),
+            note: '<p>2015–2016年深化国防和军队改革打破原“四总部+七大军区”模式，确立<b>“军委管总、战区主战、军种主建”</b>新格局：军委下设15个职能部门，战区只管联合作战指挥，军种只管部队建设管理。</p>'
+          },
+          {
+            title: '第 2 步：五大战区（2016.2.1成立）',
+            visual: chainHTML([{t:'东部（南京）',c:'hi'},{t:'南部（广州）',c:'hi'},{t:'西部（成都）',c:'hi'},{t:'北部（沈阳）',c:'hi'},{t:'中部（北京）',c:'hi'}]),
+            note: '<p>五大战区按战略方向划分：东向台海东海、南向南海、西向中印与西北、北向东北亚、中部拱卫京畿并担任战略预备队。</p>'
+          },
+          {
+            title: '第 3 步：2024年4月19日军兵种重大调整',
+            visual: chainHTML([{t:'原五大军种（含战略支援部队）',c:''},{t:'2024.4.19 撤销战略支援部队番号',c:'rd'},{t:'4军种 + 4兵种新布局',c:'gn'}]),
+            note: '<p><b>4大军种</b>：陆军、海军、空军、火箭军（2015.12.31由第二炮兵更名升格）。<br><b>4大兵种</b>：<b>军事航天部队、网络空间部队、信息支援部队、联勤保障部队</b>。</p><p>⚠ 避坑：部分老题库若仍出“五大军种”，是指2024年4月前（含战略支援部队）；最新题或简答题务必写出<b>“4军种+4兵种”及信息支援部队成立</b>！</p>'
+          },
+          {
+            title: '第 4 步：武装力量“三结合”归属核对',
+            visual: chainHTML([{t:'解放军（现役+预备役）',c:'hi'},{t:'武警部队（2018归军委）',c:'gn'},{t:'民兵（不脱离生产）',c:''}]),
+            note: '<p>① <b>武警部队</b>自2018年1月1日起归中央军委建制，<b>不再列国务院序列</b>；<br>② <b>预备役部队</b>自2020年7月1日起归中央军委建制，不再实行军地双重领导；<br>③ <b>民兵</b>是中国共产党领导的<b>不脱离生产的群众武装组织</b>，是解放军的助手和后备力量。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls: [
+      { l: '易错对比 1：新旧《兵役法》主体', a: '【旧法 1984/1998】以义务兵役制为主体', b: '【现行 2021.10.1施行】以“志愿兵役”为主体的志愿兵役与义务兵役相结合！' },
+      { l: '易错对比 2：武警部队隶属关系', a: '【旧教材说法】国务院和中央军委双重领导', b: '【现行 2018.1.1起】归中央军委建制，不再列国务院序列！' },
+      { l: '易错对比 3：全民国防教育日 vs 国家安全教育日', a: '全民国防教育日：每年 9 月第 3 个星期六（2001年定）', b: '全民国家安全教育日：每年 4 月 15 日（2015年《国家安全法》定）' },
+      { l: '易错对比 4：国防动员的核心 vs 基础', a: '国防动员的【核心】＝武装力量动员', b: '国防动员的【基础】＝国民经济动员（战时转产保供）' }
+    ],
+    quiz: [
+      {
+        type: 'single',
+        q: '根据2021年修订施行的《中华人民共和国兵役法》，我国目前实行的兵役制度是（ ）。',
+        opts: ['以义务兵役为主体的义务兵与志愿兵相结合', '以志愿兵役为主体的志愿兵役与义务兵役相结合', '纯志愿兵役制（募兵制）', '以民兵为主体的全民兵役制'],
+        ans: [1],
+        exp: '2021年8月20日修订、10月1日施行的《兵役法》把主体从“义务兵”调整为“以志愿兵役为主体的志愿兵役与义务兵役相结合的兵役制度”，适应现代化军队专业技术士官需求。'
+      },
+      {
+        type: 'single',
+        q: '依据《宪法》和《国防法》，下列哪一项职权由国家主席行使？（ ）',
+        opts: ['决定战争和和平的问题', '领导和管理国防建设事业', '宣布战争状态，发布动员令', '领导全国武装力量'],
+        ans: [2],
+        exp: '口诀“人大定、主席宣、国务院建、军委打”：决定战争和平=全国人大；领导国防建设=国务院；领导武装力量=中央军委；宣布战争状态与发布动员令=国家主席。'
+      },
+      {
+        type: 'multi',
+        q: '【多选】2024年4月调整改革后，中国人民解放军形成“4军种+4兵种”的新型军兵种结构布局，其中属于“4个兵种”的是（ ）。',
+        opts: ['军事航天部队', '网络空间部队', '信息支援部队', '火箭军', '联勤保障部队'],
+        ans: [0,1,2,4],
+        exp: '火箭军属于4大军种（陆、海、空、火箭军）；4大兵种是军事航天部队、网络空间部队、信息支援部队、联勤保障部队。'
+      },
+      {
+        type: 'tf',
+        q: '【判断】中国人民武装警察部队目前实行国务院和中央军事委员会双重领导体制，列入国务院序列。',
+        opts: ['正确', '错误'],
+        ans: [1],
+        exp: '错误！自2018年1月1日零时起，武警部队由党中央、中央军委集中统一领导，实行中央军委—武警部队—部队领导指挥体制，归中央军委建制，不再列国务院序列。'
+      }
+    ]
+  },
+  {
+    id: 'm2',
+    num: 2,
+    short: '2. 国家安全',
+    title: '模块二：国家安全',
+    sub: '总体国家安全观 · 周边安全环境 · 国际战略形势 · 地缘学说',
+    intro: '本模块核心围绕两大块展开：一是<b>总体国家安全观</b>（几乎必考单选/多选/简答），二是<b>中国周边地理数字、邻国分布、经典地缘政治理论与安全热点</b>。把“宗旨/根本/基础/保障/依托”五个词和“14陆邻+6海邻”彻底背熟，本模块稳拿高分。',
+    focus: '★ 统考必背：总体国家安全观（2014.4.15提出，五个“以…为…”）、全民国家安全教育日（4月15日）、陆地边界2.2万km/14陆邻、大陆海岸线1.8万km/6隔海相望/300万km²海域、四大经典地缘论（海权/陆权/空权/边缘地带）、台湾问题（核心利益中的核心）。',
+    rows: [
+      ['★ 总体国家安全观提出', '<b>2014年4月15日</b>，习近平总书记在中央国家安全委员会第一次会议上首次提出；2015年7月1日通过《国家安全法》，将<b>4月15日</b>定为全民国家安全教育日。', '必考日期'],
+      ['★ 总体国家安全观核心要义', '以<b>人民安全</b>为宗旨，以<b>政治安全</b>为根本，以<b>经济安全</b>为基础，以<b>军事科技文化社会安全</b>为保障，以促进<b>国际安全</b>为依托。', '必背默写'],
+      ['★ “五大统筹”', '统筹外部安全和内部安全、国土安全和国民安全、传统安全和非传统安全、自身安全和共同安全，统筹维护和塑造国家安全。', '多选/简答'],
+      ['★ 国家安全重点领域', '涵盖传统安全（政治、军事、国土）与非传统安全（经济、金融、文化、社会、科技、网络、粮食、生态、资源、核、海外利益、太空、深海、极地、生物、人工智能、数据等<b>20个领域</b>）。', '单选/多选'],
+      ['★ 中国周边核心数字', '陆地面积约<b>960万km²</b>；陆地边界约<b>2.2万km</b>，陆上邻国<b>14个</b>；大陆海岸线约<b>1.8万km</b>，隔海相望国家<b>6个</b>；管辖海域面积约<b>300万km²</b>。', '数字高频'],
+      ['★ 海洋权益海里数', '依据《联合国海洋法公约》：领海宽<b>12海里</b>、毗连区<b>24海里</b>、专属经济区<b>200海里</b>；中国四大海域中<b>渤海</b>是我国内海。', '单选高频'],
+      ['★ 经典地缘政治学说', '马汉《海权论》（海洋通道）；麦金德《陆权论》（心脏地带论）；杜黑《制空权》（空中独立制胜）；斯皮克曼《边缘地带论》（欧亚大陆边缘）。', '作者匹配'],
+      ['★ 周边核心安全热点', '<b>台湾问题</b>（中国核心利益中的核心，坚持“和平统一、一国两制”，决不承诺放弃使用武力）；东海钓鱼岛与<b>东海防空识别区（2013.11.23划设）</b>；南海岛礁主权争端；中印边界；朝鲜半岛核问题；“三股势力”。', '简答/单选'],
+      ['★ 国际战略格局趋势', '冷战结束（1991苏联解体）后“两极格局”瓦解，向<b>多极化</b>演进（长期呈现“一超多强”向多极加速发展）；和平与发展仍是时代主题，但霸权主义、单边主义抬头。', '单选/判断']
+    ],
+    steppers: [
+      {
+        name: '拆解1：总体国家安全观“五句话不混位”',
+        steps: [
+          {
+            title: '第 1 步：先抓最高两个词——宗旨 vs 根本',
+            visual: chainHTML([{t:'宗旨 = 人民安全（为了谁）',c:'hi'},{t:'根本 = 政治安全（命脉/政权）',c:'rd'}]),
+            note: '<p>考场上最爱把“宗旨”和“根本”对调挖坑！记住逻辑：一切工作最终<b>为了人民</b>（宗旨），而保住国家制度与主权政权是<b>根本前提</b>（根本）。</p>'
+          },
+          {
+            title: '第 2 步：再抓中间两个词——基础 vs 保障',
+            visual: chainHTML([{t:'基础 = 经济安全（物质底座）',c:'gn'},{t:'保障 = 军事·科技·文化·社会安全（四重盾牌）',c:'hi'}]),
+            note: '<p>经济基础决定上层建筑，所以<b>基础 = 经济安全</b>；打仗靠军事、硬核靠科技、铸魂靠文化、稳定靠社会，四者合为<b>保障</b>（注：二十大/新表述强调军事科技文化社会安全为保障）。</p>'
+          },
+          {
+            title: '第 3 步：最后抓外部——依托',
+            visual: chainHTML([{t:'依托 = 促进国际安全（外部环境）',c:'hi'}]),
+            note: '<p>安全不能只靠闭门自守，还要推动构建人类命运共同体，以促进<b>国际安全为依托</b>。</p>'
+          },
+          {
+            title: '第 4 步：5字口诀一口气背完',
+            visual: chainHTML([{t:'人(宗旨)',c:'hi'},{t:'政(根本)',c:'rd'},{t:'经(基础)',c:'gn'},{t:'军科文社(保障)',c:'hi'},{t:'国(依托)',c:''}]),
+            note: '<p><b>速记口诀：“宗人、根政、基经、保军科文社、依国际”</b>。默念三遍，单选永远不错，简答一字不漏！</p>'
+          }
+        ]
+      },
+      {
+        name: '拆解2：14个陆邻 & 6个海邻顺时针地图法',
+        steps: [
+          {
+            title: '第 1 步：东北→正北→西北（5国）',
+            visual: chainHTML([{t:'朝鲜',c:'hi'},{t:'俄罗斯',c:'hi'},{t:'蒙古',c:'hi'},{t:'哈萨克斯坦',c:'hi'},{t:'吉尔吉斯斯坦',c:'hi'}]),
+            note: '<p>从辽宁丹东出发逆时针绕中国陆界走：先朝、俄、蒙，再入中亚三斯坦中的前两个（哈、吉）。</p>'
+          },
+          {
+            title: '第 2 步：正西→西南（6国）',
+            visual: chainHTML([{t:'塔吉克斯坦',c:'gn'},{t:'阿富汗',c:'gn'},{t:'巴基斯坦',c:'gn'},{t:'印度',c:'rd'},{t:'尼泊尔',c:'gn'},{t:'不丹',c:'gn'}]),
+            note: '<p>塔吉克斯坦 + 瓦罕走廊接阿富汗 + 铁杆巴基斯坦 + 印度 + 喜马拉雅双邻（尼泊尔、不丹）。至此已 11 国！</p>'
+          },
+          {
+            title: '第 3 步：正南东南亚陆邻（3国，合计14国）',
+            visual: chainHTML([{t:'缅甸',c:'hi'},{t:'老挝',c:'hi'},{t:'越南',c:'hi'}]),
+            note: '<p>口诀汇总（逆时针14字）：<b>“朝俄蒙，哈吉塔，阿巴印，尼不，缅老越”</b>！注意：泰国、柬埔寨、孟加拉国、土库曼斯坦、乌兹别克斯坦都<b>不与中国接壤</b>！</p>'
+          },
+          {
+            title: '第 4 步：隔海相望 6 国（由北向南）',
+            visual: chainHTML([{t:'韩国',c:'hi'},{t:'日本',c:'hi'},{t:'菲律宾',c:'hi'},{t:'文莱',c:'hi'},{t:'马来西亚',c:'hi'},{t:'印度尼西亚',c:'hi'}]),
+            note: '<p>口诀：<b>“韩日菲，文马印”</b>共 6 个隔海相望国家。另外朝鲜、越南属于既陆地接壤又海岸相邻，所以常规选择题答案固定为<b>“14个陆上邻国、6个隔海相望国家”</b>。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls: [
+      { l: '易错对比 1：传统安全 vs 非传统安全', a: '【传统安全】军事、政治、外交、国土主权安全（国家间硬冲突）', b: '【非传统安全】恐怖主义、网络安全、金融危机、生物疫情、气候生态、粮食、AI数据安全等' },
+      { l: '易错对比 2：陆上邻国常见干扰项', a: '【真正接壤】阿富汗、不丹、塔吉克斯坦、老挝（都在14国里）', b: '【不接壤干扰项】泰国、柬埔寨、孟加拉国、乌兹别克斯坦、土库曼斯坦！' },
+      { l: '易错对比 3：地缘论人物别连错', a: '马汉=海权；麦金德=陆权(心脏地带)', b: '杜黑=制空权；斯皮克曼=边缘地带论(Rimland)' },
+      { l: '易错对比 4：我国唯一内海', a: '【内海】渤海（以及琼州海峡）', b: '【边缘海】黄海、东海、南海不是内海，属于领海/专属经济区等海域' }
+    ],
+    quiz: [
+      {
+        type: 'single',
+        q: '总体国家安全观的核心要义中，作为“根本”和“基础”的分别是（ ）。',
+        opts: ['人民安全、政治安全', '政治安全、经济安全', '军事安全、科技安全', '国土安全、文化安全'],
+        ans: [1],
+        exp: '口诀“宗人、根政、基经、保军科文社、依国际”：人民安全是宗旨，政治安全是根本，经济安全是基础。'
+      },
+      {
+        type: 'single',
+        q: '下列国家中，不与中国陆地接壤的是（ ）。',
+        opts: ['阿富汗', '不丹', '孟加拉国', '塔吉克斯坦'],
+        ans: [2],
+        exp: '14个陆上邻国口诀“朝俄蒙、哈吉塔、阿巴印、尼不、缅老越”。阿富汗经瓦罕走廊与新疆接壤，不丹与西藏接壤；孟加拉国被印度和缅甸隔开，不与中国接壤。'
+      },
+      {
+        type: 'single',
+        q: '提出“谁控制了东欧，谁就统治了心脏地带；谁统治了心脏地带，谁就统治了世界岛”这一陆权论观点的学者是（ ）。',
+        opts: ['阿尔弗雷德·马汉', '哈尔福德·麦金德', '朱利奥·杜黑', '尼古拉斯·斯皮克曼'],
+        ans: [1],
+        exp: '英国地理学家麦金德提出“心脏地带论”（陆权论）；马汉提出《海权论》；杜黑提出《制空权》；斯皮克曼提出《边缘地带论》。'
+      },
+      {
+        type: 'multi',
+        q: '【多选】以下哪些属于非传统安全威胁范畴？（ ）',
+        opts: ['网络攻击与数据泄露', '跨境恐怖主义活动', '生物安全与重大突发疫情', '气候变化与生态危机', '国家间大规模正规武装入侵'],
+        ans: [0,1,2,3],
+        exp: '国家间大规模正规武装入侵属于传统军事安全；网络安全、恐怖主义、生物疫情、生态危机均属于非传统安全威胁。'
+      }
+    ]
+  },
+  {
+    id: 'm3',
+    num: 3,
+    short: '3. 军事思想',
+    title: '模块三：军事思想',
+    sub: '古代军事思想《孙子兵法》 · 毛泽东军事思想 · 习近平强军思想',
+    intro: '本模块横跨古今三条线：<b>古代盯紧《孙子兵法》与《武经七书》</b>；<b>近代革命盯紧毛泽东军事思想五大组成部分</b>；<b>新时代盯紧习近平强军思想核心目标与新“三步走”</b>。简答题和论述题极爱出毛泽东人民战争思想或习近平强军思想！',
+    focus: '★ 统考必背：《孙子兵法》13篇核心名句（慎战/五事七计/伐谋/知彼知己/诡道）、《武经七书》、克劳塞维茨《战争论》、毛泽东军事思想5大板块+游击战十六字诀+十大军事原则+古田会议/三湾改编、习近平强军目标（听党指挥/能打胜仗/作风优良）+新三步走（2027/2035/本世纪中叶）。',
+    rows: [
+      ['★ 《孙子兵法》地位', '春秋末期<b>孙武</b>著，共<b>13篇</b>约6000字，是<b>中国乃至世界现存最早、最完整</b>的军事理论著作，被誉为“兵学圣典”。', '单选必考'],
+      ['★ 《孙子兵法》核心思想', '① 重战慎战：“兵者，国之大事”；② 五事七计：<b>道、天、地、将、法</b>（“道”居首），将领五德：<b>智、信、仁、勇、严</b>；③ 谋攻全胜：“<b>不战而屈人之兵，善之善者也</b>”“上兵伐谋，其次伐交，其次伐兵，其下攻城”；④ 知彼知己，百战不殆；⑤ 诡道造势、避实击虚。', '单选/简答'],
+      ['★ 《武经七书》', '北宋神宗官定军事教科书：《孙子兵法》《吴子》《司马法》《六韬》《三略》《尉缭子》《唐太宗李卫公问对》。', '单选/多选'],
+      ['★ 西方兵学代表作', '普鲁士<b>克劳塞维茨《战争论》</b>：提出“战争无非是政治通过另一种手段的继续”；若米尼《战争艺术概论》。', '单选高频'],
+      ['★ 人民军队建军里程碑', '<b>1927.8.1 南昌起义</b>（人民军队诞生）；<b>1927.9 三湾改编</b>（“支部建在连上”，党对军队绝对领导开端）；<b>1929.12 古田会议</b>（思想建党、政治建军原则确立，人民军队定型）。', '时间轴必考'],
+      ['★ 毛泽东军事思想五大板块', '① 无产阶级战争观与方法论；② 人民军队建设思想；③ <b>人民战争思想（核心）</b>；④ 人民战争的战略战术；⑤ 国防建设思想。', '多选/简答'],
+      ['★ 人民军队宗旨与原则', '唯一宗旨：<b>全心全意为人民服务</b>；根本原则：<b>党对军队的绝对领导（党指挥枪）</b>；三大任务：战斗队、工作队、生产队；政治工作三大原则：<b>官兵一致、军民一致、瓦解敌军</b>。', '极高频'],
+      ['★ 毛泽东经典战术', '游击战十六字诀：“<b>敌进我退，敌驻我扰，敌疲我打，敌退我追</b>”；<b>十大军事原则</b>（1947.12提出，核心：以歼灭敌人有生力量为主要目标，每战集中绝对优势兵力各个歼灭敌人）；战略方针：<b>积极防御</b>。', '单选/简答'],
+      ['★ 习近平强军目标', '建设一支<b>听党指挥</b>（灵魂）、<b>能打胜仗</b>（核心）、<b>作风优良</b>（保证）的人民军队，把人民军队建设成为<b>世界一流军队</b>。', '必考默写'],
+      ['★ 国防军队新“三步走”', '<b>2027年</b>实现建军一百年奋斗目标 → <b>2035年</b>基本实现国防和军队现代化 → <b>本世纪中叶（2050年左右）</b>全面建成世界一流军队。', '必考时间'],
+      ['★ 治军方略与“三化”', '政治建军、改革强军、科技强军、人才强军、依法治军；根本制度实现形式：<b>军委主席负责制</b>；加快<b>机械化、信息化、智能化</b>融合发展；“四有”军人：有灵魂、有本事、有血性、有品德。', '多选/简答']
+    ],
+    steppers: [
+      {
+        name: '拆解1：《孙子兵法》四大核心考点秒记',
+        steps: [
+          {
+            title: '第 1 步：开篇定调——慎战与五事',
+            visual: chainHTML([{t:'道（民心/政治）',c:'rd'},{t:'天（天时）',c:''},{t:'地（地利）',c:''},{t:'将（智信仁勇严）',c:'hi'},{t:'法（编制限度）',c:''}]),
+            note: '<p>《始计篇》把战争定义为“国之大事”，战前必须用“五事七计”做庙算。注意排第一的是<b>“道”</b>（政治与民心向背），不是武力！</p>'
+          },
+          {
+            title: '第 2 步：最高境界——谋攻全胜',
+            visual: chainHTML([{t:'上兵伐谋',c:'gn'},{t:'其次伐交',c:'hi'},{t:'其次伐兵',c:''},{t:'其下攻城',c:'rd'}]),
+            note: '<p>《谋攻篇》提出<b>“不战而屈人之兵，善之善者也”</b>，把强行攻城列为最下策（“攻城之法为不得已”），强调以最小代价夺取全胜。</p>'
+          },
+          {
+            title: '第 3 步：情报原则——知彼知己',
+            visual: chainHTML([{t:'知彼知己 → 百战不殆',c:'gn'},{t:'不知彼而知己 → 一胜一负',c:''},{t:'不知彼不知己 → 每战必殆',c:'rd'}]),
+            note: '<p>注意字面细节！原文是<b>“百战不殆”</b>（不会陷入危险），考试判断题有时偷换成“百战百胜”，要小心辨析！</p>'
+          },
+          {
+            title: '第 4 步：作战艺术——诡道与虚实',
+            visual: chainHTML([{t:'兵者，诡道也',c:'hi'},{t:'致人而不致于人（主动权）',c:'gn'},{t:'避实而击虚',c:'hi'},{t:'因敌变化而取胜（水无常形）',c:''}]),
+            note: '<p>《虚实篇》强调掌握战场主动权（“善战者，致人而不致于人”），像水一样避高趋下、避实击虚、灵活机动。</p>'
+          }
+        ]
+      },
+      {
+        name: '拆解2：毛泽东 vs 习近平军事思想“数字口诀”',
+        steps: [
+          {
+            title: '第 1 步：毛泽东思想里的“三个三”',
+            visual: chainHTML([{t:'三大任务：战斗/工作/生产',c:'hi'},{t:'政工三原则：官兵/军民/瓦解敌军',c:'gn'},{t:'三大民主：政治/经济/军事',c:''}]),
+            note: '<p>再加“三结合”武装力量体制（野战军、地方军、民兵）和“三大纪律八项注意”，毛泽东建军思想里的“三”字诀一次记齐！</p>'
+          },
+          {
+            title: '第 2 步：强军目标三句话定位（绝对不能串）',
+            visual: chainHTML([{t:'听党指挥 = 灵魂',c:'rd'},{t:'能打胜仗 = 核心',c:'hi'},{t:'作风优良 = 保证',c:'gn'}]),
+            note: '<p>考场上最常见单选：“强军目标的<b>核心</b>是什么？”答：<b>能打胜仗</b>！灵魂=听党指挥，保证=作风优良。</p>'
+          },
+          {
+            title: '第 3 步：国防和军队现代化新“三步走”',
+            visual: chainHTML([{t:'2027 建军一百年奋斗目标',c:'hi'},{t:'2035 基本实现现代化',c:'gn'},{t:'本世纪中叶 全面建成世界一流军队',c:'rd'}]),
+            note: '<p>1927年南昌起义 + 100年 = <b>2027年</b>（建军一百年奋斗目标）！这样推算绝对不会忘年份！</p>'
+          },
+          {
+            title: '第 4 步：“三化”融合与“五个强军”',
+            visual: chainHTML([{t:'机械化 + 信息化 + 智能化融合',c:'hi'},{t:'政治建军·改革强军·科技强军·人才强军·依法治军',c:'gn'}]),
+            note: '<p>过去提“机械化信息化融合发展”，十九届五中全会和二十大升级为<b>“加快机械化信息化智能化融合发展”</b>，体现向智能化战争演进的前瞻布局。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls: [
+      { l: '易错对比 1：《孙子兵法》作者与时代', a: '【《孙子兵法》】春秋末期·孙武（13篇）', b: '【《孙膑兵法》】战国时期·孙膑（孙武后代，1972年银雀山汉墓出土）！' },
+      { l: '易错对比 2：党对军队绝对领导的“开端”vs“定型”', a: '【开端】1927年三湾改编（支部建在连上）', b: '【确立定型】1929年古田会议（确立思想建党、政治建军原则）' },
+      { l: '易错对比 3：强军目标“灵魂/核心/保证”', a: '听党指挥=灵魂（决定军队性质方向）', b: '能打胜仗=核心（反映军队根本职能）；作风优良=保证' },
+      { l: '易错对比 4：“知彼知己”原句', a: '《孙子兵法》原句：知彼知己，百战不殆', b: '不是“百战百胜”！（“百战百胜，非善之善者也；不战而屈人之兵，善之善者也”）' }
+    ],
+    quiz: [
+      {
+        type: 'single',
+        q: '在《孙子兵法·谋攻篇》中，孙武认为用兵作战的最高境界是（ ）。',
+        opts: ['百战百胜', '攻城拔寨', '不战而屈人之兵', '以寡敌众'],
+        ans: [2],
+        exp: '孙武明确说“是故百战百胜，非善之善者也；不战而屈人之兵，善之善者也”，并排序“上兵伐谋，其次伐交，其次伐兵，其下攻城”。'
+      },
+      {
+        type: 'single',
+        q: '确立了“思想建党、政治建军”根本原则，使新型人民军队完全定型的历史会议是（ ）。',
+        opts: ['八七会议', '三湾改编', '古田会议', '遵义会议'],
+        ans: [2],
+        exp: '1927年三湾改编“支部建在连上”是党对军队绝对领导的开端；1929年12月古田会议通过《古田会议决议》，正式确立思想建党、政治建军原则，人民军队由此定型。'
+      },
+      {
+        type: 'single',
+        q: '党在新时代的强军目标中，明确规定反映军队根本职能和军队建设根本指向、作为“核心”的是（ ）。',
+        opts: ['听党指挥', '能打胜仗', '作风优良', '依法治军'],
+        ans: [1],
+        exp: '强军目标三句话：听党指挥是灵魂，能打胜仗是核心，作风优良是保证。'
+      },
+      {
+        type: 'multi',
+        q: '【多选】下列属于《武经七书》收录的古代兵书有（ ）。',
+        opts: ['《孙子兵法》', '《吴子》', '《六韬》', '《孙膑兵法》', '《司马法》'],
+        ans: [0,1,2,4],
+        exp: '《武经七书》包括《孙子兵法》《吴子》《司马法》《六韬》《三略》《尉缭子》《唐太宗李卫公问对》。《孙膑兵法》在宋代已失传，直到1972年才出土，不在《武经七书》之列！'
+      }
+    ]
+  },
+  {
+    id: 'm4',
+    num: 4,
+    short: '4. 现代战争',
+    title: '模块四：现代战争',
+    sub: '战争形态演变 · 新军事革命 · 信息化战争特征 · 智能化战争趋势',
+    intro: '本模块逻辑非常清晰：<b>战争怎么从冷兵器一步步打到信息化、智能化？</b>最常考两类题：① <b>四场经典高技术局部战争（1991海湾、1999科索沃、2001阿富汗、2003伊拉克）各自的标志性意义</b>；② <b>信息化战争的五大特征与智能化战争新趋势</b>。',
+    focus: '★ 统考必背：战争形态5阶段、新军事革命核心=信息技术、海湾战争（1991，信息化雏形）、科索沃战争（1999，首次纯空袭/非接触）、伊拉克战争（2003，信息化基本成型/网络中心战）、信息化战争核心制权=制信息权、智能化战争特征（无人蜂群/算法战/认知域）。',
+    rows: [
+      ['★ 战争形态五阶段', '冷兵器战争 → 热兵器战争 → 机械化战争 → <b>信息化战争</b> → <b>智能化战争</b>（正在加速演进）。推动演变的根本动力是<b>社会生产力与科学技术进步</b>。', '单选/排序'],
+      ['★ 新军事革命（RMA）', '20世纪70–80年代苏联最早提出“军事技术革命”构想，90年代美国正式推进；<b>核心与主导因素是信息技术</b>，本质是由工业时代机械化战争形态向信息时代信息化战争形态转型。', '单选/简答'],
+      ['★ 1991 海湾战争', '“沙漠风暴”行动。标志：<b>高技术/信息化战争的雏形（序幕）</b>；机械化向信息化转型的里程碑；首次大规模投入精确制导武器（占比约8%）、GPS、F-117隐身机。', '必考对比'],
+      ['★ 1999 科索沃战争', '北约空袭南联盟78天。标志：世界战争史上<b>首次仅靠“非接触”空中打击</b>达成战略目的；首次实战使用B-2隐身轰炸机和<b>石墨炸弹</b>（瘫痪电网）。', '必考对比'],
+      ['★ 2001 阿富汗战争', '美军反恐作战。标志：首次大规模实战应用<b>无人机（“捕食者”察打一体）</b>与“特种部队地面引导+空天精确打击”模式。', '单选高频'],
+      ['★ 2003 伊拉克战争', '“震慑行动”。标志：<b>信息化战争基本成型（正式登上历史舞台）</b>；首次实战检验<b>“网络中心战”</b>和“快速决定性作战”，精确制导武器占比跃升至约<b>68%</b>。', '必考对比'],
+      ['★ 信息化战争核心特征', '① <b>信息主导</b>（信息成为主导战斗力要素，争夺<b>制信息权</b>成为核心）；② 力量一体化/小型化；③ 空间多维化（陆海空天电网认知）；④ 作战样式体系化、<b>非接触、非线性、非对称</b>；⑤ 进程短促、消耗巨大。', '简答必背'],
+      ['★ “三非”作战样式', '<b>非接触</b>（视距外防区外远程精确打击）、<b>非线性</b>（前后方界限模糊，无固定战线，直击战略重心）、<b>非对称</b>（以己之长击敌之短，不搞对称消耗）。', '名词/多选'],
+      ['★ 智能化战争新特征', '以人工智能、大数据、无人集群为核心：作战力量<b>无人化与人机协同</b>（无人机蜂群、忠诚僚机）、指挥控制<b>算法化/云脑化</b>、作战域拓展至<b>认知域（认知战）</b>、杀伤链闭合压缩至秒级。', '前沿必背']
+    ],
+    steppers: [
+      {
+        name: '拆解1：四场标志性局部战争“一句话定性”',
+        steps: [
+          {
+            title: '1991 海湾战争 —— 序幕 / 雏形',
+            visual: chainHTML([{t:'1991 海湾战争',c:'hi'},{t:'信息化战争雏形',c:'gn'},{t:'精确制导约8% + F-117 + GPS',c:''}]),
+            note: '<p>关键词：<b>“雏形”“序幕”“转型里程碑”</b>。当时仍以大量机械化重装部队为骨干，但信息侦察与精确打击已经展露压倒性代差（空袭38天、地面战仅100小时）。</p>'
+          },
+          {
+            title: '1999 科索沃战争 —— 纯空中“非接触”',
+            visual: chainHTML([{t:'1999 科索沃战争',c:'hi'},{t:'首次纯空中打击达成目的',c:'rd'},{t:'78天空袭 + B-2 + 石墨炸弹',c:''}]),
+            note: '<p>关键词：<b>“零地面部队投入”“纯空袭”“非接触作战”</b>。北约用石墨炸弹摧毁南联盟电力网，开创打击民用基础设施迫敌屈服的先例。</p>'
+          },
+          {
+            title: '2001 阿富汗战争 —— 无人机 + 特种兵',
+            visual: chainHTML([{t:'2001 阿富汗战争',c:'hi'},{t:'无人机察打一体',c:'gn'},{t:'特种部队引导 + 精确空袭',c:''}]),
+            note: '<p>关键词：<b>“特种部队+精准空袭”“反恐非对称”“无人机实战化”</b>。美军少量特种兵骑马携激光指示器呼叫B-52投掷JDAM卫星制导炸弹。</p>'
+          },
+          {
+            title: '2003 伊拉克战争 —— 基本成型 / 网络中心战',
+            visual: chainHTML([{t:'2003 伊拉克战争',c:'rd'},{t:'信息化战争基本成型',c:'rd'},{t:'网络中心战 + 精确制导约68%',c:'hi'}]),
+            note: '<p>关键词：<b>“基本成型”“正式登上舞台”“网络中心战”</b>。从海湾战争的8%到伊拉克战争的68%，精确制导成为绝对主角，美军20余天攻占巴格达。</p>'
+          }
+        ]
+      },
+      {
+        name: '拆解2：信息化战争 vs 机械化战争 vs 智能化战争',
+        steps: [
+          {
+            title: '核心驱动力对比',
+            visual: chainHTML([{t:'机械化：能量/火力驱动',c:''},{t:'信息化：信息/网络驱动',c:'hi'},{t:'智能化：算法/AI认知驱动',c:'gn'}]),
+            note: '<p>机械化拼“钢铁洪流和弹药吨位”；信息化拼“谁先发现、谁先连通、谁先精确点穴”；智能化拼“谁的算法决策更快、无人集群协同更强”。</p>'
+          },
+          {
+            title: '争夺制高点对比',
+            visual: chainHTML([{t:'机械化：制陆/海/空权',c:''},{t:'信息化：制信息权（核心）',c:'rd'},{t:'智能化：制智权 + 制认知权',c:'gn'}]),
+            note: '<p>考题高频问：“信息化战争中，夺取战争主动权的首要前提和核心主导权是？”答：<b>制信息权</b>！没有制信息权，战机起飞就是“瞎子”。</p>'
+          },
+          {
+            title: '作战重心对比',
+            visual: chainHTML([{t:'机械化：歼灭有生力量/占领地盘',c:''},{t:'信息化：瘫痪敌作战体系（体系破击）',c:'hi'},{t:'智能化：控脑瓦解/自主协同猎杀',c:'gn'}]),
+            note: '<p>信息化战争讲究<b>“打节点、断链路、瘫体系”</b>——优先摧毁敌方指挥中心、雷达站、通信枢纽，而非逐个消耗前线步兵。</p>'
+          },
+          {
+            title: '一句话记住信息化战争五大特征',
+            visual: chainHTML([{t:'力量一体化',c:'hi'},{t:'空间多维化',c:'hi'},{t:'信息主导化',c:'rd'},{t:'样式三非化',c:'hi'},{t:'进程短促化',c:'hi'}]),
+            note: '<p>简答题如果考“信息化战争的基本特征”，直接按这 <b>5个短语</b>展开每点写2行解释，条理极清、采分点全覆盖！</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls: [
+      { l: '易错对比 1：海湾战争 vs 伊拉克战争定位', a: '【1991 海湾战争】信息化战争的“雏形 / 序幕”', b: '【2003 伊拉克战争】信息化战争“基本成型 / 正式登上历史舞台”！' },
+      { l: '易错对比 2：新军事革命最早提出国', a: '【最早构想】20世纪70-80年代苏联（奥加尔科夫）提出“军事技术革命”', b: '【正式推进实战】20世纪90年代美国提出并大力推进“新军事革命”' },
+      { l: '易错对比 3：网络中心战 vs 平台中心战', a: '【平台中心战】工业/机械化时代，以坦克/战舰/飞机单个武器平台火力为中心', b: '【网络中心战】信息时代，把传感器网、指挥网、交战网连成一体，信息共享放大体系效能' },
+      { l: '易错对比 4：信息化战争制胜关键', a: '【误区】认为武器越多、兵力越多就能赢', b: '【正解】靠“体系对抗”与“制信息权”，从数量规模型转向质量效能型' }
+    ],
+    quiz: [
+      {
+        type: 'single',
+        q: '被公认为“信息化战争基本成型、正式登上历史舞台”，并首次实战检验“网络中心战”的局部战争是（ ）。',
+        opts: ['1991年海湾战争', '1999年科索沃战争', '2001年阿富汗战争', '2003年伊拉克战争'],
+        ans: [3],
+        exp: '1991年海湾战争是信息化战争的“雏形/序幕”；1999年科索沃战争是首次“纯空中非接触作战”；2003年伊拉克战争是信息化战争基本成型并实战验证“网络中心战”的标志。'
+      },
+      {
+        type: 'single',
+        q: '在信息化战争的多维战场中，决定战局走向、成为夺取制空权和制海权前提的核心主导权是（ ）。',
+        opts: ['制陆权', '制信息权', '制海权', '制空权'],
+        ans: [1],
+        exp: '制信息权是信息化战场的首要制权。丧失制信息权，通信中断、雷达致盲，制空权与制海权也无从谈起。'
+      },
+      {
+        type: 'multi',
+        q: '【多选】信息化战争在作战样式上呈现鲜明的“三非”特征，具体是指（ ）。',
+        opts: ['非接触作战', '非线性作战', '非对称作战', '非正规作战', '非核化作战'],
+        ans: [0,1,2],
+        exp: '“三非”特征指非接触（防区外远程精确打击）、非线性（无固定前线、全域直击要害）、非对称（以己之长击敌之短）。'
+      },
+      {
+        type: 'tf',
+        q: '【判断】1999年科索沃战争中，北约通过大规模机械化装甲集群地面推进，在78天内迫使南联盟屈服。',
+        opts: ['正确', '错误'],
+        ans: [1],
+        exp: '错误！1999年科索沃战争的典型特征恰恰是“未投入地面正规作战部队”，是世界战争史上首次完全依靠空中“非接触”打击达成战略目的的战争。'
+      }
+    ]
+  },
+  {
+    id: 'm5',
+    num: 5,
+    short: '5. 信息化装备',
+    title: '模块五：信息化装备',
+    sub: '信息化作战平台 · C4ISR系统 · 精确制导武器 · 核武器与新概念武器',
+    intro: '本模块是工科味最浓、也最容易拿满分的模块！所有考点都是<b>硬核分类与定义</b>：C4ISR每个字母代表什么？四大卫星导航是谁？精确制导命中率标准是多少？弹道导弹和巡航导弹差在哪？核武器五大杀伤因素与新概念武器怎么分类？背完直接秒选。',
+    focus: '★ 统考必背：C4ISR全称、全球四大卫星导航（北斗/GPS/格洛纳斯/伽利略）、精确制导武器定义（直接命中概率>50%）、弹道导弹射程四档（<1000/1000-3000/3000-8000/>8000km）、四种制导方式、核武器5大杀伤因素、新概念武器（定向能/动能/高超声速≥5马赫等）。',
+    rows: [
+      ['★ 信息化作战平台', '陆：99A坦克、直-10/20；海：<b>辽宁舰/山东舰/福建舰（电磁弹射）</b>、055大驱、核潜艇；空：<b>歼-20隐身机</b>、运-20、空警-500、攻击-11；天：各类军用卫星。', '装备归类'],
+      ['★ 全球四大卫星导航', '<b>中国北斗（BDS）</b>（2020.7.31北斗三号全球开通）、<b>美国 GPS</b>、<b>俄罗斯格洛纳斯（GLONASS）</b>、<b>欧盟伽利略（Galileo）</b>。', '必考多选'],
+      ['★ C4ISR 系统', '信息化军队的<b>“神经中枢”和战斗力“倍增器”</b>。C4=<b>指挥(Command)、控制(Control)、通信(Communications)、计算机(Computers)</b>；I=<b>情报(Intelligence)</b>；S=<b>监视(Surveillance)</b>；R=<b>侦察(Reconnaissance)</b>。', '绝对必考'],
+      ['★ 精确制导武器（PGM）', '采用精确制导技术，<b>直接命中概率在 50% 以上</b>的武器。分为两大类：<b>导弹</b>（有自身动力装置）和<b>精确制导弹药</b>（如制导炸弹、制导炮弹，无自身动力或仅有简易助推）。', '定义必考'],
+      ['★ 弹道导弹 vs 巡航导弹', '<b>弹道导弹</b>：火箭发动机推进，飞出大气层后按抛物线惯性再入俯冲，速度极快（如东风-41）；<b>巡航导弹</b>：吸气式发动机，大气层内低空贴地巡航，像无人飞机，隐蔽精度高（如长剑-10、“战斧”）。', '高频辨析'],
+      ['★ 弹道导弹射程分级', '近程：<b>&lt;1000 km</b>；中程：<b>1000–3000 km</b>；远程：<b>3000–8000 km</b>；洲际：<b>&gt;8000 km</b>。', '数字必考'],
+      ['★ 精确制导四大方式', '① <b>自主式制导</b>（惯性/地形匹配/星光，不靠外界信号、抗干扰强）；② <b>寻的制导</b>（主动/半主动/被动雷达或红外，“发射后不管”常用）；③ <b>遥控制导</b>（指令/波束）；④ <b>复合制导</b>（中段惯性+末段寻的）。', '多选/单选'],
+      ['★ 核武器原理与五大杀伤', '原子弹=<b>核裂变</b>；氢弹=<b>核聚变</b>；中子弹=<b>增强辐射弹</b>（强中子杀伤人员，少破坏建筑）。五大杀伤因素：<b>光辐射、冲击波、早期核辐射、核电磁脉冲(EMP)、放射性沾染</b>（前4瞬时，第5持续）。', '极高频'],
+      ['★ 定向能武器', '<b>激光武器</b>（光速30万km/s、无惯性、但受云雾雨雪大气衰减影响大）；<b>高功率微波武器</b>（烧毁电子元器件，“电子杀手”）；粒子束武器。', '特征必考'],
+      ['★ 动能与高超声速武器', '<b>动能武器</b>：电磁轨道炮（电磁力加速、无需火药）、动能拦截弹；<b>高超声速武器</b>：飞行速度<b>≥5马赫</b>且能在大气层内机动变轨（如东风-17乘波体），突破现有反导系统。', '前沿热点']
+    ],
+    steppers: [
+      {
+        name: '拆解1：C4ISR 7个字母 + 导弹4档射程秒记',
+        steps: [
+          {
+            title: '第 1 步：先拆 C4（指挥控制系统的“大脑和神经”）',
+            visual: chainHTML([{t:'C1 指挥 Command',c:'hi'},{t:'C2 控制 Control',c:'hi'},{t:'C3 通信 Comm.',c:'hi'},{t:'C4 计算机 Computer',c:'hi'}]),
+            note: '<p>口诀：<b>“指、控、通、计”</b>。以前叫C2（指控），加上通信变C3，加上计算机变C4！</p>'
+          },
+          {
+            title: '第 2 步：再拆 ISR（战场感知系统的“眼睛和耳朵”）',
+            visual: chainHTML([{t:'I 情报 Intelligence',c:'gn'},{t:'S 监视 Surveillance',c:'gn'},{t:'R 侦察 Reconnaissance',c:'gn'}]),
+            note: '<p>口诀：<b>“情、监、侦”</b>。合起来 C4ISR = 指挥、控制、通信、计算机 + 情报、监视、侦察。若出现 <b>C4KISR</b>，多出的 K = <b>Kill（杀伤/火力打击）</b>！</p>'
+          },
+          {
+            title: '第 3 步：弹道导弹射程四档“1-3-8”数轴法',
+            visual: chainHTML([{t:'近程 <1000km',c:''},{t:'中程 1000–3000km',c:'hi'},{t:'远程 3000–8000km',c:'gn'},{t:'洲际 >8000km',c:'rd'}]),
+            note: '<p>记住三个分割点：<b>1千、3千、8千公里</b>！比如 5000km 属于“远程弹道导弹”，12000km 属于“洲际弹道导弹”。</p>'
+          },
+          {
+            title: '第 4 步：精确制导“双分叉”检查',
+            visual: chainHTML([{t:'直接命中率 > 50%',c:'rd'},{t:'有自身动力 = 导弹',c:'hi'},{t:'无动力/简易助推 = 制导弹药',c:'gn'}]),
+            note: '<p>做判断题看清：普通无制导火箭弹、铁炸弹不是精确制导武器；制导炸弹（如JDAM）属于“精确制导弹药”，也属于精确制导武器大家族！</p>'
+          }
+        ]
+      },
+      {
+        name: '拆解2：核武器与新概念武器“原理归类表”',
+        steps: [
+          {
+            title: '第 1 步：核武器三兄弟工作原理',
+            visual: chainHTML([{t:'原子弹 = 重核裂变',c:'hi'},{t:'氢弹 = 轻核聚变',c:'rd'},{t:'中子弹 = 小型氢弹(强中子辐射)',c:'gn'}]),
+            note: '<p>记住我国“两弹一星”重要日期：<b>1964.10.16</b> 第一颗原子弹；<b>1967.6.17</b> 第一颗氢弹（仅隔2年8个月，世界最快）；<b>1970.4.24</b> 东方红一号卫星。</p>'
+          },
+          {
+            title: '第 2 步：核武器五大杀伤因素（4瞬时+1持续）',
+            visual: chainHTML([{t:'光辐射',c:'hi'},{t:'冲击波',c:'hi'},{t:'早期核辐射',c:'hi'},{t:'核电磁脉冲',c:'gn'},{t:'放射性沾染(持续)',c:'rd'}]),
+            note: '<p>前4项在核爆后几秒到几十秒内瞬间释放；只有<b>放射性沾染</b>会持续数天、数月甚至数年！核电磁脉冲（EMP）主要破坏电子通信设备。</p>'
+          },
+          {
+            title: '第 3 步：定向能 vs 动能武器别混淆',
+            visual: chainHTML([{t:'定向能：激光 / 高功率微波 / 粒子束',c:'hi'},{t:'动能：电磁轨道炮 / 动能拦截弹',c:'gn'}]),
+            note: '<p><b>定向能</b>靠发射“能量束”（光、电磁波、粒子流）毁伤目标；<b>动能武器</b>靠把实体弹丸加速到极高速度，用纯机械撞击动能毁伤目标！</p>'
+          },
+          {
+            title: '第 4 步：激光武器的“致命软肋”与高超声速门坎',
+            visual: chainHTML([{t:'激光弱点：云雾/雨雪/烟尘大气衰减',c:'rd'},{t:'高超声速门槛：≥5马赫 + 机动变轨',c:'hi'}]),
+            note: '<p>选择题最爱考激光武器的局限：<b>受恶劣天气（云、雾、雨、雪、沙尘）和大气湍流影响大，且只能直线传播（受地球曲率限制）</b>。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls: [
+      { l: '易错对比 1：导弹 vs 精确制导弹药', a: '【导弹】自带推进动力系统（火箭或喷气发动机），能自主远距飞行', b: '【精确制导弹药】如激光/卫星制导炸弹、制导炮弹，无独立全程动力，靠载机投放或火炮发射' },
+      { l: '易错对比 2：激光武器 vs 高功率微波武器', a: '【激光武器】硬杀伤/致盲，受云雾雨雪天气影响极大', b: '【高功率微波武器】可全天候穿透云雾，专烧电子元器件，号称“电子杀手”' },
+      { l: '易错对比 3：惯性制导 vs 寻的制导', a: '【惯性制导】属自主式，不接收外界信号、抗干扰最强，但误差随飞行时间累积', b: '【寻的制导】接收目标辐射或反射的雷达/红外信号，末端精度极高，适合打移动目标' },
+      { l: '易错对比 4：中国航母“三舰”特征', a: '辽宁舰（改装续建）、山东舰（首艘国产）：均采用滑跃起飞', b: '福建舰（2022.6.17下水）：首艘弹射型航母，采用平直通长甲板 + 电磁弹射！' }
+    ],
+    quiz: [
+      {
+        type: 'single',
+        q: '在现代综合电子信息系统“C4ISR”中，字母“I、S、R”分别代表（ ）。',
+        opts: ['信息、卫星、雷达', '情报、监视、侦察', '互联网、信号、定位', '智能、系统、反应'],
+        ans: [1],
+        exp: 'C4 = Command(指挥)、Control(控制)、Communications(通信)、Computers(计算机)；ISR = Intelligence(情报)、Surveillance(监视)、Reconnaissance(侦察)。'
+      },
+      {
+        type: 'single',
+        q: '按国际通用标准，精确制导武器是指采用精确制导技术、直接命中概率在（ ）以上的武器。',
+        opts: ['30%', '50%', '75%', '90%'],
+        ans: [1],
+        exp: '教科书统一定义：精确制导武器是指直接命中概率在50%以上的导弹、制导炸弹、制导炮弹等武器。'
+      },
+      {
+        type: 'single',
+        q: '按照射程划分，射程为 4500 公里的弹道导弹属于（ ）。',
+        opts: ['近程弹道导弹', '中程弹道导弹', '远程弹道导弹', '洲际弹道导弹'],
+        ans: [2],
+        exp: '记住“1-3-8”数轴：近程<1000km，中程1000–3000km，远程3000–8000km，洲际>8000km。4500km落在远程区间。'
+      },
+      {
+        type: 'multi',
+        q: '【多选】下列属于核武器五大杀伤破坏因素的有（ ）。',
+        opts: ['光辐射', '冲击波', '早期核辐射', '核电磁脉冲', '放射性沾染'],
+        ans: [0,1,2,3,4],
+        exp: '全选！核武器五大杀伤破坏因素：光辐射、冲击波、早期核辐射、核电磁脉冲（以上4项为瞬时杀伤）和放射性沾染（持续性杀伤）。'
+      }
+    ]
+  }
+];
+
+/* ---------- 10 道高频简答 / 论述大题模板 ---------- */
+const ESSAYS = [
+  {
+    id: 'e1', mod: 1, title: '简述新时代中国防御性国防政策的主要内容（或根本目标与鲜明特征）。',
+    kw: '口诀：目标（主权安全发展）· 特征（三不：不称霸/不扩张/不谋势力范围）· 指导（新时代军事战略方针）· 路径（中国特色强军之路）· 意义（人类命运共同体）',
+    ans: [
+      '<b>1. 根本目标</b>：坚决捍卫国家主权、安全、发展利益（坚决反对和遏制“台独”，打击“藏独”“东突”等分裂势力，保卫国家领土领海领空主权和海外利益）。',
+      '<b>2. 鲜明特征</b>：坚持永不称霸、永不扩张、永不谋求势力范围。这是由中国社会主义国家性质、走和平发展道路的战略抉择和中华文化“和合”基因决定的。',
+      '<b>3. 战略指导</b>：贯彻落实新时代军事战略方针，坚持积极防御，坚持防御、自卫、后发制人原则，做到“人不犯我，我不犯人；人若犯我，我必犯人”。',
+      '<b>4. 发展路径</b>：坚持走中国特色强军之路，全面推进政治建军、改革强军、科技强军、人才强军、依法治军。',
+      '<b>5. 世界意义</b>：服务构建人类命运共同体，积极参与联合国维和、国际护航与人道主义救援，为世界提供公共安全产品。'
+    ]
+  },
+  {
+    id: 'e2', mod: 1, title: '什么是国防动员？简述国防动员的主要内容与基本原则。',
+    kw: '口诀：本质（平时→战时，潜力→实力）· 核心（武装力量）· 五大领域（武装/经济/人防/交通/政治）· 原则（平战/军民/寓军于民）',
+    ans: [
+      '<b>1. 定义</b>：国防动员是指国家为应对战争或其他安全威胁，使社会诸领域全部或部分由平时状态转入战时状态或紧急状态，统一调动人力、物力、财力为战争服务的活动，实质是将<b>国防潜力转化为国防实力</b>。',
+      '<b>2. 主要内容</b>：① <b>武装力量动员</b>（国防动员的<b>核心</b>，包括现役部队扩编、预备役和民兵动员等）；② <b>国民经济动员</b>（基础，工农业/金融/物资平转战）；③ <b>人民防空动员</b>（保护平民生命财产，防空袭）；④ <b>交通战备动员</b>（保障军运畅通）；⑤ 政治动员、科技动员、信息动员等。',
+      '<b>3. 基本原则</b>：坚持<b>平战结合、军民结合、寓军于民</b>的方针；遵循统一领导、全民参与、长期准备、重点建设、统筹兼顾、有序高效的原则。'
+    ]
+  },
+  {
+    id: 'e3', mod: 1, title: '大学生学习《军事理论》课程及依法履行国防义务有何意义？',
+    kw: '口诀：公民6项国防义务 + 青年国防观念/综合素质/后备人才储备',
+    ans: [
+      '<b>1. 公民依法应履行的六项国防义务</b>：兵役义务、接受国防教育的义务、保护国防设施的义务、保守国防秘密的义务、支持国防建设和协助军事活动的义务、依法参加国防勤务的义务。',
+      '<b>2. 课程与个人成长意义</b>：① 增强国防观念和国家安全意识，强化爱国主义情怀与危机意识（牢记近代“有国无防”的历史教训）；② 掌握基本军事理论与现代国防知识，拓宽战略视野和综合素质；③ 为国家培养高素质国防后备力量和科技强军人才奠定基础。'
+    ]
+  },
+  {
+    id: 'e4', mod: 2, title: '简述总体国家安全观的核心要义与“五大统筹”。',
+    kw: '口诀：2014.4.15提出 · 宗人/根政/基经/保军科文社/依国际 · 五大统筹（内外/国土国民/传统非传统/自身共同/维护塑造）',
+    ans: [
+      '<b>1. 提出背景</b>：2014年4月15日，习近平总书记在中央国家安全委员会第一次会议上首次提出总体国家安全观，是新时代国家安全工作的根本遵循。',
+      '<b>2. 核心要义（“五个以…为…”）</b>：以<b>人民安全</b>为宗旨，以<b>政治安全</b>为根本，以<b>经济安全</b>为基础，以<b>军事、科技、文化、社会安全</b>为保障，以促进<b>国际安全</b>为依托，走出一条中国特色国家安全道路。',
+      '<b>3. “五大统筹”</b>：① 统筹外部安全和内部安全；② 统筹国土安全和国民安全；③ 统筹传统安全和非传统安全；④ 统筹自身安全和共同安全；⑤ 统筹维护和塑造国家安全。',
+      '<b>4. 时代内涵</b>：涵盖政治、军事、国土、经济、金融、文化、社会、科技、网络、粮食、生态、资源、核、海外利益、太空、深海、极地、生物、人工智能、数据安全等20个重点领域，构筑大安全格局。'
+    ]
+  },
+  {
+    id: 'e5', mod: 2, title: '分析我国地缘安全环境的基本特征及当前面临的主要安全挑战。',
+    kw: '口诀：陆海复合大国（14陆邻+6海邻）· 优势与复杂性并存 · 传统热点（台海/南海/东海/中印/朝核）+ 非传统威胁（霸权遏制/科技金融/三股势力）',
+    ans: [
+      '<b>1. 地缘环境基本特征</b>：① 我国是典型的<b>陆海复合型大国</b>，陆地边界2.2万公里、14个陆上邻国（世界陆邻最多国家之一），大陆海岸线1.8万公里、6个隔海相望国家；② 周边大国云集（俄、印、日及域外大国美国介入），政治制度、宗教文化与经济发展水平差异巨大，地缘战略交汇点多。',
+      '<b>2. 面临的主要安全挑战</b>：① <b>国家统一与领土海洋权益挑战</b>：台湾问题是中国核心利益中的核心，“台独”分裂与外部势力干涉风险加剧；东海钓鱼岛、南海岛礁主权及海洋权益争端、中印边界问题依然复杂；② <b>大国战略博弈加剧</b>：霸权主义和冷战思维抬头，在经贸、高科技、供应链、金融与军事前沿实施围堵遏制；③ <b>非传统安全风险交织</b>：网络安全、人工智能与数据安全、海外利益保护、“三股势力”等风险上升。',
+      '<b>3. 应对思路</b>：坚持总体国家安全观，统筹发展和安全，推动构建周边命运共同体，同时强化战略威慑与国防现代化建设。'
+    ]
+  },
+  {
+    id: 'e6', mod: 3, title: '简述《孙子兵法》的主要军事战略思想及其当代价值。',
+    kw: '口诀：慎战重战（五事七计）· 谋攻全胜（不战而屈人之兵）· 知彼知己 · 诡道虚实（致人而不致于人）',
+    ans: [
+      '<b>1. 重战慎战的战争观</b>：“兵者，国之大事，死生之地，存亡之道”，反对因怒兴师，强调战前通过“道、天、地、将、法”五事七计做理性评估，并将“道”（政治与民心）放在首位。',
+      '<b>2. “全胜”谋攻战略</b>：提出“不战而屈人之兵，善之善者也”，主张“上兵伐谋，其次伐交，其次伐兵，其下攻城”，追求以最小成本、综合运用政治外交谋略达成战略目的。',
+      '<b>3. “知彼知己”的客观认识论</b>：“知彼知己，百战不殆”，强调全面掌握敌我双方与天时地利情报，反对主观盲动。',
+      '<b>4. 灵活用兵与掌握主动权</b>：“兵者，诡道也”“致人而不致于人”“避实而击虚”“兵无常势，水无常形”，注重造势、奇正结合与因敌变化。',
+      '<b>5. 当代价值</b>：不仅深刻影响现代战略威慑与信息战谋略，其系统决策、竞争分析与风险控制思想也广泛应用于现代企业管理与国际博弈。'
+    ]
+  },
+  {
+    id: 'e7', mod: 3, title: '简述毛泽东军事思想的科学含义与主要内容（五大组成部分）。',
+    kw: '口诀：马列+中国革命实践+集体智慧 · 五板块：战争观/人民军队/人民战争(核心)/战略战术/国防建设',
+    ans: [
+      '<b>1. 科学含义</b>：毛泽东军事思想是以毛泽东为主要代表的中国共产党人，把马克思列宁主义基本原理与中国革命战争和国防建设具体实践相结合的产物，是中国共产党集体智慧的结晶。',
+      '<b>2. 五大核心内容</b>：',
+      '　① <b>无产阶级的战争观和方法论</b>：战争是政治的继续，拥护正义战争、反对非正义战争，认为战争伟力的最深厚根源存在于民众之中；',
+      '　② <b>人民军队建设思想</b>：坚持全心全意为人民服务的唯一宗旨、党对军队绝对领导（“党指挥枪”）的根本原则，以及政治工作三大原则（官兵一致、军民一致、瓦解敌军）；',
+      '　③ <b>人民战争思想（核心）</b>：依靠和动员广大人民群众，实行主力军、地方军、民兵“三结合”武装力量体制，把武装斗争与非武装斗争紧密配合；',
+      '　④ <b>人民战争的战略战术</b>：保存自己、消灭敌人；坚持积极防御；游击战十六字诀与十大军事原则（集中优势兵力、各个歼灭敌人）；战略上藐视敌人、战术上重视敌人；',
+      '　⑤ <b>国防建设思想</b>：建设现代化正规化革命军队，发展“两弹一星”，坚持军民结合、平战结合。'
+    ]
+  },
+  {
+    id: 'e8', mod: 3, title: '论述习近平强军思想的核心要义与新时代国防和军队现代化战略安排。',
+    kw: '口诀：强军目标（灵魂/核心/保证）· 根本制度（军委主席负责制）· 五个方略（政治/改革/科技/人才/依法）· 新三步走（2027/2035/本世纪中叶）· 三化融合',
+    ans: [
+      '<b>1. 历史地位</b>：习近平强军思想是习近平新时代中国特色社会主义思想的重要组成部分，是马克思主义军事理论中国化时代化的最新成果，是建设世界一流军队的根本遵循。',
+      '<b>2. 党在新时代的强军目标</b>：建设一支<b>听党指挥</b>（灵魂）、<b>能打胜仗</b>（核心）、<b>作风优良</b>（保证）的人民军队，把人民军队建设成为<b>世界一流军队</b>。',
+      '<b>3. 建军治军根本方略</b>：坚持党对人民军队的绝对领导，全面深入贯彻<b>军委主席负责制</b>；全面推进<b>政治建军、改革强军、科技强军、人才强军、依法治军</b>；坚持战斗力这个唯一的根本的标准，全面加强练兵备战；加快<b>机械化、信息化、智能化融合发展</b>。',
+      '<b>4. 新“三步走”战略安排</b>：① 到<b>2027年</b>如期实现<b>建军一百年奋斗目标</b>；② 到<b>2035年</b>基本实现国防和军队现代化；③ 到<b>本世纪中叶</b>把人民军队全面建成<b>世界一流军队</b>。'
+    ]
+  },
+  {
+    id: 'e9', mod: 4, title: '简述信息化战争的基本特征，以及智能化战争呈现哪些新趋势？',
+    kw: '口诀：信息化5特征（信息主导/力量一体/空间多维/样式三非/进程短促）+ 智能化4趋势（无人蜂群/算法决策/认知域/秒级闭合）',
+    ans: [
+      '<b>1. 信息化战争的五大基本特征</b>：',
+      '　① <b>信息成为主导战斗力要素</b>：争夺<b>制信息权</b>成为夺取制空权、制海权和战场主动权的核心前提；',
+      '　② <b>作战力量信息化、一体化</b>：由数量规模型转向质量效能型，各军兵种依托网络高度融合；',
+      '　③ <b>作战空间多维化、全域化</b>：拓展至陆、海、空、天、电磁、网络、认知多维空间；',
+      '　④ <b>作战样式体系化与“三非”化</b>：强调体系破击战，呈现<b>非接触、非线性、非对称</b>特征；',
+      '　⑤ <b>作战节奏高速化、进程短促化</b>：发现即摧毁，战争消耗巨大但持续时间缩短。',
+      '<b>2. 智能化战争的新趋势</b>：① <b>作战主体无人化与人机协同</b>（无人机蜂群、无人艇/战车、忠诚僚机）；② <b>指挥控制算法化与云脑化</b>（AI辅助秒级态势感知与决策）；③ <b>作战域向认知域深度延伸</b>（信息操纵与认知博弈）；④ <b>杀伤链高度自主敏捷闭合</b>。'
+    ]
+  },
+  {
+    id: 'e10', mod: 5, title: '简述综合电子信息系统（C4ISR）、精确制导武器与新概念武器对现代作战的影响。',
+    kw: '口诀：C4ISR=神经中枢倍增器 · PGM(>50%)=点穴精准非接触 · 新概念(激光/微波/电磁炮/高超≥5马赫)=颠覆防御规则',
+    ans: [
+      '<b>1. 综合电子信息系统（C4ISR）</b>：集指挥、控制、通信、计算机、情报、监视、侦察于一体，是信息化军队的<b>“神经中枢”和战斗力“倍增器”</b>。它把分散的陆海空天平台连成“传感器—决策者—射手”一体化网络，大幅缩短杀伤链闭合时间。',
+      '<b>2. 精确制导武器（直接命中率＞50%）</b>：使打击方式从“大面积地毯式轰炸”转变为“外科手术式精准点穴”，减少附带损伤与弹药消耗，催生了防区外“非接触作战”与体系节点破击战。',
+      '<b>3. 新概念武器（定向能、动能、高超声速武器等）</b>：① <b>激光与高功率微波武器</b>以光速直击目标或瘫痪敌方电子系统，改变防空反导与电子战格局；② <b>电磁轨道炮</b>等动能武器突破传统火药初速极限；③ <b>高超声速武器（≥5马赫、可机动变轨）</b>极大压缩防御预警反应时间，对现有反导体系构成颠覆性挑战。'
+    ]
+  }
+];
+
+/* ---------- 60 道全模块刷题库（单选30 + 多选10 + 判断12 + 简答8 = 60道） ---------- */
+const DRILLS = [
+  /* ===== 模块1：中国国防（12题：6单+2多+2判+2简） ===== */
+  { id:'d01', mod:1, type:'single', q:'国防活动的基本主体是（ ）。', opts:['武装力量','国家','公民','政党'], ans:[1], exp:'国防是“国家的防务”，国防的主体是国家，目的是捍卫国家主权、统一、领土完整和安全。' },
+  { id:'d02', mod:1, type:'single', q:'我国实行的国防类型属于（ ）。', opts:['扩张型国防','自卫型国防','联盟型国防','中立型国防'], ans:[1], exp:'中国奉行防御性国防政策，属于典型的自卫型国防；美国为扩张型，北约为联盟型，瑞士为中立型。' },
+  { id:'d03', mod:1, type:'single', q:'现行修订后的《中华人民共和国国防法》自何时起正式施行？（ ）', opts:['1997年3月14日','2010年7月1日','2021年1月1日','2024年9月21日'], ans:[2], exp:'《国防法》1997年首次颁布，2020年12月26日修订通过，自2021年1月1日起施行。2024.9.21是新修订《国防教育法》施行日。' },
+  { id:'d04', mod:1, type:'single', q:'我国法定的“全民国防教育日”是每年的（ ）。', opts:['4月15日','8月1日','9月的第三个星期六','12月13日'], ans:[2], exp:'2001年8月31日全国人大常委会决定将每年9月的第三个星期六定为全民国防教育日；4月15日是全民国家安全教育日。' },
+  { id:'d05', mod:1, type:'single', q:'国防动员的各项内容中，居于核心地位的是（ ）。', opts:['国民经济动员','人民防空动员','武装力量动员','交通战备动员'], ans:[2], exp:'武装力量动员是国防动员的核心；国民经济动员是基础。' },
+  { id:'d06', mod:1, type:'single', q:'依据现行《兵役法》，我国义务兵服现役的期限统一为（ ）。', opts:['1年','2年','3年','4年'], ans:[1], exp:'1998年修正后的《兵役法》及2021年修订施行的现行《兵役法》均规定义务兵服现役期限为2年。' },
+  { id:'d07', mod:1, type:'multi', q:'【多选】《中华人民共和国国防法》规定，中华人民共和国的武装力量由（ ）组成。', opts:['中国人民解放军','中国人民武装警察部队','民兵','公安干警','预备役部队'], ans:[0,1,2], exp:'《国防法》第22条规定：中国武装力量由中国人民解放军、中国人民武装警察部队、民兵组成（“三结合”体制；其中预备役部队属于中国人民解放军的组成部分，公安干警不属于武装力量）。' },
+  { id:'d08', mod:1, type:'multi', q:'【多选】下列属于《国防法》规定的中华人民共和国公民基本国防义务的有（ ）。', opts:['依法服兵役义务','接受国防教育的义务','保护国防设施的义务','保守国防秘密的义务','协助军事活动的义务'], ans:[0,1,2,3,4], exp:'全选！公民国防义务共6项：兵役、国防教育、保护国防设施、保守国防秘密、支持国防建设和协助军事活动、参加国防勤务。' },
+  { id:'d09', mod:1, type:'tf', q:'【判断】根据《宪法》，国务院有权决定全国总动员或者局部动员。', opts:['正确','错误'], ans:[1], exp:'错误！决定全国总动员或者局部动员是“全国人民代表大会常务委员会”的职权；国家主席发布动员令；国务院负责领导和管理国防动员具体工作。' },
+  { id:'d10', mod:1, type:'tf', q:'【判断】2024年4月19日，中国人民解放军信息支援部队成立，同时撤销战略支援部队番号。', opts:['正确','错误'], ans:[0], exp:'正确！2024年4月19日信息支援部队成立大会在北京举行，撤销战略支援部队番号，形成陆海空火箭军4军种+军事航天、网络空间、信息支援、联勤保障4兵种新格局。' },
+  { id:'d11', mod:1, type:'short', q:'【简答】简述我国新时代国防领导和作战指挥的“十二字”格局及五大战区名称。', ansText:'1. 十二字格局：<b>军委管总、战区主战、军种主建</b>。<br>2. 五大战区（2016年2月1日成立）：<b>东部战区</b>（机关驻南京）、<b>南部战区</b>（广州）、<b>西部战区</b>（成都）、<b>北部战区</b>（沈阳）、<b>中部战区</b>（北京）。', exp:'此题常以简答或填空形式考查，务必把“管总/主战/主建”对应准确。' },
+  { id:'d12', mod:1, type:'short', q:'【简答】中国古代国防史给后人留下哪些深刻启示？（尤其清末“有国无防”的教训）', ansText:'1. <b>经济发展是国防强大的基础</b>（国富才能兵强）；<br>2. <b>政治开明是国防巩固的根本</b>（吏治腐败必然导致军队腐化无能）；<br>3. <b>国家统一和民族团结是国防强大的关键</b>；<br>4. <b>居安思危、与时俱进推进军事变革</b>，墨守成规终将落后挨打。', exp:'答题抓住“经济基础、政治根本、统一团结、居安思危”四条主线即可满分。' },
+
+  /* ===== 模块2：国家安全（12题：6单+2多+2判+2简） ===== */
+  { id:'d13', mod:2, type:'single', q:'习近平总书记首次提出“总体国家安全观”的时间和会议是（ ）。', opts:['2012年11月 党的十八大','2014年4月15日 中央国家安全委员会第一次会议','2015年7月1日 全国人大常委会','2017年10月 党的十九大'], ans:[1], exp:'2014年4月15日中央国安委第一次会议首次提出总体国家安全观；2015年7月1日通过《国家安全法》将4月15日定为全民国家安全教育日。' },
+  { id:'d14', mod:2, type:'single', q:'在总体国家安全观中，居于“宗旨”地位的是（ ）。', opts:['政治安全','经济安全','人民安全','军事安全'], ans:[2], exp:'口诀：以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托。' },
+  { id:'d15', mod:2, type:'single', q:'我国陆地边界线总长约 2.2 万公里，陆上邻国共有（ ）个；大陆海岸线约 1.8 万公里，隔海相望国家有（ ）个。', opts:['12、8','14、6','15、6','14、8'], ans:[1], exp:'教材统考标准答案：14个陆上邻国（朝俄蒙、哈吉塔、阿巴印、尼不、缅老越）、6个隔海相望国家（韩日菲、文马印）。' },
+  { id:'d16', mod:2, type:'single', q:'根据《联合国海洋法公约》，沿海国领海宽度和专属经济区宽度从领海基线量起分别不得超过（ ）。', opts:['6海里、100海里','12海里、200海里','24海里、200海里','12海里、350海里'], ans:[1], exp:'领海12海里、毗连区24海里、专属经济区200海里。' },
+  { id:'d17', mod:2, type:'single', q:'提出“海权论”，认为控制海洋特别是关键海峡和海上交通线就能控制世界的美国海军战略家是（ ）。', opts:['麦金德','马汉','杜黑','斯皮克曼'], ans:[1], exp:'阿尔弗雷德·马汉著《海权对历史的影响》（《海权论》）。' },
+  { id:'d18', mod:2, type:'single', q:'我国政府宣布划设东海防空识别区的时间是（ ）。', opts:['2012年9月','2013年11月23日','2015年7月1日','2016年2月1日'], ans:[1], exp:'2013年11月23日中国政府宣布划设东海防空识别区，并发布航空器识别规则公告。' },
+  { id:'d19', mod:2, type:'multi', q:'【多选】以下哪些国家与我国隔海相望？（ ）', opts:['韩国','日本','菲律宾','印度尼西亚','新加坡'], ans:[0,1,2,3], exp:'隔海相望6国口诀“韩日菲、文马印”（韩国、日本、菲律宾、文莱、马来西亚、印度尼西亚）。新加坡不在6国之列。' },
+  { id:'d20', mod:2, type:'multi', q:'【多选】总体国家安全观强调“五大统筹”，包括统筹（ ）。', opts:['外部安全和内部安全','国土安全和国民安全','传统安全和非传统安全','自身安全和共同安全','维护和塑造国家安全'], ans:[0,1,2,3,4], exp:'全选！五大统筹是总体国家安全观方法论的集中体现。' },
+  { id:'d21', mod:2, type:'tf', q:'【判断】台湾问题是中国核心利益中的核心，我国坚持“和平统一、一国两制”基本方针，但决不承诺放弃使用武力。', opts:['正确','错误'], ans:[0], exp:'正确！保留采取一切必要措施的选项，针对的是外部势力干涉和极少数“台独”分裂分子及其分裂活动，绝非针对广大台湾同胞。' },
+  { id:'d22', mod:2, type:'tf', q:'【判断】渤海、黄海、东海、南海四大海域中，黄海和渤海均属于中国的内海。', opts:['正确','错误'], ans:[1], exp:'错误！四大海域中只有“渤海”是我国内海（另有琼州海峡为内海海峡），黄海、东海、南海属于边缘海。' },
+  { id:'d23', mod:2, type:'short', q:'【简答】什么是“三股势力”？它们对我国国家安全有何危害？', ansText:'1. “三股势力”是指<b>暴力恐怖势力、民族分裂势力、宗教极端势力</b>。<br>2. 危害：严重破坏我国西北边疆（特别是新疆等地区）社会稳定、民族团结与人民生命财产安全，与境外反华分裂势力勾连，直接威胁国家主权统一与政权安全。', exp:'精准写出三个全称（暴恐、分裂、极端）是采分关键。' },
+  { id:'d24', mod:2, type:'short', q:'【简答】列出四种西方经典地缘政治/战略学说及其代表人物与核心观点。', ansText:'1. <b>马汉《海权论》</b>：谁控制海洋与海上要道，谁就主宰世界；<br>2. <b>麦金德《陆权论》（心脏地带论）</b>：控制东欧→控制心脏地带→控制世界岛→控制世界；<br>3. <b>杜黑《制空权》</b>：制空权决定战争胜负，主张独立战略空军轰炸敌后方；<br>4. <b>斯皮克曼《边缘地带论》</b>：谁控制欧亚大陆边缘地带（Rimland），谁就控制欧亚大陆与世界命运。', exp:'记住“马海、麦陆、杜空、斯边”四个字头即可满分作答。' },
+
+  /* ===== 模块3：军事思想（12题：6单+2多+2判+2简） ===== */
+  { id:'d25', mod:3, type:'single', q:'中国乃至世界现存最早、最完整的军事理论著作是（ ）。', opts:['《吴子》','《孙膑兵法》','《孙子兵法》','《战争论》'], ans:[2], exp:'春秋末期孙武所著《孙子兵法》（13篇）是世界现存最早的兵学巨著。' },
+  { id:'d26', mod:3, type:'single', q:'《孙子兵法·计篇》提出战争胜负的“五事”因素，排在第一位的是（ ）。', opts:['天','地','道','将'], ans:[2], exp:'五事顺序为“道、天、地、将、法”。“道者，令民与上同意也”，将政治和民心排在首位。' },
+  { id:'d27', mod:3, type:'single', q:'著名论断“战争无非是政治通过另一种手段的继续”出自普鲁士军事理论家克劳塞维茨的哪部著作？（ ）', opts:['《战争艺术概论》','《战争论》','《海权论》','《战略论》'], ans:[1], exp:'克劳塞维茨《战争论》深刻揭示了战争与政治的本质关系。' },
+  { id:'d28', mod:3, type:'single', q:'把“支部建在连上”，从而成为党对人民军队绝对领导开端的历史事件是（ ）。', opts:['南昌起义','秋收起义','三湾改编','古田会议'], ans:[2], exp:'1927年9月三湾改编“支部建在连上”是开端；1929年古田会议正式确立并定型。' },
+  { id:'d29', mod:3, type:'single', q:'毛泽东军事思想整个科学体系的核心是（ ）。', opts:['游击战战术','人民战争思想','国防经济思想','无产阶级外交思想'], ans:[1], exp:'人民战争思想是毛泽东军事思想的核心内容，“兵民是胜利之本”。' },
+  { id:'d30', mod:3, type:'single', q:'按照新时代国防和军队现代化新“三步走”战略，到 2027 年要实现的目标是（ ）。', opts:['基本实现机械化','实现建军一百年奋斗目标','基本实现国防和军队现代化','全面建成世界一流军队'], ans:[1], exp:'2027=建军一百年奋斗目标；2035=基本实现国防和军队现代化；本世纪中叶=全面建成世界一流军队。' },
+  { id:'d31', mod:3, type:'multi', q:'【多选】下列属于人民军队政治工作“三大原则”的是（ ）。', opts:['官兵一致','军民一致','瓦解敌军','民主集中','游击配合'], ans:[0,1,2], exp:'毛泽东在《和英国记者贝特兰的谈话》中明确提出八路军政治工作三大原则：官兵一致、军民一致、瓦解敌军。' },
+  { id:'d32', mod:3, type:'multi', q:'【多选】《孙子兵法》指出合格将领应具备的“五德”是指（ ）。', opts:['智','信','仁','勇','严'], ans:[0,1,2,3,4], exp:'全选！《计篇》：“将者，智、信、仁、勇、严也。”' },
+  { id:'d33', mod:3, type:'tf', q:'【判断】党在新时代的强军目标中，“作风优良”是灵魂，“听党指挥”是保证。', opts:['正确','错误'], ans:[1], exp:'错误！位置颠倒了：听党指挥是灵魂，能打胜仗是核心，作风优良是保证。' },
+  { id:'d34', mod:3, type:'tf', q:'【判断】军委主席负责制是坚持党对人民军队绝对领导的根本制度和根本实现形式。', opts:['正确','错误'], ans:[0], exp:'正确！十九大、二十大及习近平强军思想明确强调全面深入贯彻军委主席负责制。' },
+  { id:'d35', mod:3, type:'short', q:'【简答】默写毛泽东提出的游击战“十六字诀”与人民军队“三大任务”。', ansText:'1. 游击战十六字诀：<b>敌进我退，敌驻我扰，敌疲我打，敌退我追</b>。<br>2. 人民军队三大任务：永远是一个<b>战斗队</b>，同时又是<b>工作队</b>和<b>生产队</b>。', exp:'高概率基础填空/简答题，一字不错拿下！' },
+  { id:'d36', mod:3, type:'short', q:'【简答】新时代“四有”革命军人标准和军队建设的“三化”融合发展分别指什么？', ansText:'1. “四有”新时代革命军人：<b>有灵魂、有本事、有血性、有品德</b>。<br>2. “三化”融合发展：加快<b>机械化、信息化、智能化</b>融合发展。', exp:'“四有”与“三化”是习近平强军思想高频考点。' },
+
+  /* ===== 模块4：现代战争（12题：6单+2多+2判+2简） ===== */
+  { id:'d37', mod:4, type:'single', q:'推动人类战争形态从冷兵器、热兵器、机械化演进到信息化、智能化的最根本动力是（ ）。', opts:['人口增长','社会生产力与科学技术的发展','地理气候变化','兵役制度变革'], ans:[1], exp:'马克思历史唯物主义军事观：生产力与科学技术进步是推动武器装备和战争形态演变的根本动力。' },
+  { id:'d38', mod:4, type:'single', q:'20世纪末兴起的新军事革命（RMA），其核心和主导技术是（ ）。', opts:['核技术','航天技术','信息技术','材料技术'], ans:[2], exp:'新军事革命以信息技术为核心，推动作战平台信息化、指控网络化、弹药精确化。' },
+  { id:'d39', mod:4, type:'single', q:'标志着战争形态由机械化向信息化转型、被称为“信息化战争雏形（序幕）”的是（ ）。', opts:['1982年马岛战争','1991年海湾战争','1999年科索沃战争','2003年伊拉克战争'], ans:[1], exp:'1991年海湾战争是信息化战争的雏形/序幕；2003年伊拉克战争是信息化战争基本成型。' },
+  { id:'d40', mod:4, type:'single', q:'世界战争史上首次未动用地面正规部队、仅靠“非接触”空中打击就迫使对手屈服的战争是（ ）。', opts:['海湾战争','科索沃战争','阿富汗战争','伊拉克战争'], ans:[1], exp:'1999年科索沃战争，北约对南联盟实施78天高强度空袭并投掷石墨炸弹，首次以纯空袭达成战略目的。' },
+  { id:'d41', mod:4, type:'single', q:'与工业时代“平台中心战”相对，强调把传感器网、指挥网、交战网无缝联通以释放体系效能的作战理论是（ ）。', opts:['闪击战','消耗战','网络中心战','壕沟战'], ans:[2], exp:'网络中心战（NCW）在2003年伊拉克战争中得到首次系统实战检验。' },
+  { id:'d42', mod:4, type:'single', q:'在智能化战争演进趋势中，通过大量低成本智能无人机自主协同实施饱和突防的战术被称为（ ）。', opts:['人海战术','蜂群战术','狼群战术','焦土战术'], ans:[1], exp:'“无人机蜂群”作战依赖分布式AI算法自主协同，成本低、难拦截，是智能化战争典型样式。' },
+  { id:'d43', mod:4, type:'multi', q:'【多选】现代信息化战争的多维战场空间除了传统陆、海、空之外，还包括哪些关键新型作战域？（ ）', opts:['太空域（天）','电磁域（电）','网络空间域（网）','认知域','深海域'], ans:[0,1,2,3,4], exp:'全选！信息化/智能化战争呈现出陆、海、空、天、电、网、认知等多维全域一体化特征。' },
+  { id:'d44', mod:4, type:'multi', q:'【多选】下列关于2003年伊拉克战争特点的描述，正确的有（ ）。', opts:['信息化战争基本成型','首次实战验证“网络中心战”','精确制导武器使用比例约达68%','采取“快速决定性作战”与“震慑行动”','完全没有投入地面作战部队'], ans:[0,1,2,3], exp:'伊拉克战争投入了美英地面装甲和空降部队快速穿插攻占巴格达；“完全未投入地面部队”是1999年科索沃战争的特征！' },
+  { id:'d45', mod:4, type:'tf', q:'【判断】在信息化战争中，作战重心由消灭敌方有生力量转向打击关键节点、瘫痪敌方整个作战体系。', opts:['正确','错误'], ans:[0], exp:'正确！即“体系破击战”，先打敌指挥枢纽、雷达网、通信节点，使敌失去体系协同能力。' },
+  { id:'d46', mod:4, type:'tf', q:'【判断】新军事革命（军事技术革命）的构想最早是由美国军方在20世纪70年代提出的。', opts:['正确','错误'], ans:[1], exp:'错误！最早由苏联总参谋长奥加尔科夫元帅等在20世纪70–80年代提出“军事技术革命”构想，90年代美国将其发展推进为“新军事革命”。' },
+  { id:'d47', mod:4, type:'short', q:'【简答】解释信息化战争中的“非接触、非线性、非对称”作战含义。', ansText:'1. <b>非接触作战</b>：作战双方主力不直接面对面短兵相接，而是依托防区外远程精确制导武器实施超视距打击；<br>2. <b>非线性作战</b>：不再划分清晰的前方阵地与后方纵深，全纵深、多方向同时打击敌关键节点；<br>3. <b>非对称作战</b>：避免与强敌拼对称兵力装备，以己之长击敌之短（如利用网络战、无人机、反舰弹道导弹克制传统航母编队）。', exp:'分点把三个词的大白话机理说清即可得满分。' },
+  { id:'d48', mod:4, type:'short', q:'【简答】面对世界新军事革命与智能化战争加速演进，我国国防和军队建设应如何应对？', ansText:'1. 坚持以<b>习近平强军思想</b>为指引，加快<b>机械化、信息化、智能化融合发展</b>；<br>2. 坚持<b>科技强军、人才强军</b>，突破人工智能、芯片、空天、高超声速等关键核心技术，培养联合作战新型军事人才；<br>3. 深化军队改革与实战化联合作战训练，全面提升体系作战能力与战略威慑能力；<br>4. 巩固提高一体化国家战略体系和能力（军民融合深度发展）。', exp:'考论述题时按“思想引领→三化融合→科技人才→练兵备战→军民一体”五层展开。' },
+
+  /* ===== 模块5：信息化装备（12题：6单+2多+2判+2简） ===== */
+  { id:'d49', mod:5, type:'single', q:'在综合电子信息系统“C4ISR”中，四个“C”指的是指挥、控制、通信和（ ）。', opts:['协调（Coordination）','计算机（Computers）','密码（Cipher）','网络（Cyber）'], ans:[1], exp:'C4 = Command（指挥）、Control（控制）、Communications（通信）、Computers（计算机）。' },
+  { id:'d50', mod:5, type:'single', q:'我国自主建设、独立运行的全球卫星导航系统是（ ），其三号系统于2020年7月正式开通全球服务。', opts:['GPS','格洛纳斯（GLONASS）','伽利略（Galileo）','北斗（BDS）'], ans:[3], exp:'全球四大卫星导航：中国北斗（BDS）、美国GPS、俄罗斯格洛纳斯、欧盟伽利略。' },
+  { id:'d51', mod:5, type:'single', q:'以下哪一类制导方式完全不依赖外界电磁信号、隐蔽性和抗干扰能力最强？（ ）', opts:['雷达寻的制导','无线电指令遥控制导','惯性制导','激光半主动制导'], ans:[2], exp:'惯性制导属于自主式制导，仅靠弹上陀螺仪和加速度计推算位置，不发射也不接收外界信号，抗干扰能力最强（缺点是误差随时间累积，常与其他方式复合使用）。' },
+  { id:'d52', mod:5, type:'single', q:'利用吸气式喷气发动机在大气层内低空贴地飞行、外形类似小型无人飞机的精确制导武器是（ ）。', opts:['洲际弹道导弹','巡航导弹','反坦克火箭筒','末敏弹'], ans:[1], exp:'巡航导弹在大气层内靠空气动力升力与喷气发动机低空巡航（如长剑-10、“战斧”）；弹道导弹靠火箭推进飞出大气层再按抛物线俯冲。' },
+  { id:'d53', mod:5, type:'single', q:'氢弹爆炸释放巨大能量的物理原理是（ ）。', opts:['重核裂变','轻核聚变','化学剧烈氧化','电磁感应'], ans:[1], exp:'原子弹=重核裂变（铀-235/钚-239）；氢弹=轻核聚变（氘/氚，由小型原子弹引爆）；中子弹=增强辐射小型氢弹。' },
+  { id:'d54', mod:5, type:'single', q:'国际上通常将飞行速度达到或超过（ ）马赫、并能在大气层内进行机动变轨的飞行器称为高超声速武器。', opts:['2','3','5','10'], ans:[2], exp:'高超声速门槛为 ≥5马赫（5倍音速，约6125 km/h以上），且具备临近空间机动变轨能力，极难拦截。' },
+  { id:'d55', mod:5, type:'multi', q:'【多选】下列属于“定向能武器”范畴的新概念武器有（ ）。', opts:['激光武器','高功率微波武器','粒子束武器','电磁轨道炮','石墨炸弹'], ans:[0,1,2], exp:'定向能武器包括激光、高功率微波、粒子束武器；电磁轨道炮属于“动能武器”；石墨炸弹属于非致命/软杀伤特种弹药（瘫痪电力网）。' },
+  { id:'d56', mod:5, type:'multi', q:'【多选】关于中国海军“福建舰”（舷号18）的说法，正确的有（ ）。', opts:['中国完全自主设计建造的首艘弹射型航空母舰','采用平直通长飞行甲板','配置电磁弹射和阻拦装置','满载排水量8万余吨','采用常规蒸汽弹射方式'], ans:[0,1,2,3], exp:'福建舰（2022年6月17日下水）直接跨越蒸汽弹射，采用先进的电磁弹射和阻拦装置！' },
+  { id:'d57', mod:5, type:'tf', q:'【判断】激光武器以光速传播、指哪打哪，几乎不受云、雾、雨、雪等恶劣气象条件影响。', opts:['正确','错误'], ans:[1], exp:'错误！激光武器最大的短板正是易受云、雾、雨、雪、沙尘等大气吸收与散射衰减影响；全天候能力较强的是高功率微波武器。' },
+  { id:'d58', mod:5, type:'tf', q:'【判断】中子弹又被称为“增强辐射弹”，其特点是以强中子流杀伤坦克等装甲内的有生力量，而对建筑物和武器装备的冲击波破坏相对较小。', opts:['正确','错误'], ans:[0], exp:'正确！中子弹是第三代核武器代表，强早期核辐射（高速中子）穿透力极强，适合反装甲集群。' },
+  { id:'d59', mod:5, type:'short', q:'【简答】简述弹道导弹与巡航导弹的四项主要区别。', ansText:'1. <b>推进动力</b>：弹道导弹用火箭发动机（自带氧化剂）；巡航导弹用吸气式喷气发动机（利用大气氧气）；<br>2. <b>飞行弹道</b>：弹道导弹大部分在大气层外按抛物线惯性飞行；巡航导弹全程在大气层内低空贴地巡航；<br>3. <b>速度与隐蔽性</b>：弹道导弹末端速度极快（数倍至二十余倍音速），突防力强；巡航导弹多为亚音速或低超音速，但超低空飞行、雷达反射面小、隐蔽性强；<br>4. <b>典型代表</b>：弹道导弹如中国“东风”系列；巡航导弹如中国“长剑-10”、美国“战斧”。', exp:'从动力、弹道、速度隐蔽、代表型号四个维度对比，结构最清晰。' },
+  { id:'d60', mod:5, type:'short', q:'【简答】什么是精确制导武器？简述其四种主要制导方式及特点。', ansText:'1. <b>定义</b>：采用精确制导技术，<b>直接命中概率在 50% 以上</b>的导弹和精确制导弹药。<br>2. <b>四种主要制导方式</b>：<br>　① <b>自主式制导</b>（惯性、地形匹配、星光）：不依赖外界信息，隐蔽抗干扰最强；<br>　② <b>寻的制导</b>（主动/半主动/被动雷达或红外）：追踪目标自身辐射或反射信号，末端精度极高，可“发射后不管”；<br>　③ <b>遥控制导</b>（指令/波束）：由制导站发指令控制，成本低但易受干扰；<br>　④ <b>复合制导</b>（如中段惯性/北斗+末段主动雷达）：取长补短，兼顾远射程与高精度。', exp:'定义里的“50%以上”与四种方式名称是必得分点！' }
+];
+
+/* ---------- 路由与状态 ---------- */
+const TABS = [
+  { id: 'home', label: '🗺 考点地图' },
+  { id: 'm1', label: '1. 中国国防' },
+  { id: 'm2', label: '2. 国家安全' },
+  { id: 'm3', label: '3. 军事思想' },
+  { id: 'm4', label: '4. 现代战争' },
+  { id: 'm5', label: '5. 信息化装备' },
+  { id: 'essay', label: '⚡ 简答大题' },
+  { id: 'drill', label: '✎ 刷题库 (60)' },
+  { id: 'sheet', label: '📋 数字与法条卡' }
+];
+
+let curTab = 'home';
+let drillFilter = { mod: 0, type: 'all', status: 'all' };
+let activeDrillId = null; // null = 列表模式，否则单题作答模式
+let stepperState = {}; // modId -> { v: 0, s: 0 }
+let quizState = {};    // modId -> { i: 0, chosen: [], submitted: false, score: 0 }
+let drillAnswerState = {}; // drillId -> { chosen: [], submitted: false }
+
+const navEl = document.getElementById('lessons');
+const viewEl = document.getElementById('view');
+
+function renderNav() {
+  navEl.innerHTML = TABS.map(t =>
+    '<button type="button" data-tab="' + t.id + '"' + (t.id === curTab ? ' class="on"' : '') + '>' + esc(t.label) + '</button>'
+  ).join('');
+  navEl.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+}
+
+function switchTab(id) {
+  curTab = id;
+  if (id !== 'drill') activeDrillId = null;
+  renderNav();
+  renderView();
+  if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ---------- 统计辅助 ---------- */
+function getDrillStats(modFilter) {
+  const list = modFilter ? DRILLS.filter(d => d.mod === modFilter) : DRILLS;
+  let ok = 0, no = 0;
+  list.forEach(d => {
+    const st = STATE.drill[d.id];
+    if (st === 'ok') ok++;
+    else if (st === 'no') no++;
+  });
+  return { total: list.length, ok, no, todo: list.length - ok - no };
+}
+function getEssayStats() {
+  let ok = 0, no = 0;
+  ESSAYS.forEach(e => {
+    const st = STATE.essay[e.id];
+    if (st === 'ok') ok++;
+    else if (st === 'no') no++;
+  });
+  return { total: ESSAYS.length, ok, no, todo: ESSAYS.length - ok - no };
+}
+
+/* ---------- 视图 1：考点地图 Home ---------- */
+function renderHome() {
+  const ds = getDrillStats(0);
+  const es = getEssayStats();
+  const pctOk = Math.round((ds.ok / ds.total) * 100);
+  const pctNo = Math.round((ds.no / ds.total) * 100);
+
+  let html = '';
+  html += '<section class="card">';
+  html += '<h2>考试信息与复习总进度 <span class="tag">考前仪表盘</span></h2>';
+  html += '<div class="statrow">';
+  html += '<div class="statbox"><div class="sv">' + ds.total + '</div><div class="sl">题库总题量</div></div>';
+  html += '<div class="statbox"><div class="sv ok">' + ds.ok + '</div><div class="sl">刷题已掌握</div></div>';
+  html += '<div class="statbox"><div class="sv no">' + ds.no + '</div><div class="sl">错题/还不会</div></div>';
+  html += '<div class="statbox"><div class="sv">' + es.ok + '/' + es.total + '</div><div class="sl">简答大题打卡</div></div>';
+  html += '</div>';
+  html += '<div><div style="display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin-bottom:4px"><span>刷题掌握进度</span><span class="num">' + pctOk + '% 会了 · ' + ds.todo + ' 未做</span></div>';
+  html += '<div class="pbar"><div class="seg-ok" style="width:' + pctOk + '%"></div><div class="seg-no" style="width:' + pctNo + '%"></div></div></div>';
+  html += '<div class="warnbox"><b>📌 本地资料核验说明（诚实标注）：</b>已完整核查本地 <code>H:\\杂物\\333\\军事理论\\</code> 下全部 25 张 PNG 截图——均为 2026-2027(1) 厦大选课系统《军事理论》（课程号 130200000010，马克思主义学院，2学分/32学时）各平行教学班详情截图，不含课堂PPT或往年真题图片。本站知识体系严格依据<b>教育部、中央军委国防动员部《普通高等学校军事课教学大纲》五大模块</b>、现行国防法规及 2024 年最新军兵种与《国防教育法》更新编写，标 <span class="coretag">★ 统考高频</span> 为全国高校统编大纲最高频必考点。</div>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  html += '<button type="button" class="primary" id="goDrillBtn">✎ 直接去刷 60 题库</button>';
+  html += '<button type="button" id="goSheetBtn">📋 考前速刷数字与法条卡</button>';
+  html += '<button type="button" id="goEssayBtn">⚡ 背 10 道简答大题模板</button>';
+  html += '<button type="button" class="sm" id="resetBtn" style="margin-left:auto">重置本地进度</button>';
+  html += '</div>';
+  html += '</section>';
+
+  html += '<section class="card">';
+  html += '<h2>五大模块考点地图 <span class="tag">点击进入精讲</span></h2>';
+  html += '<div class="map">';
+  MODULES.forEach(m => {
+    const ms = getDrillStats(m.num);
+    const qd = STATE.quizDone[m.id];
+    const qtxt = qd ? ('小测 ' + qd.right + '/' + qd.total) : '小测未做';
+    html += '<button type="button" data-go="' + m.id + '">';
+    html += '<b>' + esc(m.title) + '</b>';
+    html += '<span class="mmeta">' + esc(m.sub) + '</span>';
+    html += '<span class="mprog">刷题 ' + ms.ok + '/' + ms.total + ' · ' + qtxt + '</span>';
+    html += '</button>';
+  });
+  html += '</div>';
+  html += '</section>';
+
+  html += '<section class="card">';
+  html += '<h2>考前 48 小时三步速通路线 <span class="tag">零废话执行</span></h2>';
+  html += '<ol class="rules">';
+  html += '<li><b>第一遍（30分钟）</b>：先点开顶部<b>「📋 数字与法条卡」</b>，把 7 部核心法律年份、2021新《兵役法》主体变化、14陆邻+6海邻、4军种4兵种、C4ISR 与导弹射程先扫一遍，建立数字锚点。</li>';
+  html += '<li><b>第二遍（90分钟）</b>：依次过完<b>五大模块精讲</b>里的「分步速记动画」和「易混辨析」，并做完每章末尾 4 道随堂自测（共 20 题），专抓选择题爱挖的坑。</li>';
+  html += '<li><b>第三遍（考前一晚）</b>：进<b>「✎ 刷题库」</b>把 60 题刷完，错题点“还不会”集中重刷；最后进<b>「⚡ 简答大题」</b>按口诀默写 10 道大题采分框架，稳过冲高分。</li>';
+  html += '</ol>';
+  html += '</section>';
+
+  viewEl.innerHTML = html;
+  viewEl.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.go)));
+  document.getElementById('goDrillBtn').addEventListener('click', () => switchTab('drill'));
+  document.getElementById('goSheetBtn').addEventListener('click', () => switchTab('sheet'));
+  document.getElementById('goEssayBtn').addEventListener('click', () => switchTab('essay'));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    STATE = { drill: {}, essay: {}, quizDone: {} };
+    saveState();
+    renderHome();
+  });
+}
+
+/* ---------- 视图 2：五大模块精讲 ---------- */
+function renderModule(mod) {
+  if (!stepperState[mod.id]) stepperState[mod.id] = { v: 0, s: 0 };
+  if (!quizState[mod.id]) quizState[mod.id] = { i: 0, chosen: [], submitted: false, score: 0, doneCount: 0 };
+
+  let html = '';
+  /* 卡片1：导览 + 必背表 */
+  html += '<section class="card">';
+  html += '<h2>' + esc(mod.title) + ' <span class="tag">模块 ' + mod.num + ' / 5</span></h2>';
+  html += '<p>' + mod.intro + '</p>';
+  html += '<div class="focus"><b>考场抓重点：</b>' + esc(mod.focus) + '</div>';
+  html += '<h3>核心高频考点表（标 ★ 优先背）</h3>';
+  html += '<div class="scroll"><table><thead><tr><th style="width:22%">考点</th><th>核心内容与考场细节</th><th style="width:14%" class="c">高频题型</th></tr></thead><tbody>';
+  mod.rows.forEach(r => {
+    html += '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="c"><span class="pill tp">' + esc(r[2]) + '</span></td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '</section>';
+
+  /* 卡片2：分步记忆拆解 Stepper */
+  html += '<section class="card">';
+  html += '<h2>分步记忆拆解 <span class="tag">互动速记</span></h2>';
+  html += '<div class="stepper" id="modStepper"></div>';
+  html += '</section>';
+
+  /* 卡片3：易混辨析避坑 */
+  html += '<section class="card">';
+  html += '<h2>易混辨析避坑 <span class="tag">选择题防丢分</span></h2>';
+  html += '<div class="kgrid">';
+  mod.pitfalls.forEach(p => {
+    html += '<div class="kcard">';
+    html += '<div class="klabel">' + esc(p.l) + '</div>';
+    html += '<div class="calc"><p><b>A：</b>' + esc(p.a) + '</p><p><b>B：</b>' + esc(p.b) + '</p></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '</section>';
+
+  /* 卡片4：本章自测 */
+  html += '<section class="card">';
+  html += '<h2>本章互动自测（' + mod.quiz.length + ' 题） <span class="tag">即做即判</span></h2>';
+  html += '<div class="quiz" id="modQuiz"></div>';
+  html += '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px">';
+  const prevMod = mod.num > 1 ? 'm' + (mod.num - 1) : 'home';
+  const nextMod = mod.num < 5 ? 'm' + (mod.num + 1) : 'essay';
+  html += '<button type="button" id="prevModBtn">← ' + (mod.num > 1 ? '上一模块' : '返回地图') + '</button>';
+  html += '<button type="button" id="toModDrillBtn">✎ 专刷本模块 12 题</button>';
+  html += '<button type="button" class="primary" id="nextModBtn">' + (mod.num < 5 ? '下一模块 →' : '去看简答大题 →') + '</button>';
+  html += '</div>';
+  html += '</section>';
+
+  viewEl.innerHTML = html;
+  renderStepper(mod);
+  renderModQuiz(mod);
+
+  document.getElementById('prevModBtn').addEventListener('click', () => switchTab(prevMod));
+  document.getElementById('nextModBtn').addEventListener('click', () => switchTab(nextMod));
+  document.getElementById('toModDrillBtn').addEventListener('click', () => {
+    drillFilter = { mod: mod.num, type: 'all', status: 'all' };
+    activeDrillId = null;
+    switchTab('drill');
+  });
+}
+
+function renderStepper(mod) {
+  const st = stepperState[mod.id];
+  const variant = mod.steppers[st.v] || mod.steppers[0];
+  const step = variant.steps[st.s] || variant.steps[0];
+  const box = document.getElementById('modStepper');
+  if (!box) return;
+
+  let html = '<div class="vars">';
+  mod.steppers.forEach((v, idx) => {
+    html += '<button type="button" class="sm' + (idx === st.v ? ' on' : '') + '" data-v="' + idx + '">' + esc(v.name) + '</button>';
+  });
+  html += '</div>';
+  html += '<div class="ftitle">' + esc(step.title) + '</div>';
+  html += '<div class="stage">' + step.visual + '</div>';
+  html += '<div class="note">' + step.note + '</div>';
+  html += '<div class="ctrl">';
+  html += '<button type="button" class="pr sm" id="stPrev"' + (st.s === 0 ? ' disabled' : '') + '>← 上一步</button>';
+  html += '<span class="count">' + (st.s + 1) + ' / ' + variant.steps.length + '</span>';
+  html += '<button type="button" class="nx sm" id="stNext"' + (st.s >= variant.steps.length - 1 ? ' disabled' : '') + '>下一步 →</button>';
+  html += '</div>';
+
+  box.innerHTML = html;
+  box.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+    st.v = Number(b.dataset.v);
+    st.s = 0;
+    renderStepper(mod);
+  }));
+  document.getElementById('stPrev').addEventListener('click', () => {
+    if (st.s > 0) { st.s--; renderStepper(mod); }
+  });
+  document.getElementById('stNext').addEventListener('click', () => {
+    if (st.s < variant.steps.length - 1) { st.s++; renderStepper(mod); }
+  });
+}
+
+function renderModQuiz(mod) {
+  const qs = quizState[mod.id];
+  const q = mod.quiz[qs.i];
+  const box = document.getElementById('modQuiz');
+  if (!box || !q) return;
+
+  const letters = ['A','B','C','D','E'];
+  const typeLabel = q.type === 'multi' ? '多选题（选完点提交）' : (q.type === 'tf' ? '判断题' : '单选题');
+  const isCorrect = qs.submitted && qs.chosen.length === q.ans.length && qs.chosen.every(x => q.ans.includes(x));
+
+  let html = '<div class="qhead"><span>第 ' + (qs.i + 1) + ' / ' + mod.quiz.length + ' 题 · <b>' + typeLabel + '</b></span><span>当前答对：<b class="ok">' + qs.score + '</b> / ' + qs.doneCount + '</span></div>';
+  html += '<div class="qtext">' + esc(q.q) + '</div>';
+  html += '<div class="opts">';
+  q.opts.forEach((op, idx) => {
+    let cls = '';
+    if (qs.submitted) {
+      if (q.ans.includes(idx)) cls = 'right';
+      else if (qs.chosen.includes(idx)) cls = 'wrong';
+    } else if (qs.chosen.includes(idx)) {
+      cls = 'sel';
+    }
+    const prefix = q.type === 'tf' ? '' : (letters[idx] + '. ');
+    html += '<button type="button" class="' + cls + '" data-opt="' + idx + '"' + (qs.submitted ? ' disabled' : '') + '><span>' + prefix + esc(op) + '</span></button>';
+  });
+  html += '</div>';
+
+  if (q.type === 'multi' && !qs.submitted) {
+    html += '<div><button type="button" class="primary sm" id="mqSubmit"' + (qs.chosen.length === 0 ? ' disabled' : '') + '>提交多选判定</button></div>';
+  }
+
+  if (qs.submitted) {
+    const ansLetters = q.ans.map(i => q.type === 'tf' ? q.opts[i] : letters[i]).join('、');
+    html += '<div class="explain' + (isCorrect ? '' : ' bad') + '"><b>' + (isCorrect ? '✓ 回答正确！' : '✗ 回答有误，正确答案：' + ansLetters) + '</b><br>' + esc(q.exp) + '</div>';
+  }
+
+  html += '<div class="qnav">';
+  html += '<button type="button" class="sm" id="mqRestart">重新本套自测</button>';
+  html += '<div style="display:flex;gap:8px">';
+  if (qs.i > 0) html += '<button type="button" class="sm" id="mqPrev">上一题</button>';
+  if (qs.i < mod.quiz.length - 1) html += '<button type="button" class="primary sm" id="mqNext">下一题 →</button>';
+  html += '</div></div>';
+
+  box.innerHTML = html;
+
+  function submitQuizChoice() {
+    if (qs.submitted) return;
+    qs.submitted = true;
+    qs.doneCount++;
+    const ok = qs.chosen.length === q.ans.length && qs.chosen.every(x => q.ans.includes(x));
+    if (ok) qs.score++;
+    STATE.quizDone[mod.id] = { right: qs.score, total: mod.quiz.length };
+    saveState();
+    renderModQuiz(mod);
+  }
+
+  box.querySelectorAll('[data-opt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (qs.submitted) return;
+      const idx = Number(btn.dataset.opt);
+      if (q.type === 'multi') {
+        if (qs.chosen.includes(idx)) qs.chosen = qs.chosen.filter(x => x !== idx);
+        else qs.chosen = qs.chosen.concat([idx]).sort((a,b) => a - b);
+        renderModQuiz(mod);
+      } else {
+        qs.chosen = [idx];
+        submitQuizChoice();
+      }
+    });
+  });
+
+  const subBtn = document.getElementById('mqSubmit');
+  if (subBtn) subBtn.addEventListener('click', submitQuizChoice);
+  const pBtn = document.getElementById('mqPrev');
+  if (pBtn) pBtn.addEventListener('click', () => { qs.i--; qs.chosen = []; qs.submitted = false; renderModQuiz(mod); });
+  const nBtn = document.getElementById('mqNext');
+  if (nBtn) nBtn.addEventListener('click', () => { qs.i++; qs.chosen = []; qs.submitted = false; renderModQuiz(mod); });
+  document.getElementById('mqRestart').addEventListener('click', () => {
+    quizState[mod.id] = { i: 0, chosen: [], submitted: false, score: 0, doneCount: 0 };
+    renderModQuiz(mod);
+  });
+}
+
+/* ---------- 视图 3：简答大题模板 ---------- */
+function renderEssayView() {
+  const es = getEssayStats();
+  let html = '';
+  html += '<section class="card">';
+  html += '<h2>考前速背与简答大题模板（10 道） <span class="tag">已背熟 ' + es.ok + '/' + es.total + '</span></h2>';
+  html += '<p class="lede">每道题先看<b>蓝色关键词口诀</b>在脑中复述，再点开标准采分模板核对；背完点右侧打卡记录进度。</p>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  html += '<button type="button" class="sm" id="openAllEssay">全部展开答案</button>';
+  html += '<button type="button" class="sm" id="closeAllEssay">全部折叠自背</button>';
+  html += '</div>';
+  html += '</section>';
+
+  ESSAYS.forEach((e, idx) => {
+    const st = STATE.essay[e.id] || '';
+    const modName = MODULES[e.mod - 1].short;
+    html += '<article class="essay-card">';
+    html += '<div class="essay-head">';
+    html += '<div style="min-width:0;flex:1"><span class="pill tp" style="margin-right:6px">' + esc(modName) + '</span><b>' + (idx + 1) + '. ' + esc(e.title) + '</b></div>';
+    html += '<div class="mark">';
+    html += '<button type="button" class="sm mk-ok' + (st === 'ok' ? ' on' : '') + '" data-emk="' + e.id + '" data-val="ok">✓ 已背熟</button>';
+    html += '<button type="button" class="sm mk-no' + (st === 'no' ? ' on' : '') + '" data-emk="' + e.id + '" data-val="no">↻ 再背</button>';
+    html += '</div></div>';
+    html += '<div class="essay-kw">🔑 ' + esc(e.kw) + '</div>';
+    html += '<details class="ansbox"><summary>▸ 展开标准答题模板（考场直接分点作答）</summary><div class="ansbody">';
+    e.ans.forEach(line => { html += '<p>' + line + '</p>'; });
+    html += '</div></details>';
+    html += '</article>';
+  });
+
+  viewEl.innerHTML = html;
+  viewEl.querySelectorAll('[data-emk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.emk;
+      const val = btn.dataset.val;
+      STATE.essay[id] = (STATE.essay[id] === val) ? '' : val;
+      if (!STATE.essay[id]) delete STATE.essay[id];
+      saveState();
+      renderEssayView();
+    });
+  });
+  document.getElementById('openAllEssay').addEventListener('click', () => {
+    viewEl.querySelectorAll('details.ansbox').forEach(d => { d.open = true; });
+  });
+  document.getElementById('closeAllEssay').addEventListener('click', () => {
+    viewEl.querySelectorAll('details.ansbox').forEach(d => { d.open = false; });
+  });
+}
+
+/* ---------- 视图 4：刷题库（60道） ---------- */
+function getFilteredDrills() {
+  return DRILLS.filter(d => {
+    if (drillFilter.mod && d.mod !== drillFilter.mod) return false;
+    if (drillFilter.type !== 'all' && d.type !== drillFilter.type) return false;
+    const st = STATE.drill[d.id] || 'todo';
+    if (drillFilter.status !== 'all' && st !== drillFilter.status) return false;
+    return true;
+  });
+}
+
+function typeName(t) {
+  return t === 'single' ? '单选' : (t === 'multi' ? '多选' : (t === 'tf' ? '判断' : '简答'));
+}
+
+function renderDrillView() {
+  const list = getFilteredDrills();
+  const ds = getDrillStats(0);
+
+  if (activeDrillId) {
+    const idx = list.findIndex(x => x.id === activeDrillId);
+    const item = idx >= 0 ? list[idx] : DRILLS.find(x => x.id === activeDrillId);
+    if (item) {
+      renderSingleDrill(item, list, idx);
+      return;
+    }
+    activeDrillId = null;
+  }
+
+  let html = '';
+  html += '<section class="card">';
+  html += '<div class="dbar"><h2>刷题库（共 ' + DRILLS.length + ' 题） <span class="tag">会了 ' + ds.ok + ' · 还不会 ' + ds.no + '</span></h2>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  html += '<button type="button" class="primary sm" id="startFirstBtn"' + (list.length === 0 ? ' disabled' : '') + '>▶ 开始顺序刷题（' + list.length + '）</button>';
+  html += '<button type="button" class="sm" id="randDrillBtn"' + (list.length === 0 ? ' disabled' : '') + '>🎲 随机抽一题</button>';
+  html += '</div></div>';
+
+  /* 筛选区 */
+  html += '<div class="chips"><span class="dim" style="font-size:.84rem">模块：</span>';
+  const modBtns = [{v:0,l:'全部'},{v:1,l:'1.国防'},{v:2,l:'2.国安'},{v:3,l:'3.思想'},{v:4,l:'4.战争'},{v:5,l:'5.装备'}];
+  modBtns.forEach(b => {
+    html += '<button type="button" class="chip' + (drillFilter.mod === b.v ? ' on' : '') + '" data-fmod="' + b.v + '">' + b.l + '</button>';
+  });
+  html += '</div>';
+
+  const tc = { single:0, multi:0, tf:0, short:0 };
+  DRILLS.forEach(d => { tc[d.type]++; });
+  html += '<div class="chips"><span class="dim" style="font-size:.84rem">题型：</span>';
+  [{v:'all',l:'全部'},{v:'single',l:'单选(' + tc.single + ')'},{v:'multi',l:'多选(' + tc.multi + ')'},{v:'tf',l:'判断(' + tc.tf + ')'},{v:'short',l:'简答(' + tc.short + ')'}].forEach(b => {
+    html += '<button type="button" class="chip' + (drillFilter.type === b.v ? ' on' : '') + '" data-ftype="' + b.v + '">' + b.l + '</button>';
+  });
+  html += '</div>';
+
+  html += '<div class="chips"><span class="dim" style="font-size:.84rem">状态：</span>';
+  [{v:'all',l:'全部'},{v:'todo',l:'未做'},{v:'no',l:'还不会（错题重刷）'},{v:'ok',l:'已会了'}].forEach(b => {
+    html += '<button type="button" class="chip' + (drillFilter.status === b.v ? ' on' : '') + '" data-fst="' + b.v + '">' + b.l + '</button>';
+  });
+  html += '</div>';
+
+  html += '<div class="plist">';
+  if (list.length === 0) {
+    html += '<div class="plain">当前筛选条件下没有题目。点上方芯片切换其他模块或状态即可！</div>';
+  } else {
+    list.forEach(d => {
+      const st = STATE.drill[d.id] || '';
+      const stPill = st === 'ok' ? '<span class="pill ok">✓ 会了</span>' : (st === 'no' ? '<span class="pill no">✗ 还不会</span>' : '<span class="pill">未做</span>');
+      html += '<button type="button" class="prow" data-open="' + d.id + '">';
+      html += '<span class="pt"><span><b>' + esc(d.id.toUpperCase()) + '</b> · ' + esc(d.q) + '</span><span class="dim" style="font-size:.82rem">' + esc(MODULES[d.mod - 1].short) + '</span></span>';
+      html += '<span class="pm"><span class="pill tp">' + typeName(d.type) + '</span>' + stPill + '</span>';
+      html += '</button>';
+    });
+  }
+  html += '</div>';
+  html += '</section>';
+
+  viewEl.innerHTML = html;
+  viewEl.querySelectorAll('[data-fmod]').forEach(b => b.addEventListener('click', () => { drillFilter.mod = Number(b.dataset.fmod); renderDrillView(); }));
+  viewEl.querySelectorAll('[data-ftype]').forEach(b => b.addEventListener('click', () => { drillFilter.type = b.dataset.ftype; renderDrillView(); }));
+  viewEl.querySelectorAll('[data-fst]').forEach(b => b.addEventListener('click', () => { drillFilter.status = b.dataset.fst; renderDrillView(); }));
+  viewEl.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { activeDrillId = b.dataset.open; renderDrillView(); }));
+  const sf = document.getElementById('startFirstBtn');
+  if (sf) sf.addEventListener('click', () => { if (list.length) { activeDrillId = list[0].id; renderDrillView(); } });
+  const rd = document.getElementById('randDrillBtn');
+  if (rd) rd.addEventListener('click', () => { if (list.length) { activeDrillId = list[Math.floor(Math.random() * list.length)].id; renderDrillView(); } });
+}
+
+function renderSingleDrill(item, list, idx) {
+  if (!drillAnswerState[item.id]) drillAnswerState[item.id] = { chosen: [], submitted: false };
+  const as = drillAnswerState[item.id];
+  const st = STATE.drill[item.id] || '';
+  const letters = ['A','B','C','D','E'];
+  const posText = idx >= 0 ? ('第 ' + (idx + 1) + ' / ' + list.length + ' 题') : item.id.toUpperCase();
+
+  let html = '<section class="card">';
+  html += '<div class="dbar">';
+  html += '<button type="button" class="sm" id="backListBtn">← 返回题库列表</button>';
+  html += '<div class="chips"><span class="pill tp">' + esc(MODULES[item.mod - 1].short) + '</span><span class="pill tp">' + typeName(item.type) + '</span><span class="dim" style="font-size:.86rem">' + posText + '</span></div>';
+  html += '</div>';
+
+  html += '<div class="qtext" style="font-size:1.05rem">' + esc(item.id.toUpperCase()) + '. ' + esc(item.q) + '</div>';
+
+  if (item.type === 'short') {
+    html += '<details class="ansbox" open><summary>▸ 参考采分答案与记忆点（点击折叠自测）</summary><div class="ansbody">';
+    html += '<div class="calc"><p>' + item.ansText + '</p></div>';
+    html += '<p class="dim"><b>解析提示：</b>' + esc(item.exp) + '</p>';
+    html += '</div></details>';
+  } else {
+    const isCorrect = as.submitted && as.chosen.length === item.ans.length && as.chosen.every(x => item.ans.includes(x));
+    html += '<div class="opts">';
+    item.opts.forEach((op, oi) => {
+      let cls = '';
+      if (as.submitted) {
+        if (item.ans.includes(oi)) cls = 'right';
+        else if (as.chosen.includes(oi)) cls = 'wrong';
+      } else if (as.chosen.includes(oi)) {
+        cls = 'sel';
+      }
+      const prefix = item.type === 'tf' ? '' : (letters[oi] + '. ');
+      html += '<button type="button" class="' + cls + '" data-dopt="' + oi + '"' + (as.submitted ? ' disabled' : '') + '><span>' + prefix + esc(op) + '</span></button>';
+    });
+    html += '</div>';
+
+    if (item.type === 'multi' && !as.submitted) {
+      html += '<div><button type="button" class="primary sm" id="dMultiSub"' + (as.chosen.length === 0 ? ' disabled' : '') + '>提交多选判定</button></div>';
+    }
+    if (as.submitted) {
+      const ansLetters = item.ans.map(i => item.type === 'tf' ? item.opts[i] : letters[i]).join('、');
+      html += '<div class="explain' + (isCorrect ? '' : ' bad') + '"><b>' + (isCorrect ? '✓ 回答正确！' : '✗ 回答有误，正确答案：' + ansLetters) + '</b><br>' + esc(item.exp) + '</div>';
+      html += '<div><button type="button" class="sm" id="dRetryBtn">重做本题</button></div>';
+    }
+  }
+
+  /* 掌握标记 + 切题栏 */
+  html += '<div class="dbar" style="border-top:1px solid var(--grid);padding-top:12px">';
+  html += '<div class="mark">';
+  html += '<span class="dim" style="font-size:.86rem">掌握标记：</span>';
+  html += '<button type="button" class="sm mk-ok' + (st === 'ok' ? ' on' : '') + '" id="mkOkBtn">✓ 会了</button>';
+  html += '<button type="button" class="sm mk-no' + (st === 'no' ? ' on' : '') + '" id="mkNoBtn">✗ 还不会</button>';
+  html += '</div>';
+  html += '<div style="display:flex;gap:8px">';
+  html += '<button type="button" class="sm" id="dPrevBtn"' + (idx <= 0 ? ' disabled' : '') + '>← 上一题</button>';
+  html += '<button type="button" class="primary sm" id="dNextBtn"' + (idx < 0 || idx >= list.length - 1 ? ' disabled' : '') + '>下一题 →</button>';
+  html += '</div></div>';
+  html += '</section>';
+
+  viewEl.innerHTML = html;
+
+  function submitDrill() {
+    if (as.submitted) return;
+    as.submitted = true;
+    const ok = as.chosen.length === item.ans.length && as.chosen.every(x => item.ans.includes(x));
+    if (!STATE.drill[item.id]) {
+      STATE.drill[item.id] = ok ? 'ok' : 'no';
+      saveState();
+    }
+    renderDrillView();
+  }
+
+  document.getElementById('backListBtn').addEventListener('click', () => { activeDrillId = null; renderDrillView(); });
+  viewEl.querySelectorAll('[data-dopt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (as.submitted) return;
+      const oi = Number(btn.dataset.dopt);
+      if (item.type === 'multi') {
+        if (as.chosen.includes(oi)) as.chosen = as.chosen.filter(x => x !== oi);
+        else as.chosen = as.chosen.concat([oi]).sort((a,b) => a - b);
+        renderDrillView();
+      } else {
+        as.chosen = [oi];
+        submitDrill();
+      }
+    });
+  });
+  const ms = document.getElementById('dMultiSub');
+  if (ms) ms.addEventListener('click', submitDrill);
+  const rb = document.getElementById('dRetryBtn');
+  if (rb) rb.addEventListener('click', () => { drillAnswerState[item.id] = { chosen: [], submitted: false }; renderDrillView(); });
+
+  document.getElementById('mkOkBtn').addEventListener('click', () => {
+    STATE.drill[item.id] = (STATE.drill[item.id] === 'ok') ? '' : 'ok';
+    if (!STATE.drill[item.id]) delete STATE.drill[item.id];
+    saveState();
+    renderDrillView();
+  });
+  document.getElementById('mkNoBtn').addEventListener('click', () => {
+    STATE.drill[item.id] = (STATE.drill[item.id] === 'no') ? '' : 'no';
+    if (!STATE.drill[item.id]) delete STATE.drill[item.id];
+    saveState();
+    renderDrillView();
+  });
+  document.getElementById('dPrevBtn').addEventListener('click', () => {
+    if (idx > 0) { activeDrillId = list[idx - 1].id; renderDrillView(); }
+  });
+  document.getElementById('dNextBtn').addEventListener('click', () => {
+    if (idx >= 0 && idx < list.length - 1) { activeDrillId = list[idx + 1].id; renderDrillView(); }
+  });
+}
+
+/* ---------- 视图 5：数字与法条总卡 ---------- */
+function renderSheetView() {
+  let html = '';
+  html += '<section class="card">';
+  html += '<div class="dbar"><h2>考前数字与法条总卡 <span class="tag">一页速查</span></h2><button type="button" class="sm no-print" id="printSheetBtn">🖨 打印 / 存PDF</button></div>';
+  html += '<p class="lede">军事理论客观题最爱考<b>法律年份、纪念日、地理数字、射程分级、军兵种分类</b>。考前半小时通读本页即可把死记分全部锁死。</p>';
+  html += '</section>';
+
+  /* 表1：法律总表 */
+  html += '<section class="card">';
+  html += '<h2>1. 核心国防与国家安全法律法规表</h2>';
+  html += '<div class="scroll"><table><thead><tr><th>法律名称</th><th>首颁 / 最新修订与施行</th><th>最爱考核心条款</th></tr></thead><tbody>';
+  const laws = [
+    ['《中华人民共和国国防法》', '1997.3.14首颁；<b>2020.12.26修订，2021.1.1施行</b>', '国防基本法；武装力量“三结合”；新增太空/电磁/网络空间安全防卫'],
+    ['《中华人民共和国兵役法》', '1955首部，1984重定；<b>2021.8.20修订，2021.10.1施行</b>', '改为<b>以志愿兵役为主体</b>的志愿兵役与义务兵役相结合；义务兵服役2年'],
+    ['《中华人民共和国国防教育法》', '2001.4.28首颁；<b>2024.9.13修订，2024.9.21施行</b>', '学校国防教育为基础；全民国防教育日＝每年<b>9月第3个星期六</b>'],
+    ['《中华人民共和国国防动员法》', '<b>2010.2.26通过，2010.7.1施行</b>', '平战结合、军民结合、寓军于民；核心＝武装力量动员'],
+    ['《中华人民共和国国家安全法》', '<b>2015.7.1通过并施行</b>', '确立总体国家安全观；全民国家安全教育日＝每年<b>4月15日</b>'],
+    ['《中华人民共和国反分裂国家法》', '<b>2005.3.14通过并施行</b>', '遏制“台独”分裂、促进祖国和平统一，必要时采取非和平方式'],
+    ['《中华人民共和国军事设施保护法》', '1990.8.1首施；<b>2021.6.10修订，2021.8.1施行</b>', '划定军事禁区、军事管理区，公民负有保护国防设施义务']
+  ];
+  laws.forEach(r => { html += '<tr><td><b>' + r[0] + '</b></td><td class="mono" style="white-space:normal">' + r[1] + '</td><td>' + r[2] + '</td></tr>'; });
+  html += '</tbody></table></div></section>';
+
+  /* 表2：必背日期 */
+  html += '<section class="card">';
+  html += '<h2>2. 必背纪念日与重大历史时间轴</h2>';
+  html += '<div class="scroll"><table><thead><tr><th style="width:24%">日期 / 年份</th><th>历史事件 / 纪念日</th><th>考场关键点</th></tr></thead><tbody>';
+  const dates = [
+    ['1927年8月1日', '南昌起义 / 建军节', '人民军队诞生日'],
+    ['1927年9月', '三湾改编', '“支部建在连上”，党对军队绝对领导开端'],
+    ['1929年12月', '古田会议', '确立思想建党、政治建军原则，人民军队定型'],
+    ['1949年4月23日', '人民海军成立', '江苏泰州白马庙（4.23海军节）'],
+    ['1949年11月11日', '人民空军成立', '11.11空军成立纪念日'],
+    ['1964.10.16 / 1967.6.17', '第一颗原子弹 / 第一颗氢弹', '从原子弹到氢弹仅2年8个月，世界最快'],
+    ['1970年4月24日', '“东方红一号”人造卫星', '4月24日定为中国航天日'],
+    ['1991 / 1999 / 2001 / 2003', '海湾 / 科索沃 / 阿富汗 / 伊拉克战争', '雏形 → 纯空袭 → 无人机 → 基本成型'],
+    ['2012.9.25 / 2019.12.17 / 2022.6.17', '辽宁舰入列 / 山东舰入列 / 福建舰下水', '首艘航母 → 首艘国产 → 首艘电磁弹射型'],
+    ['2013年11月23日', '划设东海防空识别区', '维护东海空域安全重要举措'],
+    ['2014年4月15日', '提出总体国家安全观', '4月15日＝全民国家安全教育日'],
+    ['2015.12.31 / 2016.2.1', '火箭军成立 / 五大战区成立', '二炮升格火箭军；军委管总、战区主战、军种主建'],
+    ['2024年4月19日', '信息支援部队成立', '撤销战略支援部队，形成“4军种+4兵种”新格局'],
+    ['2027 / 2035 / 本世纪中叶', '国防和军队现代化新“三步走”', '建军百年目标 → 基本现代化 → 世界一流军队']
+  ];
+  dates.forEach(r => { html += '<tr><td class="mono" style="white-space:normal"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; });
+  html += '</tbody></table></div></section>';
+
+  /* 表3：高频数字 */
+  html += '<section class="card">';
+  html += '<h2>3. 选择题高频硬核数字表</h2>';
+  html += '<div class="scroll"><table><thead><tr><th style="width:22%">核心数字</th><th>对应概念</th><th>防错提示</th></tr></thead><tbody>';
+  const nums = [
+    ['960万 / 300万 km²', '陆地国土面积 / 管辖海域面积', '陆地世界第3；渤海是我国内海'],
+    ['2.2万 km / 14国', '陆地边界线长 / 陆上邻国数', '朝俄蒙、哈吉塔、阿巴印、尼不、缅老越'],
+    ['1.8万 km / 6国', '大陆海岸线长 / 隔海相望国家数', '韩日菲、文马印（不含新加坡/泰国）'],
+    ['12 / 24 / 200 海里', '领海 / 毗连区 / 专属经济区', '《联合国海洋法公约》标准'],
+    ['13 篇 / 6000 字', '《孙子兵法》篇幅', '作者春秋末期孙武（非战国孙膑）'],
+    ['4 军种 + 4 兵种', '2024.4.19 现行军兵种结构', '陆海空火箭 + 航天/网空/信息支援/联勤保障'],
+    ['＞ 50%', '精确制导武器直接命中概率标准', '含导弹（有动力）与制导弹药（无动力）'],
+    ['1千 / 3千 / 8千 km', '弹道导弹近/中/远/洲际分界点', '近<1000、中1000-3000、远3000-8000、洲际>8000'],
+    ['≥ 5 马赫', '高超声速武器速度门槛', '如东风-17乘波体，高速且可机动变轨'],
+    ['8% → 68%', '海湾战争 → 伊拉克战争精确制导占比', '标志信息化战争由雏形走向基本成型']
+  ];
+  nums.forEach(r => { html += '<tr><td class="mono"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; });
+  html += '</tbody></table></div></section>';
+
+  /* 表4：10条速记口诀 */
+  html += '<section class="card">';
+  html += '<h2>4. 考场 10 条防坑口诀总汇</h2>';
+  html += '<div class="verse">';
+  const verses = [
+    '1. <b>领导职权</b>：人大定大事、主席发令宣、国务院建国防、军委统三军。',
+    '2. <b>新兵役法</b>：2021改主体，“志愿兵役为主体”，义务兵仍是2年。',
+    '3. <b>武装力量</b>：解放军（现+预）+ 武警（2018归军委）+ 民兵（不脱产）。',
+    '4. <b>总体国安</b>：宗人、根政、基经、保军科文社、依国际（4·15日）。',
+    '5. <b>邻国速记</b>：陆14“朝俄蒙·哈吉塔·阿巴印·尼不·缅老越”；海6“韩日菲·文马印”。',
+    '6. <b>地缘四论</b>：马海（马汉海权）、麦陆（麦金德心脏）、杜空（杜黑制空）、斯边（斯皮克曼边缘）。',
+    '7. <b>孙子兵法</b>：五事道居首，五德智信仁勇严，上兵伐谋下攻城，百战不殆非百胜。',
+    '8. <b>强军目标</b>：听党指挥是灵魂，能打胜仗是核心，作风优良是保证；2027/2035/本世纪中叶。',
+    '9. <b>四场局部战</b>：91海湾雏形、99科索沃纯空袭、01阿富汗无人机、03伊拉克基本成型网络战。',
+    '10. <b>装备硬核词</b>：C4ISR指控通计情监侦；裂变原子聚变氢；光冲早电沾五杀伤；激光怕雾高超5马赫。'
+  ];
+  verses.forEach(v => { html += '<p>' + v + '</p>'; });
+  html += '</div></section>';
+
+  viewEl.innerHTML = html;
+  const pBtn = document.getElementById('printSheetBtn');
+  if (pBtn) pBtn.addEventListener('click', () => { if (typeof window.print === 'function') window.print(); });
+}
+
+/* ---------- 总渲染调度 ---------- */
+function renderView() {
+  if (curTab === 'home') return renderHome();
+  if (curTab === 'essay') return renderEssayView();
+  if (curTab === 'drill') return renderDrillView();
+  if (curTab === 'sheet') return renderSheetView();
+  const mod = MODULES.find(m => m.id === curTab);
+  if (mod) return renderModule(mod);
+  renderHome();
+}
+
+/* 暴露仅用于自动化 QA 检查的只读钩子 */
+window.__JUNLI_QA__ = {
+  TABS, MODULES, ESSAYS, DRILLS,
+  switchTab,
+  getStepperState: () => stepperState,
+  setDrillFilter: (f) => { drillFilter = Object.assign(drillFilter, f); },
+  openDrill: (id) => { activeDrillId = id; renderDrillView(); }
+};
+
+renderNav();
+renderView();
+})();
+</script>
+</body>
+</html>

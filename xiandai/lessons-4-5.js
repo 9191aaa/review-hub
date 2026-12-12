@@ -305,7 +305,7 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
 <li><b>正交变换法</b>：$Q^TAQ=\Lambda$，标准形系数就是<b>特征值</b>；几何上是“旋转坐标轴”，图形形状不变。</li>
 <li><b>配方法</b>：像初中配方一样，先把含 $x_1$ 的项配成完全平方，再处理 $x_2$……；没有平方项时先令 $x_1=y_1+y_2,\ x_2=y_1-y_2$ 制造平方项。系数不是特征值，但<b>正、负项个数</b>（惯性指数）不变。</li>
 </ul>
-<p><b>规范形</b>：系数只剩 $1,-1,0$。正惯性指数 $p$ 唯一确定。</p>
+<p><b>规范形与惯性定理</b>：系数只剩 $1,-1,0$。<b>惯性定理</b>：无论做何种可逆线性替换，二次型化成的规范形唯一确定，正惯性指数 $p$ 与负惯性指数 $q$ 不变。<b>推论</b>：两个实对称矩阵<b>合同 ⇔ 正、负惯性指数分别相同</b>（例如 $2y_1^2-3y_2^2$ 与 $y_1^2-y_2^2$ 均为 $p=1,q=1$，故合同）。</p>
 <p><b>正定</b>（$x\ne0$ 时 $f&gt;0$）⇔ 特征值全正 ⇔ $p=n$ ⇔ <b>各阶顺序主子式全正</b>（赫尔维茨）⇔ $A=U^TU$（$U$ 可逆）。<b>负定</b>：奇数阶主子式负、偶数阶正。</p>`,
   steps: [
     '写对称矩阵 $A$：平方项系数放对角，交叉项系数除以 2 放两边；',
@@ -334,6 +334,16 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
           { tex: String.raw`=(x_1+x_2-2x_3)^2+2(x_2+x_3)^2-x_3^2`, say: '再对 $x_2$ 配方：$2x_2^2+4x_2x_3=2(x_2+x_3)^2-2x_3^2$。（已用 sympy 展开验算）' },
           { tex: String.raw`y_1=x_1+x_2-2x_3,\ y_2=\sqrt2(x_2+x_3),\ y_3=x_3\Rightarrow f=y_1^2+y_2^2-y_3^2`, say: '规范形，$p=2$，不是正定。所用变换矩阵是这个 $y=Px$ 的逆 $C=P^{-1}$，$x=Cy$。' }
         ]}
+      ]},
+    { name: '例 3 配方法：不含平方项的二次型（课件 5-5 第11页）',
+      problem: String.raw`用配方法化 $f(x_1,x_2,x_3)=4x_1x_2-2x_1x_3-2x_2x_3$ 为标准形，写出可逆变换矩阵并求正、负惯性指数。`,
+      methods: [
+        { name: '先造平方项再配方', frames: [
+          { tex: String.raw`\begin{cases}x_1=y_1+y_2\\x_2=y_1-y_2\\x_3=y_3\end{cases},\quad C_1=\begin{pmatrix}1&1&0\\1&-1&0\\0&0&1\end{pmatrix}`, say: '没有平方项时，挑非零交叉项 $4x_1x_2$，用平方差构造平方项（$|C_1|=-2\ne0$ 可逆）。' },
+          { tex: String.raw`f=4(y_1^2-y_2^2)-2(y_1+y_2)y_3-2(y_1-y_2)y_3=4y_1^2-4y_2^2-4y_1y_3`, say: '代入展开，$y_2y_3$ 项恰好抵消，已出现平方项 $4y_1^2$。' },
+          { tex: String.raw`f=4\big(y_1-\tfrac12y_3\big)^2-4y_2^2-y_3^2\ \Longrightarrow\ 4z_1^2-4z_2^2-z_3^2`, say: String.raw`对 $y_1$ 配方：令 $z_1=y_1-\tfrac12y_3,\ z_2=y_2,\ z_3=y_3$，即 $y_1=z_1+\tfrac12z_3$。` },
+          { tex: String.raw`X=CZ,\ C=C_1C_2=\begin{pmatrix}1&1&\tfrac12\\1&-1&\tfrac12\\0&0&1\end{pmatrix},\quad p=1,\ q=2`, say: String.raw`验算 $C^TAC=\mathrm{diag}(4,-4,-1)$ ✓。由惯性定理，正惯性指数 $p=1$、负惯性指数 $q=2$，与任意 $p=1,q=2$ 的 3 阶实对称矩阵合同。` }
+        ]}
       ]}
   ],
   mnemonic: '交叉项系数要平分；正交变换系数是特征值，配方系数不是值但正负个数不变；正定看主子式，一二三阶全为正。',
@@ -346,7 +356,8 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
   quiz: [
     { q: '$f=x_1^2+x_2^2+5x_3^2+2ax_1x_2-2x_1x_3+4x_2x_3$ 正定，则 $a$ 的范围？', opts: [String.raw`$-\frac45&lt;a&lt;0$`, '$-1&lt;a&lt;1$', '$a&gt;0$', String.raw`$-\frac45&lt;a&lt;1$`], ans: 0, why: String.raw`二阶主子式 $1-a^2&gt;0$，三阶 $-a(5a+4)&gt;0$，交集 $-\frac45&lt;a&lt;0$。（习题五 33）` },
     { q: '$f=-2x_1^2-6x_2^2-4x_3^2+2x_1x_2+2x_1x_3$ 是？', opts: ['负定', '正定', '不定', '半正定'], ans: 0, why: String.raw`顺序主子式 $-2,\ 11,\ -38$，负正负交替。（习题五 34(1)）` },
-    { q: String.raw`$f(x)=x^T\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}x$ 的矩阵是？`, opts: [String.raw`$\begin{pmatrix}1&3&5\\3&5&7\\5&7&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&6&10\\6&5&14\\10&14&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&4&7\\2&5&8\\3&6&9\end{pmatrix}$`], ans: 0, why: String.raw`必须对称化：$\frac{A+A^T}{2}$。（习题五 28(2)）` }
+    { q: String.raw`$f(x)=x^T\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}x$ 的矩阵是？`, opts: [String.raw`$\begin{pmatrix}1&3&5\\3&5&7\\5&7&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&6&10\\6&5&14\\10&14&9\end{pmatrix}$`, String.raw`$\begin{pmatrix}1&4&7\\2&5&8\\3&6&9\end{pmatrix}$`], ans: 0, why: String.raw`必须对称化：$\frac{A+A^T}{2}$。（习题五 28(2)）` },
+    { q: '两个同阶实对称矩阵 $A,B$ 合同的充要条件是？', opts: ['正、负惯性指数分别相同', '秩相等即可', '特征值完全相同', '行列式相等'], ans: 0, why: '由惯性定理，实对称矩阵合同 ⇔ 规范形相同 ⇔ 正、负惯性指数 $(p,q)$ 分别相同；仅秩相等是等价，特征值相同是相似。' }
   ]
 }
 ]);

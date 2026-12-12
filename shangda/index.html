@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>商业大数据分析 · 期末复习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
+  --accent:#2C4F9E; --accent-soft:#E1E7F6; --basic:#EEF0F5; --code-bg:#F6F8FB;
+  --plus:#1B7652; --plus-soft:#E1F1E8; --minus:#B5432D; --minus-soft:#F8E6E1;
+  --warn:#B4690E; --warn-soft:#FDF2DF;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+    --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734; --code-bg:#131924;
+    --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+    --warn:#E6B35A; --warn-soft:#382B16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+  --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734; --code-bg:#131924;
+  --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+  --warn:#E6B35A; --warn-soft:#382B16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:15.5px; line-height:1.75; overflow-x:clip;
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));
+}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.78rem}
+h2{font-size:1.26rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body);font-size:.75rem;font-weight:500;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px}
+h3{font-size:1rem;font-family:var(--font-body);font-weight:700;color:var(--accent);margin-top:4px}
+p{margin:0;max-width:72ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.lede{color:var(--muted);font-size:.94rem}
+.dim{color:var(--muted)}
+.ok{color:var(--plus);font-weight:700}
+.neg{color:var(--minus);font-weight:700}
+.warn-t{color:var(--warn);font-weight:700}
+
+/* Topbar & Header */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.back-link{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+header.site-head{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
+.badge.exam{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.badge.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.badge.ok{background:var(--plus-soft);border-color:transparent;color:var(--plus);font-weight:600}
+
+/* Sticky nav */
+nav.lessons{
+  display:flex;gap:7px;overflow-x:auto;padding:8px 0 6px;-webkit-overflow-scrolling:touch;
+  position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+}
+nav.lessons button{flex:0 0 auto;font-size:.9rem;padding:6px 12px}
+button{
+  font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:8px;padding:7px 14px;cursor:pointer;line-height:1.35;min-height:38px;
+  transition:border-color .15s,background .15s;
+}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+button:disabled{opacity:.42;cursor:default}
+
+/* Cards & Boxes */
+section.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+.focus{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:11px 14px;font-size:.94rem}
+.focus b{color:var(--accent)}
+.plain{border:1px dashed var(--plus);background:var(--plus-soft);border-radius:8px;padding:11px 14px;font-size:.94rem}
+.plain b{color:var(--plus)}
+.warnbox{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.93rem}
+.warnbox b{color:var(--warn)}
+.verse{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-weight:500}
+.verse p+p{margin-top:4px}
+.pitbox{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0;padding:10px 14px}
+ol.rules,ul.pit,ul.bullets{margin:0;padding-left:1.4em;max-width:72ch}
+ol.rules li,ul.pit li,ul.bullets li{margin:4px 0}
+ul.pit li::marker{content:"✗ ";color:var(--minus);font-weight:700}
+
+/* Code blocks */
+code{
+  font-family:var(--font-mono);font-size:.87em;background:var(--basic);
+  padding:1px 5px;border-radius:4px;word-break:break-word;
+}
+pre.codebox{
+  margin:0;padding:12px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--code-bg);overflow-x:auto;font-family:var(--font-mono);
+  font-size:.86rem;line-height:1.62;color:var(--ink);tab-size:4;
+}
+pre.codebox code{background:transparent;padding:0;font-size:inherit;word-break:normal}
+.outbox{
+  margin:0;padding:9px 12px;border-radius:8px;border:1px dashed var(--plus);
+  background:var(--plus-soft);font-family:var(--font-mono);font-size:.85rem;
+  line-height:1.55;overflow-x:auto;white-space:pre-wrap;
+}
+.outbox.err{border-color:var(--minus);background:var(--minus-soft)}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-8px}
+.code-lbl{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.copy-btn{min-height:28px;padding:2px 10px;font-size:.78rem}
+.hl-line{display:block;background:var(--accent-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--accent);font-weight:600}
+.hl-bad{display:block;background:var(--minus-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--minus);font-weight:600}
+.hl-ok{display:block;background:var(--plus-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--plus);font-weight:600}
+
+/* Tables */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+table{border-collapse:collapse;font-size:.9rem;width:100%;margin:0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--basic);font-weight:600;white-space:nowrap}
+table.num td,table.num th{text-align:center;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num td.l,table.num th.l{text-align:left;font-family:var(--font-body)}
+tr.hr td{background:var(--accent-soft)}
+td.hc{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.good{background:var(--plus-soft);color:var(--plus);font-weight:700}
+td.bad{background:var(--minus-soft);color:var(--minus);font-weight:700}
+
+/* Stepper */
+.stepper{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.vars{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.vars button{font-size:.86rem;padding:5px 12px;min-height:34px}
+.ftitle{text-align:center;font-weight:700;color:var(--accent);font-size:.96rem}
+.stage{min-height:90px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.note p+p,.note p+ul{margin-top:6px}
+.ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.ctrl .count{font-family:var(--font-mono);color:var(--muted);font-size:.88rem;text-align:center}
+.ctrl .pr{justify-self:start}
+.ctrl .nx{justify-self:end}
+.pbar{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.chain span{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px;font-size:.88rem}
+.chain span.hi{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.chain span.ok{border-color:var(--plus);background:var(--plus-soft);color:var(--plus);font-weight:700}
+.chain span.rd{border-color:var(--minus);background:var(--minus-soft);color:var(--minus);font-weight:700}
+.chain i{font-style:normal;color:var(--muted);font-weight:700}
+
+/* Quiz */
+.quiz{display:flex;flex-direction:column;gap:10px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:.86rem;gap:8px;flex-wrap:wrap}
+.qtext{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;padding:9px 14px;font-size:.93rem}
+.opts button.right{background:var(--plus-soft);border-color:var(--plus);color:var(--ink);font-weight:600}
+.opts button.wrong{background:var(--minus-soft);border-color:var(--minus);color:var(--ink)}
+.explain{border-left:3px solid var(--plus);background:var(--plus-soft);padding:10px 12px;border-radius:0 8px 8px 0;font-size:.92rem}
+.explain.bad{border-left-color:var(--minus);background:var(--minus-soft)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Home Map & Progress */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.map button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px 14px;align-items:flex-start}
+.map button b{font-family:var(--font-display);font-size:1rem}
+.map button span{font-size:.83rem;color:var(--muted);line-height:1.45}
+.map button.hot{border-color:var(--accent);background:var(--accent-soft)}
+.meter{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--plus);transition:width .25s}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+
+/* Drill */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters label{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+select{font:inherit;font-size:.88rem;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:36px}
+.ditem{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem}
+.pill{font-size:.76rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.src{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.pill.type{background:var(--basic);border-color:transparent;color:var(--ink)}
+.pill.ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:600}
+.pill.no{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+.pill.rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+details.sol{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+details.sol summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+details.sol .sbody{margin-top:8px;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.markrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.markrow button{min-height:34px;padding:4px 11px;font-size:.84rem}
+.markrow button.on-ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.markrow button.on-no{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.markrow button.on-rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
+
+mjx-container{max-width:100%}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0}
+@media (max-width:660px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  section.card{padding:16px 14px}
+  h1{font-size:1.48rem}
+  .stepper{padding:11px}
+}
+@media print{
+  nav.lessons,.topbar,.ctrl,.vars,.markrow,.filters,.copy-btn{display:none!important}
+  section.card{break-inside:avoid}
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    typeset: false,
+    ready() {
+      MathJax.startup.defaultReady();
+      window.__mjReady = true;
+      document.dispatchEvent(new Event('mj-ready'));
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a href="../" class="back-link">← 复习导航</a>
+    <button type="button" id="themeBtn" aria-label="切换明暗主题">🌓 切换主题</button>
+  </div>
+
+  <header class="site-head">
+    <div class="badges">
+      <span class="badge exam">📅 2026-12-30 16:30–18:30 (周三) · 庄汉水楼（南强二）105</span>
+      <span class="badge accent">厦门大学 · 商业大数据分析</span>
+      <span class="badge ok" id="hdrStat">刷题进度 0/40</span>
+    </div>
+    <h1>商业大数据分析 · 期末复习</h1>
+    <p class="lede">完全对标厦大《课程内容列表2025》《考试范例2025》、6 大模块原始课件（Jupyter Notebooks + DreamWeaver.pptx）及实验 4（泰坦尼克逻辑回归）。每章包含：考法识别 → 零基础精讲与 API 速查 → 不跳步交互追踪动画 → 踩坑清单 → 本章自测。</p>
+  </header>
+
+  <nav class="lessons" id="nav" aria-label="复习章节"></nav>
+  <div id="view" style="display:flex;flex-direction:column;gap:20px"></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+const STORE_KEY = 'review_hub_shangda_v1';
+const THEME_KEY = 'review_hub_theme';
+
+/* ---------- 持久化状态 ---------- */
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      return {
+        tab: obj.tab || 'home',
+        drill: obj.drill || {},
+        quizDone: obj.quizDone || {},
+        stepIdx: obj.stepIdx || {},
+        stepVar: obj.stepVar || {},
+        fCh: obj.fCh || 'all',
+        fType: obj.fType || 'all',
+        fStat: obj.fStat || 'all'
+      };
+    }
+  }catch(e){}
+  return { tab:'home', drill:{}, quizDone:{}, stepIdx:{}, stepVar:{}, fCh:'all', fType:'all', fStat:'all' };
+}
+const STATE = loadState();
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+
+/* ---------- 主题切换 ---------- */
+function applyTheme(t){
+  if(t === 'dark' || t === 'light'){
+    document.documentElement.setAttribute('data-theme', t);
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+  }
+  const btn = document.getElementById('themeBtn');
+  if(btn){
+    const isDark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    btn.textContent = isDark ? '☀️ 浅色纸面' : '🌙 深色护眼';
+  }
+}
+try{ applyTheme(localStorage.getItem(THEME_KEY)); }catch(e){}
+const themeBtnEl = document.getElementById('themeBtn');
+if(themeBtnEl){
+  themeBtnEl.addEventListener('click', function(){
+    const cur = document.documentElement.getAttribute('data-theme');
+    const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
+    const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+    try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+    applyTheme(next);
+  });
+}
+
+/* ---------- MathJax 安全排版 ---------- */
+let mjChain = Promise.resolve();
+function typesetView(){
+  const v = document.getElementById('view');
+  if(!v) return;
+  if(window.MathJax && typeof window.MathJax.typesetPromise === 'function' && window.__mjReady){
+    mjChain = mjChain.then(() => window.MathJax.typesetPromise([v])).catch(() => {});
+  }
+}
+document.addEventListener('mj-ready', typesetView);
+
+/* ---------- 导航定义 ---------- */
+const TABS = [
+  { id:'home',  label:'考点地图' },
+  { id:'ch1',   label:'一、Python容器' },
+  { id:'ch2',   label:'二、HTML与爬虫' },
+  { id:'ch3',   label:'三、函数与蒙特卡罗' },
+  { id:'ch4',   label:'四、数据可视化' },
+  { id:'ch5',   label:'五、Pandas清洗' },
+  { id:'ch6',   label:'六、机器学习' },
+  { id:'ch7',   label:'七、分析大题与AI' },
+  { id:'drill', label:'⚡ 刷题库(40)' },
+  { id:'cheat', label:'📋 语法总卡' }
+];
+
+/* ---------- 章节核心数据（第 1–4 章） ---------- */
+const CHAPTERS = {
+ch1: {
+  title: '第一章：大数据思维与 Python 核心容器',
+  tag: '对标：选择第2题 + 分析第1题',
+  examFocus: '<b>【考法识别】</b>① 概念选择：大数据 4V 特征与维克托·舍恩伯格《大数据时代》3 大思维转变；② 读代码写输出：字符串 <code>split()</code>（2025范例原题）、切片步长、列表 <code>append</code> vs <code>extend</code>、浅拷贝引用陷阱；③ <b>分析大题高频</b>：对比元组 <code>()</code>、列表 <code>[]</code>、字典 <code>{}</code> 的区别与适用场景。',
+  intro: `
+    <h3>1. 大数据的 4V 特征与三大思维转变（必背概念）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>维度</th><th>英文 / 关键词</th><th>一句话含义（考场踩分点）</th></tr></thead>
+      <tbody>
+        <tr><td><b>4V 特征</b></td><td>Volume / Velocity / Variety / Value</td><td><b>大量</b>（体量巨大）、<b>高速</b>（实时流式处理）、<b>多样</b>（结构化+半结构化+非结构化）、<b>低价值密度</b>（海量数据中有效信息占比低，需挖掘提纯）。</td></tr>
+        <tr><td><b>思维转变 1</b></td><td>全量代替抽样</td><td>数据收集与存储成本骤降，不再局限于随机抽样，而是尽可能分析<b>全体数据</b>（样本 = 总体）。</td></tr>
+        <tr><td><b>思维转变 2</b></td><td>混杂代替精确</td><td>面对海量数据时，放宽对单条数据绝对精确的要求，接受一定混杂性，更关注<b>宏观趋势与大体方向</b>。</td></tr>
+        <tr><td><b>思维转变 3</b></td><td>相关代替因果</td><td>不必执着于追问“为什么”（因果机制），而是优先发现事物之间的<b>相关关系</b>（“是什么”）以指导商业决策。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. 序列通用操作：索引、切片与字符串拆分</h3>
+    <p>字符串 <code>str</code>、列表 <code>list</code>、元组 <code>tuple</code> 都是<b>序列类型</b>（元素有先后顺序、允许重复、按序号访问）。</p>
+    <ul class="bullets">
+      <li><b>正负索引</b>：正向从 <code>0</code> 开始，反向从 <code>-1</code> 开始（最后一个元素）。</li>
+      <li><b>切片规则</b> <code>s[start:stop:step]</code>：永远<b>左闭右开</b>（包含 <code>start</code>，不包含 <code>stop</code>）；<code>s[::-1]</code> 表示整体反转。</li>
+      <li><b>字符串拆分（2025范例原题）</b>：<code>"17/8℃".split("/")</code> 按分隔符切成<b>字符串列表</b> <code>['17', '8℃']</code>——注意单位 <code>℃</code> 仍在第二个元素里，且元素仍是 <code>str</code> 不是 <code>int</code>！</li>
+    </ul>
+
+    <h3>3. 元组 vs 列表 vs 字典 vs 集合（分析题第 1 题满分对照表）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>容器</th><th>写法</th><th>是否可变</th><th>有序/去重</th><th>访问方式</th><th>典型商业分析场景</th></tr></thead>
+      <tbody>
+        <tr><td><b>元组 tuple</b></td><td><code>(0, 1, 2)</code><br>单元素 <code>(10.8,)</code></td><td><span class="neg">不可变</span>（顶层不可改）</td><td>有序、允许重复</td><td>下标 <code>t[0]</code></td><td>固定配置、经纬度坐标、函数多返回值、作字典的键（防意外修改、占内存小）</td></tr>
+        <tr><td><b>列表 list</b></td><td><code>[1, 2]</code></td><td><span class="ok">可变</span>（增删改排序）</td><td>有序、允许重复</td><td>下标 <code>ls[0]</code></td><td>动态增删的交易明细、爬虫抓到的有序日期/温度列表、队列 FIFO（<code>append</code>+<code>pop(0)</code>）</td></tr>
+        <tr><td><b>字典 dict</b></td><td><code>{'a': 1, 'b': 2}</code><br>注意用<b>冒号</b><code>:</code></td><td><span class="ok">可变</span>（键必须不可变）</td><td>按键映射、键唯一</td><td>键名 <code>d['a']</code> 或 <code>d.get('a', 0)</code></td><td>词频统计（<code>{'刘备':907}</code>）、JSON/财报字段映射、快速按股票代码查公司名（\(O(1)\)查找）</td></tr>
+        <tr><td><b>集合 set</b></td><td><code>{1, 2, 3}</code><br>空集合 <code>set()</code></td><td><span class="ok">可变</span></td><td>无序、<b>自动去重</b></td><td><code>in</code> 成员判断、交并差</td><td>停用词表（<code>stopwords={'的','了'}</code>）、客户 ID 去重、两批用户求交集</td></tr>
+      </tbody>
+    </table></div>
+    <p class="dim">注：《考试范例2025》分析题第1题题面打印成 <code>{1:2022;2:2023}</code>，实际 Python 语法项间分隔符必须是<b>英文逗号</b> <code>{1: 2022, 2: 2023}</code>。</p>
+  `,
+  stepper: {
+    id: 'st_ch1',
+    variants: [
+      {
+        name: '例1：切片 + 浅拷贝陷阱（课件例3-3）',
+        frames: [
+          {
+            title: '第 1 步：字符串切片左闭右开与负步长',
+            html: `<pre class="codebox"><span class="hl-line">s = 'fintech是金融科技。'   # 下标 0~12，共13个字符</span>
+print(s[0:7])     # 取下标 0,1,2,3,4,5,6（不含7）
+print(s[1:7:2])   # 从1起每隔2取一个：下标 1,3,5
+print(s[-2:7:-2]) # 从-2('技')往左每隔2取到8('融')，不含7('是')</pre>
+            <div class="outbox">输出 1: 'fintech'
+输出 2: 'itc'
+输出 3: '技融'</div>`,
+            note: '<b>切记左闭右开</b>：下标 <code>0:7</code> 长度恰好是 \(7-0=7\)。负步长 <code>-2</code> 时，起点必须在终点右侧：<code>s[-2]</code> 是下标 11（技），减 2 得下标 9（融），再减 2 得下标 7（是），因为到达右边界 7 且不含边界，停止！'
+          },
+          {
+            title: '第 2 步：append vs extend（高频考题）',
+            html: `<pre class="codebox">a = [1, 2]
+<span class="hl-line">a.append([3, 4])   # 把整个列表当作“1个元素”塞到末尾</span>
+b = [1, 2]
+<span class="hl-ok">b.extend([3, 4])   # 把可迭代对象拆开，逐个追加到末尾</span>
+print(a, len(a))
+print(b, len(b))</pre>
+            <div class="outbox">[1, 2, [3, 4]] 3
+[1, 2, 3, 4] 4</div>`,
+            note: '口诀：<b>append 整个塞进去（长度 +1），extend 拆开拼进去（长度 +k）</b>。两者都是<b>原地修改</b>列表，返回值都是 <code>None</code>，千万不要写成 <code>a = a.append(3)</code>（会把 <code>a</code> 变成 <code>None</code>）！'
+          },
+          {
+            title: '第 3 步：直接赋值 = 只是起别名（浅拷贝大坑）',
+            html: `<pre class="codebox">stock_info = ['600000', '浦发银行']
+<span class="hl-bad">stock_day1 = stock_info            # 没复制！只是指向同一块内存</span>
+stock_day1.extend([11.52, 11.54])  # stock_info 也被改了！
+<span class="hl-bad">stock_day2 = stock_info            # 依然指向同一块内存</span>
+stock_day2.extend([11.54, 11.98])
+print(stock_day1)
+print(stock_day2)</pre>
+            <div class="outbox err">['600000', '浦发银行', 11.52, 11.54, 11.54, 11.98]
+['600000', '浦发银行', 11.52, 11.54, 11.54, 11.98]</div>`,
+            note: '来源：厦大课件《列表和元组》例 3-3。因为列表是<b>可变对象</b>，<code>stock_day1 = stock_info</code> 不会创建新列表，三个变量名全指着同一个列表，所以第 2 天的价格也污染了 <code>stock_day1</code>！'
+          },
+          {
+            title: '第 4 步：用 .copy() 或切片 [:] 独立复制',
+            html: `<pre class="codebox">stock_info = ['600000', '浦发银行']
+<span class="hl-ok">stock_day1 = stock_info.copy()     # 生成独立新列表（或 stock_info[:]）</span>
+stock_day1.extend([11.52, 11.54])
+<span class="hl-ok">stock_day2 = stock_info.copy()</span>
+stock_day2.extend([11.54, 11.98])
+print(stock_day1)
+print(stock_day2)</pre>
+            <div class="outbox">['600000', '浦发银行', 11.52, 11.54]
+['600000', '浦发银行', 11.54, 11.98]</div>`,
+            note: '修改后，原始 <code>stock_info</code> 保持 <code>[\'600000\', \'浦发银行\']</code> 不变，两天数据彻底隔离。'
+          }
+        ]
+      },
+      {
+        name: '例2：厦门天气温度清洗（amoyweather课件）',
+        frames: [
+          {
+            title: '第 1 步：原始爬虫数据与 2025 考题原型',
+            html: `<pre class="codebox">weather_list = ['33/26℃', '32/25℃', '29/22℃']
+number = "17/8℃"
+<span class="hl-line">print(number.split("/"))   # 2025考试范例选择题第2题原题！</span></pre>
+            <div class="outbox">['17', '8℃']</div>`,
+            note: '为什么选 <code>[\'17\', \'8℃\']</code> 而不是 <code>[17, 8]</code>？因为 <code>split("/")</code> 只按斜杠 <code>/</code> 切割，既<b>不会去掉单位 ℃</b>，也<b>不会自动转成整数</b>！'
+          },
+          {
+            title: '第 2 步：用正则 re.findall 提取纯数字并转 int',
+            html: `<pre class="codebox">import re
+maxtemp, mintemp = [], []
+for each in ['33/26℃', '32/25℃', '29/22℃']:
+<span class="hl-line">    nums = re.findall('[0-9]+', each)      # 例如 ['33', '26']</span>
+<span class="hl-ok">    num_int = [int(x) for x in nums]       # 列表推导式转整数 [33, 26]</span>
+    maxtemp.append(num_int[0])
+    mintemp.append(num_int[1])
+print('最高温:', maxtemp)
+print('最低温:', mintemp)</pre>
+            <div class="outbox">最高温: [33, 32, 29]
+最低温: [26, 25, 22]</div>`,
+            note: '来源：课件 <code>amoyweather10daysr_2025Octo10_j1512.ipynb</code>。<code>[0-9]+</code> 匹配连续数字，天然甩掉 <code>/</code> 和 <code>℃</code>；如果可能有零下温度，则写成 <code>r\'-?[0-9]+\'</code>。'
+          },
+          {
+            title: '第 3 步：单元素元组与元组内嵌列表陷阱',
+            html: `<pre class="codebox">x1 = (10.8)    # 只是数学括号 → float
+<span class="hl-ok">x2 = (10.8,)   # 加了逗号才是单元素元组 → tuple</span>
+rate_info = (['活期', 0.003], ['一年', 0.0195])
+<span class="hl-line">rate_info[1][1] = 0.0200   # 允许！改的是内部列表元素，不是元组顶层引用</span>
+print(type(x1).__name__, type(x2).__name__, rate_info[1])</pre>
+            <div class="outbox">float tuple ['一年', 0.02]</div>`,
+            note: '课件重点强调：<b>单元素元组必须加逗号</b>；元组的不可变指“顶层指向不可换”，如果元组里装了一个列表，列表里面的值仍可修改。'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>切片左闭右开记，步长负号倒着取；</p><p>append 整块 append 尾，extend 拆开拼进去；</p><p>列表赋值是别名，独立复制要 .copy()；</p><p>单值元组加逗号，字典冒号集合无序去重极。</p>',
+  pitfalls: [
+    '<code>sort()</code> 和 <code>reverse()</code>、<code>append()</code> 都是<b>原地修改</b>并返回 <code>None</code>；想要返回新排序列表要用内置函数 <code>sorted(ls)</code>。',
+    '<code>sort()</code> 不能对数字和字符串混装的列表排序（抛 <code>TypeError</code>），且字符串按 ASCII 排序（大写字母排在小写字母之前，如 <code>\'Bob\' &lt; \'ants\'</code>）。',
+    '空花括号 <code>{}</code> 创建的是<b>空字典</b>，空集合必须写成 <code>set()</code>。',
+    '<code>list(10.8)</code> 会报 <code>TypeError</code>，因为 <code>list()</code> 只接受可迭代对象（字符串、元组、字典等），不能传入单个数字。'
+  ],
+  quiz: [
+    {
+      q: '【2025考试范例原题】以下代码的输出是（ ）',
+      code: 'number = "17/8℃"\nprint(number.split("/"))',
+      opts: ['17, 8', "['17', '8']", '[17, 8]', "['17', '8℃']"],
+      ans: 3,
+      why: '<code>split("/")</code> 按 "/" 将字符串切分为字符串列表，不会自动删除 <code>℃</code>，也不会转为整数，因此输出 <code>[\'17\', \'8℃\']</code>。'
+    },
+    {
+      q: '【课件变式】执行下面代码后，<code>type(a)</code> 与 <code>type(b)</code> 分别是（ ）',
+      code: 'a = ("招商银行")\nb = ("招商银行",)',
+      opts: ['tuple, tuple', 'str, tuple', 'str, list', 'list, tuple'],
+      ans: 1,
+      why: '只加圆括号 <code>("招商银行")</code> Python 视为普通表达式括号，仍为 <code>str</code>；只有加上逗号 <code>("招商银行",)</code> 才是单元素 <code>tuple</code>。'
+    },
+    {
+      q: '【读代码】关于 <code>a = [1, 2]; b = a; b.append(3)</code>，下列说法正确的是（ ）',
+      code: 'a = [1, 2]\nb = a\nb.append(3)\nprint(a)',
+      opts: ['输出 [1, 2]，因为修改 b 不影响 a', '输出 [1, 2, 3]，因为 a 和 b 指向同一个列表对象', '报错 TypeError', '输出 None'],
+      ans: 1,
+      why: '列表是可变类型，<code>b = a</code> 只是让两个变量名指向同一个列表对象（别名）。修改 <code>b</code> 会同步反映到 <code>a</code>。如需独立副本必须用 <code>b = a.copy()</code> 或 <code>b = a[:]</code>。'
+    }
+  ]
+},
+
+ch2: {
+  title: '第二章：HTML / XML 与网络爬虫（requests / BS4 / XPath）',
+  tag: '对标：选择第1题 + 分析第3题',
+  examFocus: '<b>【考法识别】</b>① 选择题：HTML 核心标签含义（<code>&lt;tr&gt;</code>、<code>&lt;td&gt;</code>、<code>&lt;a&gt;</code>、<code>&lt;img&gt;</code>、<code>&lt;ul&gt;/&lt;li&gt;</code>，2025范例原题）；② 读代码/写表达式：XPath 语法（<code>//</code>、<code>@class</code>、<code>text()</code>、下标从 <b>1</b> 开始、<code>last()</code>、<code>..</code>）与 BeautifulSoup <code>select()</code>；③ <b>分析大题高频</b>：XPath 适合处理 HTML 的特点 + BeautifulSoup 与 XPath 的差异对比（2025范例分析第3题）。',
+  intro: `
+    <h3>1. HTML 核心标签与属性（DreamWeaver 课件 + 2025 范例第 1 题）</h3>
+    <p><b>HTML</b>（HyperText Markup Language，超文本标记语言）不是编程语言，而是用成对尖括号标签描述网页结构的标记语言。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>标签</th><th>含义</th><th>核心属性 / 示例</th><th>记忆点</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;h1&gt;~&lt;h6&gt;</code> / <code>&lt;p&gt;</code></td><td>标题 / 段落</td><td><code>&lt;p class="story"&gt;正文&lt;/p&gt;</code></td><td>p = paragraph</td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td><b>超链接</b>（页面跳转）</td><td><code>&lt;a href="https://..."&gt;链接文字&lt;/a&gt;</code></td><td><b>2025原题考点</b>；链接地址在 <code>href</code></td></tr>
+        <tr><td><code>&lt;img /&gt;</code></td><td>图像（自闭合）</td><td><code>&lt;img src="pic.jpg" width="104" /&gt;</code></td><td>图片路径在 <code>src</code></td></tr>
+        <tr><td><code>&lt;table&gt;</code></td><td>表格容器</td><td><code>&lt;table border="1"&gt;...&lt;/table&gt;</code></td><td>外框</td></tr>
+        <tr><td><code>&lt;tr&gt;</code></td><td><b>表格中的行</b>（table row）</td><td>包住一行里的所有单元格</td><td><b>2025原题考点</b>：tr = row（行）</td></tr>
+        <tr><td><code>&lt;td&gt;</code> / <code>&lt;th&gt;</code></td><td><b>标准单元格</b> / 表头单元格</td><td><code>&lt;td&gt;row 1, cell 1&lt;/td&gt;</code></td><td><b>2025原题考点</b>：td = table data（单元格，不是列！）</td></tr>
+        <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td><td>无序列表 / 有序列表 / 列表项</td><td><code>&lt;ul&gt;&lt;li&gt;Coffee&lt;/li&gt;&lt;/ul&gt;</code></td><td>爬虫抓新闻/商品列表最常见</td></tr>
+        <tr><td><code>&lt;div&gt;</code> / <code>&lt;span&gt;</code></td><td>块级容器 / 行内小块</td><td>常用 <code>id="..."</code>（唯一）与 <code>class="..."</code>（可复用）定位</td><td>CSS/XPath 定位锚点</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>HTML 与 XML 的关系</b>：两者都是标记语言、树状嵌套结构。<b>HTML</b> 标签预定义、专注<b>网页展示</b>、容错性强（少闭合标签也能显示）；<b>XML</b> 标签可自定义、专注<b>数据传输与存储</b>、语法极严格（必须成对闭合、区分大小写）。XPath 原生为 XML 设计，借助 <code>lxml.etree.HTML()</code> 自动补全闭合标签后，同样可高效解析 HTML。</p>
+
+    <h3>2. 网络爬虫标准三步 + 反爬礼仪</h3>
+    <ol class="rules">
+      <li><b>请求网页</b>：<code>resp = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 ...'})</code>。加 <code>User-Agent</code> 伪装浏览器；中文乱码时设置 <code>resp.encoding = 'utf-8'</code>（或 <code>resp.apparent_encoding</code>）；下载图片用二进制 <code>resp.content</code> 写入 <code>open('a.jpg', 'wb')</code>。</li>
+      <li><b>控制频率</b>：循环翻页爬取时必须用 <code>time.sleep(1)</code>（或随机间隔）暂停，避免高并发压垮服务器或被封 IP。</li>
+      <li><b>解析提取</b>：把 <code>resp.text</code> 交给 <b>XPath (<code>lxml.etree</code>)</b> 或 <b>BeautifulSoup (<code>bs4</code>)</b>，再存入列表 / DataFrame / CSV。</li>
+    </ol>
+
+    <h3>3. BeautifulSoup vs XPath 核心差异（分析题第 3 题必背）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>对比维度</th><th>XPath（<code>lxml.etree</code>）</th><th>BeautifulSoup（<code>bs4</code>）</th></tr></thead>
+      <tbody>
+        <tr><td><b>底层引擎与速度</b></td><td>底层为 C 语言库（libxml2），解析<b>速度极快</b>，适合大规模网页批量抓取。</td><td>纯 Python 封装（可用 <code>html.parser</code> / <code>lxml</code>），速度较慢，但上手直观。</td></tr>
+        <tr><td><b>语法与定位方式</b></td><td>路径表达式（类似文件系统路径）：<code>/</code> 直接子节点、<code>//</code> 任意后代、<code>@attr</code> 取属性、<code>text()</code> 取文本、<b><code>..</code> 可找父节点</b>、支持 <code>last()</code> / <code>position()</code> 谓词。</td><td>Python 对象属性（<code>soup.title</code>）、方法搜索（<code>find()</code> / <code>find_all()</code>）及 <b>CSS 选择器</b> <code>soup.select('#id .cls &gt; a')</code>。</td></tr>
+        <tr><td><b>索引起始</b></td><td><b>从 1 开始！</b>（<code>//li[1]</code> 是第 1 个，<code>//li[2]</code> 是第 2 个）</td><td>Python 列表索引，<b>从 0 开始！</b>（<code>soup.select('a')[0]</code>）</td></tr>
+        <tr><td><b>浏览器配合</b></td><td>Chrome F12 开发者工具可直接右键 <b>Copy XPath</b>，快速定位复杂嵌套节点。</td><td>更适合代码可读性要求高、结构不规则需灵活遍历前后兄弟节点的小规模页面。</td></tr>
+      </tbody>
+    </table></div>
+  `,
+  stepper: {
+    id: 'st_ch2',
+    variants: [
+      {
+        name: '例1：XPath 逐层节点定位（xpath1.ipynb 原例）',
+        frames: [
+          {
+            title: '第 1 步：etree.HTML() 自动补全残缺 HTML',
+            html: `<pre class="codebox">from lxml import etree
+text2021 = '''
+&lt;div&gt;
+  &lt;ul&gt;
+    &lt;li class="item-0"&gt;&lt;a href="www.xmu.edu.cn"&gt;xmu&lt;/a&gt;
+    &lt;li class="item-1"&gt;&lt;a href=" www.fudan.edu.cn"&gt;fudan&lt;/a&gt;
+    &lt;li class="item-2"&gt;&lt;a href="www.sina.com.cn"&gt;sina&lt;/a&gt;
+    &lt;li class="item-3"&gt;&lt;a href="www.taobao.com.cn"&gt;taobao&lt;/a&gt;
+'''
+<span class="hl-line">html2021 = etree.HTML(text2021)   # 自动补齐 &lt;html&gt;&lt;body&gt; 与闭合 &lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</span></pre>`,
+            note: '来源：厦大课件 <code>xpath1.ipynb</code>。原始 HTML 缺了闭合的 <code>&lt;/li&gt;</code>、<code>&lt;/ul&gt;</code>、<code>&lt;/div&gt;</code>，<code>etree.HTML()</code> 会自动修复成合法的 DOM 树，这就是 XPath 结合 lxml 容错强的原因。'
+          },
+          {
+            title: '第 2 步：路径 / 与 //、取文本 text() 的区别',
+            html: `<pre class="codebox"><span class="hl-bad">html2021.xpath('//li/text()')     # li 的直接文本只是换行空白！</span>
+<span class="hl-ok">html2021.xpath('//li/a/text()')   # 进到子节点 a 里才拿到文字</span>
+<span class="hl-ok">html2021.xpath('//ul//a/text()')  # // 跨任意层级找 ul 下的所有 a</span></pre>
+            <div class="outbox">//li/text()   → ['\n    ', '\n    ', '\n    ', '\n']
+//li/a/text() → ['xmu', 'fudan', 'sina', 'taobao']
+//ul//a/text()→ ['xmu', 'fudan', 'sina', 'taobao']</div>`,
+            note: '经典易错点：<code>//li/text()</code> 只抓 <code>&lt;li&gt;</code> 的<b>直接文本子节点</b>，而文字 <code>xmu</code> 实际包在子标签 <code>&lt;a&gt;</code> 里面，必须写 <code>//li/a/text()</code> 或 <code>//li//text()</code>。'
+          },
+          {
+            title: '第 3 步：XPath 谓词索引从 1 开始！（绝不是 0）',
+            html: `<pre class="codebox"><span class="hl-line">html2021.xpath('//li[2]/a/text()')              # 第2个li → fudan</span>
+<span class="hl-line">html2021.xpath('//li[last()]/a/text()')         # 最后1个 → taobao</span>
+<span class="hl-line">html2021.xpath('//li[last()-1]/a/text()')       # 倒数第2个 → sina</span>
+<span class="hl-ok">html2021.xpath('//li[position()&lt;=3]/a/text()')  # 前3个 → xmu,fudan,sina</span></pre>
+            <div class="outbox">['fudan']
+['taobao']
+['sina']
+['xmu', 'fudan', 'sina']</div>`,
+            note: '<b>考场防丢分铁律</b>：Python 索引从 0 开始，但 <b>XPath 索引从 1 开始</b>！所以 <code>//li[2]</code> 对应第二个 <code>li</code>（<code>fudan</code>），不是第三个！'
+          },
+          {
+            title: '第 4 步：属性过滤 [@attr="val"] 与向上找父节点 ..',
+            html: `<pre class="codebox"># 按 href 属性精准定位 a 标签文本
+r1 = html2021.xpath('//a[@href="www.xmu.edu.cn"]/text()')
+# 先找到 taobao 的 a 标签，再用 .. 退回父节点 li，再取 @class 属性！
+<span class="hl-ok">r2 = html2021.xpath('//a[@href="www.taobao.com.cn"]/../@class')</span>
+print(r1, r2)</pre>
+            <div class="outbox">['xmu'] ['item-3']</div>`,
+            note: '<code>@属性名</code> 在方括号里表示“筛选条件”，在路径末尾表示“提取属性值”；<code>..</code> 表示退回上一级父节点（这是 XPath 相比纯 CSS 选择器的独特强项）。'
+          }
+        ]
+      },
+      {
+        name: '例2：BeautifulSoup 选择器 & 豆瓣爬虫链',
+        frames: [
+          {
+            title: '第 1 步：BeautifulSoup 解析与 select() CSS 选择器',
+            html: `<pre class="codebox">from bs4 import BeautifulSoup
+xyz = '&lt;a href="http://library.xmuu.edu.cn/" uvw=123 rst=456&gt;I am your vegetable&lt;/a&gt;'
+<span class="hl-line">soup2 = BeautifulSoup(xyz, 'html.parser')</span>
+<span class="hl-ok">print(soup2.select('a')[0]['rst'])    # select返回列表，取第0个再取属性</span>
+<span class="hl-ok">print(soup2.select('a')[0]['href'])</span></pre>
+            <div class="outbox">456
+http://library.xmuu.edu.cn/</div>`,
+            note: '来源：厦大课件 <code>beautifulsoup1.ipynb</code>。注意 <code>soup.select(...)</code> <b>永远返回列表</b>，哪怕只匹配 1 个元素也要加 <code>[0]</code> 才能用 <code>[\'属性名\']</code> 或 <code>.text</code>。'
+          },
+          {
+            title: '第 2 步：CSS 选择器符号速记（标签 / 类 / id / 层级）',
+            html: `<pre class="codebox">soup.select('a')        # 按标签名找所有 &lt;a&gt;
+soup.select('.sister')  # 点号 . 按 class 属性找
+soup.select('#link1')   # 井号 # 按 id 属性找
+<span class="hl-line">soup.select('p a')      # 空格：p 内部任意后代 a</span>
+<span class="hl-ok">soup.select('p &gt; a')    # 大于号 &gt;：p 的直接子标签 a</span></pre>`,
+            note: '对照记忆：BS4 的 <code>soup.find("a")</code> 只返回<b>第一个</b> Tag 对象（找不到返回 <code>None</code>）；<code>soup.find_all("a")</code> 和 <code>soup.select("a")</code> 返回<b>所有匹配项的列表</b>。'
+          },
+          {
+            title: '第 3 步：完整豆瓣 Top250 爬虫骨架（课件原例）',
+            html: `<pre class="codebox">import requests, time
+from lxml import etree
+
+url = 'https://book.douban.com/top250'
+<span class="hl-line">headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}</span>
+data = requests.get(url, headers=headers).text
+tree = etree.HTML(data)
+<span class="hl-ok">books = tree.xpath('//*[@id="content"]/div/div[1]/div/table/tr/td[2]/div[1]/a/@title')</span>
+for book in books:
+    print('书名：', book)
+time.sleep(1)  # 翻页时控制间隔防反爬</pre>`,
+            note: '注意课件里的妙招：把 <code>table[1]</code>（只抓第 1 本《红楼梦》）去掉下标变成 <code>table</code>，就能一次性抓出整页全部 25 本书的 <code>@title</code>！'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>tr 是行 td 格，a 是链接 href 指，img 配 src；</p><p>XPath 路径快如风，双斜任意单斜子，@ 取属性下标 1 起；</p><p>BS4 靠对象和 CSS，点类井 id 列表 0 起；</p><p>requests 必带 User-Agent，翻页 sleep 防封 IP。</p>',
+  pitfalls: [
+    '<b>2025 原题易混选项</b>：<code>&lt;td&gt;</code> 是“表格中的标准单元格”，<b>不是</b>“表格中的列”（HTML 里没有按列包数据的 <code>&lt;tc&gt;</code>）。',
+    '<b>下标起点搞反</b>：XPath 的 <code>//li[1]</code> 是第 1 个元素；Python 列表和 BS4 <code>select("li")[0]</code> 才是第 1 个元素。',
+    '<code>tree.xpath(...)</code> <b>返回值永远是列表</b>（即使只有 1 个结果，如 <code>[\'红楼梦\']</code>，找不到则返回空列表 <code>[]</code>），不会直接返回字符串。',
+    '<code>soup.find()</code> 返回单个元素（可能为 <code>None</code>），<code>soup.find_all()</code> / <code>soup.select()</code> 返回列表。'
+  ],
+  quiz: [
+    {
+      q: '【2025考试范例原题】网页的 html 文件中，<code>&lt;tr&gt;</code> 标签是指( )，<code>&lt;td&gt;</code> 标签是指( )，<code>&lt;a&gt;</code> 标签是指( )',
+      opts: [
+        '表格中的行 / 表格中的列 / 超链接',
+        '表格中的行 / 表格中的标准单元格 / 超链接',
+        '表格中的标准单元格 / 表格中的行 / 图片',
+        '表格中的列 / 表格中的行 / 超链接'
+      ],
+      ans: 1,
+      why: '<code>&lt;tr&gt;</code> = table row（表格中的行）；<code>&lt;td&gt;</code> = table data（表格中的标准单元格）；<code>&lt;a&gt;</code> = anchor（超链接，用于页面跳转）。'
+    },
+    {
+      q: '【课件原例】对包含 4 个 <code>&lt;li&gt;</code>（内容依次为 xmu, fudan, sina, taobao）的列表，<code>tree.xpath("//li[2]/a/text()")</code> 的返回值是（ ）',
+      opts: ["'fudan'", "['fudan']", "['sina']", "['xmu', 'fudan']"],
+      ans: 1,
+      why: '两点都要对：① XPath 索引从 1 开始，<code>li[2]</code> 是第 2 个（fudan）；② <code>xpath()</code> 返回值永远是列表，所以是 <code>[\'fudan\']</code> 而非纯字符串。'
+    },
+    {
+      q: '关于 BeautifulSoup 的 <code>soup.select("#link1")</code>，下列说明正确的是（ ）',
+      opts: [
+        '查找 class="link1" 的第一个标签对象',
+        '查找 id="link1" 的标签，并返回一个列表',
+        '查找名为 link1 的标签文本',
+        '只能用于解析 XML 文件'
+      ],
+      ans: 1,
+      why: '在 CSS 选择器中，<code>#</code> 代表 <code>id</code> 属性，<code>.</code> 代表 <code>class</code> 属性；<code>select()</code> 方法始终返回匹配元素的列表。'
+    }
+  ]
+},
+
+ch3: {
+  title: '第三章：函数、高阶函数、递归与蒙特卡罗模拟',
+  tag: '对标：选择第3题 + 分析第4题',
+  examFocus: '<b>【考法识别】</b>① 选择题：<code>lambda</code> 关键字定义匿名函数（2025范例原题）、无 <code>return</code> 返回 <code>None</code>、<code>global</code> 作用域、可变参数修改副作用；② 读代码写输出：<code>map</code> / <code>filter</code> / <code>reduce</code> / <code>sort(key=lambda...)</code>、递归基例追踪；③ <b>分析大题高频</b>：写出蒙特卡罗模拟的 Python 代码或伪代码（2025范例分析第4题）。',
+  intro: `
+    <h3>1. 函数定义、参数传递与作用域</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>概念</th><th>语法 / 示例</th><th>关键机制（读代码必看）</th></tr></thead>
+      <tbody>
+        <tr><td><b>定义与返回</b></td><td><code>def calc(m, n): return m+n, m-n</code></td><td>不写 <code>return</code> 默认返回 <code>None</code>；返回多个值时自动打包成<b>元组</b>。</td></tr>
+        <tr><td><b>参数类型</b></td><td>位置参数、关键字 <code>y=4</code>、默认参数 <code>def f(x, y=2)</code></td><td>默认参数必须写在位置参数<b>右边</b>。</td></tr>
+        <tr><td><b>任意数量参数</b></td><td><code>*args</code>（收集成<b>元组</b>）<br><code>**kwargs</code>（收集成<b>字典</b>）</td><td>调用时实参前加 <code>*list</code> 或 <code>**dict</code> 则是反向<b>解包</b>。</td></tr>
+        <tr><td><b>可变 vs 不可变传参</b></td><td>传入 <code>int/str/tuple</code> vs 传入 <code>list/dict</code></td><td>函数内重赋值不可变参数不影响外部；但原地修改可变参数（如 <code>lst[0]=...</code>）会<b>同步改变外部变量</b>！</td></tr>
+        <tr><td><b>作用域与 global</b></td><td>局部同名变量会遮蔽全局变量</td><td>想在函数内真正修改全局变量，须在函数开头声明 <code>global rate</code>。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. 匿名函数 lambda 与三大高阶函数（课件第 6.5 节）</h3>
+    <p>Python 使用 <code>lambda</code> 关键字定义单行匿名函数：<code>lambda 参数: 表达式</code>（自带 return 效果，只能写单个表达式，不能写多行语句）。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>高阶函数</th><th>调用模板</th><th>返回类型</th><th>商业分析用途</th></tr></thead>
+      <tbody>
+        <tr><td><b>sort / sorted</b></td><td><code>ls.sort(key=lambda x: x[1])</code></td><td>原地改 / 新列表</td><td>按股票涨跌幅（第 2 列）排序</td></tr>
+        <tr><td><b>map（映射）</b></td><td><code>list(map(lambda x: float(x), ls))</code></td><td>map 迭代器（需 <code>list()</code>）</td><td>批量把爬虫抓的字符串转浮点数</td></tr>
+        <tr><td><b>filter（过滤）</b></td><td><code>list(filter(lambda x: x[1]&gt;0, ls))</code></td><td>filter 迭代器（需 <code>list()</code>）</td><td>筛选出所有上涨的股票</td></tr>
+        <tr><td><b>reduce（归约）</b></td><td><code>from functools import reduce</code><br><code>reduce(lambda x,y: x+y, [1..10])</code></td><td>单个汇总值（如 55）</td><td>两两累计求和、连乘</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>3. 递归两要素与蒙特卡罗模拟（分析题第 4 题）</h3>
+    <ul class="bullets">
+      <li><b>递归两要素</b>：① 必须有明确终止的<b>基例（Base Case）</b>（如 <code>if n == 0: return 1</code>），否则会无限递归报 <code>RecursionError</code>；② 每次递归都向基例收敛。朴素斐波那契 <code>fibo(n-1)+fibo(n-2)</code> 会指数级重复计算，用<b>字典记忆化</b>缓存已算结果可瞬间提速。</li>
+      <li><b>蒙特卡罗模拟（Monte Carlo）核心思想</b>：利用<b>大量随机抽样试验</b>，根据大数定律用事件发生的<b>频率近似概率</b>，从而估算难以解析求解的数值（如圆周率 \\(\\pi\\)、期权定价、项目净现值 NPV 风险分布）。</li>
+      <li><b>经典考题模型（投点法估 \\(\\pi\\)）</b>：在单位正方形 \\([0,1]\\times[0,1]\\)（面积 1）内随机投 \\(N\\) 个点 \\((x, y)\\)，统计落入四分之一单位圆 \\(x^2+y^2 \\le 1\\)（面积 \\(\\pi/4\\)）内的点数 \\(M\\)，则：
+      \\[ \\frac{M}{N} \\approx \\frac{\\pi}{4} \\implies \\pi \\approx 4 \\times \\frac{M}{N} \\]</li>
+    </ul>
+  `,
+  stepper: {
+    id: 'st_ch3',
+    variants: [
+      {
+        name: '例1：lambda + map/filter/sort/reduce（课件例6-3~6-5）',
+        frames: [
+          {
+            title: '第 1 步：原始爬虫数据（涨跌幅还是字符串）',
+            html: `<pre class="codebox">stocks = [['招商', '0.012'], ['中行', '-0.008'], ['宁波', '0.004']]</pre>
+            <div class="chain"><span class="hi">['招商', '0.012']</span><span class="hi">['中行', '-0.008']</span><span class="hi">['宁波', '0.004']</span></div>`,
+            note: '从网页抓下来的数字几乎都是字符串 <code>\'0.012\'</code>，直接比较大小会按字典序出错，必须先批量转型。'
+          },
+          {
+            title: '第 2 步：map() 逐元素映射转型',
+            html: `<pre class="codebox"><span class="hl-line">mapped = list(map(lambda x: [x[0], float(x[1])], stocks))</span>
+print(mapped)</pre>
+            <div class="outbox">[['招商', 0.012], ['中行', -0.008], ['宁波', 0.004]]</div>`,
+            note: '<code>map</code> 把 <code>stocks</code> 里的每个子列表依次喂给 <code>lambda x</code>，把 <code>x[1]</code> 转成 <code>float</code>。注意 Python 3 里 <code>map</code> 返回惰性迭代器，外面必须套 <code>list()</code> 才能看到结果！'
+          },
+          {
+            title: '第 3 步：filter() 筛选上涨股票（返回 True 才保留）',
+            html: `<pre class="codebox"><span class="hl-ok">up = list(filter(lambda x: x[1] &gt; 0, mapped))</span>
+print(up)</pre>
+            <div class="chain"><span class="ok">['招商', 0.012] ✓</span><span class="rd">['中行', -0.008] ✗ 剔除</span><span class="ok">['宁波', 0.004] ✓</span></div>
+            <div class="outbox">[['招商', 0.012], ['宁波', 0.004]]</div>`,
+            note: '<code>filter(函数, 序列)</code> 对每个元素调用布尔判断函数，仅保留结果为 <code>True</code> 的项。'
+          },
+          {
+            title: '第 4 步：sort(key=...) 排序与 reduce() 累积',
+            html: `<pre class="codebox">from functools import reduce
+<span class="hl-line">sorted_s = sorted(mapped, key=lambda x: x[1])</span>
+<span class="hl-ok">total = reduce(lambda x, y: x + y, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])</span>
+print('最低涨跌幅:', sorted_s[0], '| 1~10累加:', total)</pre>
+            <div class="outbox">最低涨跌幅: ['中行', -0.008] | 1~10累加: 55</div>`,
+            note: '<code>reduce</code> 先算 <code>1+2=3</code>，再拿结果 3 和下一个元素 3 算 <code>3+3=6</code>，一路滚雪球到 <code>55</code>。注意 <code>reduce</code> 在 Python 3 中不在全局内置，必须 <code>from functools import reduce</code>！'
+          }
+        ]
+      },
+      {
+        name: '例2：蒙特卡罗估 π 代码追踪 + 递归栈',
+        frames: [
+          {
+            title: '第 1 步：蒙特卡罗估算 π 完整可背诵代码（分析题第4题）',
+            html: `<pre class="codebox">import random
+
+def monte_carlo_pi(N=100000):
+    inside = 0                        # 1. 初始化落入1/4圆内的计数器
+    for _ in range(N):                # 2. 重复随机投点 N 次
+<span class="hl-line">        x = random.random()           # 生成 [0, 1) 均匀随机数</span>
+<span class="hl-line">        y = random.random()</span>
+<span class="hl-ok">        if x**2 + y**2 &lt;= 1:          # 3. 判断是否在单位圆内</span>
+            inside += 1
+    return 4 * inside / N             # 4. 由 M/N ≈ π/4 反推 π
+
+random.seed(42)
+print(f"N=100000 时估计值: {monte_carlo_pi(100000):.4f}")</pre>
+            <div class="outbox">N=100000 时估计值: 3.1373   (inside=78432, 4*78432/100000=3.13728)</div>`,
+            note: '<b>考场加分写法</b>：写完代码后顺手补 2 句原理说明（单位正方形面积 1、1/4 圆面积 \\(\\pi/4\\)、大数定律下 \\(N\\) 越大估计越接近真实值 3.14159），直接拿满分！'
+          },
+          {
+            title: '第 2 步：递归函数 factorial(4) 展开与回代',
+            html: `<pre class="codebox">def factorial(n):
+    if n == 0:                 # 基例（出口）
+        return 1
+    return n * factorial(n-1)  # 递推链</pre>
+            <div class="chain">
+              <span class="hi">factorial(4)</span><i>→</i>
+              <span class="hi">4 * factorial(3)</span><i>→</i>
+              <span class="hi">4*3 * factorial(2)</span><i>→</i>
+              <span class="hi">4*3*2 * factorial(1)</span><i>→</i>
+              <span class="ok">4*3*2*1 * 1 = 24</span>
+            </div>`,
+            note: '若忘记写基例（如课件课堂案例 <code>def reverse(s): return reverse(s[1:]) + s[0]</code> 没写 <code>if s == "": return ""</code>），程序会一直递归下去直到超过最大递归深度报错 <code>RecursionError</code>。'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>def 命名 lambda 匿，不写 return 返 None 去；</p><p>*args 打包成元组，**kwargs 收进字典里；</p><p>map 映射 filter 筛，reduce 从 functools 来；</p><p>蒙特卡罗随机投，圆内占比乘以四。</p>',
+  pitfalls: [
+    '<b>全局/局部同名陷阱</b>：在函数里给 <code>rate = 0.1</code> 赋值且没写 <code>global rate</code>，创建的是局部变量，函数外面的全局 <code>rate</code> 丝毫不变！',
+    '<b>可变参数副作用</b>：把列表传给函数并在函数里交换元素，外部原列表会被改掉；传入整数/字符串则不会。',
+    '<code>map()</code> 和 <code>filter()</code> 在 Python 3 中返回的是迭代器对象，直接 <code>print</code> 会打印 <code>&lt;map object at ...&gt;</code>，必须套 <code>list(...)</code>。',
+    '递归函数如果缺少基例（终止条件）或递归参数没有向基例逼近，会触发 <code>RecursionError</code> 栈溢出。'
+  ],
+  quiz: [
+    {
+      q: '【2025考试范例原题】Python 使用（ ）关键字定义一个匿名函数。',
+      opts: ['function', 'func', 'def', 'lambda'],
+      ans: 3,
+      why: '<code>def</code> 用于定义普通命名函数，<code>lambda</code> 用于定义匿名函数（如 <code>lambda x: x[1]</code>）。Python 中没有 <code>function</code> 和 <code>func</code> 关键字。'
+    },
+    {
+      q: '【读代码】执行下面代码，输出结果是（ ）',
+      code: 'rate = 0.03\ndef f():\n    rate = 0.10\nf()\nprint(rate)',
+      opts: ['0.1', '0.03', 'None', '报错 NameError'],
+      ans: 1,
+      why: '函数 <code>f()</code> 内没有声明 <code>global rate</code>，因此 <code>rate = 0.10</code> 创建的是局部变量，函数结束后销毁，外部全局变量 <code>rate</code> 仍为 <code>0.03</code>。'
+    },
+    {
+      q: '【读代码】以下代码的输出结果是（ ）',
+      code: 'from functools import reduce\nnums = [1, 2, 3, 4]\nres = reduce(lambda x, y: x * y, nums)\nprint(res)',
+      opts: ['10', '24', '[1, 2, 6, 24]', '报错'],
+      ans: 1,
+      why: '<code>reduce</code> 将函数从左到右依次累积：<code>((1*2)*3)*4 = 24</code>。'
+    }
+  ]
+},
+
+ch4: {
+  title: '第四章：数据可视化（Matplotlib / Pyecharts / 词云图）',
+  tag: '对标：图表选型 + 绘图代码读/填',
+  examFocus: '<b>【考法识别】</b>① 图表选型题（哪种业务需求选散点/折线/直方/柱状/箱线/热力/漏斗/雷达/关系/词云图）；② Matplotlib 关键函数与参数（<code>plt.subplot(221)</code>、<code>xlim/xlabel/legend/annotate/savefig</code>、解决中文乱码与负号方块）；③ Pyecharts 链式调用结构（<code>add_xaxis/add_yaxis/overlap/render</code>）；④ 中文词云全流程（<code>jieba</code> 分词 → 去停用词 → <code>WordCloud(font_path, mask)</code> → <code>plt.imshow</code>）。',
+  intro: `
+    <h3>1. 高频图表选型速查表（课程内容列表全覆盖）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>图表类型</th><th>Matplotlib / Pyecharts API</th><th>核心适用场景（看到关键词就选它）</th></tr></thead>
+      <tbody>
+        <tr><td><b>散点图 Scatter</b></td><td><code>plt.scatter(x, y, s, c)</code></td><td>观察两个连续变量的<b>相关性</b>、分布形态与聚类簇</td></tr>
+        <tr><td><b>折线图 Line</b></td><td><code>plt.plot(x, y, color, ls)</code></td><td>展示指标随<b>时间的变化趋势</b>（如股价、未来 10 天气温）</td></tr>
+        <tr><td><b>柱状图 Bar</b></td><td><code>plt.bar(x, height)</code></td><td>比较<b>离散类别</b>之间的数值大小（如各行业新增公司数）</td></tr>
+        <tr><td><b>直方图 Histogram</b></td><td><code>plt.hist(x, bins=30)</code></td><td>查看单个连续变量的<b>频数分布</b>（与柱状图区别：柱子相连、横轴为连续区间）</td></tr>
+        <tr><td><b>饼图 Pie</b></td><td><code>Pie().add("", data)</code></td><td>展示各部分占总体的<b>构成比例</b>（类别不宜过多）</td></tr>
+        <tr><td><b>箱线图 Boxplot</b></td><td><code>sns.boxplot(x=...)</code></td><td>展示中位数、四分位距 IQR、快速识别<b>离群异常值</b></td></tr>
+        <tr><td><b>热力图 Heatmap</b></td><td><code>sns.heatmap(df.corr())</code></td><td>用颜色深浅直观展示<b>特征相关系数矩阵</b>或二维密度</td></tr>
+        <tr><td><b>漏斗图 / 雷达图 / 关系图</b></td><td>Pyecharts <code>Funnel</code> / <code>Radar</code> / <code>Graph</code></td><td>漏斗图看<b>业务转化率流失</b>；雷达图看<b>多维能力对比</b>；关系图看<b>社交/转发网络</b>（nodes+links）</td></tr>
+        <tr><td><b>词云图 WordCloud</b></td><td><code>WordCloud(...)</code></td><td>展示文本数据中的<b>高频关键词</b>（字号越大词频越高）</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. Matplotlib 必备四件套</h3>
+    <ul class="bullets">
+      <li><b>层级结构</b>：<code>Figure</code>（整张画布）包含一个或多个 <code>Axes</code>（带坐标系的绘图区）。</li>
+      <li><b>中文与负号修复（极高频！）</b>：
+        <code>plt.rcParams['font.sans-serif'] = ['SimHei']</code>（设置中文字体防变方块）<br>
+        <code>plt.rcParams['axes.unicode_minus'] = False</code>（修复负号显示为方块）。</li>
+      <li><b>标注与保存</b>：<code>plt.annotate()</code> 支持<b>带箭头</b>的指向性注释，<code>plt.text()</code> 是无箭头纯文本；保存图片用 <code>plt.savefig('out.png', bbox_inches='tight')</code>（要在 <code>plt.show()</code> 之前调用！）。</li>
+      <li><b>子图编号</b>：<code>plt.subplot(nrows, ncols, index)</code>，三位数可省略逗号如 <code>subplot(221)</code>（2 行 2 列第 1 张，按<b>行优先</b>从左到右编号）。</li>
+    </ul>
+
+    <h3>3. Pyecharts 链式调用 vs WordCloud 中文词云</h3>
+    <div class="grid2">
+      <div class="focus">
+        <b>Pyecharts 核心特征</b><br>
+        • 面向交互式网页输出，调用 <code>.render('chart.html')</code> 生成本地 HTML 文件。<br>
+        • <b>非坐标系图</b>（Pie/Funnel/Gauge/WordCloud）：用 <code>.add(名称, [(名,值), ...])</code>（二元元组列表，常用 <code>zip</code> 构造）。<br>
+        • <b>坐标系图</b>（Bar/Line/Scatter）：用 <code>.add_xaxis(...)</code> 和 <code>.add_yaxis(系列名, 值列表)</code>。<br>
+        • <b>图形叠加</b>：<code>bar.overlap(line)</code> 在柱状图上叠加折线图。
+      </div>
+      <div class="plain">
+        <b>中文词云 5 步铁律（wordcloud512j1.ipynb）</b><br>
+        1. <code>open(..., encoding='utf-8')</code> 读文本；<br>
+        2. <code>" ".join(jieba.cut(txt))</code> 中文分词并用<b>空格</b>拼接（或 <code>jieba.lcut</code> 转列表后滤停用词）；<br>
+        3. 加载 <code>HITstopwords.txt</code> 去除“的/了/是”等停用词；<br>
+        4. <code>WordCloud(font_path="msyh.ttc", mask=pic, background_color="white")</code>（中文<b>必设 font_path</b> 否则全是方框！）；<br>
+        5. 文本串用 <code>.generate(text)</code>，词频字典用 <code>.fit_words(freq_dict)</code>，再用 <code>plt.imshow(wc); plt.axis('off'); plt.show()</code> 显示。
+      </div>
+    </div>
+  `,
+  stepper: {
+    id: 'st_ch4',
+    variants: [
+      {
+        name: '例1：中文词云 5 步管线（wordcloud 课件原例）',
+        frames: [
+          {
+            title: '第 1 步：读取文本 + jieba 分词（专有名词防切碎）',
+            html: `<pre class="codebox">import jieba
+<span class="hl-line">jieba.add_word("梦华录")              # 防止专有名词被误切成“梦/华/录”</span>
+words = jieba.lcut("梦华录的剧情真的很有意思")
+print(words)</pre>
+            <div class="outbox">['梦华录', '的', '剧情', '真的', '很', '有意思']</div>`,
+            note: '区分两个常用函数：<code>jieba.cut(s)</code> 返回<b>生成器</b>（常配合 <code>" ".join(jieba.cut(s))</code>）；<code>jieba.lcut(s)</code> 直接返回<b>列表</b>（方便用列表推导式过滤停用词）。'
+          },
+          {
+            title: '第 2 步：加载哈工大停用词表 HITstopwords.txt 过滤噪声',
+            html: `<pre class="codebox">with open("HITstopwords.txt", "r", encoding="utf-8") as f:
+    stop = f.read().split() + [" ", "\n", "\t"]
+<span class="hl-ok">clean_words = [w for w in words if w not in stop]</span>
+print(clean_words)</pre>
+            <div class="outbox">['梦华录', '剧情', '真的', '有意思']   # 剔除了“的”、“很”</div>`,
+            note: '停用词（Stopwords）是高频但无业务区分度的虚词（如“的、了、在、是”）。不剔除它们，词云图正中央就会被巨大的“的”字霸占。'
+          },
+          {
+            title: '第 3 步：设置中文字体与形状遮罩 mask',
+            html: `<pre class="codebox">from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+pic = plt.imread("heart2.jpg")     # 读取心形背景轮廓图（白色区域不填词）
+wc = WordCloud(
+<span class="hl-line">    font_path="msyh.ttc",          # 必设！否则中文全部乱码成方块</span>
+    mask=pic,                      # 按图片非白区域排列词云形状
+    background_color="white"       # 默认背景是黑色，通常改为白色
+)
+<span class="hl-ok">wc.generate(" ".join(clean_words)) # 传入空格分隔字符串；若已有词频字典则用 wc.fit_words(d)</span></pre>`,
+            note: '高频考点对比：输入是空格隔开的长文本串 → <code>.generate(text)</code>；输入是统计好的词频字典（如课件三国人物 <code>{\'刘备\':907, \'诸葛亮\':802}</code>）→ <code>.fit_words(dict)</code>。'
+          },
+          {
+            title: '第 4 步：Matplotlib 展示并关闭坐标轴',
+            html: `<pre class="codebox">plt.imshow(wc, interpolation='bilinear')
+<span class="hl-ok">plt.axis('off')   # 隐藏 x/y 像素坐标刻度，让词云更干净</span>
+plt.show()</pre>`,
+            note: '不要忘了 <code>plt.axis(\'off\')</code>，否则图片四周会多出 0~2000 的像素坐标轴。'
+          }
+        ]
+      },
+      {
+        name: '例2：不均匀子图 subplot & Pyecharts 叠加',
+        frames: [
+          {
+            title: '第 1 步：Matplotlib 不均匀子图（课件例 13-9）',
+            html: `<pre class="codebox">plt.figure()
+<span class="hl-line">plt.subplot(221)   # 2行2列第1格（左上）</span>
+plt.plot(t1, f(t1), 'bo')
+<span class="hl-line">plt.subplot(222)   # 2行2列第2格（右上）</span>
+plt.plot(t2, np.cos(2*np.pi*t2), 'g--')
+<span class="hl-ok">plt.subplot(212)   # 切回2行1列第2格（整行占据下半部分！）</span>
+plt.plot([1, 2, 3, 4], [1, 4, 9, 16])
+plt.show()</pre>
+            <div class="grid2" style="gap:6px">
+              <div class="focus" style="text-align:center">subplot(221) 左上</div>
+              <div class="focus" style="text-align:center">subplot(222) 右上</div>
+            </div>
+            <div class="plain" style="text-align:center">subplot(212) 占满整个下半行！</div>`,
+            note: '同一画布里可以混用网格划分：上半部按 2×2 占第 1、2 格，下半部按 2×1 占第 2 格（横跨整行），非常经典！'
+          },
+          {
+            title: '第 2 步：Pyecharts 链式调用与 bar.overlap(line)',
+            html: `<pre class="codebox">from pyecharts.charts import Bar, Line
+from pyecharts import options as opts
+
+x = ["衬衫", "羊毛衫", "雪纺衫"]
+bar = Bar().add_xaxis(x).add_yaxis("商家A", [5, 20, 36])
+line = Line().add_xaxis(x).add_yaxis("店铺B", [15, 6, 45])
+<span class="hl-ok">bar.overlap(line)                 # 把折线图叠加到柱状图上</span>
+<span class="hl-line">bar.render("barandline.html")     # 输出为交互式 HTML 网页</span></pre>`,
+            note: '来源：课件 <code>pyechart2024.ipynb</code>。记住 Pyecharts 的核心是“链式调用 + <code>set_global_opts</code> 配全局标题/图例/工具箱 + <code>render()</code> 输出 HTML”。'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>散点看相关，折线看趋势，直方看分布，箱线找异常；</p><p>Matplotlib 中文设 SimHei，负号 unicode_minus 改 False；</p><p>Pyecharts 链式调 render 网页，双图叠加 overlap；</p><p>中文词云四步走：jieba 分词去停用，font_path 不可少，axis off 更清爽。</p>',
+  pitfalls: [
+    '<b>词云全变方框</b>：WordCloud 默认西文字体不支持中文，绘制中文词云<b>必须</b>传 <code>font_path="msyh.ttc"</code>（或系统存在的中文字体路径）。',
+    '<b>savefig 保存出空白图</b>：如果先写 <code>plt.show()</code> 再写 <code>plt.savefig()</code>，画布已被清空，保存出来的就是一张全白图片！务必先 <code>savefig</code> 再 <code>show</code>。',
+    '<b>直方图 vs 柱状图混淆</b>：直方图（<code>hist</code>）用于单个连续变量的频数分布，柱子紧挨无间隙；柱状图（<code>bar</code>）用于离散类别对比，柱子之间有间隙。',
+    '<b>Pyecharts 饼图/漏斗图数据格式</b>：必须传入二元元组/列表序列，如 <code>[tuple(z) for z in zip(name, value)]</code>，不能直接像 Bar 那样分开调 <code>add_xaxis</code>。'
+  ],
+  quiz: [
+    {
+      q: '用 <code>wordcloud</code> 库绘制中文词云图时，如果画面中中文全部显示为小方框“□□”，最直接的原因是（ ）',
+      opts: [
+        '没有调用 plt.axis("off")',
+        '没有通过 font_path 参数指定支持中文的字体文件',
+        'background_color 设置成了 white',
+        '没有使用 mask 背景图'
+      ],
+      ans: 1,
+      why: '<code>WordCloud</code> 默认使用内置英文字体，不含中文字符集，必须设置 <code>font_path</code> 指向中文字体（如微软雅黑 <code>msyh.ttc</code> 或黑体 <code>SimHei</code>）。'
+    },
+    {
+      q: '在 Matplotlib 中，语句 <code>plt.subplot(2, 3, 4)</code> 表示将画布划分为几行几列，当前选中哪一格？（ ）',
+      opts: [
+        '2 行 3 列，第 2 行第 1 列',
+        '3 行 2 列，第 2 行第 2 列',
+        '2 行 3 列，第 1 行第 4 列',
+        '4 行 3 列，第 2 格'
+      ],
+      ans: 0,
+      why: '<code>subplot(nrows, ncols, index)</code> 按行优先编号：第 1 行是 1、2、3，第 2 行第 1 列就是编号 4。'
+    },
+    {
+      q: '想要直观检验波士顿房价数据集中 14 个数值特征两两之间的线性相关程度，最合适的图表是（ ）',
+      opts: ['饼图 Pie', '漏斗图 Funnel', '相关性热力图 Heatmap', '词云图 WordCloud'],
+      ans: 2,
+      why: '课件 <code>scikitlearn512j1</code> 中正是用 <code>sns.heatmap(boston.corr(), cmap="coolwarm", center=0)</code> 绘制特征相关性热力图。'
+    }
+  ]
+}
+};
+
+/* ---------- 章节核心数据（第 5–7 章） ---------- */
+CHAPTERS.ch5 = {
+  title: '第五章：Pandas 数据处理、清洗与 NumPy 运算',
+  tag: '对标：分析第2题(缺失值) + 清洗高频',
+  examFocus: '<b>【考法识别】</b>① 读代码/填空：<code>Series</code>/<code>DataFrame</code> 创建与索引、<b><code>loc</code> vs <code>iloc</code></b> 边界差异、多条件布尔筛选（<code>&amp;</code> 必须加括号）、<code>isin()</code>、<code>groupby()</code>、<code>pivot_table()</code>；② 数据清洗实操流程：缺失值/重复值/异常值/数据类型转换/衍生列；③ <b>分析大题高频</b>：数据分析中缺失值有哪些处理方法？各有什么优缺点？（2025范例分析第2题）。',
+  intro: `
+    <h3>1. Series、DataFrame 与文件读写</h3>
+    <ul class="bullets">
+      <li><b>Series（一维）</b>：带标签索引的一维数组（可由列表、NumPy 数组或字典构造）；支持按标签 <code>s['a']</code> 或位置切片。</li>
+      <li><b>DataFrame（二维表格）</b>：由共享行索引的多个 Series 拼成；新增列 <code>df['单价'] = df['销售额'] / df['销量']</code>，删列 <code>del df['col']</code> 或 <code>df.drop(columns=['col'])</code>。</li>
+      <li><b>高频读写</b>：<code>pd.read_csv()</code>、<code>pd.read_excel(path, sheet_name='sheet2005')</code>（<code>sheet_name=None</code> 将所有 sheet 读成字典）、<code>pd.read_stata('auto.dta')</code>、<code>pd.read_html(html.text)[0]</code>（一键提取网页 <code>&lt;table&gt;</code>！）；导出用 <code>df.to_csv('clean.csv', index=False, encoding='utf-8-sig')</code>。</li>
+    </ul>
+
+    <h3>2. loc vs iloc 与条件筛选（必考区分！）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>写法</th><th>依据</th><th>切片边界规则</th><th>课件 auto.dta 示例</th></tr></thead>
+      <tbody>
+        <tr><td><code>df.loc[行标签, 列标签]</code></td><td>行/列<b>名称（标签）</b></td><td><span class="neg">左右全闭</span>（包含终点！）</td><td><code>auto.loc[0:5, 'make':'rep78']</code> → <b>6行4列</b>（含索引5与列rep78）</td></tr>
+        <tr><td><code>df.iloc[行位置, 列位置]</code></td><td><b>整数位置</b>（从0起）</td><td><span class="ok">左闭右开</span>（不含终点）</td><td><code>auto.iloc[0:6, 0:4]</code> → 同样取 <b>6行4列</b>（位置0~5，列0~3）</td></tr>
+        <tr><td><b>多条件布尔筛选</b></td><td>按位运算符 <code>&amp;</code> / <code>|</code> / <code>~</code></td><td>每个条件<b>必须加括号</b></td><td><code>auto.loc[(auto.price&gt;=10000) &amp; (auto.foreign=='Foreign')]</code></td></tr>
+        <tr><td><b>多值匹配</b></td><td><code>Series.isin([...])</code></td><td>替代冗长的多个 <code>|</code></td><td><code>auto.loc[auto['mpg'].isin([18, 19, 20]), ['make', 'mpg']]</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>3. 缺失值处理方法及优缺点对比（2025 分析题第 2 题满分表）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>处理方法</th><th>常用 Pandas / Sklearn 写法</th><th>优点</th><th>缺点 / 适用前提</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 删除法</b><br>(行删 / 列删)</td><td><code>df.dropna(subset=['日期'])</code><br><code>df.drop(columns=['Cabin'])</code></td><td>简单直接，不引入人为估计偏差；如某列缺失极高（泰坦尼克 Cabin 缺 77%）直接删列最干净。</td><td>缺失比例较大时损失大量样本量，降低统计检验力；若非随机缺失（MNAR）会导致<b>样本选择偏差</b>。</td></tr>
+        <tr><td><b>② 统计量填充</b><br>(均值/中位数/众数)</td><td>数值偏态：<code>fillna(median())</code><br>数值对称：<code>fillna(mean())</code><br>类别型：<code>fillna(mode()[0])</code></td><td>保留全部样本量，实现快；中位数不受极端异常值拉偏，众数适合离散类别（如登船港口）。</td><td><b>人为压低数据方差</b>，扭曲特征分布与变量间相关性（所有缺失值挤在同一个点上）。</td></tr>
+        <tr><td><b>③ 插值 / 前后向填充</b></td><td><code>df.ffill()</code> / <code>bfill()</code><br><code>df.interpolate()</code></td><td>特别适合<b>时间序列</b>数据（如股价、日度气温），保留时间连续性与局部趋势。</td><td>对非时序横截面数据无意义；连续大段缺失时误差会放大。</td></tr>
+        <tr><td><b>④ 模型预测填充</b><br>(回归/KNN/随机森林)</td><td>用其他完整特征训练 KNN / 回归模型预测缺失列</td><td>充分利用变量间的相关结构，填充精度高、对分布扭曲小。</td><td>计算成本高；若预测特征本身有噪声可能放大误差，且可能引发数据泄露（须在训练集拟合）。</td></tr>
+        <tr><td><b>⑤ 单独编码 / 不处理</b></td><td>类别填 <code>"Unknown"</code>，或新增 <code>is_missing</code> 指示列</td><td>保留“缺失本身可能携带信息”的信号（如高收入人群拒填收入），树模型（XGBoost/LightGBM）可直接处理。</td><td>线性模型/逻辑回归/SVM 仍需先做数值编码，不能直接输入 <code>NaN</code>。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>4. 聚合、透视、合并与标准化 / 缩尾</h3>
+    <ul class="bullets">
+      <li><b>分组聚合 &amp; 透视表</b>：<code>df.groupby('Pclass')['Survived'].mean()</code>；数据透视表 <code>df.pivot_table('PassengerId', index='Pclass', columns='Sex', aggfunc=len, margins=True)</code>；交叉表 <code>pd.crosstab(df['Pclass'], df['Sex'])</code>。</li>
+      <li><b>合并与离散化</b>：按主键横向连接 <code>pd.merge(df1, df2, on='stkcd', how='inner/left')</code>；按轴堆叠 <code>pd.concat([df1, df2], axis=0/1)</code>；连续变量分箱 <code>pd.cut(df['Age'], bins=[0,12,18,35,60,100])</code>；分类特征独热编码 <code>pd.get_dummies(df, columns=['Embarked'], dtype=int)</code>。</li>
+      <li><b>标准化 vs 归一化</b>：
+        <b>离差归一化（Min-Max）</b>：\\(x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}} \\in [0, 1]\\)，对异常值敏感；
+        <b>Z-score 标准化</b>：\\(z = \\frac{x - \\mu}{\\sigma}\\)（均值 0、标准差 1），抗极端值能力强，适合 KNN/SVM/K-Means/PCA。</li>
+      <li><b>附：本学期《课程口径.md》高频经管数据红线（拓展加分点）</b>：证券代码保留 6 位字符串前导 0（<code>"000001"</code> 非 <code>1</code>）；默认合并报表（<code>Typrep='A'</code>）非母公司报表（<code>B</code>）；季报利润表为<b>年初累计值</b>，单季值须相邻两期相减；<b>空值不是 0</b>；缩尾（Winsorize）按年取 1% 与 99% 分位数替换极端值。</li>
+    </ul>
+  `,
+  stepper: {
+    id: 'st_ch5',
+    variants: [
+      {
+        name: '例1：7行脏数据逐行清洗（datacleanj4303.ipynb 原例）',
+        frames: [
+          {
+            title: '第 1 步：原始脏数据诊断（7 行藏着 4 类脏病）',
+            html: `<div class="scroll"><table class="num">
+              <thead><tr><th>idx</th><th>日期</th><th>地区</th><th>销售额</th><th>销量</th><th>产品类别</th><th>诊断</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>2025-01-01</td><td class="l">福建</td><td>2340</td><td>32.0</td><td class="l">茶叶</td><td class="l">正常</td></tr>
+                <tr class="hr"><td>1</td><td>2025-01-02</td><td class="l">厦门</td><td>1890</td><td>25.0</td><td class="l">海鲜</td><td class="l">与第2行完全重复</td></tr>
+                <tr class="hr"><td>2</td><td>2025-01-02</td><td class="l">厦门</td><td>1890</td><td>25.0</td><td class="l">海鲜</td><td class="l bad">重复行！</td></tr>
+                <tr><td>3</td><td>2025-01-03</td><td class="l">福州</td><td>3100</td><td>41.0</td><td class="l">蔬菜</td><td class="l">正常</td></tr>
+                <tr><td>4</td><td class="bad">None</td><td class="l">泉州</td><td>2750</td><td class="bad">NaN</td><td class="l">茶叶</td><td class="l bad">日期&amp;销量双缺失！</td></tr>
+                <tr><td>5</td><td>2025-01-04</td><td class="l">漳州</td><td class="bad">-9999</td><td>56.0</td><td class="l">海鲜</td><td class="l bad">销售额异常负值！</td></tr>
+                <tr><td>6</td><td>2025-01-05</td><td class="l">厦门</td><td>4200</td><td>60.0</td><td class="l">蔬菜</td><td class="l">正常</td></tr>
+              </tbody>
+            </table></div>`,
+            note: '来源：厦大课件 <code>datacleanj4303.ipynb</code>。先用 <code>df.info()</code>、<code>df.describe()</code> 和 <code>df.isnull().sum()</code> 体检：立刻看出 <code>日期</code> 缺 1 个、<code>销量</code> 缺 1 个、<code>销售额</code> 最小值为 <code>-9999</code>！'
+          },
+          {
+            title: '第 2 步：处理缺失值（均值填充销量 + 删除日期为空的行）',
+            html: `<pre class="codebox"># 销量非空6个值之和 = 32+25+25+41+56+60 = 239，均值 = 239/6 ≈ 39.8333
+<span class="hl-line">df["销量"] = df["销量"].fillna(df["销量"].mean())</span>
+<span class="hl-ok">df = df.dropna(subset=["日期"])   # 删掉索引 4（泉州）→ 剩 6 行</span></pre>
+            <div class="outbox">处理后：剩余 6 行（索引 0, 1, 2, 3, 5, 6），缺失值总数变为 0</div>`,
+            note: '业务判断：销量可以按均值（或中位数）估算填补，但<b>日期缺失</b>无法凭空猜测属于哪一天，所以用 <code>dropna(subset=["日期"])</code> 精准删行。'
+          },
+          {
+            title: '第 3 步：去重 drop_duplicates() + 剔除负销售额异常值',
+            html: `<pre class="codebox">print(df.duplicated().sum())    # 输出 1（索引2与索引1完全一致）
+<span class="hl-line">df = df.drop_duplicates()       # 默认保留第1次出现（删索引2）→ 剩 5 行</span>
+<span class="hl-ok">df = df[df["销售额"] &gt;= 0]      # 剔除索引5（漳州 -9999）→ 剩 4 行</span></pre>
+            <div class="outbox">剩余 4 行：索引 0(福建), 1(厦门), 3(福州), 6(厦门)</div>`,
+            note: '注意删除行后，原始行索引 <code>[0, 1, 3, 6]</code> 默认保持不变（如需重排为 0~3 可加 <code>.reset_index(drop=True)</code>）。'
+          },
+          {
+            title: '第 4 步：转日期格式 + 计算衍生指标“单价” + 导出 CSV',
+            html: `<pre class="codebox">df["日期"] = pd.to_datetime(df["日期"])
+<span class="hl-ok">df["单价"] = df["销售额"] / df["销量"]</span>
+df.to_csv("clean_sales.csv", index=False, encoding="utf-8-sig")</pre>
+            <div class="scroll"><table class="num">
+              <thead><tr><th>idx</th><th>日期</th><th>地区</th><th>销售额</th><th>销量</th><th>单价 (=额/量)</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>2025-01-01</td><td class="l">福建</td><td>2340</td><td>32.0</td><td class="good">73.125</td></tr>
+                <tr><td>1</td><td>2025-01-02</td><td class="l">厦门</td><td>1890</td><td>25.0</td><td class="good">75.600</td></tr>
+                <tr><td>3</td><td>2025-01-03</td><td class="l">福州</td><td>3100</td><td>41.0</td><td class="good">75.610</td></tr>
+                <tr><td>6</td><td>2025-01-05</td><td class="l">厦门</td><td>4200</td><td>60.0</td><td class="good">70.000</td></tr>
+              </tbody>
+            </table></div>`,
+            note: '清洗后销售额均值为 <b>2882.50</b>（原来被 -9999 拖垮成 881.57！），销量均值为 <b>39.50</b>。导出中文 CSV 加 <code>encoding="utf-8-sig"</code> 可防止 Excel 打开乱码。'
+          }
+        ]
+      },
+      {
+        name: '例2：loc vs iloc 边界陷阱 + groupby/透视表',
+        frames: [
+          {
+            title: '第 1 步：同样写 0:2，loc 与 iloc 行数不同！',
+            html: `<pre class="codebox">df = pd.DataFrame({'val': [100, 200, 300, 400]}, index=[0, 1, 2, 3])
+<span class="hl-bad">print(len(df.loc[0:2]))    # 标签切片左右全闭：取 0, 1, 2 → 3 行！</span>
+<span class="hl-ok">print(len(df.iloc[0:2]))   # 位置切片左闭右开：取 0, 1    → 2 行！</span></pre>
+            <div class="outbox">3
+2</div>`,
+            note: '<b>全章最容易丢分的读代码题</b>：看见 <code>loc</code> 记住“含头又含尾”；看见 <code>iloc</code> 记住“同 Python 列表左闭右开”。'
+          },
+          {
+            title: '第 2 步：groupby 分组与 pivot_table 数据透视（实验4原例）',
+            html: `<pre class="codebox"># 按性别分组计算平均幸存率（0/1 的均值就是幸存比例！）
+train_data.groupby('Sex')['Survived'].mean()
+# 透视表：行=船舱等级，列=性别，值=乘客人数，margins=True 加总计行列
+<span class="hl-ok">train_data.pivot_table('PassengerId', index='Pclass', columns='Sex',
+                       aggfunc=len, margins=True)</span></pre>
+            <div class="outbox">Sex: female 0.7420 | male 0.1889
+透视表总计: 1等舱 216 | 2等舱 184 | 3等舱 491 | All 891</div>`,
+            note: '透视表四要素：<code>values</code>（要汇总的列）、<code>index</code>（行分组）、<code>columns</code>（列分组）、<code>aggfunc</code>（聚合函数，默认 <code>mean</code>）。'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>loc 按标签左右闭，iloc 按位左闭右开；</p><p>多条件筛选用 &amp; | ~，每个条件括号加起来；</p><p>清洗五步体检先：缺删填、去重复、剔异常、转格式、造衍生；</p><p>缺失处理五招全：删、统填、插值、预测、单编码。</p>',
+  pitfalls: [
+    '<b>布尔筛选忘加括号或写成 <code>and</code></b>：<code>df[df.a &gt; 1 and df.b &lt; 5]</code> 会直接报 <code>ValueError</code>！Pandas 中必须用 <code>&amp;</code>、<code>|</code>、<code>~</code>，并且因为位运算符优先级高于比较运算符，必须写成 <code>(df.a &gt; 1) &amp; (df.b &lt; 5)</code>。',
+    '<b>忘记接收返回值或写 <code>inplace=True</code></b>：<code>df.dropna()</code>、<code>df.drop_duplicates()</code>、<code>df.drop()</code> 默认<b>不修改原表</b>，必须写 <code>df = df.dropna()</code> 才会生效。',
+    '<b>Pandas/NumPy 对齐与广播产生 NaN</b>：两个索引不完全相同的 Series 相加，非公共索引位置自动变为 <code>NaN</code>（课件 <code>df23[\'four\']=df23[\'one\']+df23[\'three\']</code> 中 d 行为 NaN）。',
+    '<b>空值不能当 0</b>：把缺失利润/销量直接填 0 会严重拉低均值和比率，需按业务逻辑选择中位数填充、删除或标为缺失。'
+  ],
+  quiz: [
+    {
+      q: '已知 <code>df = pd.DataFrame({"x": [10, 20, 30, 40]}, index=[0, 1, 2, 3])</code>，<code>len(df.loc[0:2])</code> 与 <code>len(df.iloc[0:2])</code> 分别是（ ）',
+      opts: ['2 和 2', '3 和 2', '2 和 3', '3 和 3'],
+      ans: 1,
+      why: '<code>loc</code> 按标签切片为左右全闭区间（包含 0, 1, 2 共 3 行）；<code>iloc</code> 按整数位置切片为左闭右开（包含 0, 1 共 2 行）。'
+    },
+    {
+      q: '【课件原例】筛选 <code>auto</code> 表中价格 ≥ 10000 且产地为 Foreign 的汽车，以下写法<b>正确</b>的是（ ）',
+      opts: [
+        'auto[auto.price >= 10000 and auto.foreign == "Foreign"]',
+        'auto[auto.price >= 10000 & auto.foreign == "Foreign"]',
+        'auto[(auto.price >= 10000) & (auto.foreign == "Foreign")]',
+        'auto[(auto.price >= 10000) && (auto.foreign == "Foreign")]'
+      ],
+      ans: 2,
+      why: 'Pandas 多条件筛选不能用 Python 的 <code>and</code> 或 C 的 <code>&amp;&amp;</code>，必须用位运算符 <code>&amp;</code> 且每个条件必须用圆括号括起来。'
+    },
+    {
+      q: '【2025分析题考点】当一个数值列存在明显极端大值（严重右偏）且有约 15% 缺失值时，最稳妥的基础统计量填充法是（ ）',
+      opts: ['直接填 0', '用均值 mean() 填充', '用中位数 median() 填充', '直接删掉整列'],
+      ans: 2,
+      why: '极端大值会严重拉高均值，而<b>中位数对极端值不敏感</b>（稳健）；15% 缺失远未到删列程度（如 77% 的 Cabin 才删列），填 0 则会人为扭曲分布。'
+    }
+  ]
+};
+
+CHAPTERS.ch6 = {
+  title: '第六章：机器学习与 Scikit-learn 实战评估',
+  tag: '对标：sklearn五步 + 评估指标手算',
+  examFocus: '<b>【考法识别】</b>① 监督学习（分类/回归）vs 无监督学习（聚类/降维）算法归类；② <b>Scikit-learn 标准五步</b>（划分 → 仅在训练集 <code>fit</code> 缩放器防<b>数据泄露</b> → 训练 → 预测 → 评估）；③ <b>混淆矩阵手算</b> Accuracy / Precision / Recall / F1（课程内容列表明确列出！）；④ 核心模型原理：KNN、逻辑回归（Sigmoid + 优势比 + 参数 C）、SVM、线性回归 &amp; Lasso、K-Means（标准化 + 肘部法则）。',
+  intro: `
+    <h3>1. 机器学习全景地图（完全覆盖厦大 06_机器学习 课件 &amp; 实验 4）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>大类</th><th>子任务</th><th>课件核心模型 &amp; Sklearn 类</th><th>关键原理与必考参数</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><b>监督学习</b><br>(有标签 y)</td><td rowspan="3"><b>分类</b><br>(离散 y)</td><td><b>KNN</b> <code>KNeighborsClassifier(n_neighbors=3)</code></td><td>按距离找最近 K 个邻居投票；<b>对量纲极敏感</b>，须先标准化！</td></tr>
+        <tr><td><b>逻辑回归</b> <code>LogisticRegression(C=1.0, max_iter=5000)</code></td><td>线性组合经 Sigmoid \\(P=\\frac{1}{1+e^{-z}}\\) 输出概率；\\(e^{\\beta_j}\\) 为<b>优势比</b>；<code>C</code> 越小正则化越强越防过拟合。</td></tr>
+        <tr><td><b>支持向量机 SVM</b> <code>SVC()</code> / <code>LinearSVC()</code></td><td>寻找使两类样本<b>间隔（Margin）最大化</b>的超平面；特征须先 <code>StandardScaler</code>。</td></tr>
+        <tr><td><b>回归</b><br>(连续 y)</td><td><b>线性回归</b> <code>LinearRegression()</code><br><b>Lasso</b> <code>Lasso(alpha=0.3)</code><br><b>梯度提升</b> <code>GradientBoostingRegressor()</code></td><td><b>Lasso 加入 L1 正则化惩罚</b> \\(\\alpha\\sum|\\beta_j|\\)，能把不重要特征的系数<b>精确压缩为 0</b>，实现自动特征选择！</td></tr>
+        <tr><td rowspan="2"><b>无监督学习</b><br>(无标签 y)</td><td><b>聚类</b></td><td><b>K-Means</b> <code>KMeans(n_clusters=k, random_state=42)</code></td><td>迭代分配簇心；<b>必先标准化</b>；用<b>肘部法则</b>（簇内平方和 <code>inertia_</code> 拐点）与<b>轮廓系数</b> <code>silhouette_score</code> 选最佳 K。</td></tr>
+        <tr><td><b>降维</b></td><td><b>PCA</b> <code>PCA(n_components=10)</code> / <b>t-SNE</b> <code>TSNE(n_components=2)</code></td><td>PCA 线性投影保留最大方差降维；t-SNE 非线性降维常用于聚类结果 2D 可视化。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. 分类模型评估指标（混淆矩阵手算必考！）</h3>
+    <p>在二分类混淆矩阵 <code>confusion_matrix(y_true, y_pred)</code> 中，<b>行 = 真实类别，列 = 预测类别</b>（第 0 行/列为负类 0，第 1 行/列为正类 1）：</p>
+    <div class="scroll"><table class="num">
+      <thead><tr><th>真实 \\ 预测</th><th>预测为负 (0)</th><th>预测为正 (1)</th></tr></thead>
+      <tbody>
+        <tr><th>真实为负 (0)</th><td class="good">TN（真负）</td><td class="bad">FP（假正 / 误报）</td></tr>
+        <tr><th>真实为正 (1)</th><td class="bad">FN（假负 / 漏报）</td><td class="good">TP（真正）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="focus">
+      \\[
+      \\text{Accuracy（准确率）} = \\frac{TP + TN}{TP + TN + FP + FN}, \\qquad
+      \\text{Precision（查准率/精确率）} = \\frac{TP}{TP + FP}
+      \\]
+      \\[
+      \\text{Recall（查全率/召回率）} = \\frac{TP}{TP + FN}, \\qquad
+      F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}
+      \\]
+      <p style="margin-top:6px"><b>大白话秒记</b>：<b>查准率 Precision</b> = “我判为正的里面，真对了几成？”（分母是<b>预测为正</b>那一列）；<b>查全率 Recall</b> = “所有真正类里，我捞出了几成？”（分母是<b>真实为正</b>那一行）。疾病筛查/金融反欺诈怕漏报，重点看 <b>Recall</b>；垃圾邮件过滤怕误杀正常邮件，重点看 <b>Precision</b>。</p>
+    </div>
+
+    <h3>3. 回归评估指标 &amp; 防数据泄露铁律</h3>
+    <ul class="bullets">
+      <li><b>回归常用指标</b>（课件 <code>scikitlearn512j1</code> 代码 6-26）：
+        \\(\\text{MAE} = \\frac{1}{n}\\sum |y_i - \\hat{y}_i|\\)（平均绝对误差）、
+        \\(\\text{MSE} = \\frac{1}{n}\\sum (y_i - \\hat{y}_i)^2\\)（均方误差）、
+        \\(R^2 = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}\\)（决定系数，越接近 1 拟合越好）。</li>
+      <li><b>防数据泄露（Data Leakage）铁律</b>：必须<b>先 <code>train_test_split</code> 划分训练/测试集</b>，再在<b>训练集</b>上调用 <code>scaler.fit(X_train)</code> 学习均值/方差（或 min/max），然后用同一规则分别 <code>transform(X_train)</code> 和 <code>transform(X_test)</code>！绝不能在划分前对全集 <code>fit_transform</code>，也绝不能在测试集上重新 <code>fit</code>！</li>
+      <li><b>交叉验证与调参</b>：<code>cross_val_score(model, X, y, cv=5)</code>（5 折轮流当验证集取均值，比单次划分稳健）；<code>GridSearchCV(model, param_grid, cv=5)</code> 自动网格搜索最佳超参数（如逻辑回归的 <code>C</code>）。</li>
+    </ul>
+  `,
+  stepper: {
+    id: 'st_ch6',
+    variants: [
+      {
+        name: '例1：手算混淆矩阵 4 大指标（实验4真实数据）',
+        frames: [
+          {
+            title: '第 1 步：读懂实验 4 泰坦尼克验证集混淆矩阵',
+            html: `<pre class="codebox"># 来源：12_31/实验4_泰坦尼克逻辑回归.ipynb 真实输出
+print(confusion_matrix(y_val, y_pred))</pre>
+            <div class="scroll"><table class="num">
+              <thead><tr><th>真实 \\ 预测</th><th>预测遇难 (0)</th><th>预测幸存 (1)</th><th>行合计（真实）</th></tr></thead>
+              <tbody>
+                <tr><th>真实遇难 (0)</th><td class="good">TN = 100</td><td class="bad">FP = 10</td><td>110</td></tr>
+                <tr><th>真实幸存 (1)</th><td class="bad">FN = 16</td><td class="good">TP = 53</td><td>69</td></tr>
+                <tr><th>列合计（预测）</th><td>116</td><td>63</td><td class="hc">总样本 = 179</td></tr>
+              </tbody>
+            </table></div>`,
+            note: '第一步先把 4 个格子对应到 <code>TN=100, FP=10, FN=16, TP=53</code>，再算出行合计（真实幸存 69 人）和列合计（预测幸存 63 人），后面代公式一秒出答案！'
+          },
+          {
+            title: '第 2 步：算准确率 Accuracy（主对角线 ÷ 总人数）',
+            html: `<div class="focus">\\[ \\text{Accuracy} = \\frac{TP + TN}{N} = \\frac{53 + 100}{179} = \\frac{153}{179} \\approx 0.8547 \\text{（85.47%）} \\]</div>`,
+            note: '对照实验 4 运行结果：<code>验证集准确率：0.8547</code>，完全一致！注意：类别极度不平衡时（如 99% 正常交易、1% 欺诈），全猜正常也能拿 99% 准确率，此时 Accuracy 会失灵，必须看 Precision/Recall/F1。'
+          },
+          {
+            title: '第 3 步：算幸存类（正类=1）的查准率 Precision 与查全率 Recall',
+            html: `<div class="focus">
+              \\[ \\text{Precision（查准率）} = \\frac{TP}{TP + FP} = \\frac{53}{53 + 10} = \\frac{53}{63} \\approx 0.8413 \\text{（84%）} \\]
+              \\[ \\text{Recall（查全率）} = \\frac{TP}{TP + FN} = \\frac{53}{53 + 16} = \\frac{53}{69} \\approx 0.7681 \\text{（77%）} \\]
+            </div>`,
+            note: '检验对照实验 4 的 <code>classification_report</code>：幸存行 <code>precision = 0.84</code>，<code>recall = 0.77</code>，分毫不差！'
+          },
+          {
+            title: '第 4 步：算调和平均 F1-score',
+            html: `<div class="focus">
+              \\[ F_1 = \\frac{2 \\times P \\times R}{P + R} = \\frac{2 \\times 0.8413 \\times 0.7681}{0.8413 + 0.7681} = \\frac{1.2924}{1.6094} \\approx 0.8030 \\text{（0.80）} \\]
+            </div>`,
+            note: '为什么 F1 用调和平均而不用算术平均？因为只要 P 或 R 有一项极低（比如全预测正类导致 R=1 但 P=0.01），调和平均会立刻拉低 F1，惩罚“偏科”模型！'
+          }
+        ]
+      },
+      {
+        name: '例2：防数据泄露标准管线 & K-Means 肘部法则',
+        frames: [
+          {
+            title: '第 1 步：对比“数据泄露错误写法” vs “标准正确写法”',
+            html: `<pre class="codebox"><span class="hl-bad"># ❌ 错误（数据泄露）：先全集标准化，再切分！测试集均值/方差混进了训练规则</span>
+X_all = StandardScaler().fit_transform(X)
+X_tr, X_te, y_tr, y_te = train_test_split(X_all, y, test_size=0.2)
+
+<span class="hl-ok"># ✅ 正确（课件 scikitlearn512j1 标准写法）：先切分，再仅在训练集 fit！</span>
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler().fit(X_tr)      # 只用训练集算均值/标准差
+X_tr_std = scaler.transform(X_tr)        # 应用到训练集
+X_te_std = scaler.transform(X_te)        # 用同一套规则应用到测试集！</pre>`,
+            note: '课件代码 6-4 专门演示了一个极好的现象：用训练集 <code>MinMaxScaler().fit(X_train)</code> 转换后，训练集范围严格是 <code>[0, 1]</code>，但测试集转换后最小值可能是 <code>-0.057</code>、最大值是 <code>1.326</code>——<b>这恰恰说明没有数据泄露，完全正常！</b>'
+          },
+          {
+            title: '第 2 步：K-Means 客户分群完整 4 步（kmeans512j1.ipynb）',
+            html: `<pre class="codebox"># 1. 选特征并标准化（年收入/年龄/消费评分量纲不同，必须标准化！）
+X_scaled = StandardScaler().fit_transform(df[['Age','Annual_Income_(k$)','Spending_Score']])
+# 2. 肘部法则：遍历 K=1..10 记录簇内平方和 inertia_
+inertia = []
+for k in range(1, 11):
+    km = KMeans(n_clusters=k, random_state=42, n_init='auto').fit(X_scaled)
+<span class="hl-line">    inertia.append(km.inertia_)   # 画折线图找下降速度骤缓的“手肘拐点”</span>
+# 3. 按最佳 K 拟合，并把簇标签写回原始 df 做业务画像
+<span class="hl-ok">df['Cluster'] = KMeans(n_clusters=5, random_state=42, n_init='auto').fit_predict(X_scaled)</span>
+print(df.groupby('Cluster')[['Age','Annual_Income_(k$)','Spending_Score']].mean().round(2))</pre>`,
+            note: 'K-Means 建模用<b>标准化后</b>的 <code>X_scaled</code> 算距离，但最终做客户画像汇报给业务部门时，要用<b>原始尺度</b>的 <code>df.groupby(\'Cluster\').mean()</code> 才看得懂“平均年龄 54.8 岁、年收入 24.9k$”！'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>先切分再缩放，fit 仅在训练集，transform 两边用，严防数据泄露坑；</p><p>查准率看预测正（TP/TP+FP），查全率看真实正（TP/TP+FN）；</p><p>KNN 与 K-Means 算距离，不标准化大数吞小数；</p><p>Lasso L1 压成零，肘部拐点定 K 值。</p>',
+  pitfalls: [
+    '<b>混淆矩阵行列看反</b>：<code>sklearn.metrics.confusion_matrix(y_true, y_pred)</code> 中，第 1 参（行）永远是<b>真实值</b>，第 2 参（列）永远是<b>预测值</b>，传反了 Precision 和 Recall 会互换！',
+    '<b>无序类别硬编 0/1/2</b>：港口 <code>C/Q/S</code> 没有大小顺序，不能映射成 0/1/2（会误导模型认为 S=2×Q），必须用 <code>pd.get_dummies()</code> 做<b>独热编码 One-Hot</b>。',
+    '<b>逻辑回归参数 C 的方向记反</b>：<code>C</code> 是正则化强度的<b>倒数</b>！<code>C</code> 越小 → 惩罚越强 → 系数越小越防过拟合；<code>C</code> 越大 → 约束越弱 → 越容易过拟合。',
+    '<b>测试集独热编码列不对齐</b>：如果测试集少了某种罕见类别，<code>get_dummies</code> 后列数会和训练集不同，预测前要用 <code>test_data.reindex(columns=features, fill_value=0)</code> 对齐（实验 4 原代码）。'
+  ],
+  quiz: [
+    {
+      q: '某风控二分类模型在 100 个测试样本上的混淆矩阵为 <code>[[70, 10], [5, 15]]</code>（行=真实，列=预测，1=违约），该模型对“违约”类的查准率（Precision）与查全率（Recall）分别是（ ）',
+      opts: ['0.75 和 0.60', '0.60 和 0.75', '0.85 和 0.75', '0.60 和 0.85'],
+      ans: 1,
+      why: '<code>TN=70, FP=10, FN=5, TP=15</code>。Precision = \\(15/(15+10) = 15/25 = 0.60\\)；Recall = \\(15/(15+5) = 15/20 = 0.75\\)。'
+    },
+    {
+      q: '在使用 Scikit-learn 进行特征标准化时，下列哪项操作会直接导致<b>数据泄露（Data Leakage）</b>？（ ）',
+      opts: [
+        '先 train_test_split，再用训练集 fit StandardScaler，分别 transform 训练集和测试集',
+        '先对完整数据集 X 调用 StandardScaler().fit_transform(X)，再调用 train_test_split',
+        '在 5 折交叉验证中使用 Pipeline 封装 StandardScaler 和 SVC',
+        '使用测试集转换后出现略大于 1 或小于 0 的值'
+      ],
+      ans: 1,
+      why: '在划分之前对完整数据集 <code>fit_transform</code> 会把测试集的均值和方差提前泄露给训练过程，导致测试评估结果虚高。'
+    },
+    {
+      q: '下列模型中，哪一个属于<b>无监督学习</b>，且需要通过“肘部法则（Inertia）”来辅助选择超参数？（ ）',
+      opts: ['逻辑回归 LogisticRegression', '支持向量机 SVC', 'K-Means 聚类', 'Lasso 回归'],
+      ans: 2,
+      why: 'K-Means 不需要目标标签 <code>y</code>，属于无监督聚类算法，通过绘制不同 K 值对应的簇内平方和（<code>inertia_</code>）曲线寻找“手肘拐点”来选择最佳簇数 K。'
+    }
+  ]
+};
+
+CHAPTERS.ch7 = {
+  title: '第七章：《考试范例2025》五大分析大题满分模板与 AI 工程实践',
+  tag: '对标：试卷后半壁江山(5道分析大题)',
+  examFocus: '<b>【考场战略】</b>从《考试范例2025.docx》来看，分析大题不考死记硬背生僻 API，而是专考<b>①核心概念结构化对比</b>、<b>②数据处理方法论权衡</b>、<b>③经典算法代码/伪码</b>、<b>④AI 大模型结合云端环境做数据分析</b>。下面 5 套答题骨架直接按采分点整理，考场上分点作答、配简短代码举例即可稳拿高分！',
+  intro: `
+    <h3>分析大题 1~4：四大常考主题采分点总览</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>原题编号</th><th>考题核心</th><th>必写 4 大采分点（缺一不可）</th></tr></thead>
+      <tbody>
+        <tr><td><b>分析题 1</b></td><td>元组 <code>()</code>、列表 <code>[]</code>、字典 <code>{}</code> 的区别与场景</td><td>① <b>语法与结构</b>（圆括号序列 / 方括号序列 / 花括号键值对，注意项间用逗号）；② <b>可变性</b>（元组不可变，列表和字典可变）；③ <b>查找与访问方式</b>（下标索引 vs 键名哈希 \\(O(1)\\) 查找）；④ <b>各自 1–2 个经管业务场景</b>（固定坐标或返回值 / 动态交易明细 / 词频或股票代码映射表）。</td></tr>
+        <tr><td><b>分析题 2</b></td><td>缺失值的处理方法及优缺点</td><td>按 4~5 类分条列清：① <b>删除法</b>（行删/高缺失列删）；② <b>统计量填充</b>（均值/中位数/众数）；③ <b>插值/前后向填充</b>（时序）；④ <b>模型预测填充</b>（回归/KNN）；⑤ <b>单独标记编码</b>。每条必须同时写<b>优点 + 缺点/适用条件</b>。</td></tr>
+        <tr><td><b>分析题 3</b></td><td>XPath 处理 HTML 特点 + BS4 与 XPath 差异</td><td>① <b>XPath 特点</b>：树状路径精准定位（<code>/</code>、<code>//</code>、<code>@attr</code>、<code>text()</code>、<code>..</code> 父节点）、C 底层解析快、<code>etree.HTML()</code> 可自动修复残缺标签、Chrome 可直接 Copy XPath；② <b>BS4 vs XPath 差异</b>：底层速度（纯 Python 封装 vs C libxml2）、语法风格（对象方法/CSS 选择器 vs 路径表达式）、索引起始（0 起 vs 1 起）、适用规模。</td></tr>
+        <tr><td><b>分析题 4</b></td><td>蒙特卡罗 Python 代码或伪码</td><td>① <b>一句话原理</b>（大量随机抽样 + 大数定律用频率近似概率）；② <b>完整结构</b>：导入 <code>random</code> → 设循环次数 <code>N</code> 和计数器 → 循环生成随机数 → 判定条件（如 \\(x^2+y^2\\le 1\\)）并累加 → 返回估计值（\\(4\\times\\text{inside}/N\\)）；③ <b>注释清晰、缩进规范</b>。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>分析大题 5：腾讯云环境中如何结合 AI 大模型编写数据分析代码（举例说明）</h3>
+    <div class="plain">
+      <b>背景定位（贴合厦大真实教学环境）</b>：本课程课件多次在<b>腾讯云（Cloud Studio / 腾讯混元大模型 / AI 代码助手 / 腾讯云 HAI / Jupyter 环境）</b>中运行（你可在课件输出中看到 <code>mirrors.tencent.com</code> 和 <code>/workspace/...</code>）。此外，本学期新拓展的 <b>AI Agent + Harness（如 DeepSeek Harness + DuckDB + 课程口径卡片）</b>思路同样是绝佳加分亮点！
+    </div>
+    <ol class="rules">
+      <li><b>第一步：搭建云端环境与数据接入</b> — 在腾讯云 <b>Cloud Studio（云端 IDE / Jupyter Notebook）</b>中打开工作空间，无需本地配置复杂环境，直接接入云端镜像源（<code>mirrors.tencent.com</code>）安装 <code>pandas / scikit-learn / pyecharts</code>，并挂载或上传业务数据文件（如销售记录 CSV、爬取的评论数据或上市公司财报）。</li>
+      <li><b>第二步：结构化 Prompt 需求拆解（核心得分点！）</b> — 调用集成在 IDE 中的 AI 大模型（如腾讯云 AI 代码助手 / 腾讯混元 / DeepSeek）时，不能只说“帮我分析一下”，而要给清<b>四要素</b>：① 数据表结构与字段名（如 <code>日期, 地区, 销售额, 销量</code>）；② 业务清洗口径（如空值不填 0、剔除负销售额、按地区汇总）；③ 指定使用的 Python 库与算法（如 Pandas + Matplotlib / LogisticRegression）；④ 期望的输出格式（表格、图表或 JSON 结论）。</li>
+      <li><b>第三步：AI 生成代码 → 分步运行 → 报错闭环自检</b> — 将 AI 生成的代码贴入 Notebook 分单元格执行；若遇到报错（如中文字体方框、列名拼错、<code>NaN</code> 报错），将<b>完整 Traceback 报错信息 + 数据 <code>df.info()</code></b> 反馈给大模型定向修复，而不是盲目信任一次输出。</li>
+      <li><b>第四步：人工业务复核与结果解读</b> — 核对关键统计口径（如总行数、缺失值是否清零、回归样本量、是否有数据泄露），再让 AI 辅助把模型输出（如混淆矩阵、回归系数、客户聚类均值表）转化为面向管理层的商业洞察报告。</li>
+      <li><b>第五步：举一个具体端到端例子（考场必写！）</b> — 例如<b>“电商月度销售数据清洗与客户分群”</b>或<b>“泰坦尼克/信贷违约预测”</b>：写出一段真实可用的 Prompt 示范 + AI 生成的关键 5 行 Pandas/Sklearn 代码 + 发现并修正 1 个常见坑（如中文字体乱码或数据泄露），逻辑闭环，直接满分！</li>
+    </ol>
+  `,
+  stepper: {
+    id: 'st_ch7',
+    variants: [
+      {
+        name: '分析1：容器对比',
+        frames: [
+          {
+            title: '审题 → 列四维对比表 → 补业务场景',
+            html: `<div class="note">
+              <p><b>考场标准作答结构（约 150–200 字）：</b></p>
+              <p>1. <b>结构与语法</b>：元组 <code>(0,1,2)</code> 与列表 <code>[1,2]</code> 为有序序列，字典 <code>{1:2022, 2:2023}</code> 为键值对映射（注意 Python 中键值对之间用英文逗号分隔）。</p>
+              <p>2. <b>可变性</b>：元组创建后不可增删改（不可变）；列表和字典均支持原地增删改（可变），但字典的键必须为不可变类型。</p>
+              <p>3. <b>访问效率</b>：元组与列表按整数下标索引；字典按 key 哈希查找，大数据量检索速度远快于列表遍历。</p>
+              <p>4. <b>适用场景</b>：元组用于固定配置、坐标、函数多返回值及字典键；列表用于需动态增删排序的交易流水或爬虫序列；字典用于字段映射、词频统计和按股票代码快速查属性。</p>
+            </div>`,
+            note: '顺手点出题面里 <code>;</code> 应改为英文逗号 <code>,</code>，阅卷老师立刻看出你真写过代码！'
+          }
+        ]
+      },
+      {
+        name: '分析2：缺失值处理',
+        frames: [
+          {
+            title: '审题 → 5 类方法 + 优缺点成对写',
+            html: `<div class="note">
+              <p><b>考场标准作答结构：</b></p>
+              <p>1. <b>删除法</b>（删行 <code>dropna</code> / 删高缺失列）：简单无估计误差；但可能大量丢失样本并引入选择偏差。</p>
+              <p>2. <b>统计量填充</b>（数值对称用均值、偏态用中位数、类别用众数）：保留样本、实现快；但会压缩方差、弱化变量相关性。</p>
+              <p>3. <b>插值/前后向填充</b>（线性插值、<code>ffill/bfill</code>）：贴合时间序列趋势；不适合无序横截面数据。</p>
+              <p>4. <b>模型预测填充</b>（回归、KNN、随机森林）：利用特征相关性精度高；计算复杂且须防数据泄露。</p>
+              <p>5. <b>单独编码/保留缺失</b>（填 <code>"Unknown"</code> 或增设缺失标志列）：保留“缺失本身含信息”的特征；线性模型仍需转数值。</p>
+            </div>`,
+            note: '最后补一句总结：<b>“严禁盲目把空值当 0 填，应结合缺失比例、变量类型与业务逻辑选择方法”</b>，稳拿满分！'
+          }
+        ]
+      },
+      {
+        name: '分析3：XPath vs BS4',
+        frames: [
+          {
+            title: '两问分别作答：先答 XPath 特点，再对比两者差异',
+            html: `<div class="note">
+              <p><b>（1）XPath 适合处理 HTML 的特点：</b>① 借助 <code>lxml.etree.HTML()</code> 自动补全残缺标签，容错性强；② 用路径表达式（<code>/</code>、<code>//</code>、<code>[@class=...]</code>、<code>text()</code>、<code>@href</code>、<code>..</code> 父节点）精准定位复杂嵌套节点；③ 底层 C 库解析速度极快；④ 浏览器 F12 可直接 Copy XPath 提高开发效率。</p>
+              <p><b>（2）BeautifulSoup 与 XPath 的主要差异：</b>① <b>速度</b>：XPath（C 引擎）显著快于纯 Python 封装的 BS4；② <b>语法</b>：XPath 用路径与谓词，BS4 用 Python 对象方法（<code>find/find_all</code>）和 CSS 选择器（<code>select</code>）；③ <b>索引与方向</b>：XPath 索引从 1 起且支持 <code>..</code> 向上找父节点，BS4 列表索引从 0 起、遍历兄弟节点直观易读。</p>
+            </div>`,
+            note: '注意《考试范例2025》第 3 题题干里不小心重复粘贴了一句缺失值提问，考场上若遇到复合问，按每个问号分点作答即可，绝不漏问！'
+          }
+        ]
+      },
+      {
+        name: '分析4：蒙特卡罗代码',
+        frames: [
+          {
+            title: '原理一句话 + 完整 Python 代码（可直接默写）',
+            html: `<pre class="codebox">import random
+
+# 原理：在 [0,1]×[0,1] 正方形内随机投 N 个点，落入 1/4 单位圆(x²+y²<=1)的频率≈π/4
+def estimate_pi(N=100000):
+    inside = 0
+    for _ in range(N):
+        x = random.random()
+        y = random.random()
+        if x * x + y * y &lt;= 1:
+            inside += 1
+    return 4 * inside / N
+
+print("蒙特卡罗估算 π =", estimate_pi(100000))</pre>`,
+            note: '也可以写商业场景版（如模拟 10000 次正态分布日收益率估算投资组合期末净值分布 / VaR），但投点法估 \\(\\pi\\) 最简洁、零依赖、最不容易写错 API！'
+          }
+        ]
+      },
+      {
+        name: '分析5：腾讯云 + AI 大模型',
+        frames: [
+          {
+            title: '环境说明 → 4 步人机协同流 → 完整案例举例',
+            html: `<div class="note">
+              <p><b>（1）环境与协同流程：</b>在<b>腾讯云 Cloud Studio</b>（云端 Jupyter/Python 环境）中集成 <b>AI 代码助手 / 腾讯混元大模型</b>，按“① 明确数据结构与口径写 Prompt → ② AI 生成初始分析代码 → ③ 云端分步运行并用报错信息迭代排错 → ④ 人工核查业务口径并输出图表/洞察”四步闭环开发。</p>
+              <p><b>（2）具体举例（门店销售清洗与可视化）：</b></p>
+              <p>• <b>输入给 AI 的 Prompt</b>：“当前腾讯云目录有 <code>sales.csv</code>（含日期、地区、销售额、销量）。请用 Pandas 编写代码：① 销量缺失用中位数填充、日期缺失删行；② 去除完全重复行及销售额&lt;0的异常值；③ 计算各地区总销售额并用 Matplotlib 绘制柱状图，需配置 SimHei 防止中文乱码。”</p>
+              <p>• <b>运行与人工复核</b>：执行 AI 生成代码，核对 <code>df.isnull().sum()</code> 归零、总样本量合理，若发现云端 Linux 缺少 SimHei 字体，将报错反馈给 AI 切换为云端自带中文字体并重新出图。</p>
+            </div>`,
+            note: '如果时间充裕，可再补一句：在复杂财报/大数据任务中，还可把分析规则写进 <code>AGENTS.md</code>（Harness 规范）并配合 DuckDB 数据库和自动自检脚本，让 AI 严格遵守统计口径、降低幻觉与 Token 消耗。'
+          }
+        ]
+      }
+    ]
+  },
+  verse: '<p>分析大题不慌张，总—分—例三段装；</p><p>对比题画四维度，方法题写优缺点；</p><p>算法代码加注释，云端 AI 讲 Prompt + 运行排错 + 人工复核。</p>',
+  pitfalls: [
+    '<b>只写定义不写场景/优缺点</b>：分析题通常是复合问（例如“有哪些区别、适用哪些场景”），每少答半问就会扣一半分数。',
+    '<b>写腾讯云 AI 题流于空话</b>：千万不要只写“AI 很强大能提高效率”这种空洞口号！必须写出<b>具体云端工具（Cloud Studio / 混元）+ 具体 Prompt 示例 + 运行验证/防幻觉复核步骤</b>。',
+    '<b>蒙特卡罗代码忘乘 4 或忘写 import</b>：第一象限 1/4 圆面积是 \\(\\pi/4\\)，最后务必乘以 <code>4</code>；随机数模块要写 <code>import random</code>。'
+  ],
+  quiz: [
+    {
+      q: '在回答“腾讯云环境中如何结合 AI 大模型编写数据分析代码”这类开放分析题时，最能体现专业素养的闭环步骤是（ ）',
+      opts: [
+        '直接让 AI 写完代码后不运行就交报告',
+        '把原始数据和需求模糊丢给 AI，全盘照搬输出数字',
+        '在 Cloud Studio 中用结构化 Prompt（含字段、口径、库）生成代码 → 运行并用报错迭代 → 人工复核统计口径与业务结论',
+        '只背诵大模型神经网络参数量，不举具体代码案例'
+      ],
+      ans: 2,
+      why: '商业大数据分析强调“代码可运行、口径可核查、结论可落地”。结构化 Prompt + 执行验证 + 人工复核是满分核心。'
+    },
+    {
+      q: '用蒙特卡罗法在 \\([0,1]\\times[0,1]\\) 正方形内随机投点 10,000 次，其中 7,850 个点满足 \\(x^2+y^2 \\le 1\\)，则估算的 \\(\\pi\\) 值为（ ）',
+      opts: ['0.785', '1.570', '3.140', '6.280'],
+      ans: 2,
+      why: '根据 \\(\\pi \\approx 4 \\times M / N = 4 \\times 7850 / 10000 = 3.140\\)。'
+    },
+    {
+      q: '如果题面问“XPath 与 BeautifulSoup 处理 HTML 有哪些差异”，以下哪一项描述是<b>错误的</b>？（ ）',
+      opts: [
+        'XPath（基于 lxml C 库）在大规模页面解析上通常比纯 Python 封装的 BS4 更快',
+        'XPath 位置索引从 1 开始，而 BS4 的 select() 返回列表索引从 0 开始',
+        'XPath 可以通过 .. 向上查找父节点',
+        'BeautifulSoup 只能解析 XML，不能解析 HTML'
+      ],
+      ans: 3,
+      why: 'BeautifulSoup 最核心的用途就是解析 HTML（默认常用 <code>html.parser</code>），也能解析 XML。选项 D 说法正好说反了。'
+    }
+  ]
+};
+
+/* ---------- 40 道高仿真期末刷题库（全部经过 Python 核验） ---------- */
+const DRILL = [
+  // === 第1章：大数据与Python容器 (6题) ===
+  {
+    id:'d01', ch:'ch1', type:'choice', src:'2025考试范例',
+    q:'以下代码的输出是（ ）',
+    code:'number = "17/8℃"\nprint(number.split("/"))',
+    hint:'想想 split() 是否会去掉非数字字符或自动转 int？',
+    ans:'D. [\'17\', \'8℃\']',
+    sol:'<code>str.split("/")</code> 只按分隔符 <code>"/"</code> 把字符串拆成子字符串列表，不会剔除 <code>℃</code>，也不会把字符串转成整数。验证结果：<code>[\'17\', \'8℃\']</code>。'
+  },
+  {
+    id:'d02', ch:'ch1', type:'choice', src:'大纲核心概念',
+    q:'维克托·迈尔-舍恩伯格在《大数据时代》中提出的大数据思维三个转变不包括（ ）',
+    hint:'回想：总体 vs 抽样、精确 vs 混杂、因果 vs 相关。',
+    ans:'用严格因果推理完全替代相关分析（这是反的！）',
+    sol:'三大思维转变是：① <b>用总体代替抽样</b>（更多数据而非随机样本）；② <b>用数量/混杂代替精确</b>（把握大体方向）；③ <b>用相关性代替因果性</b>（关注“是什么”而非一味追问“为什么”）。'
+  },
+  {
+    id:'d03', ch:'ch1', type:'trace', src:'厦大课件改编',
+    q:'写出下面代码的准确输出结果（注意逗号与列表嵌套）：',
+    code:'a = [1, 2]\nb = [1, 2]\na.append([3, 4])\nb.extend([3, 4])\nprint(len(a), a)\nprint(len(b), b)',
+    hint:'append 把参数当整体追加 1 项；extend 把可迭代对象打散逐个追加。',
+    ans:'3 [1, 2, [3, 4]]\n4 [1, 2, 3, 4]',
+    sol:'<code>a.append([3, 4])</code> 把列表 <code>[3, 4]</code> 作为单个元素加到末尾，故 <code>len(a)==3</code>；<code>b.extend([3, 4])</code> 将 3 和 4 分别追加到末尾，故 <code>len(b)==4</code>。'
+  },
+  {
+    id:'d04', ch:'ch1', type:'trace', src:'厦大课件例3-3',
+    q:'下面代码运行后打印的 <code>s1</code> 和 <code>s2</code> 分别是什么？为什么会出现这个“Bug”？',
+    code:'base = ["600000", "浦发银行"]\ns1 = base\ns1.extend([11.52, 11.54])\ns2 = base\ns2.extend([11.54, 11.98])\nprint(s1)\nprint(s2)',
+    hint:'列表赋值是复制新列表，还是共享同一个对象引用？',
+    ans:'两行输出完全相同：[\'600000\', \'浦发银行\', 11.52, 11.54, 11.54, 11.98]',
+    sol:'列表是可变对象，<code>s1 = base</code> 和 <code>s2 = base</code> 只是绑定了别名，三者指向同一内存对象。修改 <code>s2</code> 时 <code>s1</code> 同步被改。修复方法：改用 <code>s1 = base.copy()</code> 和 <code>s2 = base.copy()</code>。'
+  },
+  {
+    id:'d05', ch:'ch1', type:'trace', src:'厦大课件改编',
+    q:'写出以下字符串切片的 3 行输出结果：',
+    code:'s = "fintech是金融科技。"\nprint(s[0:7])\nprint(s[1:7:2])\nprint(s[-2:7:-2])',
+    hint:'先标出下标：f(0)i(1)n(2)t(3)e(4)c(5)h(6)是(7)金(8)融(9)科(10)技(11)。(12)',
+    ans:'fintech\nitc\n技融',
+    sol:'① <code>s[0:7]</code> 取下标 0~6 → <code>"fintech"</code>；② <code>s[1:7:2]</code> 取下标 1,3,5 → <code>"itc"</code>；③ <code>s[-2:7:-2]</code> 从下标 11("技") 起步长 -2，取 11("技")、9("融")，下一个是 7("是") 但右边界不含 7 故停止 → <code>"技融"</code>。'
+  },
+  {
+    id:'d06', ch:'ch1', type:'fill', src:'amoyweather课件',
+    q:'【代码填空】从天气字符串 <code>"33/26℃"</code> 中提取最高温和最低温整数（33 和 26），补全两处空缺：',
+    code:'import re\ntext = "33/26℃"\nnums = re.findall(  ①  , text)\nmax_t, min_t = [  ②  for x in nums]',
+    hint:'① 匹配连续数字的正则；② 把字符串转为整数的函数。',
+    ans:'① r"[0-9]+"（或 r"\\d+"）   ② int(x)',
+    sol:'<code>re.findall(r"[0-9]+", "33/26℃")</code> 返回 <code>[\'33\', \'26\']</code>，再经列表推导式 <code>[int(x) for x in nums]</code> 得到 <code>[33, 26]</code> 并解包赋值给 <code>max_t, min_t</code>。'
+  },
+
+  // === 第2章：HTML与爬虫 (6题) ===
+  {
+    id:'d07', ch:'ch2', type:'choice', src:'2025考试范例',
+    q:'网页的 HTML 文件中，<code>&lt;tr&gt;</code>、<code>&lt;td&gt;</code>、<code>&lt;a&gt;</code> 标签分别表示（ ）',
+    hint:'tr = table row，td = table data，a = anchor。',
+    ans:'表格中的行、表格中的标准单元格、超链接',
+    sol:'2025 考试范例第 1 题原题。特别注意 <code>&lt;td&gt;</code> 对应“表格中的标准单元格”，切勿误选“表格中的列”。'
+  },
+  {
+    id:'d08', ch:'ch2', type:'choice', src:'DreamWeaver课件',
+    q:'HTML 中用于插入图片并指定图片文件路径的标签和属性组合是（ ）',
+    hint:'超链接用 a + href，图片用什么？',
+    ans:'<img src="xxx.jpg" />',
+    sol:'<code>&lt;a href="..."&gt;</code> 用于超链接，<code>&lt;img src="..." /&gt;</code> 用于插入图像（<code>src</code> = source）。'
+  },
+  {
+    id:'d09', ch:'ch2', type:'trace', src:'xpath1.ipynb原例',
+    q:'已知 HTML 片段如下，写出 3 条 XPath 语句的精确返回值：',
+    code:'<ul>\n  <li class="item-0"><a href="www.xmu.edu.cn">xmu</a></li>\n  <li class="item-1"><a href="www.fudan.edu.cn">fudan</a></li>\n  <li class="item-2"><a href="www.sina.com.cn">sina</a></li>\n  <li class="item-3"><a href="www.taobao.com.cn">taobao</a></li>\n</ul>\n# (1) tree.xpath("//li[last()-1]/a/text()")\n# (2) tree.xpath("//li[position()<=2]/a/text()")\n# (3) tree.xpath("//a[@href=\'www.taobao.com.cn\']/../@class")',
+    hint:'牢记：XPath 索引从 1 起；.. 返回父节点；结果永远是列表。',
+    ans:'(1) [\'sina\']   (2) [\'xmu\', \'fudan\']   (3) [\'item-3\']',
+    sol:'(1) <code>last()</code> 是第 4 个，<code>last()-1</code> 是第 3 个（sina）；(2) <code>position()&lt;=2</code> 取第 1、2 个（xmu, fudan）；(3) 找到 taobao 的 <code>&lt;a&gt;</code> 后用 <code>..</code> 退回父标签 <code>&lt;li&gt;</code> 再取 <code>@class</code> → <code>[\'item-3\']</code>。'
+  },
+  {
+    id:'d10', ch:'ch2', type:'trace', src:'beautifulsoup1原例',
+    q:'写出下面 BeautifulSoup 代码的 2 行输出：',
+    code:'from bs4 import BeautifulSoup\nxyz = \'<a href="http://library.xmu.edu.cn/" rst="456">XMU Library</a>\'\nsoup = BeautifulSoup(xyz, "html.parser")\nprint(soup.select("a")[0]["rst"])\nprint(soup.select("a")[0].text)',
+    hint:'select("a") 返回列表，[0] 取第 1 个标签对象，["属性"] 取属性值，.text 取标签内文字。',
+    ans:'456\nXMU Library',
+    sol:'<code>soup.select("a")[0]</code> 拿到该 <code>&lt;a&gt;</code> 标签对象；用字典下标 <code>["rst"]</code> 提取字符串属性 <code>"456"</code>，用 <code>.text</code> 提取正文 <code>"XMU Library"</code>。'
+  },
+  {
+    id:'d11', ch:'ch2', type:'fill', src:'爬虫实战模板',
+    q:'【代码填空】使用 <code>requests</code> 携带浏览器标识抓取网页并下载一张图片保存到本地，补全 3 处空缺：',
+    code:'import requests, time\nheaders = {  ①  : "Mozilla/5.0 ..."}\nresp = requests.get("https://example.com/logo.png", headers=headers)\nwith open("logo.png",  ②  ) as f:\n    f.write(  ③  )\ntime.sleep(1)',
+    hint:'图片是二进制文件，写模式和响应属性和纯文本有什么不同？',
+    ans:'① "User-Agent"   ② "wb"   ③ resp.content',
+    sol:'① 反爬最基础请求头是 <code>"User-Agent"</code>；② 图片等非文本文件必须用二进制写模式 <code>"wb"</code>；③ 对应写入字节流 <code>resp.content</code>（而非文本 <code>resp.text</code>）。'
+  },
+  {
+    id:'d12', ch:'ch2', type:'essay', src:'2025考试范例',
+    q:'【分析大题】XPath 适合处理 HTML 文件有哪些特点？BeautifulSoup 与 XPath 处理 HTML 有什么差异？',
+    hint:'分两大块：先答 XPath 4 个特点，再从速度、语法、索引起点、方向 4 个维度对比两者。',
+    ans:'见下方标准采分点展开',
+    sol:'<b>① XPath 特点</b>：结合 <code>lxml.etree.HTML()</code> 自动补全残缺标签；用路径语法（<code>/</code>、<code>//</code>、<code>@attr</code>、<code>text()</code>、<code>..</code>）精准高效定位；底层 C 库解析快；浏览器 F12 可直接 Copy XPath。<br><b>② 差异对比</b>：速度上 XPath（C 引擎）明显快于纯 Python 封装的 BS4；语法上 XPath 用路径+谓词，BS4 用 Python 对象方法（<code>find/find_all</code>）和 CSS 选择器（<code>select</code>）；索引上 XPath 从 1 开始且支持 <code>..</code> 查父节点，BS4 从 0 开始、代码更符合 Python 直觉。'
+  },
+
+  // === 第3章：函数、高阶函数与蒙特卡罗 (6题) ===
+  {
+    id:'d13', ch:'ch3', type:'choice', src:'2025考试范例',
+    q:'Python 使用（ ）关键字定义一个匿名函数。',
+    hint:'def 是普通命名函数，匿名函数呢？',
+    ans:'D. lambda',
+    sol:'2025 考试范例选择题第 3 题原题。Python 用 <code>lambda 参数: 表达式</code> 定义匿名函数。'
+  },
+  {
+    id:'d14', ch:'ch3', type:'trace', src:'厦大课件改编',
+    q:'写出下面代码的准确输出（注意函数没有 return 时的返回值）：',
+    code:'def show_twice(s):\n    print(s * 2)\n\nres = show_twice("Hi")\nprint("返回值:", res)',
+    hint:'函数体里只写了 print，没有写 return！',
+    ans:'HiHi\n返回值: None',
+    sol:'调用 <code>show_twice("Hi")</code> 先打印 <code>HiHi</code>；由于函数未写 <code>return</code>，Python 自动在末尾返回 <code>None</code>，赋值给 <code>res</code> 后第二行打印 <code>返回值: None</code>。'
+  },
+  {
+    id:'d15', ch:'ch3', type:'trace', src:'厦大课件例6-3~6-5',
+    q:'写出以下 <code>filter</code> 与 <code>sorted</code> 代码的输出结果：',
+    code:'stocks = [["招商", 0.012], ["中行", -0.008], ["宁波", 0.004]]\nup = list(filter(lambda x: x[1] > 0, stocks))\nup.sort(key=lambda x: x[1])\nprint([s[0] for s in up])',
+    hint:'先筛出涨跌幅 > 0 的股票，再按涨跌幅升序排列，最后取股票名称。',
+    ans:'[\'宁波\', \'招商\']',
+    sol:'① <code>filter</code> 剔除中行(-0.008)，保留 <code>[[\'招商\', 0.012], [\'宁波\', 0.004]]</code>；② <code>sort(key=lambda x: x[1])</code> 按数值升序排为宁波(0.004)在前、招商(0.012)在后；③ 列表推导式提取名称得 <code>[\'宁波\', \'招商\']</code>。'
+  },
+  {
+    id:'d16', ch:'ch3', type:'trace', src:'厦大课件6.3.2',
+    q:'追踪不可变参数与可变参数传入函数后的结果：',
+    code:'def f1(p):\n    p = p + 10\ndef f2(lst):\n    lst[0], lst[1] = lst[1], lst[0]\n\nprice = 10.8\nbanks = ["农行", "建行"]\nf1(price)\nf2(banks)\nprint(price, banks)',
+    hint:'浮点数不可变，列表可变且在函数内被原地修改。',
+    ans:'10.8 [\'建行\', \'农行\']',
+    sol:'<code>price</code> 是不可变浮点数，<code>f1</code> 内部重绑定局部变量 <code>p</code> 不影响外部 <code>price</code>（仍为 10.8）；<code>banks</code> 是可变列表，<code>f2</code> 原地交换了下标 0 和 1，因此外部 <code>banks</code> 变为 <code>[\'建行\', \'农行\']</code>。'
+  },
+  {
+    id:'d17', ch:'ch3', type:'fill', src:'厦大课件6.6',
+    q:'【代码填空】补全递归函数实现字符串反转（课件课堂案例曾故意漏写基例导致报错，请补上基例！）：',
+    code:'def reverse(s):\n    if  ①  :\n        return  ② \n    return reverse(s[1:]) + s[0]',
+    hint:'当字符串长度为 0 或 1 时不需要再切分，直接返回自身。',
+    ans:'① len(s) <= 1（或 s == ""）   ② s（或 ""）',
+    sol:'递归必须包含基例（终止条件）。当 <code>s == ""</code>（或 <code>len(s) &lt;= 1</code>）时直接返回 <code>s</code>，避免无限递归触发 <code>RecursionError</code>。'
+  },
+  {
+    id:'d18', ch:'ch3', type:'essay', src:'2025考试范例',
+    q:'【分析大题】请写出蒙特卡罗模拟（估算圆周率 \\(\\pi\\)）的 Python 代码或伪代码，并简述核心思想。',
+    hint:'单位正方形 [0,1]×[0,1] 投点 → 判 x²+y²<=1 → 4*inside/N。',
+    ans:'见下方标准满分代码',
+    sol:'<b>核心思想</b>：利用大量独立随机抽样，依据大数定律用事件落入 1/4 单位圆的频率近似面积比 \\(\\pi/4\\)。<pre class="codebox">import random\ndef monte_carlo_pi(N=100000):\n    inside = 0\n    for _ in range(N):\n        x, y = random.random(), random.random()\n        if x**2 + y**2 &lt;= 1:\n            inside += 1\n    return 4 * inside / N\nprint(monte_carlo_pi())</pre>'
+  },
+
+  // === 第4章：数据可视化 (5题) ===
+  {
+    id:'d19', ch:'ch4', type:'choice', src:'大纲图表选型',
+    q:'想在一张图中同时看清某连续变量的中位数、上下四分位数并快速标出极端离群点，应优先选用（ ）',
+    hint:'五数概括 + 须线 + 离群圆点。',
+    ans:'箱线图（Boxplot）',
+    sol:'箱线图展示 Q1、中位数、Q3、正常范围须线以及落在 \\([Q_1-1.5\\text{IQR}, Q_3+1.5\\text{IQR}]\\) 之外的异常离群点。'
+  },
+  {
+    id:'d20', ch:'ch4', type:'choice', src:'Matplotlib课件',
+    q:'使用 Matplotlib 绘图时，以下哪两行配置常配对用来解决“中文显示方框”和“负号显示方框”问题？（ ）',
+    hint:'rcParams 的两个固定键名。',
+    ans:"plt.rcParams['font.sans-serif'] = ['SimHei'] 与 plt.rcParams['axes.unicode_minus'] = False",
+    sol:'<code>font.sans-serif</code> 指定中文字体（如 SimHei / Microsoft YaHei），<code>axes.unicode_minus = False</code> 让负号使用 ASCII 减号而非可能缺失字形的 Unicode 负号。'
+  },
+  {
+    id:'d21', ch:'ch4', type:'choice', src:'Matplotlib课件',
+    q:'关于 Matplotlib 中 <code>plt.annotate()</code> 与 <code>plt.text()</code> 的区别，下列说法正确的是（ ）',
+    hint:'谁可以画指向目标点的箭头？',
+    ans:'annotate() 支持带箭头的指向性标注（arrowprops），text() 是无指向纯文本标注',
+    sol:'来源：课件 13.2.3 节。<code>annotate()</code> 通过 <code>xy</code>（被指点）、<code>xytext</code>（文字位置）与 <code>arrowprops</code>（箭头样式）绘制箭头标注；<code>text(x, y, s)</code> 只在指定坐标放置文本。'
+  },
+  {
+    id:'d22', ch:'ch4', type:'fill', src:'wordcloud课件',
+    q:'【代码填空】补全中文词云生成代码的 3 处关键空缺：',
+    code:'import jieba\nfrom wordcloud import WordCloud\nimport matplotlib.pyplot as plt\n\nwords = " ".join(  ①  (raw_text))\nwc = WordCloud(  ②  ="msyh.ttc", background_color="white").generate(words)\nplt.imshow(wc)\nplt.  ③  ("off")\nplt.show()',
+    hint:'① jieba 分词函数；② 指定中文字体的参数名；③ 关闭坐标轴的方法。',
+    ans:'① jieba.cut（或 jieba.lcut）   ② font_path   ③ axis',
+    sol:'<code>" ".join(jieba.cut(raw_text))</code> 把中文切成空格隔开的字符串；<code>font_path="msyh.ttc"</code> 防止中文乱码；<code>plt.axis("off")</code> 隐藏坐标轴刻度。'
+  },
+  {
+    id:'d23', ch:'ch4', type:'fill', src:'pyechart2024课件',
+    q:'【代码填空】用 Pyecharts 将折线图 <code>line</code> 叠加到柱状图 <code>bar</code> 上，并导出为本地交互式 HTML 文件：',
+    code:'bar.  ①  (line)\nbar.  ②  ("bar_line.html")',
+    hint:'叠加方法和输出网页的方法名。',
+    ans:'① overlap   ② render',
+    sol:'Pyecharts 中使用 <code>bar.overlap(line)</code> 叠加图层，使用 <code>.render("文件名.html")</code> 生成可交互的本地 HTML 图表。'
+  },
+
+  // === 第5章：Pandas清洗与NumPy (7题) ===
+  {
+    id:'d24', ch:'ch5', type:'choice', src:'pandas课件',
+    q:'若要直接抓取网页中的所有 HTML <code>&lt;table&gt;</code> 表格并转为 DataFrame 列表（如课件抓取世界 500 强），最快捷的 Pandas 函数是（ ）',
+    hint:'和 read_csv、read_excel 同一命名套路。',
+    ans:'pd.read_html(html.text)',
+    sol:'课件 <code>pandas(1).ipynb</code> 末尾展示了 <code>pd.read_html(html.text)[0]</code> 一行提取《财富》世界 500 强表格的技巧。'
+  },
+  {
+    id:'d25', ch:'ch5', type:'trace', src:'datacleanj4303原例',
+    q:'在课件 7 行脏数据表中，销量列为 <code>[32, 25, 25, 41, NaN, 56, 60]</code>。先用均值填充销量缺失值，再删除日期为空的行（索引 4），再 <code>drop_duplicates()</code>（删索引 2），最后剔除 <code>销售额&lt;0</code> 的行（索引 5）。请问最终剩余几行？剩下来的销量均值是多少？',
+    hint:'逐行勾掉索引 4、2、5，剩下索引 0, 1, 3, 6 对应的销量！',
+    ans:'剩余 4 行；最终销量均值 = (32 + 25 + 41 + 60) / 4 = 39.5',
+    sol:'① 索引 4 被 <code>dropna(subset=["日期"])</code> 删去；② 索引 2 与索引 1 重复被删去；③ 索引 5 销售额为 -9999 被剔除。剩余 4 行销量为 32、25、41、60，和为 158，均值 = <code>158 / 4 = 39.5</code>。'
+  },
+  {
+    id:'d26', ch:'ch5', type:'trace', src:'pandas课件改编',
+    q:'写出下面代码的输出结果：',
+    code:'import pandas as pd\ndf = pd.DataFrame({"A": [10, 20, 30, 40]}, index=["r0", "r1", "r2", "r3"])\nprint(list(df.loc["r0":"r2", "A"]))\nprint(list(df.iloc[0:2, 0]))',
+    hint:'loc 标签切片左右全闭；iloc 整数切片左闭右开。',
+    ans:'[10, 20, 30]\n[10, 20]',
+    sol:'<code>df.loc["r0":"r2", "A"]</code> 包含终点 <code>"r2"</code>，取 3 个值 <code>[10, 20, 30]</code>；<code>df.iloc[0:2, 0]</code> 不包含位置 2，只取 0 和 1 两个值 <code>[10, 20]</code>。'
+  },
+  {
+    id:'d27', ch:'ch5', type:'trace', src:'pandas课件改编',
+    q:'下面两个 Series 相加后，索引 <code>"d"</code> 对应的值是什么？',
+    code:'import pandas as pd\ns1 = pd.Series([1, 2, 3], index=["a", "b", "c"])\ns2 = pd.Series([10, 20, 30, 40], index=["a", "b", "c", "d"])\nprint(s1 + s2)',
+    hint:'Pandas 运算默认按索引标签自动对齐，缺少对应标签的位置会怎样？',
+    ans:'a: 11.0, b: 22.0, c: 33.0, d: NaN',
+    sol:'<code>s1</code> 中没有索引 <code>"d"</code>，对齐相加产生缺失值 <code>NaN</code>（由于含 <code>NaN</code>，整列自动转为 <code>float64</code>）。'
+  },
+  {
+    id:'d28', ch:'ch5', type:'fill', src:'实验4改编',
+    q:'【代码填空】在泰坦尼克数据清洗中：用训练集年龄中位数填充缺失，用众数填充登船港口，并对港口做独热编码，补全 3 处空缺：',
+    code:'train["Age"] = train["Age"].fillna(train["Age"].  ①  ())\nport = train["Embarked"].  ②  ()[0]\ntrain["Embarked"] = train["Embarked"].fillna(port)\ntrain = pd.  ③  (train, columns=["Embarked"], dtype=int)',
+    hint:'① 中位数；② 众数（注意 mode() 返回 Series 要取 [0]）；③ 独热编码函数。',
+    ans:'① median   ② mode   ③ get_dummies',
+    sol:'完全对应 <code>实验4_泰坦尼克逻辑回归.ipynb</code> 第二步标准代码：数值偏态用 <code>median()</code>，类别用 <code>mode()[0]</code>，无序分类变量用 <code>pd.get_dummies()</code>。'
+  },
+  {
+    id:'d29', ch:'ch5', type:'choice', src:'课程口径实务',
+    q:'在上市公司财务大数据清洗（《课程口径.md》）中，关于报表与字段处理，下列说法<b>错误</b>的是（ ）',
+    hint:'核对：证券代码前导 0、季报累计值、空值≠0、合并报表。',
+    ans:'财务报表中的空值（缺失）应一律直接替换为 0 再参与均值与比率计算',
+    sol:'空值表示数据缺失，不是 0！将其当 0 参与计算会严重扭曲均值、分母和财务比率。另外证券代码应保留 6 位字符串前导 0，利润表三季报为 1–9 月累计值，单季需用相邻两期相减。'
+  },
+  {
+    id:'d30', ch:'ch5', type:'essay', src:'2025考试范例',
+    q:'【分析大题】数据分析中，缺失的数据项有哪些处理方法？各有哪些优缺点？',
+    hint:'删除法、统计量填充、插值/前后向填充、模型预测填充、单独编码 5 选 4~5 条展开。',
+    ans:'见下方标准采分点',
+    sol:'① <b>删除法</b>（删行/删高缺失列）：简单无估计偏差，但损失样本量、可能造成选择偏差；<br>② <b>统计量填充</b>（均值/中位数/众数）：保留样本、计算快，但会压低方差并弱化特征相关性；<br>③ <b>插值与前后向填充</b>（<code>ffill/interpolate</code>）：贴合时间序列连续性，但不适合横截面数据；<br>④ <b>模型预测填充</b>（回归/KNN）：利用变量相关关系精度高，但复杂度高且须防数据泄露；<br>⑤ <b>单独编码/保留缺失</b>（填 Unknown 或建缺失指示列）：保留缺失信号，但线性模型仍需先数值化。'
+  },
+
+  // === 第6章：机器学习与Scikit-learn (7题) ===
+  {
+    id:'d31', ch:'ch6', type:'choice', src:'sklearn课件',
+    q:'某二分类模型对 179 名测试乘客预测，混淆矩阵为 <code>[[100, 10], [16, 53]]</code>（行=真实，列=预测），则整体准确率 Accuracy 最接近（ ）',
+    hint:'主对角线之和 (TN + TP) 除以总数 179。',
+    ans:'85.47%（153 / 179）',
+    sol:'<code>TN=100, TP=53</code>，预测正确共 153 人，总人数 179，\\(\\text{Accuracy} = 153/179 \\approx 0.8547\\)。'
+  },
+  {
+    id:'d32', ch:'ch6', type:'choice', src:'大纲核心概念',
+    q:'在信用卡欺诈检测（欺诈交易仅占 0.5%）中，最怕把真正的欺诈漏放过去。业务上除了看 F1 外，最应优先拉高哪一项指标？（ ）',
+    hint:'“怕漏报”对应分母为“所有真实正例”的指标。',
+    ans:'查全率 / 召回率（Recall = TP / (TP + FN)）',
+    sol:'漏报对应 <code>FN</code>（真欺诈却判正常）。要减少漏报，就必须让 \\(\\text{Recall} = TP/(TP+FN)\\) 尽可能高。若只看 Accuracy，模型全部猜“正常”也有 99.5% 准确率，毫无风控意义。'
+  },
+  {
+    id:'d33', ch:'ch6', type:'choice', src:'sklearn课件',
+    q:'关于 <b>Lasso 回归</b>（<code>sklearn.linear_model.Lasso(alpha=0.3)</code>）的核心作用，描述正确的是（ ）',
+    hint:'L1 正则化对回归系数有什么独特效果？',
+    ans:'引入 L1 惩罚项，可将不重要特征的系数精确压缩为 0，起到自动特征选择与防过拟合的作用',
+    sol:'课件 <code>machinelearning2023.ipynb</code> 专门演示了 <code>Lasso(alpha=0.3)</code> 后 <code>regr.coef_</code> 大量系数变为 0 的稀疏化特性。'
+  },
+  {
+    id:'d34', ch:'ch6', type:'trace', src:'sklearn手算演练',
+    q:'已知某回归模型测试集真实值 <code>y_true = [3, 5, 7, 9]</code>，预测值 <code>y_pred = [2.5, 5.5, 6.0, 10.0]</code>。请手算 MAE、MSE 与 \\(R^2\\)！',
+    hint:'先算 4 个残差 e = y - y_hat = [0.5, -0.5, 1.0, -1.0]，均值 y_bar = 6。',
+    ans:'MAE = 0.75，MSE = 0.625，R² = 0.875',
+    sol:'① 绝对误差：<code>[0.5, 0.5, 1.0, 1.0]</code> → \\(\\text{MAE} = 3.0 / 4 = 0.75\\)；<br>② 平方误差：<code>[0.25, 0.25, 1.0, 1.0]</code>，和 \\(SS_{res} = 2.5\\) → \\(\\text{MSE} = 2.5 / 4 = 0.625\\)；<br>③ 真实均值 \\(\\bar{y}=6\\)，总离差平方和 \\(SS_{tot} = (-3)^2+(-1)^2+1^2+3^2 = 20\\)，故 \\(R^2 = 1 - 2.5/20 = 0.875\\)。'
+  },
+  {
+    id:'d35', ch:'ch6', type:'trace', src:'实验4改编',
+    q:'在实验 4 泰坦尼克逻辑回归结果中，船舱等级 <code>Pclass</code>（1=头等, 2=二等, 3=三等）的回归系数约为 <code>-1.001</code>，优势比 \\(e^{-1.001} \\approx 0.368\\)。请用大白话解释其商业/统计含义：',
+    hint:'系数为负说明 Pclass 越大（船舱越差），幸存概率越……；优势比 0.368 是几倍？',
+    ans:'其他条件不变时，船舱等级数字每增加 1 级（如从头等舱降到二等舱），乘客幸存的“胜算（Odds）”变为原来的 0.368 倍（约下降 63.2%），说明越高等级船舱越容易幸存。',
+    sol:'逻辑回归模型 \\(\\ln\\frac{P}{1-P} = b_0 + b_1 x_1 + \\cdots\\)。系数 \\(b_j &lt; 0\\) 表示负向影响，\\(e^{b_j}\\) 表示 \\(x_j\\) 每增 1 单位时，发生比（Odds）乘以 \\(e^{b_j}\\)。'
+  },
+  {
+    id:'d36', ch:'ch6', type:'fill', src:'scikitlearn512j1',
+    q:'【代码填空】补全 Scikit-learn 规范无数据泄露的 SVM 分类流程（4 处空缺）：',
+    code:'from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=22)\nscaler = StandardScaler().  ①  (X_tr)\nX_tr_s = scaler.transform(X_tr)\nX_te_s = scaler.  ②  (X_te)\nclf = SVC().  ③  (X_tr_s, y_tr)\ny_pred = clf.  ④  (X_te_s)',
+    hint:'测试集绝对不能调用 fit 或 fit_transform！',
+    ans:'① fit   ② transform   ③ fit   ④ predict',
+    sol:'标准无泄露范式：<code>scaler.fit(X_tr)</code> 仅在训练集学习缩放参数，测试集只能调用 <code>scaler.transform(X_te)</code>；模型用 <code>clf.fit(X_tr_s, y_tr)</code> 训练，再用 <code>clf.predict(X_te_s)</code> 预测。'
+  },
+  {
+    id:'d37', ch:'ch6', type:'fill', src:'实验4改编',
+    q:'【代码填空】使用 5 折交叉验证与网格搜索为逻辑回归寻找最佳正则化参数 <code>C</code>：',
+    code:'from sklearn.model_selection import GridSearchCV\nfrom sklearn.linear_model import LogisticRegression\n\nparam_grid = {"C": [0.1, 1, 10]}\ngrid = GridSearchCV(LogisticRegression(max_iter=5000), param_grid,  ①  =5)\ngrid.fit(X, y)\nprint("最佳参数:", grid.  ②  )',
+    hint:'① 指定折数的参数名；② 获取最佳参数字典的属性（带下划线）。',
+    ans:'① cv   ② best_params_',
+    sol:'<code>cv=5</code> 表示 5 折交叉验证；训练后通过 <code>grid.best_params_</code> 查看最佳超参数组合，<code>grid.best_score_</code> 查看对应平均得分。'
+  },
+
+  // === 第7章：综合分析与腾讯云 AI 大模型 (3题) ===
+  {
+    id:'d38', ch:'ch7', type:'essay', src:'2025考试范例',
+    q:'【分析大题】Python 中常见的 3 种数据存放方式：元组 <code>(0,1,2)</code>、列表 <code>[1,2]</code>、字典 <code>{1:2022, 2:2023}</code>。这三者有哪些区别？各适用什么使用场景？',
+    hint:'从结构、可变性、访问方式、业务场景 4 点作答。',
+    ans:'见下方标准答案',
+    sol:'① <b>结构与语法</b>：元组与列表是有序序列（圆括号/方括号），字典是无序/插入有序的键值对映射（花括号、冒号配对、项间用逗号）；<br>② <b>可变性</b>：元组不可变（安全、省内存、可作字典键），列表和字典均可原地增删改；<br>③ <b>查找方式</b>：元组与列表按位置下标索引，字典按键名哈希查找（速度快）；<br>④ <b>场景</b>：元组存固定配置/坐标/函数多返回值；列表存动态增删排序的流水数据或爬虫结果；字典存词频统计、JSON 字段及按编号查详情的映射表。'
+  },
+  {
+    id:'d39', ch:'ch7', type:'essay', src:'2025考试范例',
+    q:'【分析大题】在腾讯云环境中如何结合 AI 大模型编写数据分析代码？请结合一个具体业务案例举例说明。',
+    hint:'工具环境（Cloud Studio/混元）+ 4步协同法（结构化Prompt → 生成 → 运行排错 → 口径复核）+ 具体示例。',
+    ans:'见下方标准答案',
+    sol:'<b>1. 环境</b>：在腾讯云 Cloud Studio（云端 Jupyter/Python 环境）集成 AI 代码助手/腾讯混元大模型，免本地环境配置。<br><b>2. 四步协同流</b>：① 编写包含“字段名、清洗口径、目标库、输出格式”的结构化 Prompt；② AI 生成初版代码；③ 在云端分格运行，若报错把 Traceback 与 <code>df.info()</code> 反馈给 AI 迭代修复；④ 人工核查关键统计口径（缺失、样本量、防数据泄露）并解读结论。<br><b>3. 案例</b>：以“客户消费分群”为例，向 AI 说明 <code>customer_data.csv</code> 的 3 列字段，要求先 <code>StandardScaler</code> 标准化再用 K-Means 画肘部法则图、按 <code>K=5</code> 输出各簇原始特征均值；运行后若出现云端缺中文字体警告，则反馈报错让 AI 替换为 Linux 字体并复核各簇人数总和等于 50。'
+  },
+  {
+    id:'d40', ch:'ch7', type:'choice', src:'自编仿真(综合)',
+    q:'将一段中文商品评论文本清洗并转换为可供机器学习分类模型输入的数值特征，以下最合理的管线顺序是（ ）',
+    hint:'先拆词、去噪声、再转向量/编码，最后划分建模。',
+    ans:'读取文本 → jieba 分词 → 去除停用词 → 文本向量化（词频/TF-IDF） → 划分训练/测试集并建模',
+    sol:'中文不像英文天然用空格分词，必须先用 <code>jieba</code> 分词并去除停用词，再转为词袋/TF-IDF 数值向量（更严谨时应在划分训练/测试集后再在训练集上 <code>fit</code> 向量化器以防数据泄露）。'
+  }
+];
+
+/* ---------- 考前语法与模板总卡数据 ---------- */
+const CHEAT_TEMPLATES = [
+  {
+    title: '模板 1：爬虫三步曲（requests + XPath / BeautifulSoup）',
+    code: `import requests, time
+from lxml import etree
+from bs4 import BeautifulSoup
+
+url = "https://example.com/list"
+headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+resp = requests.get(url, headers=headers)
+resp.encoding = "utf-8"
+
+# 方式 A：XPath（索引从 1 起，返回永远是列表）
+tree = etree.HTML(resp.text)
+titles = tree.xpath('//li[@class="item"]/a/text()')
+links  = tree.xpath('//li[@class="item"]/a/@href')
+
+# 方式 B：BeautifulSoup CSS 选择器（索引从 0 起）
+soup = BeautifulSoup(resp.text, "html.parser")
+first_href = soup.select("li.item > a")[0]["href"]
+time.sleep(1)  # 翻页间隔防封 IP`
+  },
+  {
+    title: '模板 2：蒙特卡罗模拟估算 π（分析题第 4 题必背）',
+    code: `import random
+
+def monte_carlo_pi(N=100000):
+    inside = 0
+    for _ in range(N):
+        x = random.random()     # [0, 1) 均匀随机数
+        y = random.random()
+        if x**2 + y**2 <= 1:    # 落入四分之一单位圆内
+            inside += 1
+    return 4 * inside / N       # 频率 M/N ≈ π/4
+
+print("估算 π ≈", round(monte_carlo_pi(100000), 4))`
+  },
+  {
+    title: '模板 3：中文词云全流程（jieba + 停用词 + WordCloud）',
+    code: `import jieba
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+with open("text.txt", "r", encoding="utf-8") as f:
+    raw = f.read()
+with open("HITstopwords.txt", "r", encoding="utf-8") as f:
+    stop = set(f.read().split()) | {" ", "\\n", "\\t"}
+
+words = [w for w in jieba.lcut(raw) if w not in stop]
+pic = plt.imread("heart2.jpg")
+wc = WordCloud(font_path="msyh.ttc", mask=pic, background_color="white")
+wc.generate(" ".join(words))    # 若已有词频字典则用 wc.fit_words(freq_dict)
+
+plt.imshow(wc)
+plt.axis("off")
+plt.savefig("wordcloud.png", bbox_inches="tight")
+plt.show()`
+  },
+  {
+    title: '模板 4：Pandas 数据清洗 10 行标准流水线',
+    code: `import pandas as pd
+
+df = pd.read_csv("raw.csv")
+print(df.info(), df.describe(), df.isnull().sum())  # 1. 体检
+df["销量"] = df["销量"].fillna(df["销量"].median()) # 2. 数值中位数填充
+df = df.dropna(subset=["日期"])                     # 3. 关键列缺失删行
+df = df.drop_duplicates()                           # 4. 去重
+df = df[df["销售额"] >= 0]                          # 5. 剔除异常负值
+df["日期"] = pd.to_datetime(df["日期"])             # 6. 转日期类型
+df["单价"] = df["销售额"] / df["销量"]              # 7. 衍生指标
+df.to_csv("clean.csv", index=False, encoding="utf-8-sig")`
+  },
+  {
+    title: '模板 5：Scikit-learn 监督分类无数据泄露模板（逻辑回归 / SVM / KNN）',
+    code: `from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# 1. 先切分再缩放（严防数据泄露！）
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+scaler = StandardScaler().fit(X_tr)
+X_tr_s, X_te_s = scaler.transform(X_tr), scaler.transform(X_te)
+
+# 2. 训练、预测与评估
+model = LogisticRegression(C=1.0, max_iter=5000).fit(X_tr_s, y_tr)
+y_pred = model.predict(X_te_s)
+print("Acc:", accuracy_score(y_te, y_pred))
+print(confusion_matrix(y_te, y_pred))
+print(classification_report(y_te, y_pred))`
+  },
+  {
+    title: '模板 6：K-Means 客户分群 + 肘部法则',
+    code: `from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+X_s = StandardScaler().fit_transform(df[features])
+inertia = [KMeans(n_clusters=k, random_state=42, n_init="auto").fit(X_s).inertia_
+           for k in range(1, 11)]
+df["Cluster"] = KMeans(n_clusters=5, random_state=42, n_init="auto").fit_predict(X_s)
+print(df.groupby("Cluster")[features].mean().round(2))`
+  }
+];
+
+/* ---------- 工具函数 ---------- */
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function getProgressStats(){
+  const total = DRILL.length;
+  let ok = 0, no = 0, rev = 0;
+  for(const d of DRILL){
+    const st = STATE.drill[d.id];
+    if(st === 'ok') ok++;
+    else if(st === 'no') no++;
+    else if(st === 'rev') rev++;
+  }
+  const done = ok + no + rev;
+  return { total, ok, no, rev, done, pct: total ? Math.round(ok / total * 100) : 0 };
+}
+function updateHeaderStat(){
+  const el = document.getElementById('hdrStat');
+  if(!el) return;
+  const s = getProgressStats();
+  el.textContent = `刷题掌握 ${s.ok}/${s.total} (已做 ${s.done})`;
+}
+
+/* ---------- 渲染导航栏 ---------- */
+function renderNav(){
+  const nav = document.getElementById('nav');
+  if(!nav) return;
+  nav.innerHTML = TABS.map(t =>
+    `<button type="button" class="${STATE.tab === t.id ? 'on' : ''}" data-tab="${t.id}">${t.label}</button>`
+  ).join('');
+  nav.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE.tab = btn.getAttribute('data-tab');
+      saveState();
+      render();
+      if(typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+/* ---------- 视图 1：考点地图（Home） ---------- */
+function renderHome(){
+  const s = getProgressStats();
+  const cards = [
+    { id:'ch1', title:'一、大数据与 Python 容器', desc:'4V 特征、3 大思维转变、切片/split、元组/列表/字典/集合对比与浅拷贝', hot:true },
+    { id:'ch2', title:'二、HTML 与网络爬虫', desc:'<tr>/<td>/<a> 标签、HTML vs XML、requests、XPath vs BeautifulSoup', hot:true },
+    { id:'ch3', title:'三、函数、高阶与蒙特卡罗', desc:'def/return/global、lambda、map/filter/reduce、递归与蒙特卡罗代码', hot:true },
+    { id:'ch4', title:'四、数据可视化', desc:'图表选型、Matplotlib 子图与中文修复、Pyecharts 链式叠加、jieba 中文词云', hot:false },
+    { id:'ch5', title:'五、Pandas 清洗与 NumPy', desc:'loc vs iloc、布尔筛选、7 行脏数据清洗、缺失值 5 类方法优缺点、透视表', hot:true },
+    { id:'ch6', title:'六、机器学习与 Sklearn', desc:'防数据泄露五步、混淆矩阵 4 大指标手算、KNN/Logit/SVM/Lasso/K-Means', hot:true },
+    { id:'ch7', title:'七、五大分析大题与 AI', desc:'《考试范例2025》5 道分析大题满分采分点 + 腾讯云 Cloud Studio + AI 大模型', hot:true },
+    { id:'drill', title:'⚡ 考前刷题库（40 题）', desc:'选择/读代码/填空/分析全覆盖，支持按章按状态筛选与自动记忆', hot:false },
+    { id:'cheat', title:'📋 考前语法与模板总卡', desc:'6 套考场可默写代码模板 + 考前 10 分钟速记口诀与避坑清单', hot:false }
+  ];
+  return `
+    <section class="card">
+      <h2>考情总览与《考试范例2025》直击 <span class="tag">开卷/闭卷均需吃透套路</span></h2>
+      <div class="focus">
+        <b>考试时间与地点：</b>2026-12-30（周三）16:30–18:30 · <b>庄汉水楼（南强二）105</b>。<br>
+        <b>试卷结构（依据《考试范例2025.docx》）：</b>前半部分为<b>选择题</b>（HTML 标签、Python 读代码写输出、核心关键字概念）；后半部分为<b>分析题</b>（数据结构对比与场景、缺失值处理优缺点、XPath 与 BS4 对比、蒙特卡罗代码/伪码、腾讯云环境结合 AI 大模型写数据分析代码举例）。
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+          <span><b>总刷题掌握度：</b>已掌握 <b class="ok">${s.ok}</b> 题 · 需复看 <b class="warn-t">${s.rev}</b> 题 · 还不会 <b class="neg">${s.no}</b> 题（共 ${s.total} 题）</span>
+          <span style="font-family:var(--font-mono)">${s.pct}%</span>
+        </div>
+        <div class="meter"><i style="width:${s.pct}%"></i></div>
+      </div>
+      <div class="map">
+        ${cards.map(c => `<button type="button" class="${c.hot ? 'hot' : ''}" data-go="${c.id}"><b>${c.title}</b><span>${c.desc}</span></button>`).join('')}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>考前冲刺三轮路线（最高性价比）</h2>
+      <ol class="rules">
+        <li><b>第一轮（快速过概念与例题动画）</b>：重点先刷带蓝色高亮的 6 个模块（第 1、2、3、5、6、7 章），把每章的<b>分步交互追踪动画</b>点完，彻底搞清 <code>split</code>、<code>copy</code>、XPath 索引 1 起、<code>loc/iloc</code>、混淆矩阵手算、防数据泄露。</li>
+        <li><b>第二轮（刷题库清零红题）</b>：切到 <b>⚡ 刷题库(40)</b>，把 10 道读代码题和 8 道填空题自己先在脑中推演一遍，做错的点标为“还不会”，随后按状态筛选重刷一遍。</li>
+        <li><b>第三轮（考前一晚默写模板）</b>：打开 <b>📋 语法总卡</b>，默写一遍蒙特卡罗估算 \\(\\pi\\)、缺失值 5 大方法优缺点、XPath vs BS4 对比、以及腾讯云 AI 辅助数据分析的 4 步案例，稳稳进考场！</li>
+      </ol>
+    </section>
+  `;
+}
+
+/* ---------- 通用组件：Stepper 交互动画 ---------- */
+function buildStepperHtml(st){
+  const vIdx = STATE.stepVar[st.id] || 0;
+  const safeV = (vIdx >= 0 && vIdx < st.variants.length) ? vIdx : 0;
+  const variant = st.variants[safeV];
+  const fKey = st.id + '_' + safeV;
+  const fIdx = STATE.stepIdx[fKey] || 0;
+  const safeF = (fIdx >= 0 && fIdx < variant.frames.length) ? fIdx : 0;
+  const frame = variant.frames[safeF];
+  const totalF = variant.frames.length;
+  const pct = Math.round(((safeF + 1) / totalF) * 100);
+
+  const varsHtml = st.variants.length > 1 ? `
+    <div class="vars">
+      ${st.variants.map((v, i) => `<button type="button" class="${i === safeV ? 'on' : ''}" data-st="${st.id}" data-var="${i}">${v.name}</button>`).join('')}
+    </div>` : '';
+
+  const ctrlHtml = totalF > 1 ? `
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="ctrl">
+      <button type="button" class="pr" data-st="${st.id}" data-var="${safeV}" data-step="${safeF - 1}" ${safeF === 0 ? 'disabled' : ''}>← 上一步</button>
+      <span class="count">步骤 ${safeF + 1} / ${totalF}</span>
+      <button type="button" class="nx" data-st="${st.id}" data-var="${safeV}" data-step="${safeF + 1}" ${safeF === totalF - 1 ? 'disabled' : ''}>下一步 →</button>
+    </div>` : '';
+
+  return `
+    <div class="stepper" id="wrap_${st.id}">
+      ${varsHtml}
+      <div class="ftitle">${frame.title}</div>
+      <div class="stage">${frame.html}</div>
+      <div class="note">${frame.note}</div>
+      ${ctrlHtml}
+    </div>
+  `;
+}
+
+/* ---------- 通用组件：本章自测 Quiz ---------- */
+function buildQuizHtml(chId, quizList){
+  return quizList.map((item, qi) => {
+    const qKey = chId + '_q' + qi;
+    const picked = STATE.quizDone[qKey];
+    const answered = typeof picked === 'number';
+    const isRight = answered && picked === item.ans;
+    const codeHtml = item.code ? `<pre class="codebox">${escHtml(item.code)}</pre>` : '';
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = '';
+      if(answered){
+        if(oi === item.ans) cls = 'right';
+        else if(oi === picked) cls = 'wrong';
+      }
+      const prefix = String.fromCharCode(65 + oi) + '. ';
+      return `<button type="button" class="${cls}" data-qkey="${qKey}" data-oi="${oi}" ${answered ? 'disabled' : ''}>${prefix}${escHtml(opt)}</button>`;
+    }).join('');
+    const expHtml = answered ? `
+      <div class="explain ${isRight ? '' : 'bad'}">
+        <b>${isRight ? '✅ 回答正确！' : '❌ 答错了，正确答案是 ' + String.fromCharCode(65 + item.ans) + '。'}</b> ${item.why}
+      </div>` : '';
+    return `
+      <div class="quiz" style="padding-top:${qi ? '12px' : '0'};border-top:${qi ? '1px dashed var(--line)' : 'none'}">
+        <div class="qhead"><span>自测题 ${qi + 1} / ${quizList.length}</span>${answered ? `<button type="button" style="min-height:28px;padding:2px 9px;font-size:.8rem" data-qreset="${qKey}">重做本题</button>` : ''}</div>
+        <div class="qtext">${item.q}</div>
+        ${codeHtml}
+        <div class="opts">${optsHtml}</div>
+        ${expHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+/* ---------- 视图 2：分章精讲 ---------- */
+function renderChapter(chId){
+  const ch = CHAPTERS[chId];
+  return `
+    <section class="card">
+      <h2>${ch.title} <span class="tag">${ch.tag}</span></h2>
+      <div class="focus">${ch.examFocus}</div>
+      ${ch.intro}
+    </section>
+
+    <section class="card">
+      <h2>分步交互追踪动画 <span class="tag">不跳步手推</span></h2>
+      ${buildStepperHtml(ch.stepper)}
+    </section>
+
+    <section class="card">
+      <h2>考场口诀与高频踩坑清单</h2>
+      <div class="verse">${ch.verse}</div>
+      <div class="pitbox">
+        <ul class="pit">${ch.pitfalls.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>本章互动自测 <span class="tag">${ch.quiz.length} 题即测即评</span></h2>
+      ${buildQuizHtml(chId, ch.quiz)}
+    </section>
+  `;
+}
+
+/* ---------- 视图 3：考前刷题库 (40 题) ---------- */
+function renderDrill(){
+  const chNames = {
+    all:'全部章节', ch1:'一、Python容器', ch2:'二、HTML与爬虫', ch3:'三、函数与蒙特卡罗',
+    ch4:'四、数据可视化', ch5:'五、Pandas清洗', ch6:'六、机器学习', ch7:'七、分析大题与AI'
+  };
+  const typeNames = { all:'全部题型', choice:'选择题', trace:'读代码写输出', fill:'代码填空', essay:'分析大题/写代码' };
+  const statNames = { all:'全部状态', todo:'未做', ok:'会了', no:'还不会', rev:'需复看' };
+
+  const filtered = DRILL.filter(d => {
+    if(STATE.fCh !== 'all' && d.ch !== STATE.fCh) return false;
+    if(STATE.fType !== 'all' && d.type !== STATE.fType) return false;
+    const st = STATE.drill[d.id] || 'todo';
+    if(STATE.fStat !== 'all' && st !== STATE.fStat) return false;
+    return true;
+  });
+  const s = getProgressStats();
+
+  const itemsHtml = filtered.length ? filtered.map(d => {
+    const st = STATE.drill[d.id] || '';
+    const stPill = st === 'ok' ? '<span class="pill ok">✓ 会了</span>'
+      : st === 'no' ? '<span class="pill no">✗ 还不会</span>'
+      : st === 'rev' ? '<span class="pill rev">★ 需复看</span>'
+      : '<span class="pill">未做</span>';
+    return `
+      <article class="ditem" data-did="${d.id}">
+        <div class="dmeta">
+          <b>#${d.id.toUpperCase()}</b>
+          <span class="pill src">${d.src}</span>
+          <span class="pill type">${typeNames[d.type]}</span>
+          <span class="pill">${chNames[d.ch]}</span>
+          ${stPill}
+        </div>
+        <div class="qtext">${d.q}</div>
+        ${d.code ? `<pre class="codebox">${escHtml(d.code)}</pre>` : ''}
+        <details class="sol">
+          <summary>💡 先看审题提示</summary>
+          <div class="sbody">${d.hint}</div>
+        </details>
+        <details class="sol">
+          <summary>📖 展开标准答案与不跳步解析</summary>
+          <div class="sbody">
+            <div class="plain"><b>答案：</b>${escHtml(d.ans).replace(/\n/g,'<br>')}</div>
+            <div>${d.sol}</div>
+          </div>
+        </details>
+        <div class="markrow">
+          <span class="dim" style="font-size:.82rem">标记掌握度：</span>
+          <button type="button" class="${st === 'ok' ? 'on-ok' : ''}" data-mark="${d.id}" data-val="ok">✓ 会了</button>
+          <button type="button" class="${st === 'rev' ? 'on-rev' : ''}" data-mark="${d.id}" data-val="rev">★ 需复看</button>
+          <button type="button" class="${st === 'no' ? 'on-no' : ''}" data-mark="${d.id}" data-val="no">✗ 还不会</button>
+        </div>
+      </article>
+    `;
+  }).join('') : `<div class="note" style="text-align:center;color:var(--muted)">当前筛选条件下没有题目，试试切换“全部状态”或“全部章节”。</div>`;
+
+  return `
+    <section class="card">
+      <h2>⚡ 考前仿真刷题库 <span class="tag">${filtered.length} / ${DRILL.length} 题</span></h2>
+      <div class="filters">
+        <label>章节
+          <select id="fCh">${Object.entries(chNames).map(([k,v]) => `<option value="${k}" ${STATE.fCh===k?'selected':''}>${v}</option>`).join('')}</select>
+        </label>
+        <label>题型
+          <select id="fType">${Object.entries(typeNames).map(([k,v]) => `<option value="${k}" ${STATE.fType===k?'selected':''}>${v}</option>`).join('')}</select>
+        </label>
+        <label>掌握度
+          <select id="fStat">${Object.entries(statNames).map(([k,v]) => `<option value="${k}" ${STATE.fStat===k?'selected':''}>${v}</option>`).join('')}</select>
+        </label>
+        <button type="button" id="resetFilters" style="min-height:36px;padding:4px 10px;font-size:.84rem">重置筛选</button>
+      </div>
+      <div style="font-size:.86rem;color:var(--muted)">
+        进度统计：已掌握 <b class="ok">${s.ok}</b> · 需复看 <b class="warn-t">${s.rev}</b> · 还不会 <b class="neg">${s.no}</b> · 未做 <b>${s.total - s.done}</b>（自动保存于本地浏览器）
+      </div>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:12px">${itemsHtml}</div>
+  `;
+}
+
+/* ---------- 视图 4：考前语法与模板总卡 ---------- */
+function renderCheat(){
+  return `
+    <section class="card">
+      <h2>📋 考前 10 分钟速记总卡 <span class="tag">支持一键复制 / 打印</span></h2>
+      <div class="focus">
+        <b>核心公式速背：</b>
+        \\[
+        \\text{Acc}=\\frac{TP+TN}{N},\\quad
+        \\text{Precision}=\\frac{TP}{TP+FP},\\quad
+        \\text{Recall}=\\frac{TP}{TP+FN},\\quad
+        F_1=\\frac{2PR}{P+R}
+        \\]
+        \\[
+        \\text{MinMax}:\\;x'=\\frac{x-x_{\\min}}{x_{\\max}-x_{\\min}},\\quad
+        \\text{Z-score}:\\;z=\\frac{x-\\mu}{\\sigma},\\quad
+        R^2=1-\\frac{\\sum(y_i-\\hat{y}_i)^2}{\\sum(y_i-\\bar{y})^2},\\quad
+        \\text{Logit}:\\;P=\\frac{1}{1+e^{-z}}
+        \\]
+      </div>
+      <h3>高频易混对照一眼清</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>易混对</th><th>前者</th><th>后者</th></tr></thead>
+        <tbody>
+          <tr><td><code>append(x)</code> vs <code>extend(x)</code></td><td>把 x 当作 1 个整体加到末尾（len+1）</td><td>把可迭代 x 拆开逐项追加（len+k）</td></tr>
+          <tr><td><code>(10.8)</code> vs <code>(10.8,)</code></td><td>普通括号，类型是 <code>float</code></td><td>加逗号才是单元素 <code>tuple</code></td></tr>
+          <tr><td><code>&lt;tr&gt;</code> vs <code>&lt;td&gt;</code></td><td>表格中的<b>行</b>（table row）</td><td>表格中的<b>标准单元格</b>（不是列！）</td></tr>
+          <tr><td>XPath <code>//li[1]</code> vs BS4 <code>select()[0]</code></td><td>XPath 索引从 <b>1</b> 开始，返回永远是列表</td><td>Python/BS4 索引从 <b>0</b> 开始</td></tr>
+          <tr><td><code>df.loc[0:2]</code> vs <code>df.iloc[0:2]</code></td><td>标签切片<b>左右全闭</b>（3 行：0,1,2）</td><td>位置切片<b>左闭右开</b>（2 行：0,1）</td></tr>
+          <tr><td><code>scaler.fit(X_tr)</code> vs <code>fit(X_all)</code></td><td>仅在训练集 fit，两边 transform（正确）</td><td>划分前全集 fit → <b>数据泄露</b>（错误）</td></tr>
+          <tr><td>逻辑回归 <code>C</code> 小 vs <code>C</code> 大</td><td><code>C</code> 越小正则化越强，越防过拟合</td><td><code>C</code> 越大约束越弱，越易过拟合</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>考场可直接默写的 6 套代码模板</h2>
+      ${CHEAT_TEMPLATES.map((t, idx) => `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="code-hdr">
+            <span class="code-lbl">${t.title}</span>
+            <button type="button" class="copy-btn" data-copy="${idx}">📋 复制代码</button>
+          </div>
+          <pre class="codebox">${escHtml(t.code)}</pre>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ---------- 事件绑定 ---------- */
+function bindViewEvents(){
+  const view = document.getElementById('view');
+  if(!view) return;
+
+  // Home 卡片跳转
+  view.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE.tab = btn.getAttribute('data-go');
+      saveState();
+      render();
+      if(typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Stepper 变体切换与上下步
+  view.querySelectorAll('[data-st]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stId = btn.getAttribute('data-st');
+      const v = parseInt(btn.getAttribute('data-var'), 10);
+      const stepAttr = btn.getAttribute('data-step');
+      if(stepAttr !== null){
+        STATE.stepIdx[stId + '_' + v] = parseInt(stepAttr, 10);
+      }else{
+        STATE.stepVar[stId] = v;
+      }
+      saveState();
+      render();
+    });
+  });
+
+  // Quiz 选项与重做
+  view.querySelectorAll('[data-qkey]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qKey = btn.getAttribute('data-qkey');
+      const oi = parseInt(btn.getAttribute('data-oi'), 10);
+      STATE.quizDone[qKey] = oi;
+      saveState();
+      render();
+    });
+  });
+  view.querySelectorAll('[data-qreset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      delete STATE.quizDone[btn.getAttribute('data-qreset')];
+      saveState();
+      render();
+    });
+  });
+
+  // Drill 筛选与掌握度标记
+  const fCh = document.getElementById('fCh');
+  const fType = document.getElementById('fType');
+  const fStat = document.getElementById('fStat');
+  const resetBtn = document.getElementById('resetFilters');
+  if(fCh) fCh.addEventListener('change', () => { STATE.fCh = fCh.value; saveState(); render(); });
+  if(fType) fType.addEventListener('change', () => { STATE.fType = fType.value; saveState(); render(); });
+  if(fStat) fStat.addEventListener('change', () => { STATE.fStat = fStat.value; saveState(); render(); });
+  if(resetBtn) resetBtn.addEventListener('click', () => { STATE.fCh = 'all'; STATE.fType = 'all'; STATE.fStat = 'all'; saveState(); render(); });
+
+  view.querySelectorAll('[data-mark]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-mark');
+      const val = btn.getAttribute('data-val');
+      if(STATE.drill[id] === val) delete STATE.drill[id];
+      else STATE.drill[id] = val;
+      saveState();
+      render();
+    });
+  });
+
+  // 总卡复制按钮
+  view.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-copy'), 10);
+      const txt = CHEAT_TEMPLATES[idx] ? CHEAT_TEMPLATES[idx].code : '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(() => {
+          btn.textContent = '✅ 已复制';
+          setTimeout(() => { btn.textContent = '📋 复制代码'; }, 1400);
+        }).catch(() => {});
+      }
+    });
+  });
+}
+
+/* ---------- 主渲染入口 ---------- */
+function render(){
+  renderNav();
+  updateHeaderStat();
+  const view = document.getElementById('view');
+  if(!view) return;
+  if(STATE.tab === 'home') view.innerHTML = renderHome();
+  else if(CHAPTERS[STATE.tab]) view.innerHTML = renderChapter(STATE.tab);
+  else if(STATE.tab === 'drill') view.innerHTML = renderDrill();
+  else if(STATE.tab === 'cheat') view.innerHTML = renderCheat();
+  else { STATE.tab = 'home'; view.innerHTML = renderHome(); }
+  bindViewEvents();
+  typesetView();
+}
+
+/* QA 只读导出（方便自动化检测） */
+window.__SHANGDA_QA = { TABS, CHAPTERS, DRILL, CHEAT_TEMPLATES, STATE, render };
+
+render();
+})();
+</script>
+</body>
+</html>

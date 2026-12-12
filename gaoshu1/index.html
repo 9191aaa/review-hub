@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微积分 I-1 期末复习 · 厦门大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F5F8; --paper:#FFFFFF; --ink:#1A2233; --muted:#5D6677; --line:#D5DBE5; --grid:#E5E9F0;
+  --accent:#2C4F9E; --accent-soft:#E3EAF8; --basic:#EFF2F7;
+  --plus:#1B7652; --plus-soft:#E1F2E9; --minus:#B5432D; --minus-soft:#F9E7E2;
+  --warn:#B26B00; --warn-soft:#FDF3E0;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151E; --paper:#181E2B; --ink:#E6EAF2; --muted:#9AA4B7; --line:#2F394B; --grid:#232C3B;
+    --accent:#89ACEE; --accent-soft:#20304F; --basic:#1E2635;
+    --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+    --warn:#E8B860; --warn-soft:#3A2E17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151E; --paper:#181E2B; --ink:#E6EAF2; --muted:#9AA4B7; --line:#2F394B; --grid:#232C3B;
+  --accent:#89ACEE; --accent-soft:#20304F; --basic:#1E2635;
+  --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+  --warn:#E8B860; --warn-soft:#3A2E17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.75;overflow-x:clip;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(72px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.78rem}
+h2{font-size:1.28rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body);font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 8px;background:var(--accent-soft)}
+h3{font-size:1rem;font-family:var(--font-body);font-weight:700;color:var(--accent);margin-top:4px}
+p{margin:0;max-width:72ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:36px}
+.back:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+header.hero{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.82rem;border:1px solid var(--line);background:var(--paper);color:var(--muted);white-space:nowrap}
+.badge.exam{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.badge.hot{background:var(--minus-soft);color:var(--minus);border-color:transparent;font-weight:600}
+.badge.ok{background:var(--plus-soft);color:var(--plus);border-color:transparent;font-weight:600}
+.badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
+.lede{color:var(--muted);font-size:.95rem}
+nav.tabs{
+  display:flex;gap:7px;overflow-x:auto;padding:8px 0 6px;-webkit-overflow-scrolling:touch;
+  position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+}
+nav.tabs button{flex:0 0 auto;white-space:nowrap}
+button,select{
+  font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:8px;padding:7px 13px;cursor:pointer;line-height:1.4;min-height:38px;
+}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+button:disabled{opacity:.42;cursor:default}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.focus{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:11px 14px;font-size:.95rem}
+.focus b{color:var(--accent)}
+.alert{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.94rem}
+.alert b{color:var(--minus)}
+.plain{border:1px dashed var(--plus);background:var(--plus-soft);border-radius:8px;padding:10px 14px;font-size:.94rem}
+.plain b{color:var(--plus)}
+.calc{background:var(--basic);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;line-height:1.68;min-width:0}
+.calc p+p{margin-top:6px}
+.verse{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-weight:500}
+.verse p+p{margin-top:5px}
+ol.rules,ul.pit{margin:0;padding-left:1.35em;max-width:72ch}
+ol.rules li,ul.pit li{margin:5px 0}
+ul.pit li::marker{content:"✗ ";color:var(--minus);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid2>div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.map button{text-align:left;display:flex;flex-direction:column;gap:5px;padding:12px 14px;min-height:92px;align-items:stretch}
+.map button.hot{border-color:var(--accent);background:var(--accent-soft)}
+.map .mhead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.map .mhead b{font-family:var(--font-display);font-size:1rem}
+.map .mdesc{font-size:.86rem;color:var(--muted);line-height:1.5}
+.map .mfoot{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden;width:100%}
+.meter i{display:block;height:100%;background:var(--plus);transition:width .25s}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;width:100%}
+table{border-collapse:collapse;font-size:.92rem;width:100%;min-width:460px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--basic);font-weight:600;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.num{font-family:var(--font-num);white-space:nowrap}
+.dim{color:var(--muted)}
+.ok-t{color:var(--plus);font-weight:700}
+.no-t{color:var(--minus);font-weight:700}
+/* Stepper */
+.stepper{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.vars{display:flex;flex-wrap:wrap;gap:7px}
+.ftitle{font-weight:700;color:var(--accent);font-size:.96rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.prob-box{border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;padding:10px 14px;overflow-x:auto}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:110px;display:flex;flex-direction:column;gap:10px;overflow-x:auto}
+.prev-steps{display:flex;flex-direction:column;gap:5px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px;font-size:.88rem;color:var(--muted)}
+.cur-step{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:9px 12px;overflow-x:auto}
+.note{background:var(--basic);border-radius:8px;padding:10px 13px;font-size:.93rem}
+.bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .22s}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ctrl .count{font-family:var(--font-num);color:var(--muted);font-size:.88rem}
+/* SVG figures */
+svg.fig{width:100%;max-width:480px;height:auto;margin:4px auto;display:block;overflow:visible}
+svg.fig text{font-family:var(--font-body);fill:var(--ink);font-size:12px}
+svg.fig text.num{font-family:var(--font-num);font-size:11.5px}
+svg.fig text.mut{fill:var(--muted)}
+svg.fig text.acc{fill:var(--accent);font-weight:700}
+svg.fig text.red{fill:var(--minus);font-weight:700}
+svg.fig text.grn{fill:var(--plus);font-weight:700}
+svg.fig .ax{stroke:var(--muted);stroke-width:1.2;fill:none}
+svg.fig .gd{stroke:var(--grid);stroke-width:1;fill:none}
+svg.fig .cv{stroke:var(--accent);stroke-width:2.3;fill:none}
+svg.fig .cv2{stroke:var(--minus);stroke-width:2;fill:none}
+svg.fig .cvd{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+svg.fig .sh{fill:var(--accent);opacity:.2}
+svg.fig .shr{fill:var(--minus);opacity:.25}
+svg.fig .shg{fill:var(--plus);opacity:.22}
+/* Quiz */
+.quiz{display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;gap:8px;flex-wrap:wrap}
+.qtext{font-weight:500;overflow-x:auto}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;padding:9px 13px;overflow-x:auto}
+.opts button.right{background:var(--plus-soft);border-color:var(--plus);color:var(--ink);font-weight:600}
+.opts button.wrong{background:var(--minus-soft);border-color:var(--minus);color:var(--ink)}
+.explain{border-left:3px solid var(--plus);background:var(--plus-soft);padding:10px 13px;border-radius:0 8px 8px 0;font-size:.93rem;overflow-x:auto}
+.explain.bad{border-left-color:var(--minus);background:var(--minus-soft)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+/* Drill */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters label{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
+.dlist{display:flex;flex-direction:column;gap:12px}
+.ditem{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:.77rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap}
+.pill.src{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.pill.mode{background:var(--basic);color:var(--ink);border-color:var(--line)}
+.pill.st-ok{background:var(--plus-soft);color:var(--plus);border-color:var(--plus);font-weight:600}
+.pill.st-rev{background:var(--warn-soft);color:var(--warn);border-color:var(--warn);font-weight:600}
+.pill.st-no{background:var(--minus-soft);color:var(--minus);border-color:var(--minus);font-weight:600}
+.dbody{overflow-x:auto}
+details.sol{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+details.sol>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.93rem;min-height:28px;display:flex;align-items:center}
+details.sol[open]>summary{margin-bottom:8px}
+.sol-steps{display:flex;flex-direction:column;gap:6px;font-size:.94rem;overflow-x:auto}
+.sol-pit{margin-top:8px;border-left:3px solid var(--minus);background:var(--minus-soft);padding:7px 11px;border-radius:0 6px 6px 0;font-size:.88rem}
+.markbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.markbar button{font-size:.85rem;padding:5px 11px;min-height:34px}
+.markbar button.on-ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.markbar button.on-rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
+.markbar button.on-no{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.plist{display:flex;flex-direction:column;gap:7px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:9px 13px;width:100%;flex-wrap:wrap}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kcard{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--paper);display:flex;flex-direction:column;gap:7px;min-width:0}
+mjx-container{max-width:100%}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.35em 0!important}
+@media (max-width:720px){
+  .grid2,.kgrid{grid-template-columns:minmax(0,1fr)}
+  section.card{padding:16px 13px}
+  h1{font-size:1.48rem}
+  .stepper{padding:11px}
+}
+@media print{
+  .topbar,nav.tabs,.ctrl,.markbar,.filters{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  section.card,.ditem{break-inside:avoid;border-color:#bbb}
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], packages: { '[+]': ['ams'] } },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    typeset: false,
+    ready() {
+      MathJax.startup.defaultReady();
+      window.__mjReady = true;
+      document.dispatchEvent(new Event('mj-ready'));
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">← 复习导航</a>
+    <button type="button" id="themeBtn" aria-label="切换亮暗主题">☾ 切换主题</button>
+  </div>
+  <header class="hero">
+    <div class="meta-row">
+      <span class="badge exam">📅 2027-01-05 (周二) 08:00–10:00</span>
+      <span class="badge exam">📍 海韵教学楼 204</span>
+      <span class="badge">厦大理工类 MATH1026.05 · 闭卷 · 期末占 40%</span>
+    </div>
+    <h1>微积分 I-1 期末复习</h1>
+    <p class="lede">完全基于厦大 2026–2027 教学大纲（同济第八版上册第 1–6 章）及 2023–2026 连续三年期末真题＋2026 期中真题整理。每章按「题型识别 → 核心公式 → 不跳步例题动画 → 易错口诀 → 自测」拆解，所有积分与极限均经计算机验算。</p>
+    <div class="meta-row" id="globalStats"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="复习章节导航"></nav>
+  <div id="view" style="display:flex;flex-direction:column;gap:20px"></div>
+</main>
+<script>
+(() => {
+'use strict';
+const R = String.raw;
+const STORE_KEY = 'review_hub_gaoshu1_v1';
+const THEME_KEY = 'review_hub_gaoshu1_theme';
+
+/* ===== 主题切换 ===== */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(mode) {
+  if (mode === 'dark' || mode === 'light') {
+    root.setAttribute('data-theme', mode);
+    themeBtn.textContent = mode === 'dark' ? '☀ 亮色模式' : '☾ 暗色模式';
+  } else {
+    root.removeAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    themeBtn.textContent = prefersDark ? '☀ 亮色模式' : '☾ 暗色模式';
+  }
+}
+try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { applyTheme(null); }
+themeBtn.onclick = () => {
+  const cur = root.getAttribute('data-theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+};
+
+/* ===== 本地进度持久化 ===== */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') return { drill: obj.drill || {}, quiz: obj.quiz || {} };
+    }
+  } catch (e) {}
+  return { drill: {}, quiz: {} };
+}
+let STATE = loadState();
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+
+/* ===== MathJax 安全排版队列 ===== */
+let mjTimer = null, mjChain = Promise.resolve();
+function typeset(el) {
+  clearTimeout(mjTimer);
+  mjTimer = setTimeout(() => {
+    if (!window.MathJax || !MathJax.typesetPromise) return;
+    const target = el || document.getElementById('view');
+    if (!target) return;
+    mjChain = mjChain.then(() => MathJax.typesetPromise([target])).catch(err => console.warn('MathJax', err));
+  }, 15);
+}
+document.addEventListener('mj-ready', () => typeset(document.getElementById('view')));
+
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, cls, html) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html !== undefined) n.innerHTML = html;
+  return n;
+}
+function card(tag, title, html) {
+  const s = el('section', 'card');
+  if (title) {
+    const h = el('h2', '', (tag ? `<span class="tag">${tag}</span>` : '') + title);
+    s.appendChild(h);
+  }
+  if (html) {
+    const d = el('div', '', html);
+    while (d.firstChild) s.appendChild(d.firstChild);
+  }
+  return s;
+}
+
+/* ===== 精准 SVG 几何示意图（Ch.6 专用）===== */
+function svgCh6CrossY() {
+  // y = x^2 (-1<=x<=3), y = 2x+3. Intersections (-1,1) and (3,9).
+  // x in [-1.5, 3.6] -> px [50, 390], y in [-0.6, 10] -> py [230, 20]
+  const sx = x => (50 + (x + 1.5) / 5.1 * 340).toFixed(1);
+  const sy = y => (230 - (y + 0.6) / 10.6 * 210).toFixed(1);
+  let pCurve = [];
+  for (let i = 0; i <= 40; i++) {
+    const x = -1.2 + i * 4.4 / 40;
+    pCurve.push(`${i === 0 ? 'M' : 'L'}${sx(x)},${sy(x * x)}`);
+  }
+  let region = [];
+  for (let i = 0; i <= 32; i++) {
+    const x = -1 + i * 4 / 32;
+    region.push(`${i === 0 ? 'M' : 'L'}${sx(x)},${sy(x * x)}`);
+  }
+  region.push(`L${sx(3)},${sy(9)} L${sx(-1)},${sy(1)} Z`);
+  return `<svg class="fig" viewBox="0 0 430 250" aria-label="y=x^2与y=2x+3围成区域及绕y轴旋转切片示意">
+    <line class="ax" x1="${sx(-1.5)}" y1="${sy(0)}" x2="${sx(3.6)}" y2="${sy(0)}"/>
+    <line class="ax" x1="${sx(0)}" y1="${sy(-0.6)}" x2="${sx(0)}" y2="${sy(10)}"/>
+    <path class="sh" d="${region.join(' ')}"/>
+    <rect class="shr" x="${sx(0)}" y="${sy(3)}" width="${(sx(Math.sqrt(3)) - sx(0)).toFixed(1)}" height="5"/>
+    <rect class="shg" x="${sx(1.5)}" y="${sy(6)}" width="${(sx(Math.sqrt(6)) - sx(1.5)).toFixed(1)}" height="5"/>
+    <line class="cvd" x1="${sx(-1.2)}" y1="${sy(3)}" x2="${sx(3.2)}" y2="${sy(3)}"/>
+    <path class="cv" d="${pCurve.join(' ')}"/>
+    <line class="cv2" x1="${sx(-1.3)}" y1="${sy(0.4)}" x2="${sx(3.3)}" y2="${sy(9.6)}"/>
+    <circle cx="${sx(-1)}" cy="${sy(1)}" r="3.5" fill="var(--minus)"/>
+    <circle cx="${sx(3)}" cy="${sy(9)}" r="3.5" fill="var(--minus)"/>
+    <circle cx="${sx(0)}" cy="${sy(3)}" r="3.5" fill="var(--accent)"/>
+    <text class="num" x="${sx(3.55)}" y="${sy(-0.4)}">x</text>
+    <text class="num" x="${sx(0.12)}" y="${sy(9.8)}">y</text>
+    <text class="red" x="${sx(-1.45)}" y="${sy(1.4)}">(-1,1)</text>
+    <text class="red" x="${sx(3.05)}" y="${sy(8.8)}">(3,9)</text>
+    <text class="acc" x="${sx(0.12)}" y="${sy(3.25)}">y=3（分界线）</text>
+    <text class="acc" x="${sx(1.9)}" y="${sy(1.8)}">y=x²</text>
+    <text class="red" x="${sx(0.2)}" y="${sy(7.8)}">y=2x+3</text>
+    <text class="grn" x="${sx(1.6)}" y="${sy(5.3)}">y∈[3,9] 空心圆环</text>
+    <text class="mut" x="${sx(1.3)}" y="${sy(0.4)}">y∈[0,3] 实心圆盘</text>
+  </svg>`;
+}
+
+function svgCh6ShellVsSlice() {
+  // y = cos^2(x), x in [0, pi/2]
+  const sx = x => (45 + x / 1.75 * 320).toFixed(1);
+  const sy = y => (175 - y / 1.2 * 145).toFixed(1);
+  let pts = [];
+  for (let i = 0; i <= 30; i++) {
+    const x = i * (Math.PI / 2) / 30;
+    pts.push(`${i === 0 ? 'M' : 'L'}${sx(x)},${sy(Math.cos(x) ** 2)}`);
+  }
+  const area = pts.join(' ') + ` L${sx(Math.PI / 2)},${sy(0)} L${sx(0)},${sy(0)} Z`;
+  const x0 = 0.62, y0 = Math.cos(x0) ** 2;
+  return `<svg class="fig" viewBox="0 0 410 200" aria-label="y=cos^2x绕y轴旋转的柱壳微元示意">
+    <line class="ax" x1="30" y1="${sy(0)}" x2="385" y2="${sy(0)}"/>
+    <line class="ax" x1="${sx(0)}" y1="190" x2="${sx(0)}" y2="18"/>
+    <path class="sh" d="${area}"/>
+    <rect class="shr" x="${sx(x0)}" y="${sy(y0)}" width="14" height="${(sy(0) - sy(y0)).toFixed(1)}" stroke="var(--minus)" stroke-width="1.3"/>
+    <path class="cv" d="${pts.join(' ')}"/>
+    <text class="num" x="380" y="${sy(-0.08)}">x</text>
+    <text class="num" x="${sx(0.05)}" y="24">y</text>
+    <text class="num" x="${sx(-0.14)}" y="${sy(1)}">1</text>
+    <text class="num" x="${sx(Math.PI/2 - 0.08)}" y="${sy(-0.14)}">π/2</text>
+    <text class="acc" x="${sx(0.82)}" y="${sy(0.88)}">y = cos²x</text>
+    <text class="red" x="${sx(x0 + 0.1)}" y="${sy(0.32)}">柱壳 dV = 2πx·cos²x dx</text>
+    <text class="mut" x="${sx(x0 - 0.02)}" y="${sy(-0.14)}">x</text>
+  </svg>`;
+}
+
+/* ===== 交互式分步动画 Stepper ===== */
+function makeStepper(cfg) {
+  const wrap = el('div', 'stepper');
+  let vi = 0, si = 0, timer = null;
+  const varsRow = el('div', 'vars');
+  const head = el('div', 'ftitle');
+  const probBox = el('div', 'prob-box');
+  const bar = el('div', 'bar', '<i></i>');
+  const stage = el('div', 'stage');
+  const note = el('div', 'note');
+  const ctrl = el('div', 'ctrl');
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▷ 自动演示'; }
+  }
+
+  const leftBtns = el('div', '', '');
+  leftBtns.style.display = 'flex'; leftBtns.style.gap = '6px';
+  const prevBtn = el('button', '', '← 上一步'); prevBtn.type = 'button';
+  const nextBtn = el('button', 'on', '下一步 →'); nextBtn.type = 'button';
+  const playBtn = el('button', '', '▷ 自动演示'); playBtn.type = 'button';
+  const allBtn = el('button', '', '展开全步'); allBtn.type = 'button';
+  const count = el('span', 'count');
+  leftBtns.append(prevBtn, nextBtn, playBtn, allBtn);
+  ctrl.append(leftBtns, count);
+
+  if (cfg.variants.length > 1) {
+    cfg.variants.forEach((v, idx) => {
+      const b = el('button', '', v.label); b.type = 'button';
+      b.onclick = () => { stopPlay(); vi = idx; si = 0; draw(); };
+      varsRow.appendChild(b);
+    });
+    wrap.appendChild(varsRow);
+  }
+  wrap.append(head, probBox, bar, stage, note, ctrl);
+
+  function draw() {
+    const v = cfg.variants[vi];
+    const steps = v.steps;
+    if (si < 0) si = 0;
+    if (si >= steps.length) si = steps.length - 1;
+    [...varsRow.children].forEach((b, i) => b.classList.toggle('on', i === vi));
+    head.innerHTML = `<span>${v.title}</span><span class="pill src">${v.source}</span>`;
+    probBox.innerHTML = v.problem + (v.svg ? v.svg() : '');
+    bar.firstChild.style.width = `${((si + 1) / steps.length * 100).toFixed(1)}%`;
+
+    let html = '';
+    if (si > 0) {
+      html += '<div class="prev-steps">' + steps.slice(0, si).map((st, idx) =>
+        `<div><b>第 ${idx + 1} 步（${st.tag}）：</b>${st.math}</div>`
+      ).join('') + '</div>';
+    }
+    const cur = steps[si];
+    html += `<div class="cur-step"><div><b>第 ${si + 1} 步 · ${cur.tag}</b></div><div style="margin-top:4px">${cur.math}</div></div>`;
+    stage.innerHTML = html;
+    note.innerHTML = `<b>这一步为什么这么做：</b>${cur.why}`;
+    count.textContent = `第 ${si + 1} / ${steps.length} 步`;
+    prevBtn.disabled = si === 0;
+    nextBtn.disabled = si === steps.length - 1;
+    typeset(wrap);
+  }
+
+  prevBtn.onclick = () => { stopPlay(); si--; draw(); };
+  nextBtn.onclick = () => { stopPlay(); si++; draw(); };
+  allBtn.onclick = () => { stopPlay(); si = cfg.variants[vi].steps.length - 1; draw(); };
+  playBtn.onclick = () => {
+    if (timer) { stopPlay(); return; }
+    if (si === cfg.variants[vi].steps.length - 1) si = 0;
+    playBtn.textContent = '⏸ 暂停';
+    draw();
+    timer = setInterval(() => {
+      if (si < cfg.variants[vi].steps.length - 1) { si++; draw(); }
+      else stopPlay();
+    }, 2400);
+  };
+  draw();
+  return wrap;
+}
+
+/* ===== 章节自测题组件 ===== */
+function makeQuiz(chapId, items) {
+  const wrap = el('div', 'quiz');
+  let qi = 0;
+  function draw() {
+    const q = items[qi];
+    const ansKey = `${chapId}_${qi}`;
+    const chosen = STATE.quiz[ansKey];
+    const doneCnt = items.filter((_, i) => STATE.quiz[`${chapId}_${i}`] !== undefined).length;
+    wrap.innerHTML = '';
+    wrap.appendChild(el('div', 'qhead', `<span>第 ${qi + 1} / ${items.length} 题 · <span class="pill src">${q.src}</span></span><span>本章已答 ${doneCnt}/${items.length}</span>`));
+    wrap.appendChild(el('div', 'qtext', q.q));
+    const opts = el('div', 'opts');
+    q.opts.forEach((txt, idx) => {
+      const b = el('button', '', `${'ABCD'[idx]}. ${txt}`);
+      b.type = 'button';
+      if (chosen !== undefined) {
+        if (idx === q.ans) b.classList.add('right');
+        else if (idx === chosen) b.classList.add('wrong');
+      }
+      b.onclick = () => {
+        STATE.quiz[ansKey] = idx;
+        saveState();
+        updateGlobalStats();
+        draw();
+      };
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    if (chosen !== undefined) {
+      const ok = chosen === q.ans;
+      wrap.appendChild(el('div', 'explain' + (ok ? '' : ' bad'),
+        `<b>${ok ? '✓ 答对了！' : `✗ 选错了，正确答案是 ${'ABCD'[q.ans]}。`}</b><div style="margin-top:4px">${q.why}</div>`));
+    }
+    const nav = el('div', 'qnav');
+    const prev = el('button', '', '← 上一题'); prev.type = 'button'; prev.disabled = qi === 0;
+    const next = el('button', 'on', '下一题 →'); next.type = 'button'; next.disabled = qi === items.length - 1;
+    prev.onclick = () => { qi--; draw(); };
+    next.onclick = () => { qi++; draw(); };
+    nav.append(prev, next);
+    wrap.appendChild(nav);
+    typeset(wrap);
+  }
+  draw();
+  return wrap;
+}
+
+/* ======================= 六章精讲数据 ======================= */
+const CHAPTERS = [
+  /* ---------- 第 1 章 ---------- */
+  {
+    id: 'c1', tab: 'Ch.1 极限与连续', short: '第 1 章 函数、极限与连续',
+    weight: '基础工具 + 联动期末（变限积分求极限、麦克劳林）', hot: false,
+    desc: '等价无穷小、泰勒/洛必达、夹逼与单调有界、间断点与零点定理',
+    lede: R`极限是整个微积分的底座。虽然第 1 章大部分在期中已经考过，但期末的“变限积分＋洛必达/等价无穷小”“麦克劳林展开”“反常积分端点极限”都要用到它。复习目标是：看到任何未定式 3 秒内选对最快工具。`,
+    stepsTitle: '看到极限题，3 秒选工具决策清单',
+    steps: [
+      R`<b>先代入看类型</b>：不是未定式直接出数！只有 \(\frac00,\frac\infty\infty,0\cdot\infty,\infty-\infty,1^\infty,0^0,\infty^0\) 才需要变形。`,
+      R`<b>乘除因子优先等价无穷小（\(x\to0\)）</b>：\(\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\sim e^x-1\sim x\)；\(1-\cos x\sim\frac12 x^2\)；\((1+x)^\alpha-1\sim\alpha x\)；\(\tan x-\sin x\sim\frac12 x^3\)；\(x-\sin x\sim\frac16 x^3\)。`,
+      R`<b>加减消去低阶项 → 直接上泰勒（麦克劳林）</b>：分子分母出现“两个等价无穷小相减”（如 \(\ln(1+x)\ln(1-x)+x^2\)、\(e^{x^2}-1-x^2\)），别硬洛必达，上下同阶展开到首项不消去为止，稳准快！`,
+      R`<b>变限积分比幂函数 → 先洛必达，再等价替换</b>：如 \(\lim_{x\to0}\frac{\int_0^{x^2}(e^{t^2}-1)\mathrm{d}t}{x^6}\)，求一次导立刻消掉积分号。`,
+      R`<b>幂指型 \(1^\infty\) 固定模板</b>：\(\lim u(x)^{v(x)} = \exp\bigl(\lim (u(x)-1)v(x)\bigr)\)，两步出答案。`,
+      R`<b>数列极限两大准则</b>：含 \(n\) 项和或 \(\sqrt[n]{a^n+b^n+c^n}\) → <b>夹逼准则</b>；递推数列 \(x_{n+1}=f(x_n)\) → <b>单调有界准则</b>（先归纳入界，再判单调，最后令极限为 \(a\) 解方程）。`,
+      R`<b>间断点四类速判</b>：先找无定义点/分段点，求左右极限 \(f(x_0^-),f(x_0^+)\)。左右存在相等 \(\neq f(x_0)\) → <b>可去</b>；左右存在不等 → <b>跳跃</b>（典型：\(\arctan\frac1x\) 在 \(x=0\)）；至少一侧 \(\infty\) → <b>无穷</b>；剧烈震荡 → <b>振荡</b>（典型：\(\sin\frac1x\)）。`
+    ],
+    extra: R`<div class="scroll"><table>
+      <thead><tr><th>概念链条</th><th>成立方向（闭区间）</th><th>经典反例（厦大真题常考！）</th></tr></thead>
+      <tbody>
+        <tr><td>可导 \(\Leftrightarrow\) 可微 \(\Rightarrow\) 连续</td><td>一元函数可导与可微完全等价；连续未必可导</td><td>\(y=|x|\) 在 \(x=0\) 连续不可导；\(|x|^k\sin\frac1x\) 连续不可导当且仅当 \(k\in(0,1]\)</td></tr>
+        <tr><td>连续 \(\Rightarrow\) 可积 \(\Rightarrow\) 有界</td><td>可积未必连续，有界未必可积</td><td>狄利克雷函数有界但不可积；\(y=\frac1x\sin\frac1x\,(x\ne0)\) 在 \([-1,1]\) 无界必不可积</td></tr>
+      </tbody>
+    </table></div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 1A：变限积分+洛必达（23-24 期末真题）',
+          title: '变限积分型 0/0 极限：洛必达 + 等价无穷小',
+          source: '2023-2024 期末填空 1',
+          problem: R`<b>【手算到底】</b>计算极限：\[\lim_{x\to0}\frac{\int_0^{x^2}(e^{t^2}-1)\,\mathrm{d}t}{x^6}\]`,
+          steps: [
+            { tag: R`判型`, math: R`当 \(x\to0\) 时，积分上限 \(x^2\to0\)，分子 \(\to0\)，分母 \(x^6\to0\)，属于 \(\frac00\) 型未定式。`, why: R`先确认是 0/0 型，才能合法使用洛必达法则。` },
+            { tag: R`分子用变限积分求导`, math: R`令 \(F(x)=\int_0^{x^2}(e^{t^2}-1)\,\mathrm{d}t\)，由链式法则：\[F'(x)=\bigl(e^{(x^2)^2}-1\bigr)\cdot(x^2)' = 2x(e^{x^4}-1)\]`, why: R`最容易错的地方：上限是 \(x^2\)，必须把 \(t\) 换成 \(x^2\)（所以 \(t^2\) 变成 \(x^4\)），且必须乘上限的导数 \((x^2)'=2x\)！` },
+            { tag: R`洛必达法则 + 等价无穷小`, math: R`\[\lim_{x\to0}\frac{\int_0^{x^2}(e^{t^2}-1)\,\mathrm{d}t}{x^6} \stackrel{\text{L'H}}{=} \lim_{x\to0}\frac{2x(e^{x^4}-1)}{6x^5} = \lim_{x\to0}\frac{2x\cdot x^4}{6x^5} = \frac{2}{6} = \frac{1}{3}\]`, why: R`当 \(x\to0\) 时 \(x^4\to0\)，在乘积因子中直接用 \(e^{x^4}-1\sim x^4\)，一步消掉所有 \(x^5\)！` }
+          ]
+        },
+        {
+          label: '例 1B：泰勒展开秒杀高阶 0/0（26-27 期中真题）',
+          title: '加减消去型 0/0 极限：上下同阶泰勒展开',
+          source: '2026-2027 期中大题三(2)',
+          problem: R`<b>【手算到底】</b>计算极限：\[\lim_{x\to0}\frac{\ln(1+x)\ln(1-x)+x^2}{e^{x^2}-1-x^2}\]`,
+          steps: [
+            { tag: R`定展开阶数（看分母！）`, math: R`分母：\(e^u = 1+u+\frac12 u^2+o(u^2)\)，代入 \(u=x^2\) 得：\[e^{x^2}-1-x^2 = \frac{1}{2}x^4 + o(x^4)\]所以分子必须精确展开到 \(x^4\) 阶！`, why: R`“上下同阶原则”：先算简单的一边（分母）是 4 阶无穷小，就确定分子展开到 \(x^4\) 即可。` },
+            { tag: R`展开分子两对数（各到 3 阶）`, math: R`\[\ln(1+x)=x-\frac12 x^2+\frac13 x^3+o(x^3), \quad \ln(1-x)=-x-\frac12 x^2-\frac13 x^3+o(x^3)\]`, why: R`两式相乘最低次项已是 \(x\)，因此每个因子展开到 \(x^3\)，相乘正好能凑齐全部 \(x^4\) 项（\(x\cdot x^3\) 与 \(x^2\cdot x^2\)）。` },
+            { tag: R`展开相乘并收集 \(x^4\) 系数`, math: R`\[\begin{aligned}\ln(1+x)\ln(1-x) &= -x^2 + \Bigl(-\frac13+\frac14-\frac13\Bigr)x^4 + o(x^4) \\ &= -x^2 - \frac{5}{12}x^4 + o(x^4)\end{aligned}\]`, why: R`检查 \(x^3\) 项：\((-\frac12 x^2)(-x)+(x)(-\frac12 x^2)=0\)（因为原式是偶函数，奇次项必然全为 0！）；\(x^4\) 项为 \(x(-\frac13 x^3)+(-\frac12 x^2)(-\frac12 x^2)+(\frac13 x^3)(-x)=-\frac13+\frac14-\frac13=-\frac{5}{12}\)。` },
+            { tag: R`代入求比值`, math: R`\[\lim_{x\to0}\frac{\bigl(-x^2-\frac{5}{12}x^4+o(x^4)\bigr)+x^2}{\frac12 x^4+o(x^4)} = \frac{-5/12}{1/2} = -\frac{5}{6}\]`, why: R`如果用洛必达这道题要连续求导 4 次且极其容易算错；泰勒展开 4 行精准出答案！` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '乘除直接等价换，加减慎用上泰勒。',
+      '变限求导先洛必，一的无穷写 e 次。',
+      '可去左右等，跳跃左右异；无穷趋无限，振荡来回跳。'
+    ],
+    pits: [
+      R`<b>加减法中乱用等价无穷小</b>：如把 \(\frac{\tan x-\sin x}{x^3}\) 错算成 \(\frac{x-x}{x^3}=0\)（正确是 \(\frac12\)）。只有相减后首项系数不抵消，才可替换。`,
+      R`<b>\(x\to\infty\) 与 \(x\to0\) 混淆</b>：\(\frac{\sin x}{x}\to 1\) 是 \(x\to0\)，当 \(x\to\infty\) 时 \(\frac{\sin x}{x}\to 0\)（无穷小×有界）。`,
+      R`<b>忽视 \(\arctan\frac1x\) 与 \(e^{1/x}\) 的左右极限不同</b>：\(x\to0^+\) 时 \(\arctan\frac1x\to\frac\pi2\)，\(x\to0^-\) 时 \(\to-\frac\pi2\)，故 \(x=0\) 是跳跃间断点！`
+    ],
+    quiz: [
+      {
+        src: '2026-2027 期中选 4',
+        q: R`点 \(x=0\) 是函数 \(f(x)=\dfrac{\arcsin x}{x}\arctan\dfrac1x\) 的（ ）。`,
+        opts: ['可去间断点', '跳跃间断点', '无穷间断点', '振荡间断点'],
+        ans: 1,
+        why: R`当 \(x\to0^+\) 时，\(\frac{\arcsin x}{x}\to1\) 且 \(\arctan\frac1x\to\frac\pi2\)，故右极限为 \(\frac\pi2\)；当 \(x\to0^-\) 时，左极限为 \(-\frac\pi2\)。左右极限均存在但不相等，所以是<b>跳跃间断点</b>。`
+      },
+      {
+        src: '2026-2027 期中填 2',
+        q: R`已知 \(\lim_{x\to\infty}\left(\dfrac{x+a}{x-a}\right)^x = 4\)，则常数 \(a=\)（ ）。`,
+        opts: [R`\(\ln 4\)`, R`\(\ln 2\)`, R`\(2\)`, R`\(\frac12\ln 2\)`],
+        ans: 1,
+        why: R`属于 \(1^\infty\) 型：\(\lim_{x\to\infty}\left(1+\frac{2a}{x-a}\right)^x = \exp\bigl(\lim_{x\to\infty}\frac{2ax}{x-a}\bigr) = e^{2a}\)。令 \(e^{2a}=4\Rightarrow 2a=\ln 4=2\ln 2\Rightarrow a=\ln 2\)。`
+      },
+      {
+        src: '自编巩固',
+        q: R`计算极限 \(\lim_{x\to0}\dfrac{\cos x - e^{-x^2/2}}{x^4}=\)（ ）。`,
+        opts: [R`\(0\)`, R`\(\frac{1}{12}\)`, R`\(-\frac{1}{12}\)`, R`\(-\frac{1}{24}\)`],
+        ans: 2,
+        why: R`泰勒展开到 \(x^4\)：\(\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\)，\(e^{-x^2/2}=1-\frac{x^2}{2}+\frac{1}{2}\left(-\frac{x^2}{2}\right)^2+o(x^4)=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4)\)。相减得 \(\left(\frac{1}{24}-\frac{1}{8}\right)x^4=-\frac{1}{12}x^4\)，故极限为 \(-\frac{1}{12}\)。`
+      },
+      {
+        src: '2026-2027 期中选 1',
+        q: R`关于函数 \(f(x)\) 在点 \(x_0\) 处，下列说法<b>错误</b>的是（ ）。`,
+        opts: ['若无定义，则极限不存在', '极限不存在必不连续', '不连续必不可导', '不可导必不可微'],
+        ans: 0,
+        why: R`函数在 \(x_0\) 处极限是否存在与 \(f(x_0)\) 是否有定义无关（极限只看去心邻域 \(0<|x-x_0|<\delta\)），如 \(\frac{\sin x}{x}\) 在 \(x=0\) 无定义但极限为 1。其余三项均正确。`
+      }
+    ]
+  },
+
+  /* ---------- 第 2 章 ---------- */
+  {
+    id: 'c2', tab: 'Ch.2 导数与微分', short: '第 2 章 导数与微分',
+    weight: '基础工具 + 期末必联动（变限积分隐函数求导）', hot: false,
+    desc: '复合/隐函数/参数方程/对数求导、莱布尼茨高阶导、一阶微分形式不变性',
+    lede: R`导数不仅是求切线斜率，更是期末「变限积分求导＋隐函数求导」「弧长公式 \(\sqrt{1+(y')^2}\)」「极值拐点」「泰勒公式」的运算基本功。这一章重点盯住“复合求导不漏内层”与“变限积分隐函数求导”。`,
+    stepsTitle: '五大求导题型破题第一步',
+    steps: [
+      R`<b>分段函数分界点可导性</b>：必须先查连续，再用<b>左右导数定义</b> \(f'_\pm(x_0)=\lim_{x\to x_0^\pm}\frac{f(x)-f(x_0)}{x-x_0}\)，切忌直接对分段式求导代入！`,
+      R`<b>隐函数 \(F(x,y)=0\) 求导（含变限积分方程）</b>：把 \(y\) 时刻当成 \(x\) 的函数，两边同时对 \(x\) 求导，遇 \(y\) 必乘 \(y'\)！求某一点导数时，先代 \(x_0\) 算出对应 \(y_0\)，再把 \((x_0,y_0)\) 代入导数方程直接解出 \(y'(x_0)\)，无需化简一般式。`,
+      R`<b>参数方程 \(\begin{cases}x=\varphi(t)\\y=\psi(t)\end{cases}\) 求一、二阶导</b>：一阶 \(\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\psi'(t)}{\varphi'(t)}\)；二阶<b>最易忘分母</b>：\[\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\mathrm{d}}{\mathrm{d}t}\!\left(\frac{\psi'(t)}{\varphi'(t)}\right)\cdot\frac{1}{\varphi'(t)}\]`,
+      R`<b>幂指函数 \(u(x)^{v(x)}\) 或连乘连除</b>：两边取对数 \(\ln y = v\ln u\)（或写 \(e^{v\ln u}\)），再隐函数求导。`,
+      R`<b>高阶导数与莱布尼茨公式</b>：\((uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}\)。若求 \(f(x)=(x-a)^m g(x)\) 在 \(x=a\) 处的 \(n\) 阶导，仅当 \((x-a)^m\) 恰好求导 \(m\) 次时不为 0！`
+    ],
+    extra: R`<div class="plain"><b>核心公式提醒（期末连续两年考填空）：</b>变上限积分求导的通用复合链式法则：<br>
+      \[\frac{\mathrm{d}}{\mathrm{d}x}\int_{\varphi(x)}^{\psi(x)} f(t)\,\mathrm{d}t = f(\psi(x))\,\psi'(x) - f(\varphi(x))\,\varphi'(x)\]
+      记住顺口溜：<b>“上代上导，减去下代下导”</b>。若被积函数含 \(x\)（如 \(f(x-t)\)），必须先换元把 \(x\) 挪出积分号或挪到上下限里！</div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 2A：变限积分隐函数求导（25-26 期末真题）',
+          title: '变限积分方程确定隐函数求某点导数',
+          source: '2025-2026 期末填空 3',
+          problem: R`<b>【手算到底】</b>设函数 \(y=y(x)\) 由方程 \(\displaystyle\int_{-1}^{y^3} e^{-t^2}\,\mathrm{d}t + \int_x^0 \sqrt{1+t^4}\,\mathrm{d}t = 0\) 所确定，求 \(\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}\)。`,
+          steps: [
+            { tag: R`第一步：先代 \(x=0\) 找对应的 \(y(0)\)`, math: R`令 \(x=0\)，第二项 \(\int_0^0\sqrt{1+t^4}\,\mathrm{d}t=0\)，方程变为：\[\int_{-1}^{y^3} e^{-t^2}\,\mathrm{d}t = 0\]由于被积函数 \(e^{-t^2}>0\) 恒正，积分为 0 当且仅当上下限相等：\[y^3 = -1 \implies y(0) = -1\]`, why: R`求隐函数在某点的导数，永远第一步先把 \((x_0,y_0)\) 完整坐标求出来！利用被积函数恒正（严格单调）立即得 \(y^3=-1\)。` },
+            { tag: R`第二步：方程两边同时对 \(x\) 求导`, math: R`第一项（上限 \(y^3\) 是 \(x\) 的复合函数）：\[\frac{\mathrm{d}}{\mathrm{d}x}\int_{-1}^{y^3} e^{-t^2}\,\mathrm{d}t = e^{-(y^3)^2}\cdot (y^3)' = e^{-y^6}\cdot 3y^2 y'\]第二项（\(x\) 在下限！注意负号！）：\[\frac{\mathrm{d}}{\mathrm{d}x}\int_x^0 \sqrt{1+t^4}\,\mathrm{d}t = -\frac{\mathrm{d}}{\mathrm{d}x}\int_0^x\sqrt{1+t^4}\,\mathrm{d}t = -\sqrt{1+x^4}\]于是：\[3y^2 e^{-y^6} y' - \sqrt{1+x^4} = 0\]`, why: R`两大高频陷阱同时出现：① \((y^3)'=3y^2 y'\) 不能漏 \(y'\)；② \(x\) 在积分下限，求导必须带负号！` },
+            { tag: R`第三步：代入 \((x,y)=(0,-1)\) 解出 \(y'(0)\)`, math: R`\[3(-1)^2 e^{-(-1)^6}\,y'(0) - \sqrt{1+0} = 0 \implies 3e^{-1}\,y'(0) = 1 \implies \left.\frac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0} = \frac{e}{3}\]`, why: R`注意 \((-1)^6=+1\)，所以 \(e^{-y^6}=e^{-1}=\frac1e\)，移项即得 \(\frac{e}{3}\)。` }
+          ]
+        },
+        {
+          label: '例 2B：隐函数求微分与二阶导（26-27 期中真题）',
+          title: '隐函数求一阶微分 dy 与二阶导数 y\'\'',
+          source: '2026-2027 期中大题五',
+          problem: R`<b>【手算到底】</b>设 \(y=y(x)\) 由方程 \(\ln\sqrt{x^2+y^2}=\arctan\dfrac{y}{x}\) 所确定，求 \(\mathrm{d}y\) 和 \(\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\)。`,
+          steps: [
+            { tag: R`化简方程再对 \(x\) 求导`, math: R`先改写左端为 \(\frac12\ln(x^2+y^2)\)，两边对 \(x\) 求导：\[\frac12\cdot\frac{2x+2yy'}{x^2+y^2} = \frac{1}{1+(y/x)^2}\cdot\frac{xy'-y}{x^2}\]`, why: R`把根号提成 \(\frac12\) 能少算一层复合导数，极大幅度减少计算失误。` },
+            { tag: R`消去公因式 \(x^2+y^2\) 解出 \(y'\) 与 \(\mathrm{d}y\)`, math: R`右端分母化简为 \(x^2+y^2\)，两边同乘 \(x^2+y^2\)：\[x+yy' = xy'-y \implies (x-y)y' = x+y \implies y' = \frac{x+y}{x-y}\]因此一阶微分为：\[\mathrm{d}y = \frac{x+y}{x-y}\,\mathrm{d}x\]`, why: R`千万别忘了题目第一问要的是 \(\mathrm{d}y\)，必须写成 \(y'\,\mathrm{d}x\) 的形式！` },
+            { tag: R`对 \(y'\) 再求导并回代 \(y'\)`, math: R`\[\begin{aligned}y'' &= \frac{(1+y')(x-y)-(x+y)(1-y')}{(x-y)^2} = \frac{2xy'-2y}{(x-y)^2} \\ &= \frac{2x\cdot\frac{x+y}{x-y}-2y}{(x-y)^2} = \frac{2x^2+2xy-2xy+2y^2}{(x-y)^3} = \frac{2(x^2+y^2)}{(x-y)^3}\end{aligned}\]`, why: R`求隐函数二阶导的关键收尾：结果里绝对不能残留 \(y'\)，一定要把刚才算出的 \(y'=\frac{x+y}{x-y}\) 代回去并通分！` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '变限求导上代上导，减去下代下导。',
+      '隐函见 y 必乘 y 撇，二阶回代别留撇。',
+      '参数二阶除以 x 撇 t，分界可导用定义。'
+    ],
+    pits: [
+      R`<b>参数方程求二阶导漏除 \(x'(t)\)</b>：误写成 \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{y''(t)}{x''(t)}\)（大错特错！）。正确应为 \(\frac{\mathrm{d}(y'_x)}{\mathrm{d}t}\Big/x'(t)\)。`,
+      R`<b>微分漏写 \(\mathrm{d}x\)</b>：题目问“求 \(\mathrm{d}y\)”，答案必须带 \(\mathrm{d}x\)；若问“求 \(\frac{\mathrm{d}y}{\mathrm{d}x}\)”则不带。`,
+      R`<b>振荡型分段函数边界点判断</b>：\(f(x)=|x|^k\sin\frac1x\,(x\ne0),\,f(0)=0\)，连续需 \(k>0\)，可导需 \(k>1\)，因此“连续但不可导”的范围是 \(0<k\le 1\)（注意端点 \(k=1\) 包含在内！）。`
+    ],
+    quiz: [
+      {
+        src: '2024-2025 期末填 1',
+        q: R`设 \(f(x)=\displaystyle\int_{x^2}^{x^3}\sqrt{1+t^2}\,\mathrm{d}t\)，则 \(f'(\sqrt2)=\)（ ）。`,
+        opts: [R`\(18-2\sqrt{10}\)`, R`\(18+2\sqrt{10}\)`, R`\(6\sqrt{3}-2\sqrt{5}\)`, R`\(12-2\sqrt{10}\)`],
+        ans: 0,
+        why: R`由变限积分求导法则：\(f'(x)=\sqrt{1+x^6}\cdot 3x^2 - \sqrt{1+x^4}\cdot 2x\)。代入 \(x=\sqrt2\)（则 \(x^2=2,x^4=4,x^6=8\)）：\(f'(\sqrt2)=\sqrt{9}\cdot 6 - \sqrt{5}\cdot 2\sqrt2 = 18 - 2\sqrt{10}\)。`
+      },
+      {
+        src: '2026-2027 期中填 4',
+        q: R`若 \(f(x)=\begin{cases}|x|^k\sin\frac1x,&x\ne0\\0,&x=0\end{cases}\) 在 \(x=0\) 处连续但不可导，则常数 \(k\) 的取值范围是（ ）。`,
+        opts: [R`\((0,1)\)`, R`\((0,1]\)`, R`\([0,1]\)`, R`\((1,+\infty)\)`],
+        ans: 1,
+        why: R`连续要求 \(\lim_{x\to0}|x|^k\sin\frac1x=0\iff k>0\)；可导要求 \(\lim_{x\to0}\frac{|x|^k\sin\frac1x}{x}\) 存在 \(\iff k>1\)。故连续但不可导 \(\iff 0<k\le 1\)，即 \((0,1]\)。`
+      },
+      {
+        src: '自编巩固',
+        q: R`设摆线参数方程 \(\begin{cases}x=t-\sin t\\y=1-\cos t\end{cases}\)，则 \(\left.\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\right|_{t=\frac\pi2}=\)（ ）。`,
+        opts: [R`\(1\)`, R`\(-1\)`, R`\(-\frac12\)`, R`\(0\)`],
+        ans: 1,
+        why: R`\(x'(t)=1-\cos t,\,y'(t)=\sin t\Rightarrow \frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\sin t}{1-\cos t}=\cot\frac{t}{2}\)。再对 \(t\) 求导并除以 \(x'(t)\)：\(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{-\frac12\csc^2(t/2)}{1-\cos t}=\frac{-1}{(1-\cos t)^2}\)。代入 \(t=\frac\pi2\) 得 \(-1\)。`
+      },
+      {
+        src: '2026-2027 期中填 3',
+        q: R`设 \(f(x)=x(x-1)^2(x-2)^3\)，则 \(f^{(4)}(1)=\)（ ）。`,
+        opts: [R`\(-24\)`, R`\(24\)`, R`\(0\)`, R`\(12\)`],
+        ans: 2,
+        why: R`令 \(u=(x-1)^2,\,v=x(x-2)^3\)。由莱布尼茨公式，\((uv)^{(4)}(1)\) 中只有 \(u''(1)=2\) 非零，故 \(f^{(4)}(1)=C_4^2 u''(1)v''(1)=12\,v''(1)\)。计算 \(v'(x)=(x-2)^3+3x(x-2)^2=(4x-2)(x-2)^2\)，\(v''(x)=4(x-2)^2+2(4x-2)(x-2)\)，代入 \(x=1\) 得 \(4+2(2)(-1)=0\)，故 \(f^{(4)}(1)=0\)。`
+      }
+    ]
+  },
+
+  /* ---------- 第 3 章 ---------- */
+  {
+    id: 'c3', tab: 'Ch.3 中值定理与应用', short: '第 3 章 微分中值定理与导数应用',
+    weight: '期末必考 ★（选择极值/拐点 + 填空泰勒 + 压轴证明题！）', hot: true,
+    desc: '罗尔/拉格朗日/柯西/泰勒、辅助函数构造、单调极值凹凸拐点与渐近线',
+    lede: R`第 3 章在厦大期末卷里的存在感极强：选择题常考“极值点 / 拐点”避坑题（2023-24 考拐点、2025-26 考极值），填空题考“麦克劳林公式”，而<b>压轴第八大题（6–8 分证明题）连续三年都是第 3 章中值定理/泰勒公式＋第 5 章定积分的综合证明！</b>`,
+    stepsTitle: '三大核心题型破题套路',
+    steps: [
+      R`<b>中值定理证明题（证 \(\exists\xi\) 使含 \(f(\xi),f'(\xi)\) 等式成立）</b>：① 先把 \(\xi\) 换成 \(x\)；② 视作微分方程反推原函数（<b>逆向积分法</b>）构造辅助函数 \(\varphi(x)\)；③ 若题目给了积分条件（如 \(\int_a^b g(x)f(x)\mathrm{d}x=0\)），先用<b>积分中值定理</b>找到一个零点 \(x_0\)，再配合端点用<b>罗尔定理</b>！`,
+      R`<b>含二阶导 \(f''\) 的不等式或积分不等式证明</b>：看到 \(f''(x)\ge0\) 或 \(f''(\eta)\ge M\)，第一反应是<b>泰勒公式（带拉格朗日余项）</b>！在特殊点（中点 \(a/2\) 或极值点 \(\xi\)）展开到二阶，再把二次余项放缩或两边积分。`,
+      R`<b>极值点判断（防高阶退化坑！）</b>：先找驻点（\(f'=0\)）和不可导点。若 \(f''(x_0)=0\)，二阶导判别法失效！必须回归<b>第一充分条件</b>：检查 \(f'(x)\) 在 \(x_0\) 左右是否<b>变号</b>！`,
+      R`<b>拐点判断（同样防变号坑！）</b>：拐点是曲线上的点 \((x_0,f(x_0))\)，要求 \(f''(x)\) 在 \(x_0\) 左右<b>变号</b>！仅仅 \(f''(x_0)=0\)（例如 \(y''=60x^2(x-1)\) 在 \(x=0\) 处是偶次重根，不变号！）绝对不是拐点！`,
+      R`<b>渐近线三步排查</b>：① 铅直：找无定义点看 \(\lim f(x)=\infty\)；② 水平：算 \(\lim_{x\to\pm\infty}f(x)=C\)；③ 斜渐近线（若水平不存在）：算 \(k=\lim_{x\to\pm\infty}\frac{f(x)}{x}\)，再算 \(b=\lim_{x\to\pm\infty}(f(x)-kx)\)。`
+    ],
+    extra: R`<div class="scroll"><table>
+      <thead><tr><th>要证明的结论特征（把 \(\xi\) 换成 \(x\)）</th><th>秒构辅助函数 \(\varphi(x)\)</th><th>求导验证 \(\varphi'(x)\)</th></tr></thead>
+      <tbody>
+        <tr><td>\(f'(\xi)+k f(\xi)=0\)</td><td>\(\varphi(x)=e^{kx}f(x)\)</td><td>\(e^{kx}[f'(x)+kf(x)]\)</td></tr>
+        <tr><td>\(f'(\xi)g(\xi)+f(\xi)g'(\xi)=0\)</td><td>\(\varphi(x)=f(x)g(x)\)</td><td>\(f'g+fg'\)</td></tr>
+        <tr><td>\(f'(\xi)g(\xi)-f(\xi)g'(\xi)=0\)</td><td>\(\varphi(x)=\dfrac{f(x)}{g(x)}\)</td><td>\(\dfrac{f'g-fg'}{g^2}\)</td></tr>
+        <tr><td>\(\xi\ln\xi\,f'(\xi)+f(\xi)=0\)（25-26 真题！）</td><td>\(\varphi(x)=f(x)\ln x\)</td><td>\(f'(x)\ln x+\frac{f(x)}{x}=\frac{x\ln x f'(x)+f(x)}{x}\)</td></tr>
+        <tr><td>\(f'(\xi)\cos\xi - f(\xi)\sin\xi=0\)（26-27 期中！）</td><td>\(\varphi(x)=f(x)\cos x\)</td><td>\(f'(x)\cos x - f(x)\sin x\)</td></tr>
+      </tbody>
+    </table></div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 3A：积分中值+罗尔证明（25-26 期末压轴）',
+          title: '变式 1：积分条件 + 构造辅助函数证罗尔中值',
+          source: '2025-2026 期末大题八（6分）',
+          problem: R`<b>【证明/分析】</b>设函数 \(f(x)\) 在 \([1,2]\) 上连续，在 \((1,2)\) 内可导，且满足 \(\displaystyle\int_1^2 x f(x)\,\mathrm{d}x = 0\)。证明：存在 \(\xi\in(1,2)\)，使得 \(\xi\ln\xi\,f'(\xi)+f(\xi)=0\)。`,
+          steps: [
+            { tag: R`逆推辅助函数`, math: R`把结论中的 \(\xi\) 换成 \(x\) 并同除以 \(x\)：\[\ln x\cdot f'(x) + \frac{1}{x}\cdot f(x) = 0 \iff \bigl(f(x)\ln x\bigr)' = 0\]因此直接构造辅助函数：\[\varphi(x) = f(x)\ln x, \quad x\in[1,2]\]`, why: R`看到 \(\xi\ln\xi\,f'(\xi)+f(\xi)\)，除以 \(\xi\) 就暴露出 \(\ln x\) 与 \((\ln x)'=\frac1x\) 的乘积求导结构！` },
+            { tag: R`找 \(\varphi(x)\) 的两个零点（先看端点）`, math: R`显然 \(\varphi(x)\) 在 \([1,2]\) 连续，在 \((1,2)\) 可导，且在左端点：\[\varphi(1) = f(1)\ln 1 = 0\]还需要再找一个点 \(x_0\in(1,2)\) 使得 \(\varphi(x_0)=0\)，即 \(f(x_0)=0\)。`, why: R`端点 \(x=1\) 白送了一个零点 \(\varphi(1)=0\)！目标立刻明确：利用已知积分找到 \(f(x_0)=0\)。` },
+            { tag: R`用积分中值定理找第二个零点`, math: R`因为 \(xf(x)\) 在 \([1,2]\) 上连续，由积分中值定理，存在 \(x_0\in(1,2)\) 使得：\[0 = \int_1^2 x f(x)\,\mathrm{d}x = x_0 f(x_0)(2-1) = x_0 f(x_0)\]因为 \(x_0\in(1,2)\) 有 \(x_0\ne 0\)，必有 \(f(x_0)=0\)，从而 \(\varphi(x_0)=f(x_0)\ln x_0 = 0\)。`, why: R`注意：区间开闭要严谨，积分中值定理在连续条件下可取到开区间内的 \(x_0\in(1,2)\)。` },
+            { tag: R`在 \([1,x_0]\) 上用罗尔定理收尾`, math: R`在 \([1,x_0]\) 上，\(\varphi(x)\) 满足罗尔定理全部条件且 \(\varphi(1)=\varphi(x_0)=0\)，故存在 \(\xi\in(1,x_0)\subset(1,2)\) 使 \(\varphi'(\xi)=0\)，即：\[f'(\xi)\ln\xi + \frac{f(\xi)}{\xi} = 0 \implies \xi\ln\xi\,f'(\xi)+f(\xi)=0\]`, why: R`全题核心就两步：① 逆推 \(\varphi(x)=f(x)\ln x\)；② 积分中值定理造出第二个零点。标准 6 分拿满！` }
+          ]
+        },
+        {
+          label: '例 3B：二阶导积分不等式双解（23-24 期末压轴）',
+          title: '变式 2：泰勒展开法 vs 变上限单调性法证明积分不等式',
+          source: '2023-2024 期末大题八（6分）',
+          problem: R`<b>【证明/分析】</b>设 \(f(x)\) 在 \([0,+\infty)\) 上二阶可导且 \(f''(x)\ge0\)，证明：对 \(\forall a>0\)，都成立不等式\[\int_0^a f(x)\,\mathrm{d}x \ge a\,f\!\left(\frac{a}{2}\right)\]`,
+          steps: [
+            { tag: R`思路识别（为什么用泰勒最快？）`, math: R`题目同时出现“\(f''(x)\ge0\)”与“中点 \(a/2\)”，把 \(f(x)\) 在 \(x_0=\frac{a}{2}\) 处做一阶泰勒展开（带拉格朗日二阶余项）是最简洁神解！`, why: R`因为 \(\int_0^a (x-\frac{a}{2})\,\mathrm{d}x=0\)，展开后的一次项积分自动归零！` },
+            { tag: R`在 \(x_0=\frac{a}{2}\) 处写泰勒公式`, math: R`对任意 \(x\in[0,a]\)，存在 \(\xi\) 介于 \(\frac{a}{2}\) 与 \(x\) 之间，使得：\[f(x) = f\!\left(\frac{a}{2}\right) + f'\!\left(\frac{a}{2}\right)\!\left(x-\frac{a}{2}\right) + \frac{f''(\xi)}{2}\!\left(x-\frac{a}{2}\right)^2\]`, why: R`把未知的 \(f''(\xi)\) 孤立在带平方的余项里，利用已知条件 \(f''(\xi)\ge0\) 立刻变成不等式！` },
+            { tag: R`放缩并两边在 \([0,a]\) 上积分`, math: R`因为 \(f''(\xi)\ge0\) 且 \(\left(x-\frac{a}{2}\right)^2\ge0\)，故：\[f(x) \ge f\!\left(\frac{a}{2}\right) + f'\!\left(\frac{a}{2}\right)\!\left(x-\frac{a}{2}\right)\]两边在 \([0,a]\) 上对 \(x\) 积分：\[\int_0^a f(x)\,\mathrm{d}x \ge \int_0^a f\!\left(\frac{a}{2}\right)\mathrm{d}x + f'\!\left(\frac{a}{2}\right)\underbrace{\int_0^a\!\left(x-\frac{a}{2}\right)\mathrm{d}x}_{=0} = a\,f\!\left(\frac{a}{2}\right)\]`, why: R`短短 3 行直接证毕！（几何直觉：凹曲线 \(f''\ge0\) 永远在中点切线的上方，所以曲边梯形面积 \(\ge\) 梯形面积 = 中位线×底宽！）` },
+            { tag: R`补充证法二（变上限辅助函数）`, math: R`令 \(\varphi(x)=\int_0^x f(t)\,\mathrm{d}t - x f\!\left(\frac{x}{2}\right)\)，则：\[\varphi'(x)=f(x)-f\!\left(\frac{x}{2}\right)-\frac{x}{2}f'\!\left(\frac{x}{2}\right) \stackrel{\text{Lagrange}}{=} \frac{x}{2}\Bigl[f'(\xi)-f'\!\left(\frac{x}{2}\right)\Bigr]\ge0\]（因 \(\xi>\frac{x}{2}\) 且 \(f''\ge0\Rightarrow f'\) 单增），故 \(\varphi(a)\ge\varphi(0)=0\)。`, why: R`两种方法都很经典：看到常数上限 \(a\) 改成变量 \(x\) 构函数也是万能大招！` }
+          ]
+        },
+        {
+          label: '例 3C：极值与拐点避坑实战（25-26 & 23-24 期末选 1）',
+          title: '变式 3：偶次重根陷阱——导数为 0 却不变号！',
+          source: '2025-2026 & 2023-2024 期末选择 1',
+          problem: R`<b>【手算到底】</b>① 判别 \(f(x)=(x^2-1)^3+1\) 的极值情况；② 求曲线 \(y=3x^5-5x^4+1\) 的拐点。`,
+          steps: [
+            { tag: R`① 求 \(f'(x)\) 并找全部驻点`, math: R`\[f'(x) = 3(x^2-1)^2\cdot 2x = 6x(x^2-1)^2\]令 \(f'(x)=0\)，驻点为 \(x=-1,\,0,\,1\)。`, why: R`很多人一看有三个驻点就瞎猜既有极大又有极小，大错！必须查变号！` },
+            { tag: R`① 逐点查 \(f'(x)\) 左右变号`, math: R`由于 \((x^2-1)^2\ge0\) 恒非负，\(f'(x)\) 的正负完全由 \(6x\) 决定：<ul><li>\(x<0\)（除 \(-1\)）：\(f'(x)<0\)；</li><li>\(x>0\)（除 \(1\)）：\(f'(x)>0\)。</li></ul>因此：\(x=-1\) 左右都是负（非极值）；\(x=1\) 左右都是正（非极值）；仅 \(x=0\) 处由负变正，是<b>极小值点</b>！结论：有极小值点、无极大值点（25-26 选 C）。`, why: R`记住结论：因式 \((x-x_0)^k\) 中，\(k\) 为奇数才变号，\(k\) 为偶数不变号！` },
+            { tag: R`② 求 \(y''\) 并找变号点确定拐点`, math: R`\[y'=15x^4-20x^3 \implies y''=60x^3-60x^2 = 60x^2(x-1)\]令 \(y''=0\) 得 \(x=0\) 或 \(x=1\)。因为 \(x^2\ge0\) 不变号，只有 \(x=1\) 处 \(y''\) 由负变正！代入原式 \(y(1)=3-5+1=-1\)，故唯一拐点为 \((1,-1)\)（23-24 选 A）。`, why: R`拐点答案必须写成坐标 \((x_0,y_0)\)，且必须排除偶次根 \(x=0\)！` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '极值看一阶变号，拐点看二阶变号；偶次重根不变号，直接淘汰别上套。',
+      '见到二阶导不等式，泰勒展开在中点。',
+      '积分条件配罗尔，先积分中值造零点。'
+    ],
+    pits: [
+      R`<b>把“\(f''(x_0)=0\)”当成拐点充分条件</b>：如 \(y=x^4\) 在 \(x=0\) 处 \(y''=0\) 但不变号，不是拐点。`,
+      R`<b>极值点与拐点写错格式</b>：极值点是一个数 \(x_0\)（横坐标），而拐点是曲线上的一个点 \((x_0,f(x_0))\)（坐标对）！`,
+      R`<b>用洛必达后极限不存在，误判原极限不存在</b>：如 \(\lim_{x\to\infty}\frac{x+\sin x}{x}=1\)，但求导后 \(\lim(1+\cos x)\) 振荡不存在。此时只是洛必达失效，不能说原极限不存在！`
+    ],
+    quiz: [
+      {
+        src: '2023-2024 期末选 3',
+        q: R`数列 \(\{\sqrt[n]{n}\}\)（\(n\in\mathbb{N}^+\)）的最大项为（ ）。`,
+        opts: [R`\(\sqrt{2}\)`, R`\(\sqrt[3]{3}\)`, R`\(\sqrt[4]{4}\)`, '不存在最大项'],
+        ans: 1,
+        why: R`考虑连续函数 \(f(x)=x^{1/x}=e^{\frac{\ln x}{x}}\)（\(x>0\)），求导得 \(f'(x)=x^{1/x}\cdot\frac{1-\ln x}{x^2}\)，故在 \((0,e)\) 单增、\((e,+\infty)\) 单减。正整数中最接近 \(e\approx2.718\) 的是 \(2\) 和 \(3\)，比较 \(2^{1/2}=8^{1/6}\) 与 \(3^{1/3}=9^{1/6}\)，显然 \(\sqrt[3]{3}\) 最大！`
+      },
+      {
+        src: '2023-2024 期末填 4',
+        q: R`函数 \(f(x)=xe^x\) 的带有佩亚诺余项的 3 阶麦克劳林公式是（ ）。`,
+        opts: [R`\(x+x^2+\frac12 x^3+o(x^3)\)`, R`\(1+x+\frac12 x^2+\frac16 x^3+o(x^3)\)`, R`\(x+x^2+\frac16 x^3+o(x^3)\)`, R`\(x+\frac12 x^2+\frac16 x^3+o(x^3)\)`],
+        ans: 0,
+        why: R`直接利用 \(e^x=1+x+\frac12 x^2+o(x^2)\)，两边同乘 \(x\) 得 \(xe^x=x+x^2+\frac12 x^3+o(x^3)\)。千万别傻傻去求三阶导！`
+      },
+      {
+        src: '自编巩固',
+        q: R`曲线 \(y=\dfrac{x^2+2x}{x-1}\) 的斜渐近线方程是（ ）。`,
+        opts: [R`\(y=x+1\)`, R`\(y=x+2\)`, R`\(y=x+3\)`, R`\(y=2x+1\)`],
+        ans: 2,
+        why: R`\(k=\lim_{x\to\infty}\frac{x^2+2x}{x(x-1)}=1\)，\(b=\lim_{x\to\infty}\left(\frac{x^2+2x}{x-1}-x\right)=\lim_{x\to\infty}\frac{3x}{x-1}=3\)（或者直接多项式除法 \(\frac{x^2+2x}{x-1}=x+3+\frac{3}{x-1}\)），故斜渐近线为 \(y=x+3\)。`
+      },
+      {
+        src: '2023-2024 期末填 3',
+        q: R`设常数 \(b>a\)，则当 \(a,b\) 取何值时，定积分 \(\displaystyle\int_a^b (2x-x^2)\,\mathrm{d}x\) 取到最大值？（ ）`,
+        opts: [R`\(a=0,\,b=1\)`, R`\(a=0,\,b=2\)`, R`\(a=-1,\,b=2\)`, R`\(a=1,\,b=2\)`],
+        ans: 1,
+        why: R`被积函数 \(g(x)=2x-x^2=x(2-x)\) 在 \((0,2)\) 上恒大于 0，在 \((-\infty,0)\) 和 \((2,+\infty)\) 上恒小于 0。要使定积分最大，积分区间必须恰好覆盖全部正值区间，即 \(a=0,\,b=2\)（最大值为 \(\frac43\)）。`
+      }
+    ]
+  },
+  /* ---------- 第 4 章 ---------- */
+  {
+    id: 'c4', tab: 'Ch.4 不定积分 ★', short: '第 4 章 不定积分',
+    weight: '期末必考大题 ★★（每年大题三 2×6分=12分 + 选填 4–8分！）', hot: true,
+    desc: '原函数概念、凑微分、三大三角代换（连续3年必考!）、分部积分、有理函数拆分',
+    lede: R`翻看 2023–2026 三年厦大期末卷，第三大题雷打不动都是「求两个不定积分（共 12 分）」，而且<b>连续三年第二小题都是三角代换（含 \(\sqrt{1-x^2}\) 或 \(\sqrt{1+x^2}\)）！</b>这一章不仅直接拿 16–20 分，更是第 5、6 章定积分计算的命门。`,
+    stepsTitle: '看到不定积分，3 秒选方法决策树',
+    steps: [
+      R`<b>第一关：先拆分/凑微分（第一类换元）</b>：能拆成基本积分表的就别绕远路！见到 \(\frac{2x-2}{x^2+2x+2}\)，先把分子配成分母的导数 \((2x+2)-4\)，一半凑 \(\ln\)，一半配方凑 \(\arctan\)！见到 \(\frac{1}{e^x-e^{-x}}\)，分子分母同乘 \(e^x\) 立刻变成 \(\int\frac{\mathrm{d}(e^x)}{(e^x)^2-1}\)。`,
+      R`<b>第二关：见到三大根式 → 三角代换（连续 3 年必考！）</b>：<ul><li>\(\sqrt{a^2-x^2}\) → 令 \(x=a\sin t,\,t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{a^2-x^2}=a\cos t\)；</li><li>\(\sqrt{a^2+x^2}\) → 令 \(x=a\tan t,\,t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{a^2+x^2}=a\sec t\)；</li><li>\(\sqrt{x^2-a^2}\) → 令 \(x=a\sec t\)，则 \(\sqrt{x^2-a^2}=a\tan t\)（注意范围取正）。</li></ul>算出结果后，<b>画直角三角形把所有 \(\sin t,\cos t,\tan t\) 全部回代成 \(x\)</b>！`,
+      R`<b>第三关：简单无理根式 \(\sqrt[n]{ax+b}\) 或 \(\sqrt{\frac{ax+b}{cx+d}}\) → 整体根式代换</b>：直接令 \(t=\) 整个根式，反解出 \(x(t)\) 与 \(\mathrm{d}x\)，化成有理函数。`,
+      R`<b>第四关：两类不同函数相乘 → 分部积分 \(\int u\,\mathrm{d}v = uv-\int v\,\mathrm{d}u\)</b>：把谁塞进 \(\mathrm{d}\) 后当 \(\mathrm{d}v\)？牢记口诀<b>“反对幂指三”</b>（反三角、对数、幂函数、指数、三角），<b>排在后面的优先进 \(\mathrm{d}\) 后面！</b>（例：\(\int x\ln x\,\mathrm{d}x\) 幂在后，把 \(x\) 塞进 \(\mathrm{d}(\frac12 x^2)\)；\(\int x^2 e^x\,\mathrm{d}x\) 指数在后，把 \(e^x\) 塞进 \(\mathrm{d}(e^x)\)）。`,
+      R`<b>第五关：有理函数 \(\frac{P(x)}{Q(x)}\)</b>：先查是不是真分式（分子次数 \(<\) 分母），假分式先多项式除法！再把分母因式分解为 \((x-a)^k\) 与 \((x^2+px+q)^m\)，待定系数拆成部分分式（<b>2024-2025 选择 5 考了“结果无对数项”即一次分母分子系数为 0！</b>）。`
+    ],
+    extra: R`<div class="plain"><b>原函数核心概念辨析（23-24 选 2、24-25 选 2、25-26 填 1 连续三年考！）：</b><br>
+      ① 连续函数在区间上<b>必有原函数</b>；有第一类间断点（跳跃/可去）或无穷间断点的函数在含该点的区间上<b>无原函数</b>。<br>
+      ② 同一函数的两个原函数必相差一个常数 \(C\)，写法可以完全不同！检验 \(F(x)\) 是不是 \(f(x)\) 的原函数，<b>最快最稳的方法是直接对选项求导看是否等于 \(f(x)\)！</b>（如 \(\arcsin(2x-1)\)、\(\arccos(1-2x)\)、\(2\arctan\sqrt{\frac{x}{1-x}}\) 求导后全都是 \(\frac{1}{\sqrt{x-x^2}}\)！）</div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 4A：三角代换（25-26 期末大题三 2）',
+          title: '变式 1：含 √(1-x²) 标准三角代换 + 降幂 + 画三角形回代',
+          source: '2025-2026 期末大题三(2)（6分）',
+          problem: R`<b>【手算到底】</b>求不定积分：\[\int\frac{x^2}{\sqrt{1-x^2}}\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`设三角代换并限定 \(t\) 的区间`, math: R`令 \(x=\sin t,\; t\in\left(-\frac\pi2,\frac\pi2\right)\)，则：\[\mathrm{d}x=\cos t\,\mathrm{d}t,\quad \sqrt{1-x^2}=\cos t>0\]`, why: R`必须写明 \(t\in(-\frac\pi2,\frac\pi2)\)，这样 \(\cos t>0\)，去掉根号不带绝对值，且反函数 \(t=\arcsin x\) 唯一对应！` },
+            { tag: R`代入消去根号，用降幂公式化简`, math: R`\[\int\frac{x^2}{\sqrt{1-x^2}}\,\mathrm{d}x = \int\frac{\sin^2 t}{\cos t}\cdot\cos t\,\mathrm{d}t = \int\sin^2 t\,\mathrm{d}t = \frac12\int(1-\cos 2t)\,\mathrm{d}t\]`, why: R`见到 \(\sin^2 t\) 或 \(\cos^2 t\) 积分，第一时间用降幂公式：\(\sin^2 t=\frac{1-\cos 2t}{2}\)，\(\cos^2 t=\frac{1+\cos 2t}{2}\)。` },
+            { tag: R`逐项积分并用倍角公式拆开 \(\sin 2t\)`, math: R`\[= \frac12 t - \frac14\sin 2t + C = \frac12 t - \frac12\sin t\cos t + C\]`, why: R`千万别留着 \(\sin 2t\) 去硬回代！先用 \(\sin 2t = 2\sin t\cos t\) 拆成单角，再回代轻松十倍！` },
+            { tag: R`回代为 \(x\)（别忘 \(+C\)！）`, math: R`由 \(\sin t=x\)，\(\cos t=\sqrt{1-x^2}\)，\(t=\arcsin x\)，回代得：\[\int\frac{x^2}{\sqrt{1-x^2}}\,\mathrm{d}x = \frac12\arcsin x - \frac12 x\sqrt{1-x^2} + C\]`, why: R`顺手求导验算一下：\(\frac{1}{2\sqrt{1-x^2}}-\frac12\sqrt{1-x^2}+\frac{x^2}{2\sqrt{1-x^2}}=\frac{1-(1-x^2)+x^2}{2\sqrt{1-x^2}}=\frac{x^2}{\sqrt{1-x^2}}\)，100% 准确！` }
+          ]
+        },
+        {
+          label: '例 4B：有理分式配导数+配方（23-24 期末大题三 1）',
+          title: '变式 2：分母二次不可约——分子配分母导数 + 常数配方凑 arctan',
+          source: '2023-2024 期末大题三(1)（6分）',
+          problem: R`<b>【手算到底】</b>求不定积分：\[\int\frac{2x-2}{x^2+2x+2}\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`检查分母判别式 & 算分母导数`, math: R`分母 \(x^2+2x+2=(x+1)^2+1\)，判别式 \(\Delta=4-8<0\)，无法实因式分解。分母导数为：\[(x^2+2x+2)' = 2x+2\]`, why: R`只要分母是二次三项式且 \(\Delta<0\)，标准动作永远是“把分子改写成 \(A\cdot(\text{分母导数})+B\)”！` },
+            { tag: R`把分子拆成“(分母导数) + 常数”`, math: R`\[2x-2 = (2x+2) - 4\]于是原积分拆为两项：\[\int\frac{2x-2}{x^2+2x+2}\,\mathrm{d}x = \int\frac{2x+2}{x^2+2x+2}\,\mathrm{d}x - 4\int\frac{1}{(x+1)^2+1}\,\mathrm{d}x\]`, why: R`第一项分子恰好是分母导数，凑成 \(\ln\)；第二项分子是常数，分母已配成平方和，直接凑 \(\arctan\)！` },
+            { tag: R`两项直接套基本公式（别忘 \(+C\)）`, math: R`\[\begin{aligned}&= \int\frac{\mathrm{d}(x^2+2x+2)}{x^2+2x+2} - 4\int\frac{\mathrm{d}(x+1)}{(x+1)^2+1} \\ &= \ln(x^2+2x+2) - 4\arctan(x+1) + C\end{aligned}\]`, why: R`因为 \(x^2+2x+2=(x+1)^2+1>0\) 恒正，所以对数里可以不加绝对值（加上也对）。` }
+          ]
+        },
+        {
+          label: '例 4C：高次根式双解（24-25 期末大题三 2）',
+          title: '变式 3：含 (1-x²)^(3/2)——三角代换 vs 巧妙分部双解',
+          source: '2024-2025 期末大题三(2)（6分）',
+          problem: R`<b>【手算到底】</b>求不定积分：\[\int\frac{x^2}{\sqrt{(1-x^2)^3}}\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`解法一：三角代换 \(x=\sin t\)`, math: R`令 \(x=\sin t,\,t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{1-x^2}=\cos t\)，\(\mathrm{d}x=\cos t\,\mathrm{d}t\)：\[\int\frac{x^2}{(1-x^2)^{3/2}}\,\mathrm{d}x = \int\frac{\sin^2 t}{\cos^3 t}\cdot\cos t\,\mathrm{d}t = \int\tan^2 t\,\mathrm{d}t\]`, why: R`同 25-26 那道题几乎是亲兄弟！只是分母多了平方，结果从 \(\int\sin^2 t\) 变成 \(\int\tan^2 t\)。` },
+            { tag: R`用恒等式 \(\tan^2 t=\sec^2 t-1\) 积分`, math: R`\[\int\tan^2 t\,\mathrm{d}t = \int(\sec^2 t - 1)\,\mathrm{d}t = \tan t - t + C\]`, why: R`记住 \(\tan^2 t=\sec^2 t-1\) 和 \(\cot^2 t=\csc^2 t-1\)，是三角积分最高频的变形！` },
+            { tag: R`回代为 \(x\)`, math: R`由 \(\sin t=x,\;\cos t=\sqrt{1-x^2}\)，得 \(\tan t=\frac{x}{\sqrt{1-x^2}}\)，故：\[\int\frac{x^2}{\sqrt{(1-x^2)^3}}\,\mathrm{d}x = \frac{x}{\sqrt{1-x^2}} - \arcsin x + C\]`, why: R`也可以欣赏厦大官方解答的<b>解法二（分部积分两行秒杀）</b>：注意到 \(\left(\frac{1}{\sqrt{1-x^2}}\right)'=\frac{x}{(1-x^2)^{3/2}}\)，故原式 \(=\int x\,\mathrm{d}\!\left(\frac{1}{\sqrt{1-x^2}}\right)=\frac{x}{\sqrt{1-x^2}}-\int\frac{\mathrm{d}x}{\sqrt{1-x^2}}=\frac{x}{\sqrt{1-x^2}}-\arcsin x+C\)！` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '不定积分必加 C，三角回代画直角。',
+      '分部口诀反对幂指三，排在后面进 d 里。',
+      '二次无根先配导，剩下常数配平方。'
+    ],
+    pits: [
+      R`<b>算完不定积分忘记写 \(+C\) 或忘记把换元变量 \(t\) 回代为 \(x\)</b>：白白扣 1–2 分，动笔前就把“回代 + C”刻在脑子里！`,
+      R`<b>分部积分选反 \(u\) 和 \(\mathrm{d}v\)</b>：比如算 \(\int x\ln x\,\mathrm{d}x\) 时把 \(\ln x\) 留成 \(\mathrm{d}v\) 会越积越难；按“反对幂指三”把幂函数 \(x\) 塞进 \(\mathrm{d}(\frac12 x^2)\) 一步降掉 \(\ln x\)。`,
+      R`<b>对数积分丢绝对值 & \(\frac{1}{a^2-x^2}\) 正负号搞反</b>：\(\int\frac{\mathrm{d}x}{x^2-a^2}=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C\)，而 \(\int\frac{\mathrm{d}x}{a^2-x^2}=\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|+C\)（记住：分子总是 \(x-a\) 对应 \(x^2-a^2\)，因为当 \(x\) 很大时 \(x^2-a^2>0\)，导数应为正！）。`
+    ],
+    quiz: [
+      {
+        src: '2024-2025 期末选 2',
+        q: R`下列函数中，<b>不是</b> \(\dfrac{1}{\sqrt{x-x^2}}\) 在 \((0,1)\) 上的原函数的是（ ）。`,
+        opts: [R`\(\arcsin(2x-1)\)`, R`\(\arccos(1-2x)\)`, R`\(2\arctan\sqrt{\dfrac{x}{1-x}}\)`, R`\(2\operatorname{arccot}\sqrt{\dfrac{x}{1-x}}\)`],
+        ans: 3,
+        why: R`因为 \(\arctan u + \operatorname{arccot} u = \frac\pi2\)，所以 D 与 C 互为相反数加常数！求导可知 A、B、C 的导数都是 \(+\frac{1}{\sqrt{x-x^2}}\)（注意 \(\arccos(1-2x)=\frac\pi2-\arcsin(1-2x)=\frac\pi2+\arcsin(2x-1)\)），唯独 D 求导带负号，选 D。`
+      },
+      {
+        src: '2024-2025 期末选 5',
+        q: R`设 \(a\) 为常数，若求 \(\displaystyle\int\dfrac{x^2+4x+a}{(x+1)^2(x^2+1)}\,\mathrm{d}x\) 的结果中<b>没有对数函数项</b>，则 \(a=\)（ ）。`,
+        opts: [R`\(0\)`, R`\(1\)`, R`\(2\)`, R`\(3\)`],
+        ans: 1,
+        why: R`部分分式分解：\(\frac{x^2+4x+a}{(x+1)^2(x^2+1)}=\frac{A}{x+1}+\frac{B}{(x+1)^2}+\frac{Cx+D}{x^2+1}\)。没有对数项 \(\iff A=0\) 且 \(C=0\)！于是 \(\frac{B}{(x+1)^2}+\frac{D}{x^2+1}=\frac{B(x^2+1)+D(x^2+2x+1)}{(x+1)^2(x^2+1)}\)。对比分子系数：\(x^2\) 项 \(B+D=1\)，\(x\) 项 \(2D=4\Rightarrow D=2\Rightarrow B=-1\)，常数项 \(a=B+D=1\)！`
+      },
+      {
+        src: '2025-2026 期末填 1',
+        q: R`设函数 \(f(x)\) 满足 \(\displaystyle\int f(x)e^{-\frac1x}\,\mathrm{d}x = e^{-\frac1x}+C\)，则 \(f(x)=\)（ ）。`,
+        opts: [R`\(\dfrac{1}{x^2}\)`, R`\(-\dfrac{1}{x^2}\)`, R`\(\dfrac{1}{x}\)`, R`\(1\)`],
+        ans: 0,
+        why: R`两边同时对 \(x\) 求导：\(f(x)e^{-1/x} = \left(e^{-1/x}\right)' = e^{-1/x}\cdot\left(-\frac1x\right)' = e^{-1/x}\cdot\frac{1}{x^2}\)。消去 \(e^{-1/x}\) 得 \(f(x)=\frac{1}{x^2}\)。`
+      },
+      {
+        src: '2023-2024 期末选 2',
+        q: R`若 \(f(x)\) 的导函数为 \(\sin x\)，则 \(f(x)\) 的一个原函数是（ ）。`,
+        opts: [R`\(1+\cos x\)`, R`\(1-\cos x\)`, R`\(1+\sin x\)`, R`\(1-\sin x\)`],
+        ans: 3,
+        why: R`审题看清两层关系！\(f'(x)=\sin x \implies f(x)=-\cos x + C_1\)。再求 \(f(x)\) 的原函数 \(F(x)=\int(-\cos x+C_1)\,\mathrm{d}x = -\sin x + C_1 x + C_2\)。取 \(C_1=0,\,C_2=1\) 即得 \(1-\sin x\)（选 D）。千万别只积一次选了 B！`
+      }
+    ]
+  },
+
+  /* ---------- 第 5 章 ---------- */
+  {
+    id: 'c5', tab: 'Ch.5 定积分与反常积分 ★★★', short: '第 5 章 定积分与反常积分',
+    weight: '期末最核心 ★★★（每年占 35–42 分！选填 4–5 题 + 大题五 12分 + 反常大题六 8分 + 证明）', hot: true,
+    desc: '可积性判定、对称奇偶与几何秒杀、定积分换元分部与华里士公式、反常积分计算与敛散性',
+    lede: R`第 5 章是厦大微积分 I-1 期末卷的<b>绝对头号得分大户（单章直接占近 40 分！）</b>。翻遍三年真题，下面五个板块几乎年年 100% 出现：① 可积性选择 1 题；② 对称区间奇偶＋半圆几何填空 1 题；③ 定积分换元＋分部计算大题 2 题（12–14 分）；④ 反常积分敛散选择 1 题 + 反常积分计算大题 1 题（8 分）；⑤ 积分中值定理/华里士递推！`,
+    stepsTitle: '五大必考题型全覆盖攻略',
+    steps: [
+      R`<b>必考 1：闭区间可积性判定（连续 3 年选择题！）</b>：牢记三大充分条件（连续 / 单调 / 有界且只有有限个间断点 \(\Rightarrow\) 可积）和一条必要条件（<b>可积必有界</b>，逆否命题：<b>无界必不可积！</b>）。两大高频反例：① 狄利克雷函数有界但不可积；② \(y=\frac1x\sin\frac1x\,(x\ne0)\) 在 \([-1,1]\) 上无界，故不可积！`,
+      R`<b>必考 2：对称区间 \(\int_{-a}^a f(x)\,\mathrm{d}x\) 填空秒杀</b>：第一步拆成奇函数 + 偶函数，<b>“奇零偶倍”</b>；第二步遇到 \(\sqrt{a^2-x^2}\)，<b>不要算积分，直接用半圆面积 \(\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm{d}x = \frac{\pi a^2}{2}\) 秒杀！</b>`,
+      R`<b>必考 3：定积分换元 & 分部（大题五 2 题）</b>：<ul><li><b>换元必换限，不必再回代！</b>（25-26 考 \(\sqrt{x^2-4}\)，24-25 考 \(\sqrt{x}\)，23-24 考 \(\sqrt{\frac{x-1}{x}}\)）。</li><li><b>分部积分边积边代上下限</b>（尤其是多步分部如 \(\int_0^1(x^2+2x-1)e^x\mathrm{d}x\)、\(\int_1^e x\ln^2 x\mathrm{d}x\)）。</li><li><b>华里士（点火）公式（25-26 大题四专门考证明！）</b>：\(I_n=\int_0^{\frac\pi2}\sin^n x\,\mathrm{d}x=\int_0^{\frac\pi2}\cos^n x\,\mathrm{d}x\)，满足递推 \(I_n=\frac{n-1}{n}I_{n-2}\)。奇数收尾 \(\times 1\)，偶数收尾 \(\times\frac\pi2\)！</li></ul>`,
+      R`<b>必考 4：反常积分敛散性速判（\(p\)-积分基准）</b>：<ul><li>无穷限 \(\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\,(a>0)\)：<b>\(p>1\) 收敛，\(p\le 1\) 发散</b>；</li><li>瑕点 \(\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\)：<b>\(q<1\) 收敛，\(q\ge 1\) 发散</b>！（口诀：无穷大要大于 1，瑕点要小于 1）。</li><li><b>头号阴险坑</b>：看到 \(\int_{-1}^1\frac{1}{x^2}\,\mathrm{d}x\)，端点看似没问题，但<b>区间内部 \(x=0\) 是瑕点</b>且 \(q=2\ge1\)，故发散！绝对不能直接套牛顿-莱布尼茨算出 \(-2\)！</li></ul>`,
+      R`<b>必考 5：反常积分计算大题（连续 3 年大题六 8 分！）</b>：<ul><li><b>有理分式无穷限</b>（25-26）：部分分式拆开后，把发散的 \(\ln(x-1)-\ln(x+1)\) <b>合并成 \(\ln\frac{x-1}{x+1}\) 再一起取 \(x\to+\infty\) 极限（得 0）</b>！</li><li><b>含 \(0\) 或 \(1\) 瑕点且上限为 \(+\infty\) 的根式反常积分</b>（24-25 & 23-24 连续两年！）：果断试<b>倒代换 \(t=\frac1x\)</b>，往往一秒把混合反常积分化为普通幂函数或 \(\arcsin\)！</li></ul>`
+    ],
+    extra: R`<div class="scroll"><table>
+      <thead><tr><th>定积分超级捷径</th><th>公式 / 技巧</th><th>适用场景（厦大真题例）</th></tr></thead>
+      <tbody>
+        <tr><td>奇偶对称</td><td>\(\int_{-a}^a f(x)\,\mathrm{d}x = \begin{cases}0,&f\text{ 奇}\\2\int_0^a f(x)\,\mathrm{d}x,&f\text{ 偶}\end{cases}\)</td><td>25-26 填 2：\(\int_{-1}^1\frac{x^{2025}+1}{\sqrt{4-x^2}}\,\mathrm{d}x\)；24-25 填 2</td></tr>
+        <tr><td>半圆几何意义</td><td>\(\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm{d}x=\frac12\pi a^2\)</td><td>24-25 填 2：\(\int_{-1}^1(x+\sqrt{1-x^2}+1)^2\,\mathrm{d}x\)</td></tr>
+        <tr><td>华里士点火公式</td><td>\(\int_0^{\pi/2}\sin^n x\,\mathrm{d}x = \frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\begin{cases}1,&n\text{ 奇}\\\frac\pi2,&n\text{ 偶}\end{cases}\)</td><td>25-26 大题四 \(I_7=\frac{16}{35}\)；24-25 选 1 \(\int_0^\pi\sin^3 x=2I_3=\frac43\)</td></tr>
+        <tr><td>区间再现（消 \(x\)）</td><td>\(\int_0^\pi x f(\sin x)\,\mathrm{d}x = \frac\pi2\int_0^\pi f(\sin x)\,\mathrm{d}x\)</td><td>令 \(t=\pi-x\) 消掉乘数 \(x\)</td></tr>
+      </tbody>
+    </table></div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 5A：华里士递推证明（25-26 期末大题四）',
+          title: '变式 1：分部积分证明华里士公式并算 I_7',
+          source: '2025-2026 期末大题四（8分）',
+          problem: R`<b>【手算到底】</b>证明当自然数 \(n\ge2\) 时，\(I_n=\displaystyle\int_0^{\frac\pi2}\sin^n x\,\mathrm{d}x\) 满足递推公式 \(I_n=\dfrac{n-1}{n}I_{n-2}\)，并求 \(\displaystyle\int_0^{\frac\pi2}\sin^7 x\,\mathrm{d}x\) 的值。`,
+          steps: [
+            { tag: R`拆出一个 \(\sin x\,\mathrm{d}x = -\mathrm{d}(\cos x)\) 分部积分`, math: R`\[\begin{aligned}I_n &= \int_0^{\frac\pi2}\sin^{n-1}x\cdot\sin x\,\mathrm{d}x = -\int_0^{\frac\pi2}\sin^{n-1}x\,\mathrm{d}(\cos x) \\ &= \Bigl[-\sin^{n-1}x\cos x\Bigr]_0^{\frac\pi2} + \int_0^{\frac\pi2}\cos x\,\mathrm{d}(\sin^{n-1}x)\end{aligned}\]`, why: R`拆出一次 \(\sin x\) 凑成 \(-\mathrm{d}(\cos x)\)，这是推导一切三角幂递推公式的标准起手式！` },
+            { tag: R`边界项归零 + 展开导数`, math: R`在 \(x=0\) 处 \(\sin 0=0\)，在 \(x=\frac\pi2\) 处 \(\cos\frac\pi2=0\)，边界项为 \(0\)！又 \(\mathrm{d}(\sin^{n-1}x)=(n-1)\sin^{n-2}x\cos x\,\mathrm{d}x\)，故：\[I_n = (n-1)\int_0^{\frac\pi2}\sin^{n-2}x\cos^2 x\,\mathrm{d}x\]`, why: R`检查前提 \(n\ge2\)：因为 \(n-1\ge1\)，所以 \(\sin^{n-1}0=0\) 才成立！` },
+            { tag: R`用 \(\cos^2 x=1-\sin^2 x\) 拆出 \(I_{n-2}\) 与 \(I_n\)`, math: R`\[\begin{aligned}I_n &= (n-1)\int_0^{\frac\pi2}\sin^{n-2}x(1-\sin^2 x)\,\mathrm{d}x \\ &= (n-1)I_{n-2} - (n-1)I_n\end{aligned}\]移项合并：\[n\,I_n = (n-1)I_{n-2} \implies I_n = \frac{n-1}{n}I_{n-2}\]`, why: R`把右边出现的 \(-(n-1)I_n\) 移回左边合并成 \(nI_n\)，一气呵成！` },
+            { tag: R`代入递推计算 \(I_7\)`, math: R`先算起点 \(I_1=\int_0^{\frac\pi2}\sin x\,\mathrm{d}x = [-\cos x]_0^{\frac\pi2}=1\)，再连续递推：\[I_7 = \frac67\cdot\frac45\cdot\frac23\cdot I_1 = \frac{6\times4\times2}{7\times5\times3}\times 1 = \frac{16}{35}\]`, why: R`记住速算规律：分子分母都是从 \(n-1\) 和 \(n\) 开始每次减 2，奇数结尾 \(\times 1\)，偶数结尾 \(\times\frac\pi2\)！` }
+          ]
+        },
+        {
+          label: '例 5B：定积分分部（24-25 期末大题五 2）',
+          title: '变式 2：对数平方定积分——连续两次分部积分',
+          source: '2024-2025 期末大题五(2)（7分）',
+          problem: R`<b>【手算到底】</b>计算定积分：\[\int_1^e x\ln^2 x\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`第一次分部（按“反对幂指三”，幂函数 \(x\) 进 \(\mathrm{d}\) 后）`, math: R`\[\begin{aligned}\int_1^e x\ln^2 x\,\mathrm{d}x &= \frac12\int_1^e \ln^2 x\,\mathrm{d}(x^2) \\ &= \left[\frac12 x^2\ln^2 x\right]_1^e - \frac12\int_1^e x^2\cdot\frac{2\ln x}{x}\,\mathrm{d}x \\ &= \frac12 e^2 - \int_1^e x\ln x\,\mathrm{d}x\end{aligned}\]`, why: R`边积边代上下限！\(x=e\) 时 \(\ln e=1\)，\(x=1\) 时 \(\ln 1=0\)，立刻把首项化简为 \(\frac12 e^2\)。` },
+            { tag: R`第二次分部消掉 \(\ln x\)`, math: R`\[\begin{aligned}\int_1^e x\ln x\,\mathrm{d}x &= \frac12\int_1^e \ln x\,\mathrm{d}(x^2) = \left[\frac12 x^2\ln x\right]_1^e - \frac12\int_1^e x^2\cdot\frac1x\,\mathrm{d}x \\ &= \frac12 e^2 - \frac12\left[\frac12 x^2\right]_1^e = \frac12 e^2 - \frac14(e^2-1) = \frac14 e^2 + \frac14\end{aligned}\]`, why: R`注意每一步外面的负号别丢！先把 \(\int_1^e x\ln x\,\mathrm{d}x\) 单独算干净最不容易出符号错。` },
+            { tag: R`代回原式得最终答案`, math: R`\[\int_1^e x\ln^2 x\,\mathrm{d}x = \frac12 e^2 - \left(\frac14 e^2 + \frac14\right) = \frac14 e^2 - \frac14\]`, why: R`也可以用换元 \(t=\ln x\) 变成 \(\int_0^1 t^2 e^{2t}\,\mathrm{d}t\)，同样得 \(\frac{e^2-1}{4}\)。` }
+          ]
+        },
+        {
+          label: '例 5C：有理反常积分（25-26 期末大题六）',
+          title: '变式 3：部分分式 + 对数合并后再取无穷极限',
+          source: '2025-2026 期末大题六（8分）',
+          problem: R`<b>【手算到底】</b>求反常积分：\[\int_2^{+\infty}\frac{x-3}{(x-1)^2(x+1)}\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`待定系数部分分式分解`, math: R`设 \(\dfrac{x-3}{(x-1)^2(x+1)} = \dfrac{A}{x-1}+\dfrac{B}{(x-1)^2}+\dfrac{C}{x+1}\)，通分对比分子：\[x-3 = A(x-1)(x+1) + B(x+1) + C(x-1)^2\]代入特殊值秒解：<ul><li>令 \(x=1\)：\(1-3 = 2B \implies B=-1\)；</li><li>令 \(x=-1\)：\(-1-3 = 4C \implies C=-1\)；</li><li>比较 \(x^2\) 系数：\(A+C=0 \implies A=1\)。</li></ul>故被积函数拆为 \(\dfrac{1}{x-1}-\dfrac{1}{(x-1)^2}-\dfrac{1}{x+1}\)。`, why: R`赋值法 + 最高次系数法比解三元方程快 3 倍！收尾随手代 \(x=0\) 验算：右端 \(\frac{1}{-1}-\frac{1}{1}-\frac{1}{1}=-3\)，与左端 \(\frac{-3}{1\cdot 1}=-3\) 完全吻合！` },
+            { tag: R`求原函数并<b>合并对数项</b>（关键一步！）`, math: R`原函数为：\[\ln(x-1) + \frac{1}{x-1} - \ln(x+1) = \ln\frac{x-1}{x+1} + \frac{1}{x-1}\]`, why: R`超级易错点！如果分开代入 \(+\infty\)，会出现 \(\infty-\infty\) 无法计算！必须先合并成 \(\ln\frac{x-1}{x+1}\)，当 \(x\to+\infty\) 时 \(\frac{x-1}{x+1}\to 1\Rightarrow\ln 1=0\)！` },
+            { tag: R`代入上下限 \(2\) 与 \(+\infty\)`, math: R`\[\begin{aligned}\int_2^{+\infty}\frac{x-3}{(x-1)^2(x+1)}\,\mathrm{d}x &= \left[\ln\frac{x-1}{x+1}+\frac{1}{x-1}\right]_2^{+\infty} \\ &= (0 + 0) - \left(\ln\frac13 + 1\right) = \ln 3 - 1\end{aligned}\]`, why: R`注意 \(-\ln\frac13 = +\ln 3\)，最终结果 \(\ln 3 - 1 \approx 0.0986 > 0\)（顺手检查被积函数在 \(x>3\) 为正、\(x\in[2,3]\) 为负，符号合理）。` }
+          ]
+        },
+        {
+          label: '例 5D：混合反常积分倒代换（24-25 期末大题六）',
+          title: '变式 4：同时含无穷限与瑕点——倒代换 t=1/x 一箭双雕',
+          source: '2024-2025 期末大题六（8分）',
+          problem: R`<b>【手算到底】</b>求反常积分：\[\int_1^{+\infty}\frac{1}{x\sqrt{x^4-1}}\,\mathrm{d}x\]`,
+          steps: [
+            { tag: R`识别双重反常 + 选用倒代换 \(t=\frac1x\)`, math: R`区间为 \([1,+\infty)\)，既含无穷上限 \(+\infty\) 又含左端点瑕点 \(x=1\)。令 \(t=\dfrac1x\)（即 \(x=\dfrac1t\)），换限：<ul><li>\(x=1 \implies t=1\)；</li><li>\(x\to+\infty \implies t\to 0^+\)；</li><li>\(\mathrm{d}x = -\dfrac{1}{t^2}\,\mathrm{d}t\)。</li></ul>`, why: R`遇到分母是 \(x\sqrt{x^n-1}\) 且上限为 \(+\infty\) 的反常积分，倒代换 \(t=1/x\)（或直接三角代换 \(x^2=\sec t\)）都是厦大真题最爱考的技巧！` },
+            { tag: R`代入化简并翻转上下限消去负号`, math: R`\[\begin{aligned}\int_1^{+\infty}\frac{1}{x\sqrt{x^4-1}}\,\mathrm{d}x &= \int_1^0 \frac{t}{\sqrt{\frac{1}{t^4}-1}}\cdot\left(-\frac{1}{t^2}\,\mathrm{d}t\right) \\ &= \int_0^1 \frac{t}{\sqrt{1-t^4}}\,\mathrm{d}t\end{aligned}\]`, why: R`分母里的 \(\sqrt{\frac{1}{t^4}-1}=\frac{\sqrt{1-t^4}}{t^2}\)，倒到分子变成 \(t^2\)，正好把 \(\frac{1}{t^2}\) 彻底约掉！` },
+            { tag: R`凑微分 \(\mathrm{d}(t^2)=2t\,\mathrm{d}t\) 套 \(\arcsin\) 公式`, math: R`\[\int_0^1 \frac{t}{\sqrt{1-(t^2)^2}}\,\mathrm{d}t = \frac12\int_0^1\frac{\mathrm{d}(t^2)}{\sqrt{1-(t^2)^2}} = \left[\frac12\arcsin(t^2)\right]_0^{1^-} = \frac12\cdot\frac\pi2 - 0 = \frac\pi4\]`, why: R`看！原本棘手的双重反常积分，三步干净利落化为 \(\frac12\arcsin(t^2)\)，稳拿 8 分！（另解：令 \(x^2=\sec t,\,t\in(0,\frac\pi2)\)，原式直接变 \(\frac12\int_0^{\pi/2}\mathrm{d}t=\frac\pi4\)，更绝！）` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '闭区间连续必可积，无界函数必不可积。',
+      '对称区间奇零偶倍，见到根号半圆秒配。',
+      '定积换元必换限，换完千万别回代。',
+      '反常无穷 p 大 1 敛，瑕点 q 小 1 才敛；先查中间藏瑕点！'
+    ],
+    pits: [
+      R`<b>对区间内部含瑕点的反常积分硬套牛顿-莱布尼茨公式</b>：经典陷阱 \(\int_{-1}^1\frac{1}{x^2}\,\mathrm{d}x\)，\(x=0\) 是瑕点，发散！绝不是 \(\left[-\frac1x\right]_{-1}^1=-2\)！（25-26 期末选择 5 考的就是它！）`,
+      R`<b>定积分换元忘记同步换上下限</b>：要么上下限全换成 \(t\) 的新限，要么标注清楚变量名，千万别把 \(x\) 的限写给 \(t\)！`,
+      R`<b>无穷限反常积分拆分后忘记合并对数再取极限</b>：如 \(\ln(x-1)-\ln(x+1)\) 不能拆成 \(\infty-\infty\)，必须先合成 \(\ln\frac{x-1}{x+1}\to\ln 1=0\)。`
+    ],
+    quiz: [
+      {
+        src: '2025-2026 期末选 4',
+        q: R`下列函数中，在区间 \([-1,1]\) 上<b>不可积</b>的是（ ）。`,
+        opts: [R`\(y=|x|\)`, R`\(y=\begin{cases}1,&x\ge0\\-1,&x<0\end{cases}\)`, R`\(y=(2+x)^x\)`, R`\(y=\begin{cases}\frac1x\sin\frac1x,&x\ne0\\0,&x=0\end{cases}\)`],
+        ans: 3,
+        why: R`A、C 在 \([-1,1]\) 上连续必可积；B 有界且仅有 1 个间断点必可积；D 当 \(x_n=\frac{1}{2n\pi+\pi/2}\to0\) 时 \(y(x_n)=2n\pi+\frac\pi2\to+\infty\)，在 \([-1,1]\) 上<b>无界</b>，由“可积必有界”知 D 不可积！`
+      },
+      {
+        src: '2025-2026 期末选 5',
+        q: R`下列反常积分<b>发散</b>的是（ ）。`,
+        opts: [R`\(\displaystyle\int_{-\infty}^{+\infty}\frac{1}{1+x^2}\,\mathrm{d}x\)`, R`\(\displaystyle\int_{-1}^{1}\frac{1}{x^2}\,\mathrm{d}x\)`, R`\(\displaystyle\int_{0}^{+\infty}e^{-x}\,\mathrm{d}x\)`, R`\(\displaystyle\int_{0}^{1}\frac{1}{\sqrt{x}}\,\mathrm{d}x\)`],
+        ans: 1,
+        why: R`A 收敛于 \(\pi\)；C 收敛于 \(1\)；D 瑕点 \(x=0\) 处 \(q=\frac12<1\) 收敛于 \(2\)；唯独 B 在内部 \(x=0\) 处是瑕点且 \(q=2\ge1\)，拆成 \(\int_{-1}^0+\int_0^1\) 均发散，选 B！`
+      },
+      {
+        src: '2025-2026 期末填 2',
+        q: R`计算定积分 \(\displaystyle\int_{-1}^1\frac{x^{2025}+1}{\sqrt{4-x^2}}\,\mathrm{d}x=\)（ ）。`,
+        opts: [R`\(\dfrac\pi6\)`, R`\(\dfrac\pi3\)`, R`\(\dfrac\pi2\)`, R`\(\pi\)`],
+        ans: 1,
+        why: R`对称区间 \([-1,1]\)！\(\frac{x^{2025}}{\sqrt{4-x^2}}\) 是奇函数积分为 \(0\)；剩下偶函数 \(2\int_0^1\frac{1}{\sqrt{4-x^2}}\,\mathrm{d}x = 2\left[\arcsin\frac{x}{2}\right]_0^1 = 2\cdot\frac\pi6 = \frac\pi3\)。`
+      },
+      {
+        src: '2024-2025 期末填 2',
+        q: R`计算定积分 \(\displaystyle\int_{-1}^1\bigl(x+\sqrt{1-x^2}+1\bigr)^2\,\mathrm{d}x=\)（ ）。`,
+        opts: [R`\(4+\pi\)`, R`\(2+\pi\)`, R`\(4+2\pi\)`, R`\(\frac83+\pi\)`],
+        ans: 0,
+        why: R`先完全平方展开：\((x+\sqrt{1-x^2}+1)^2 = x^2+(1-x^2)+1 + 2x\sqrt{1-x^2} + 2x + 2\sqrt{1-x^2} = 2 + 2\sqrt{1-x^2} + \underbrace{2x(\sqrt{1-x^2}+1)}_{\text{奇函数积分为0}}\)！剩下 \(\int_{-1}^1 2\,\mathrm{d}x + 2\int_{-1}^1\sqrt{1-x^2}\,\mathrm{d}x = 4 + 2\cdot\frac\pi2 = 4+\pi\)！`
+      },
+      {
+        src: '2025-2026 期末选 3',
+        q: R`设 \(I_1=\int_0^{\frac\pi4}x\,\mathrm{d}x\)，\(I_2=\int_0^{\frac\pi4}\tan x\,\mathrm{d}x\)，\(I_3=\int_0^{\frac\pi4}\tan(\tan x)\,\mathrm{d}x\)，则（ ）。`,
+        opts: [R`\(I_1<I_2<I_3\)`, R`\(I_3<I_2<I_1\)`, R`\(I_2<I_3<I_1\)`, R`\(I_2<I_1<I_3\)`],
+        ans: 0,
+        why: R`在 \((0,\frac\pi4)\) 上恒有 \(0 < x < \tan x < 1 < \frac\pi2\)。又因为 \(\tan u > u\) 对 \(u\in(0,\frac\pi2)\) 恒成立，代入 \(u=\tan x\) 得 \(\tan(\tan x) > \tan x > x\)。由定积分保号性，立刻得 \(I_1 < I_2 < I_3\)！`
+      }
+    ]
+  },
+
+  /* ---------- 第 6 章 ---------- */
+  {
+    id: 'c6', tab: 'Ch.6 定积分几何应用 ★★★', short: '第 6 章 定积分的几何应用',
+    weight: '期末必考压轴 ★★★（每年占 18–26 分！填空 2 题 8 分 + 大题七 10–14 分 + 弧长 8 分！）', hot: true,
+    desc: '平面图形面积（直角/极坐标）、旋转体体积（切片法 vs 柱壳法 & 跨轴防重坑）、平面曲线弧长',
+    lede: R`第 6 章性价比极高——公式就三大类（面积、旋转体体积、弧长），但<b>在厦大期末卷里年年稳定占 18–26 分！</b>具体分布几乎定型：填空题考极坐标面积＋直角坐标弧长（各 4 分），大题七（10–14 分）必考「面积＋绕 \(x\) 轴或 \(y\) 轴旋转体体积」，有时大题四（8 分）再加一道弧长！`,
+    stepsTitle: '三大几何应用破题流程（微元法）',
+    steps: [
+      R`<b>画草图找交点永远是第一步！</b>：哪怕再简单，也先解方程组求出所有交点坐标，确定谁在上面/右边、是否跨过旋转轴！`,
+      R`<b>平面图形面积 \(A\)</b>：<ul><li><b>直角坐标择优</b>：看竖着切（\(X\)-型：\(\int_a^b(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\)）还是横着切（\(Y\)-型：\(\int_c^d(x_{\text{右}}-x_{\text{左}})\,\mathrm{d}y\)）不用分段！优先选不分段的方向。</li><li><b>极坐标</b>：\(A = \frac12\int_\alpha^\beta \rho^2(\theta)\,\mathrm{d}\theta\)。注意双纽线 \(\rho^2=a^2\cos 2\theta\) 只在 \(\cos 2\theta\ge0\) 有定义（两瓣全对称，算 \([0,\frac\pi4]\) 再 \(\times 4\)！）。</li></ul>`,
+      R`<b>旋转体体积 \(V\)（切片法 vs 柱壳法双剑合璧！）</b>：<ul><li><b>绕 \(x\) 轴（圆盘/垫圈切片法）</b>：\(V_x = \pi\int_a^b\bigl(y_{\text{外}}^2 - y_{\text{内}}^2\bigr)\,\mathrm{d}x\)。</li><li><b>绕 \(y\) 轴（两种方法看情况选！）</b>：① 区域完全在 \(y\) 轴<b>同一侧</b>（如 \(x\ge0\)）且曲线 \(y=f(x)\) 难反解 \(x\)（如 24-25 的 \(y=\cos^2 x\)）→ 用<b>柱壳法</b> \(V_y = 2\pi\int_a^b x\bigl(y_{\text{上}}-y_{\text{下}}\bigr)\,\mathrm{d}x\)，一秒免反解！② 区域<b>跨越了 \(y\) 轴</b>（如 25-26 的 \(y=x^2\) 与 \(y=2x+3\)，\(x\in[-1,3]\)）→ <b>严禁盲套柱壳法！必须用沿 \(y\) 轴切片法</b>，检查左侧旋转后有没有被右侧吞掉！</li></ul>`,
+      R`<b>平面曲线弧长 \(s\)（年年必考，被积函数几乎必凑完全平方！）</b>：<ul><li>直角坐标：\(s=\int_a^b\sqrt{1+(y')^2}\,\mathrm{d}x\)；</li><li>参数方程：\(s=\int_\alpha^\beta\sqrt{(x'(t))^2+(y'(t))^2}\,\mathrm{d}t\)；</li><li>极坐标：\(s=\int_\alpha^\beta\sqrt{\rho^2(\theta)+(\rho'(\theta))^2}\,\mathrm{d}\theta\)（极坐标心形线用半角公式 \(1+\cos\theta=2\cos^2\frac\theta2\)，开根号<b>必加绝对值 \(|\cos\frac\theta2|\)</b>！）。</li></ul>`
+    ],
+    extra: R`<div class="alert"><b>⚠ 2025-2026 期末大题七（14分）超级警示：跨轴区域绕 \(y\) 轴旋转！</b><br>
+      当区域 \(D\) 跨越 \(y\) 轴（既有 \(x<0\) 又有 \(x>0\)）时，绕 \(y\) 轴旋转一周，两侧会在空间里<b>重叠</b>！如果直接套柱壳公式 \(2\pi\int_{-1}^3 x(2x+3-x^2)\,\mathrm{d}x\)，会算出错误答案 \(\frac{64}{3}\pi\)（正解是 \(\frac{45}{2}\pi\)）！看下面例 6A 的示意图，30 秒彻底搞懂怎么避免丢掉 10 分！</div>`,
+    stepper: {
+      variants: [
+        {
+          label: '例 6A：跨 y 轴面积与体积（25-26 期末大题七 14分）',
+          title: '变式 1：求平面面积 + 绕 y 轴旋转体体积（跨 y 轴防重！）',
+          source: '2025-2026 期末大题七（14分）',
+          problem: R`<b>【手算到底】</b>设由曲线 \(y=x^2\) 与直线 \(y=2x+3\) 所围成的平面图形为 \(D\)。试求：(1) 平面图形 \(D\) 的面积 \(A\)；(2) 平面图形 \(D\) 绕 \(y\) 轴旋转一周所形成的旋转体的体积 \(V\)。`,
+          svg: svgCh6CrossY,
+          steps: [
+            { tag: R`(1) 求两曲线交点并计算面积 \(A\)`, math: R`联立 \(x^2=2x+3 \implies (x-3)(x+1)=0\)，交点为 \((-1,1)\) 和 \((3,9)\)。在 \([-1,3]\) 上直线在上、抛物线在下：\[A = \int_{-1}^3 (2x+3-x^2)\,\mathrm{d}x = \left[x^2+3x-\frac13 x^3\right]_{-1}^3 = (9+9-9)-\left(1-3+\frac13\right) = \frac{32}{3}\]`, why: R`顺手记住抛物线与直线面积速检公式：\(\frac{|a|}{6}(x_2-x_1)^3 = \frac16\cdot 4^3=\frac{32}{3}\)，一秒验算无误！` },
+            { tag: R`(2) 分析绕 \(y\) 轴旋转的水平截面（关键防重叠！）`, math: R`观察上图，\(y\) 的范围是 \([0,9]\)，直线交 \(y\) 轴于 \((0,3)\)，故以 \(y=3\) 为界分两段切片：<ul><li><b>\(y\in[0,3]\)</b>：区域在 \(y\) 轴左侧最远距离 \(\le\sqrt{y}\)，右侧最远到达 \(x=+\sqrt{y}\)（因对 \(y\in[1,3]\) 有 \(\left|\frac{y-3}{2}\right|\le\sqrt{y}\)），故水平截面绕 \(y\) 轴扫出完整<b>实心圆盘</b>，半径 \(R=\sqrt{y}\)！</li><li><b>\(y\in[3,9]\)</b>：整个截面都在 \(y\) 轴右侧，内边界 \(x=\frac{y-3}{2}\)，外边界 \(x=\sqrt{y}\)，绕 \(y\) 轴扫出<b>空心圆环</b>！</li></ul>`, why: R`这就是为什么不能盲套柱壳法！切片法合起来看更简洁：整个 \([0,9]\) 都是外半径 \(\sqrt{y}\) 的抛物面，唯独 \([3,9]\) 中间挖掉一个倒圆锥（半径 \(\frac{y-3}{2}\)）！` },
+            { tag: R`(2) 列式计算旋转体体积 \(V\)`, math: R`\[\begin{aligned}V &= \pi\int_0^9 (\sqrt{y})^2\,\mathrm{d}y - \pi\int_3^9 \left(\frac{y-3}{2}\right)^2\,\mathrm{d}y \\ &= \pi\left[\frac12 y^2\right]_0^9 - \frac\pi4\left[\frac13(y-3)^3\right]_3^9 \\ &= \frac{81}{2}\pi - \frac\pi{12}\cdot 216 = \frac{81}{2}\pi - 18\pi = \frac{45}{2}\pi\end{aligned}\]`, why: R`用几何验算挖掉的倒圆锥：底面半径 \(r=\frac{9-3}{2}=3\)，高 \(h=9-3=6\)，圆锥体积 \(\frac13\pi r^2 h=\frac13\pi\cdot 9\cdot 6=18\pi\)，完全吻合！` }
+          ]
+        },
+        {
+          label: '例 6B：柱壳法秒杀绕 y 轴（24-25 期末大题七 10分）',
+          title: '变式 2：同侧区域难反解——柱壳法直接绕 y 轴秒杀！',
+          source: '2024-2025 期末大题七（10分）',
+          problem: R`<b>【手算到底】</b>设 \(D\) 是由曲线 \(y=\cos^2 x\;(0\le x\le\frac\pi2)\) 与两直线 \(x=0,y=0\) 所围成的平面图形，求 \(D\) 绕 \(y\) 轴旋转一周所形成的旋转体体积 \(V\)。`,
+          svg: svgCh6ShellVsSlice,
+          steps: [
+            { tag: R`判断同侧 + 优先选用柱壳法！`, math: R`区域 \(D\) 完全位于 \(y\) 轴右侧（\(x\in[0,\frac\pi2]\)，无重叠！），且直接写 \(y=\cos^2 x\) 很方便，无需反解 \(x=\arccos\sqrt{y}\)。使用<b>柱壳法</b>：\[V = 2\pi\int_0^{\frac\pi2} x\cdot\cos^2 x\,\mathrm{d}x\]`, why: R`柱壳法微元直觉：在 \(x\) 处取宽 \(\mathrm{d}x\)、高 \(y\) 的薄竖条绕 \(y\) 轴转成空心圆筒，周长 \(2\pi x\) × 高 \(y\) × 厚度 \(\mathrm{d}x\)！` },
+            { tag: R`降幂公式 \(\cos^2 x = \frac{1+\cos 2x}{2}\) 拆分`, math: R`\[V = 2\pi\int_0^{\frac\pi2} x\cdot\frac{1+\cos 2x}{2}\,\mathrm{d}x = \pi\int_0^{\frac\pi2} x\,\mathrm{d}x + \pi\int_0^{\frac\pi2} x\cos 2x\,\mathrm{d}x\]`, why: R`把二次三角先降幂成一次 \(\cos 2x\)，后面只需要做一次分部积分！` },
+            { tag: R`第一项直接积 + 第二项分部积分`, math: R`第一项：\[\pi\int_0^{\frac\pi2} x\,\mathrm{d}x = \pi\left[\frac12 x^2\right]_0^{\frac\pi2} = \frac{\pi^3}{8}\]第二项（凑 \(\mathrm{d}(\sin 2x)=2\cos 2x\,\mathrm{d}x\)）：\[\begin{aligned}\pi\int_0^{\frac\pi2} x\cos 2x\,\mathrm{d}x &= \frac\pi2\left[x\sin 2x\right]_0^{\frac\pi2} - \frac\pi2\int_0^{\frac\pi2}\sin 2x\,\mathrm{d}x \\ &= 0 + \frac\pi4\left[\cos 2x\right]_0^{\frac\pi2} = \frac\pi4(-1-1) = -\frac\pi2\end{aligned}\]合计得：\[V = \frac18\pi^3 - \frac12\pi\]`, why: R`对比如果用切片法要算 \(\pi\int_0^1(\arccos\sqrt{y})^2\mathrm{d}y\)，柱壳法简直降维打击！` }
+          ]
+        },
+        {
+          label: '例 6C：极坐标心形线弧长（24-25 期末大题四 8分）',
+          title: '变式 3：极坐标弧长公式 + 半角开根号绝不漏绝对值！',
+          source: '2024-2025 期末大题四（8分）',
+          problem: R`<b>【手算到底】</b>求在极坐标下心形线 \(\rho=1+\cos\theta\;(0\le\theta\le 2\pi)\) 的弧长。`,
+          steps: [
+            { tag: R`套极坐标弧长微元公式`, math: R`\(\rho(\theta)=1+\cos\theta\)，\(\rho'(\theta)=-\sin\theta\)，代入 \(\mathrm{d}s=\sqrt{\rho^2+(\rho')^2}\,\mathrm{d}\theta\)：\[\begin{aligned}\mathrm{d}s &= \sqrt{(1+\cos\theta)^2+(-\sin\theta)^2}\,\mathrm{d}\theta \\ &= \sqrt{1+2\cos\theta+\cos^2\theta+\sin^2\theta}\,\mathrm{d}\theta = \sqrt{2(1+\cos\theta)}\,\mathrm{d}\theta\end{aligned}\]`, why: R`极坐标弧长一定要牢记是 \(\sqrt{\rho^2+(\rho')^2}\)，不是 \(\sqrt{1+(\rho')^2}\)！` },
+            { tag: R`半角公式化简并<b>保留绝对值</b>`, math: R`由 \(1+\cos\theta = 2\cos^2\dfrac\theta2\)：\[\mathrm{d}s = \sqrt{4\cos^2\frac\theta2}\,\mathrm{d}\theta = 2\left|\cos\frac\theta2\right|\mathrm{d}\theta\]`, why: R`致命坑！在 \(\theta\in[0,2\pi]\) 上，\(\frac\theta2\in[0,\pi]\)，当 \(\theta\in(\pi,2\pi]\) 时 \(\cos\frac\theta2<0\)！如果不加绝对值直接积分会算出 \(0\)（荒谬！）。` },
+            { tag: R`利用上下对称性取 \([0,\pi]\) 再 \(\times 2\)`, math: R`心形线关于极轴上下对称，且在 \([0,\pi]\) 上 \(\cos\frac\theta2\ge0\)，故：\[s = 2\int_0^\pi 2\cos\frac\theta2\,\mathrm{d}\theta = 8\int_0^\pi \cos\frac\theta2\,\mathrm{d}\!\left(\frac\theta2\right) = \left[8\sin\frac\theta2\right]_0^\pi = 8\]`, why: R`答案是超漂亮的整数 \(8\)！（一般地，\(\rho=a(1+\cos\theta)\) 的总弧长恒为 \(8a\)，面积为 \(\frac32\pi a^2\)。）` }
+          ]
+        }
+      ]
+    },
+    verse: [
+      '先画草图找交点，面积择优不分段。',
+      '绕 y 同侧柱壳快，跨轴切片防重叠。',
+      '弧长极坐 ρ 方加 ρ 撇方，半角开方必带绝对值。'
+    ],
+    pits: [
+      R`<b>跨旋转轴区域盲套柱壳法</b>：柱壳公式 \(2\pi\int_a^b x f(x)\,\mathrm{d}x\) 要求 \(0\le a<b\)（完全在 \(y\) 轴同侧），跨轴必须改用沿 \(y\) 轴切片法！`,
+      R`<b>心形线/双纽线积分范围写错</b>：双纽线 \(\rho^2=3\cos 2\theta\) 不能从 \(0\) 积到 \(2\pi\)（因为 \(\cos 2\theta\) 有负区间无意义！），应取单侧一瓣 \([-\frac\pi4,\frac\pi4]\) 再乘以 2！`,
+      R`<b>弧长公式漏平方或漏系数 1</b>：直角坐标是 \(\sqrt{1+(y')^2}\)，极坐标是 \(\sqrt{\rho^2+(\rho')^2}\)，两者千万别串台！`
+    ],
+    quiz: [
+      {
+        src: '2025-2026 期末填 4',
+        q: R`在极坐标下，由对数螺线 \(\rho=e^\theta\) 与两射线 \(\theta=0,\;\theta=\ln 3\) 所围成的图形面积为（ ）。`,
+        opts: [R`\(1\)`, R`\(2\)`, R`\(4\)`, R`\(\frac92\)`],
+        ans: 1,
+        why: R`直接套极坐标面积公式：\(A=\frac12\int_0^{\ln 3}(e^\theta)^2\,\mathrm{d}\theta = \frac12\int_0^{\ln 3}e^{2\theta}\,\mathrm{d}\theta = \frac14\left[e^{2\theta}\right]_0^{\ln 3}=\frac14(9-1)=2\)。`
+      },
+      {
+        src: '2025-2026 期末填 5',
+        q: R`曲线 \(y=\dfrac23 x^{\frac32}\) 相应于 \(0\le x\le 3\) 的一段弧的长度为（ ）。`,
+        opts: [R`\(\dfrac{14}{3}\)`, R`\(\dfrac{16}{3}\)`, R`\(\dfrac{7}{3}\)`, R`\(4\)`],
+        ans: 0,
+        why: R`\(y'=x^{\frac12}=\sqrt{x}\)，所以 \(\sqrt{1+(y')^2}=\sqrt{1+x}\)。弧长 \(s=\int_0^3\sqrt{1+x}\,\mathrm{d}x=\left[\frac23(1+x)^{\frac32}\right]_0^3=\frac23(8-1)=\frac{14}{3}\)。`
+      },
+      {
+        src: '2023-2024 期末填 5',
+        q: R`在极坐标下，双纽线 \(\rho^2=3\cos 2\theta\) 所围成的平面图形的面积为（ ）。`,
+        opts: [R`\(\dfrac32\)`, R`\(3\)`, R`\(6\)`, R`\(\dfrac{3\pi}{2}\)`],
+        ans: 1,
+        why: R`双纽线由左右对称两瓣组成，右瓣对应 \(\theta\in[-\frac\pi4,\frac\pi4]\)。总面积 \(A = 2\cdot\frac12\int_{-\frac\pi4}^{\frac\pi4}3\cos 2\theta\,\mathrm{d}\theta = 3\left[\frac12\sin 2\theta\right]_{-\frac\pi4}^{\frac\pi4} = 3\cdot\frac12(1-(-1))=3\)。`
+      },
+      {
+        src: '2024-2025 期末填 4',
+        q: R`由曲线 \(y=\dfrac{1}{\sqrt{x}}\) 与两直线 \(y=x,\;y=2\) 所围成的平面图形的面积为（ ）。`,
+        opts: [R`\(\dfrac12\)`, R`\(1\)`, R`\(\dfrac32\)`, R`\(2\)`],
+        ans: 1,
+        why: R`解交点：\(y=1/\sqrt{x}\) 与 \(y=x\) 交于 \((1,1)\)；与 \(y=2\) 交于 \((\frac14,2)\)；\(y=x\) 与 \(y=2\) 交于 \((2,2)\)。选 <b>\(Y\)-型</b>最省事不用分段！\(y\in[1,2]\)，左边界 \(x=\frac{1}{y^2}\)，右边界 \(x=y\)：\(A=\int_1^2\left(y-\frac{1}{y^2}\right)\mathrm{d}y=\left[\frac12 y^2+\frac1y\right]_1^2=(2+\frac12)-(\frac12+1)=1\)！`
+      }
+    ]
+  }
+];
+
+/* ======================= 45 道真题导向刷题库 ======================= */
+const DRILL = [
+  /* --- Ch.1 (6题) --- */
+  {
+    id: 'd1-1', ch: 'c1', type: '计算', mode: '【手算到底】', src: '2026-2027 期中大题三(1)',
+    title: '通分＋等价无穷小/洛必达求 ∞-∞ 极限',
+    q: R`计算极限：\[\lim_{x\to0}\left(\frac{1}{x^2}-\frac{1}{x\tan x}\right)\]`,
+    steps: [
+      R`<b>通分化为 \(\frac00\) 型</b>：\(\displaystyle\lim_{x\to0}\frac{\tan x-x}{x^2\tan x}\)。`,
+      R`<b>分母乘积因子等价替换</b>：\(x\to0\) 时 \(\tan x\sim x\)，故分母 \(\sim x^3\)，化为 \(\displaystyle\lim_{x\to0}\frac{\tan x-x}{x^3}\)。`,
+      R`<b>洛必达或泰勒</b>：用洛必达得 \(\displaystyle\lim_{x\to0}\frac{\sec^2 x-1}{3x^2}=\lim_{x\to0}\frac{\tan^2 x}{3x^2}=\lim_{x\to0}\frac{x^2}{3x^2}=\frac13\)。（或直接记泰勒 \(\tan x=x+\frac13 x^3+o(x^3)\) 一秒出 \(\frac13\)！）`
+    ],
+    pit: R`严禁在通分前就把 \(\tan x\) 换成 \(x\)（会错算出 0）；分母的 \(\tan x\) 是纯乘法因子，通分后可以放心替换！`
+  },
+  {
+    id: 'd1-2', ch: 'c1', type: '计算', mode: '【手算到底】', src: '2026-2027 期中大题三(2)',
+    title: '泰勒展开求 4 阶 0/0 极限',
+    q: R`计算极限：\[\lim_{x\to0}\frac{\ln(1+x)\ln(1-x)+x^2}{e^{x^2}-1-x^2}\]`,
+    steps: [
+      R`分母展开：\(e^{x^2}-1-x^2 = \frac12 x^4 + o(x^4)\)，定阶为 \(x^4\)。`,
+      R`分子各展开到 3 阶：\(\ln(1+x)=x-\frac12 x^2+\frac13 x^3+o(x^3)\)，\(\ln(1-x)=-x-\frac12 x^2-\frac13 x^3+o(x^3)\)。`,
+      R`相乘收集 \(x^4\) 项：\(\ln(1+x)\ln(1-x)=-x^2+(-\frac13+\frac14-\frac13)x^4+o(x^4)=-x^2-\frac{5}{12}x^4+o(x^4)\)。`,
+      R`加 \(x^2\) 后比值：\(\dfrac{-5/12}{1/2}=-\dfrac56\)。`
+    ],
+    pit: R`展开阶数看分母最低非零次项；乘积里的交叉项 \(x^2\cdot x^2\) 系数 \((-\frac12)(-\frac12)=+\frac14\) 极易漏掉！`
+  },
+  {
+    id: 'd1-3', ch: 'c1', type: '填空', mode: '【手算到底】', src: '2023-2024 期末填空 1',
+    title: '变限积分比幂函数极限',
+    q: R`求极限：\[\lim_{x\to0}\frac{\int_0^{x^2}(e^{t^2}-1)\,\mathrm{d}t}{x^6}\]`,
+    steps: [
+      R`属于 \(\frac00\) 型，用洛必达法则（分子按复合变限积分求导）：\(\displaystyle\lim_{x\to0}\frac{(e^{x^4}-1)\cdot 2x}{6x^5}\)。`,
+      R`乘积因子等价替换 \(e^{x^4}-1\sim x^4\)：\(\displaystyle\lim_{x\to0}\frac{2x\cdot x^4}{6x^5}=\frac13\)。`
+    ],
+    pit: R`复合上限 \(x^2\) 代入 \(t^2\) 得 \(x^4\)，且必须乘上 \((x^2)'=2x\)！`
+  },
+  {
+    id: 'd1-4', ch: 'c1', type: '计算', mode: '【证明/分析】', src: '2026-2027 期中大题六',
+    title: '单调有界准则证递推数列收敛并求极限',
+    q: R`设数列 \(\{x_n\}\) 满足 \(x_1=1,\;x_{n+1}=\dfrac{2x_n+3}{x_n+2}\)。证明 \(\lim_{n\to\infty}x_n\) 存在并求其极限。`,
+    steps: [
+      R`<b>拆项证有界</b>：\(x_{n+1}=2-\frac{1}{x_n+2}\)。由归纳法：\(x_1=1\in[1,2)\)；若 \(1\le x_n<2\)，则 \(3\le x_n+2<4\Rightarrow 2-\frac13\le x_{n+1}<2-\frac14<2\)，故 \(1\le x_n<2\)。`,
+      R`<b>证单调递增</b>：辅助函数 \(f(x)=2-\frac{1}{x+2}\) 在 \([0,2)\) 严格单增，且 \(x_2=\frac53>1=x_1\)，归纳即得 \(x_{n+1}>x_n\)（或直接作差 \(x_{n+1}-x_n=\frac{3-x_n^2}{x_n+2}\)，需先证上界 \(\sqrt3\)）。`,
+      R`<b>单调有界求极限</b>：设 \(\lim_{n\to\infty}x_n=a\in[1,2]\)，递推式取极限 \(a=\frac{2a+3}{a+2}\Rightarrow a^2=3\)，由保号性 \(a\ge1\) 舍去 \(-\sqrt3\)，得 \(a=\sqrt3\)。`
+    ],
+    pit: R`用单调有界准则一定要把“有界性”和“单调性”分开写严谨，最后解出两个根要交代保号性舍负根！`
+  },
+  {
+    id: 'd1-5', ch: 'c1', type: '选择', mode: '【概念辨析】', src: '2026-2027 期中选 5',
+    title: '夹逼准则求 n 次根号型数列极限',
+    q: R`数列极限 \(\displaystyle\lim_{n\to\infty}\sqrt[n]{1+2^n+3^n}=\)（ ）。<br>A. \(0\) &emsp; B. \(1\) &emsp; C. \(2\) &emsp; D. \(3\)`,
+    steps: [
+      R`放大与缩小（抓住最大底数 \(3^n\)）：\(3=\sqrt[n]{3^n} < \sqrt[n]{1+2^n+3^n} < \sqrt[n]{3\cdot 3^n} = 3\cdot\sqrt[n]{3}\)。`,
+      R`因 \(\lim_{n\to\infty}\sqrt[n]{3}=1\)，由夹逼准则，极限为 \(3\)，选 <b>D</b>。`
+    ],
+    pit: R`记住秒杀结论：\(\lim_{n\to\infty}\sqrt[n]{a_1^n+a_2^n+\cdots+a_k^n}=\max\{a_1,\dots,a_k\}\)（\(a_i>0\)）。`
+  },
+  {
+    id: 'd1-6', ch: 'c1', type: '填空', mode: '【手算到底】', src: '2026-2027 期中填 1 & 5',
+    title: '抓大头求 ∞/∞ 极限 & 零点定理判根个数',
+    q: R`(1) \(\displaystyle\lim_{x\to\infty}\frac{(2x-1)^{30}(4x+1)^{20}}{(2x+1)^{50}}=\) ____；<br>(2) 方程 \(x+x^2+\cdots+x^{2027}=2026\) 在 \((0,1)\) 内有 ____ 个实根。`,
+    steps: [
+      R`(1) 分子分母同为 \(50\) 次多项式，抓最高次系数比：\(\dfrac{2^{30}\cdot 4^{20}}{2^{50}}=\dfrac{2^{30}\cdot 2^{40}}{2^{50}}=2^{20}\)。`,
+      R`(2) 令 \(g(x)=x+x^2+\cdots+x^{2027}-2026\)。\(g(0)=-2026<0\)，\(g(1)=2027-2026=1>0\)，由零点定理至少有 1 根；又在 \((0,1)\) 上 \(g'(x)=1+2x+\cdots+2027x^{2026}>0\) 严格单调增，故恰有 <b>1</b> 个实根！`
+    ],
+    pit: R`判根的<b>唯一性</b>必须补上“导数恒正（严格单调）”这一句，只用零点定理只能说明“至少有 1 根”！`
+  },
+
+  /* --- Ch.2 (6题) --- */
+  {
+    id: 'd2-1', ch: 'c2', type: '填空', mode: '【手算到底】', src: '2025-2026 期末填空 3',
+    title: '变限积分隐函数求某点一阶导',
+    q: R`设 \(y=y(x)\) 由 \(\displaystyle\int_{-1}^{y^3}e^{-t^2}\,\mathrm{d}t+\int_x^0\sqrt{1+t^4}\,\mathrm{d}t=0\) 确定，求 \(\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}\)。`,
+    steps: [
+      R`代 \(x=0\)：\(\int_{-1}^{y^3}e^{-t^2}\,\mathrm{d}t=0\)，因 \(e^{-t^2}>0\)，必有 \(y^3=-1\Rightarrow y(0)=-1\)。`,
+      R`两边对 \(x\) 求导：\(e^{-y^6}\cdot 3y^2 y' - \sqrt{1+x^4}=0\)。`,
+      R`代 \(x=0,y=-1\)：\(3e^{-1}y'(0)-1=0\implies y'(0)=\dfrac{e}{3}\)。`
+    ],
+    pit: R`第二项积分的 \(x\) 在<b>下限</b>，求导自带负号！`
+  },
+  {
+    id: 'd2-2', ch: 'c2', type: '填空', mode: '【手算到底】', src: '2024-2025 期末填空 1',
+    title: '上下限均含 x 的变限积分求导',
+    q: R`设 \(f(x)=\displaystyle\int_{x^2}^{x^3}\sqrt{1+t^2}\,\mathrm{d}t\)，求 \(f'(\sqrt2)\)。`,
+    steps: [
+      R`用公式“上代上导减下代下导”：\(f'(x)=\sqrt{1+(x^3)^2}\cdot 3x^2 - \sqrt{1+(x^2)^2}\cdot 2x = 3x^2\sqrt{1+x^6}-2x\sqrt{1+x^4}\)。`,
+      R`代入 \(x=\sqrt2\)（\(x^2=2,x^4=4,x^6=8\)）：\(f'(\sqrt2)=6\sqrt{9}-2\sqrt2\cdot\sqrt{5}=18-2\sqrt{10}\)。`
+    ],
+    pit: R`别把 \(t^2\) 代入 \(x^3\) 算成 \(x^5\)，是 \((x^3)^2=x^6\)！`
+  },
+  {
+    id: 'd2-3', ch: 'c2', type: '计算', mode: '【手算到底】', src: '2026-2027 期中大题四',
+    title: '参数方程求切线与法线方程',
+    q: R`求心形线 \(\begin{cases}x=(1+\cos\theta)\cos\theta\\y=(1+\cos\theta)\sin\theta\end{cases}\;(0\le\theta\le 2\pi)\) 在点 \((0,1)\) 处的切线方程和法线方程。`,
+    steps: [
+      R`<b>找对应参数 \(\theta\)</b>：由 \(x=0,y=1\)，得 \(\theta=\frac\pi2\)（验证：\(\cos\frac\pi2=0,\sin\frac\pi2=1\Rightarrow(0,1)\)）。`,
+      R`<b>算导数</b>：\(x'(\theta)=-\sin\theta-2\cos\theta\sin\theta=-\sin\theta-\sin 2\theta\)，\(y'(\theta)=\cos\theta+\cos^2\theta-\sin^2\theta=\cos\theta+\cos 2\theta\)。`,
+      R`<b>代 \(\theta=\frac\pi2\) 求斜率</b>：\(x'(\frac\pi2)=-1-0=-1\)，\(y'(\frac\pi2)=0+(-1)=-1\)，故 \(k=\frac{-1}{-1}=1\)。`,
+      R`<b>写切法线</b>：切线 \(y-1=1\cdot(x-0)\Rightarrow y=x+1\)；法线 \(y-1=-1\cdot(x-0)\Rightarrow y=-x+1\)。`
+    ],
+    pit: R`求某点处的参数方程切线，先算出对应的参数值 \(\theta_0\) 再代入 \(x'(\theta_0),y'(\theta_0)\)，无需化简通用表达式！`
+  },
+  {
+    id: 'd2-4', ch: 'c2', type: '计算', mode: '【手算到底】', src: '2026-2027 期中大题五',
+    title: '隐函数求微分 dy 与二阶导数',
+    q: R`设 \(y=y(x)\) 由 \(\ln\sqrt{x^2+y^2}=\arctan\dfrac{y}{x}\) 确定，求 \(\mathrm{d}y\) 与 \(\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\)。`,
+    steps: [
+      R`左端写为 \(\frac12\ln(x^2+y^2)\)，两边对 \(x\) 求导得 \(\dfrac{x+yy'}{x^2+y^2}=\dfrac{xy'-y}{x^2+y^2}\)。`,
+      R`消去分母得 \(y'=\dfrac{x+y}{x-y}\)，因此 \(\mathrm{d}y=\dfrac{x+y}{x-y}\,\mathrm{d}x\)。`,
+      R`再对 \(x\) 求导并回代 \(y'\)：\(y''=\dfrac{(1+y')(x-y)-(x+y)(1-y')}{(x-y)^2}=\dfrac{2xy'-2y}{(x-y)^2}=\dfrac{2(x^2+y^2)}{(x-y)^3}\)。`
+    ],
+    pit: R`二阶导化简后绝不能留 \(y'\)，且第一问 \(\mathrm{d}y\) 必须带 \(\mathrm{d}x\)！`
+  },
+  {
+    id: 'd2-5', ch: 'c2', type: '填空', mode: '【概念辨析】', src: '2026-2027 期中填空 4',
+    title: '振荡分段函数连续与可导边界参数',
+    q: R`若 \(f(x)=\begin{cases}|x|^k\sin\frac1x,&x\ne0\\0,&x=0\end{cases}\) 在 \(x=0\) 处连续但不可导，求常数 \(k\) 的取值范围。`,
+    steps: [
+      R`连续 \(\iff \lim_{x\to0}|x|^k\sin\frac1x=0\iff k>0\)（无穷小×有界）。`,
+      R`可导 \(\iff \lim_{x\to0}\frac{|x|^k\sin\frac1x-0}{x}=\lim_{x\to0}\pm|x|^{k-1}\sin\frac1x\) 存在 \(\iff k-1>0\iff k>1\)。`,
+      R`故“连续但不可导” \(\iff k\in(0,1]\)。`
+    ],
+    pit: R`当 \(k=1\) 时，差商为 \(\pm\sin\frac1x\) 振荡不存在，所以 \(k=1\) 是包含在“不可导”里的！`
+  },
+  {
+    id: 'd2-6', ch: 'c2', type: '计算', mode: '【手算到底】', src: '自编巩固',
+    title: '对数求导法求幂指函数导数',
+    q: R`求 \(y = x^{\sin x}\;(x>0)\) 的导数 \(y'\)。`,
+    steps: [
+      R`两边取自然对数：\(\ln y = \sin x\cdot\ln x\)。`,
+      R`两边对 \(x\) 求导：\(\dfrac{y'}{y} = \cos x\cdot\ln x + \dfrac{\sin x}{x}\)。`,
+      R`乘以 \(y=x^{\sin x}\)：\(y' = x^{\sin x}\left(\cos x\ln x + \dfrac{\sin x}{x}\right)\)。`
+    ],
+    pit: R`底数和指数都含 \(x\) 时，既不能当幂函数求导，也不能当指数函数求导，必须取对数或写成 \(e^{\sin x\ln x}\)！`
+  },
+
+  /* --- Ch.3 (7题) --- */
+  {
+    id: 'd3-1', ch: 'c3', type: '选择', mode: '【手算到底】', src: '2025-2026 期末选择 1',
+    title: '偶次重根驻点的极值判定',
+    q: R`设 \(f(x)=(x^2-1)^3+1\)，则该函数（ ）。<br>A. 有极大值点和极小值点 &emsp; B. 有极大无极小 &emsp; C. 有极小无极大 &emsp; D. 无极值点`,
+    steps: [
+      R`求导：\(f'(x)=6x(x^2-1)^2\)，驻点为 \(x=-1,0,1\)。`,
+      R`因 \((x^2-1)^2\ge0\) 恒非负，\(f'(x)\) 仅在 \(x=0\) 处由负变正，故 \(x=0\) 是唯一极小值点，\(x=\pm1\) 非极值点，选 <b>C</b>。`
+    ],
+    pit: R`切忌看到三个驻点就猜有极大也有极小，一定要查每个驻点左右一阶导是否变号！`
+  },
+  {
+    id: 'd3-2', ch: 'c3', type: '选择', mode: '【手算到底】', src: '2023-2024 期末选择 1',
+    title: '曲线拐点坐标与偶次根排除',
+    q: R`曲线 \(y=3x^5-5x^4+1\) 的拐点是（ ）。<br>A. \((1,-1)\) &emsp; B. \((-1,1)\) &emsp; C. \((0,1)\) &emsp; D. \((2,17)\)`,
+    steps: [
+      R`求二阶导：\(y'=15x^4-20x^3\implies y''=60x^3-60x^2=60x^2(x-1)\)。`,
+      R`令 \(y''=0\) 得 \(x=0,1\)。\(x^2\ge0\) 在 \(x=0\) 处不变号（非拐点）；仅 \(x=1\) 处变号，且 \(y(1)=3-5+1=-1\)，故拐点为 \((1,-1)\)，选 <b>A</b>。`
+    ],
+    pit: R`拐点判定要同时满足：① 二阶导左右变号；② 写出点坐标 \((x_0,y_0)\)！`
+  },
+  {
+    id: 'd3-3', ch: 'c3', type: '选择', mode: '【手算到底】', src: '2023-2024 期末选择 3',
+    title: '利用单调性求数列最大项',
+    q: R`数列 \(\{\sqrt[n]{n}\}\) 的最大项为（ ）。<br>A. \(\sqrt{2}\) &emsp; B. \(\sqrt[3]{3}\) &emsp; C. \(\sqrt[4]{4}\) &emsp; D. 不存在最大项`,
+    steps: [
+      R`构造连续函数 \(f(x)=x^{1/x}=e^{\frac{\ln x}{x}}\)，求导 \(f'(x)=x^{1/x}\cdot\frac{1-\ln x}{x^2}\)。`,
+      R`\(x\in(0,e)\) 单增，\((e,+\infty)\) 单减。比较 \(n=2\) 与 \(n=3\)：\(2^3=8 < 9=3^2\implies \sqrt{2}<\sqrt[3]{3}\)，选 <b>B</b>。`
+    ],
+    pit: R`\(e\approx2.718\) 介于 2 和 3 之间，比较相邻两整数即可，顺便记住 \(2^{1/2}=4^{1/4}\)！`
+  },
+  {
+    id: 'd3-4', ch: 'c3', type: '填空', mode: '【手算到底】', src: '2023-2024 期末填空 4',
+    title: '带佩亚诺余项的麦克劳林公式',
+    q: R`写出函数 \(f(x)=xe^x\) 的带有佩亚诺余项的 3 阶麦克劳林公式。`,
+    steps: [
+      R`利用基本展开 \(e^x=1+x+\frac{1}{2!}x^2+o(x^2)\)。`,
+      R`两边同乘 \(x\)：\(xe^x = x + x^2 + \frac12 x^3 + o(x^3)\)。`
+    ],
+    pit: R`余项必须是 \(o(x^3)\)，且注意 \(e^x\) 只需展开到 2 阶（乘 \(x\) 刚好升到 3 阶）！`
+  },
+  {
+    id: 'd3-5', ch: 'c3', type: '证明', mode: '【证明/分析】', src: '2025-2026 期末大题八（6分）',
+    title: '积分中值定理 + 罗尔定理构造辅助函数',
+    q: R`设 \(f(x)\) 在 \([1,2]\) 连续，\((1,2)\) 可导，且 \(\displaystyle\int_1^2 xf(x)\,\mathrm{d}x=0\)。证明：\(\exists\xi\in(1,2)\)，使 \(\xi\ln\xi\,f'(\xi)+f(\xi)=0\)。`,
+    steps: [
+      R`<b>构造辅助函数</b>：令 \(\varphi(x)=f(x)\ln x\;(x\in[1,2])\)，则 \(\varphi\) 在 \([1,2]\) 连续、\((1,2)\) 可导，且 \(\varphi(1)=0\)。`,
+      R`<b>找第二个零点</b>：由积分中值定理，\(\exists x_0\in(1,2)\) 使 \(0=\int_1^2 xf(x)\,\mathrm{d}x = x_0 f(x_0)(2-1)\)。因 \(x_0>0\)，得 \(f(x_0)=0\)，故 \(\varphi(x_0)=0\)。`,
+      R`<b>罗尔定理</b>：在 \([1,x_0]\) 上对 \(\varphi(x)\) 用罗尔定理，\(\exists\xi\in(1,x_0)\subset(1,2)\) 使 \(\varphi'(\xi)=f'(\xi)\ln\xi+\frac{f(\xi)}{\xi}=0\)，同乘 \(\xi\) 即证。`
+    ],
+    pit: R`辅助函数来源：把结论除以 \(\xi\) 得 \(\ln\xi\cdot f'(\xi)+\frac1\xi f(\xi)=(f(\xi)\ln\xi)'\)！`
+  },
+  {
+    id: 'd3-6', ch: 'c3', type: '证明', mode: '【证明/分析】', src: '2023-2024 期末大题八（6分）',
+    title: '泰勒公式证明凸函数积分不等式',
+    q: R`设 \(f(x)\) 在 \([0,+\infty)\) 上二阶可导且 \(f''(x)\ge0\)，证明对 \(\forall a>0\)，有 \(\displaystyle\int_0^a f(x)\,\mathrm{d}x \ge a f\!\left(\frac{a}{2}\right)\)。`,
+    steps: [
+      R`对任意 \(x\in[0,a]\)，在 \(x_0=\frac{a}{2}\) 处一阶泰勒展开（带拉格朗日余项）：\(f(x)=f(\frac{a}{2})+f'(\frac{a}{2})(x-\frac{a}{2})+\frac{f''(\xi)}{2}(x-\frac{a}{2})^2\)。`,
+      R`因 \(f''(\xi)\ge0\)，有 \(f(x)\ge f(\frac{a}{2})+f'(\frac{a}{2})(x-\frac{a}{2})\)。`,
+      R`两边在 \([0,a]\) 积分：\(\int_0^a f(x)\,\mathrm{d}x \ge a f(\frac{a}{2}) + f'(\frac{a}{2})\cdot 0 = a f(\frac{a}{2})\)。`
+    ],
+    pit: R`凡看到二阶导符号 + 中点/端点的不等式，优先在特殊点处做泰勒展开！`
+  },
+  {
+    id: 'd3-7', ch: 'c3', type: '证明', mode: '【证明/分析】', src: '2026-2027 期中大题八（8分）',
+    title: '费马引理 + 泰勒公式证二阶导下界',
+    q: R`设 \(f(x)\) 在 \([0,1]\) 二阶可导，\(f(0)=f(1)=0\)，且 \(f(x)\) 在 \([0,1]\) 上的最小值为 \(-1\)。证明：\(\exists\eta\in(0,1)\)，使 \(f''(\eta)\ge 8\)。`,
+    steps: [
+      R`因端点值为 0 而最小值为 \(-1\)，最小值必在开区间某点 \(\xi\in(0,1)\) 处取到，即 \(f(\xi)=-1\)；由费马引理 \(f'(\xi)=0\)。`,
+      R`在 \(\xi\) 处分别向 \(x=0\) 和 \(x=1\) 写二阶泰勒公式：\(0=f(0)=-1+0+\frac{f''(\eta_1)}{2}\xi^2 \implies f''(\eta_1)=\frac{2}{\xi^2}\)；同理 \(f''(\eta_2)=\frac{2}{(1-\xi)^2}\)。`,
+      R`分情况讨论：若 \(\xi\in(0,\frac12]\)，取 \(\eta=\eta_1\) 得 \(f''(\eta)=\frac{2}{\xi^2}\ge 8\)；若 \(\xi\in[\frac12,1)\)，取 \(\eta=\eta_2\) 得 \(f''(\eta)=\frac{2}{(1-\xi)^2}\ge 8\)。证毕！`
+    ],
+    pit: R`经典压轴模板：“极值点处 \(f'(\xi)=0\)，向两端点展开，再用 \(\min(\xi,1-\xi)\le\frac12\) 放缩”！`
+  },
+
+  /* --- Ch.4 (8题) --- */
+  {
+    id: 'd4-1', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2025-2026 期末大题三(1)（6分）',
+    title: '拆项凑微分 / 根式换元求不定积分',
+    q: R`求不定积分：\[\int x(1-x)^{\frac52}\,\mathrm{d}x\]`,
+    steps: [
+      R`<b>法一（凑拆项，最快！）</b>：把 \(x\) 改写为 \(1-(1-x)\)，原式 \(=\int\bigl[(1-x)^{\frac52}-(1-x)^{\frac72}\bigr]\mathrm{d}x\)。`,
+      R`凑 \(\mathrm{d}(1-x)=-\mathrm{d}x\)：\(=\int\bigl[(1-x)^{\frac72}-(1-x)^{\frac52}\bigr]\mathrm{d}(1-x)\)。`,
+      R`直接套幂函数公式：\(=\dfrac29(1-x)^{\frac92}-\dfrac27(1-x)^{\frac72}+C\)。`
+    ],
+    pit: R`凑 \(\mathrm{d}(1-x)\) 时千万别漏负号！也可以令 \(t=\sqrt{1-x}\) 得 \(x=1-t^2,\;\mathrm{d}x=-2t\,\mathrm{d}t\)，同样简单。`
+  },
+  {
+    id: 'd4-2', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2025-2026 期末大题三(2)（6分）',
+    title: '三角代换求含 √(1-x²) 不定积分',
+    q: R`求不定积分：\[\int\frac{x^2}{\sqrt{1-x^2}}\,\mathrm{d}x\]`,
+    steps: [
+      R`令 \(x=\sin t,\;t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{1-x^2}=\cos t,\;\mathrm{d}x=\cos t\,\mathrm{d}t\)。`,
+      R`原式 \(=\int\sin^2 t\,\mathrm{d}t = \frac12\int(1-\cos 2t)\,\mathrm{d}t = \frac12 t - \frac14\sin 2t + C = \frac12 t - \frac12\sin t\cos t + C\)。`,
+      R`回代得 \(\dfrac12\arcsin x - \dfrac12 x\sqrt{1-x^2} + C\)。`
+    ],
+    pit: R`回代前先用 \(\sin 2t=2\sin t\cos t\)，且别忘 \(+C\)！`
+  },
+  {
+    id: 'd4-3', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2024-2025 期末大题三(1)（6分）',
+    title: '指数分式凑微分求不定积分',
+    q: R`求不定积分：\[\int\frac{1}{e^x-e^{-x}}\,\mathrm{d}x\]`,
+    steps: [
+      R`分子分母同乘 \(e^x\)：\(\displaystyle\int\frac{e^x}{e^{2x}-1}\,\mathrm{d}x = \int\frac{\mathrm{d}(e^x)}{(e^x)^2-1}\)。`,
+      R`套公式 \(\int\frac{\mathrm{d}u}{u^2-1}=\frac12\ln\left|\frac{u-1}{u+1}\right|+C\)：\(=\dfrac12\ln\dfrac{|e^x-1|}{e^x+1}+C\)。`
+    ],
+    pit: R`注意 \(e^x+1>0\) 无需绝对值，但 \(e^x-1\) 可正可负必须加绝对值！`
+  },
+  {
+    id: 'd4-4', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2024-2025 期末大题三(2)（6分）',
+    title: '三角代换求含 (1-x²)^(3/2) 不定积分',
+    q: R`求不定积分：\[\int\frac{x^2}{\sqrt{(1-x^2)^3}}\,\mathrm{d}x\]`,
+    steps: [
+      R`令 \(x=\sin t,\;t\in(-\frac\pi2,\frac\pi2)\)，原式 \(=\int\frac{\sin^2 t}{\cos^3 t}\cos t\,\mathrm{d}t=\int\tan^2 t\,\mathrm{d}t\)。`,
+      R`化为 \(\int(\sec^2 t-1)\,\mathrm{d}t=\tan t - t + C\)。`,
+      R`由 \(\tan t=\frac{\sin t}{\cos t}=\frac{x}{\sqrt{1-x^2}}\)，回代得 \(\dfrac{x}{\sqrt{1-x^2}}-\arcsin x+C\)。`
+    ],
+    pit: R`记住 \(\tan^2 t=\sec^2 t-1\)，千万别把 \(\int\tan^2 t\) 瞎写成 \(\ln|\sec t|\)！`
+  },
+  {
+    id: 'd4-5', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题三(1)（6分）',
+    title: '二次不可约分母配导数＋配方',
+    q: R`求不定积分：\[\int\frac{2x-2}{x^2+2x+2}\,\mathrm{d}x\]`,
+    steps: [
+      R`拆分子 \(2x-2=(2x+2)-4\)：原式 \(=\int\frac{\mathrm{d}(x^2+2x+2)}{x^2+2x+2}-4\int\frac{\mathrm{d}(x+1)}{(x+1)^2+1}\)。`,
+      R`直接套表得 \(\ln(x^2+2x+2)-4\arctan(x+1)+C\)。`
+    ],
+    pit: R`拆项时先算分母导数 \(2x+2\)，再补常数 \(-4\)，不要漏掉系数 4！`
+  },
+  {
+    id: 'd4-6', ch: 'c4', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题三(2)（6分）',
+    title: '正切三角代换求含 (1+x²)^(3/2) 积分',
+    q: R`求不定积分：\[\int\frac{1}{\sqrt{(1+x^2)^3}}\,\mathrm{d}x\]`,
+    steps: [
+      R`令 \(x=\tan t,\;t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{1+x^2}=\sec t,\;\mathrm{d}x=\sec^2 t\,\mathrm{d}t\)。`,
+      R`原式 \(=\int\frac{\sec^2 t}{\sec^3 t}\,\mathrm{d}t=\int\cos t\,\mathrm{d}t = \sin t + C\)。`,
+      R`画直角三角形（对边 \(x\)，邻边 \(1\)，斜边 \(\sqrt{1+x^2}\)）：\(\sin t=\dfrac{x}{\sqrt{1+x^2}}\)，故结果为 \(\dfrac{x}{\sqrt{1+x^2}}+C\)。`
+    ],
+    pit: R`含 \(\sqrt{1+x^2}\) 用 \(x=\tan t\)；最后一定要把 \(\sin t\) 回代为 \(\frac{x}{\sqrt{1+x^2}}\)！`
+  },
+  {
+    id: 'd4-7', ch: 'c4', type: '计算', mode: '【手算到底】', src: '自编巩固',
+    title: '分部积分经典模型：反三角×幂函数',
+    q: R`求不定积分：\[\int x\arctan x\,\mathrm{d}x\]`,
+    steps: [
+      R`按“反对幂指三”，幂函数 \(x\) 进 \(\mathrm{d}(\frac12 x^2)\)：原式 \(=\frac12 x^2\arctan x - \frac12\int\frac{x^2}{1+x^2}\,\mathrm{d}x\)。`,
+      R`拆假分式 \(\frac{x^2}{1+x^2}=1-\frac{1}{1+x^2}\)：\(=\frac12 x^2\arctan x - \frac12(x-\arctan x)+C\)。`,
+      R`整理得 \(\dfrac12(x^2+1)\arctan x - \dfrac12 x + C\)。`
+    ],
+    pit: R`若先把 \(\mathrm{d}(\frac12 x^2)\) 巧妙写成 \(\mathrm{d}\bigl(\frac12(x^2+1)\bigr)\)，分母 \(1+x^2\) 直接一步约掉，更省事！`
+  },
+  {
+    id: 'd4-8', ch: 'c4', type: '计算', mode: '【手算到底】', src: '自编巩固',
+    title: '循环分部积分：指数×三角函数',
+    q: R`求不定积分：\[\int e^x\cos x\,\mathrm{d}x\]`,
+    steps: [
+      R`记 \(I=\int e^x\cos x\,\mathrm{d}x\)。第一次分部（\(e^x\) 进 \(\mathrm{d}\)）：\(I = e^x\cos x + \int e^x\sin x\,\mathrm{d}x\)。`,
+      R`第二次分部（仍然保持 \(e^x\) 进 \(\mathrm{d}\)！）：\(I = e^x\cos x + e^x\sin x - \int e^x\cos x\,\mathrm{d}x = e^x(\cos x+\sin x) - I\)。`,
+      R`移项解方程：\(2I = e^x(\cos x+\sin x) \implies I = \dfrac12 e^x(\sin x+\cos x)+C\)。`
+    ],
+    pit: R`两次分部必须选<b>同一类函数</b>进 \(\mathrm{d}\) 后，否则第二步会把第一步原样抵消回 \(I=I\)！`
+  },
+
+  /* --- Ch.5 (10题) --- */
+  {
+    id: 'd5-1', ch: 'c5', type: '选择', mode: '【概念辨析】', src: '2024-2025 期末选择 4 & 2023-2024 期末选择 5',
+    title: '闭区间上可积性核心概念判断',
+    q: R`(1) 对闭区间 \([a,b]\) 上的函数，下列说法<b>不正确</b>的是：A. 连续必可积 B. 可积必有界 C. 连续必有原函数 D. 可积必连续；<br>(2) 狄利克雷函数 \(D(x)=\begin{cases}1,&x\in\mathbb{Q}\\0,&x\notin\mathbb{Q}\end{cases}\) 在 \([-1,1]\) 上不满足：A. 处处不连续 B. 偶函数 C. 有界 D. 可积。`,
+    steps: [
+      R`(1) 选 <b>D</b>：有有限个第一类间断点的有界函数也可积，故可积未必连续！A、B、C 都是教材定理原话。`,
+      R`(2) 选 <b>D</b>：狄利克雷函数处处不连续、是偶函数、取值 \(\{0,1\}\) 有界，但任何小区间上振幅都是 1，黎曼和极限不存在，故<b>不可积</b>。`
+    ],
+    pit: R`记住概念链：连续 \(\Rightarrow\) 可积 \(\Rightarrow\) 有界；且连续 \(\Rightarrow\) 有原函数。箭头的反方向全都不成立！`
+  },
+  {
+    id: 'd5-2', ch: 'c5', type: '选择', mode: '【手算到底】', src: '2025-2026 期末选 2 & 2024-2025 期末选 1',
+    title: '绝对值三角积分 & 华里士秒杀',
+    q: R`(1) \(\displaystyle\int_0^{2\pi}|\sin x|\,\mathrm{d}x=\) ____；<br>(2) \(\displaystyle\int_0^\pi\sin^3 x\,\mathrm{d}x=\) ____。`,
+    steps: [
+      R`(1) \(|\sin x|\) 在 \([0,\pi]\) 为正，在 \([\pi,2\pi]\) 为负，两拱对称：\(\int_0^{2\pi}|\sin x|\,\mathrm{d}x = 2\int_0^\pi\sin x\,\mathrm{d}x = 2[-\cos x]_0^\pi = 4\)。`,
+      R`(2) 关于 \(x=\frac\pi2\) 对称，直接套华里士公式：\(\int_0^\pi\sin^3 x\,\mathrm{d}x = 2\int_0^{\frac\pi2}\sin^3 x\,\mathrm{d}x = 2\cdot\frac23\cdot 1 = \dfrac43\)。`
+    ],
+    pit: R`绝对值积分先找变号点分段去绝对值；\(\int_0^{2\pi}\sin x\,\mathrm{d}x=0\)，但加了绝对值是 \(4\)！`
+  },
+  {
+    id: 'd5-3', ch: 'c5', type: '填空', mode: '【手算到底】', src: '2024-2025 期末填空 3',
+    title: '已知原函数表达式＋凑微分算定积分',
+    q: R`已知 \(\displaystyle\int f(x)\,\mathrm{d}x=\ln(x+\sqrt{1+x^2})+C\)，求 \(\displaystyle\int_0^{\frac\pi4}\frac{f(\tan x)}{\cos^2 x}\,\mathrm{d}x\)。`,
+    steps: [
+      R`注意到 \(\frac{1}{\cos^2 x}\,\mathrm{d}x=\sec^2 x\,\mathrm{d}x=\mathrm{d}(\tan x)\)，令 \(u=\tan x\) 换元换限（\(x=0\Rightarrow u=0;\;x=\frac\pi4\Rightarrow u=1\)）。`,
+      R`原式 \(=\int_0^1 f(u)\,\mathrm{d}u = \Bigl[\ln(u+\sqrt{1+u^2})\Bigr]_0^1 = \ln(1+\sqrt2)-\ln 1 = \ln(1+\sqrt2)\)。`
+    ],
+    pit: R`千万别先对 \(\ln(x+\sqrt{1+x^2})\) 求导算出 \(f(x)\) 再去硬积！直接凑 \(\mathrm{d}(\tan x)\) 用牛顿-莱布尼茨一秒出答案！`
+  },
+  {
+    id: 'd5-4', ch: 'c5', type: '计算', mode: '【手算到底】', src: '2025-2026 期末大题五(1)（6分）',
+    title: '定积分根式/三角换元（换元必换限）',
+    q: R`计算定积分：\[\int_2^{2\sqrt2}\frac{\sqrt{x^2-4}}{x}\,\mathrm{d}x\]`,
+    steps: [
+      R`<b>解法一（根式代换）</b>：令 \(t=\sqrt{x^2-4}\)，则 \(x^2=t^2+4,\;x\,\mathrm{d}x=t\,\mathrm{d}t\)。换限：\(x=2\Rightarrow t=0;\;x=2\sqrt2\Rightarrow t=2\)。`,
+      R`代入：\(\int_2^{2\sqrt2}\frac{\sqrt{x^2-4}}{x^2}\cdot x\,\mathrm{d}x = \int_0^2\frac{t^2}{t^2+4}\,\mathrm{d}t = \int_0^2\left(1-\frac{4}{t^2+4}\right)\mathrm{d}t\)。`,
+      R`逐项计算：\(=\Bigl[t - 2\arctan\frac{t}{2}\Bigr]_0^2 = 2 - 2\cdot\frac\pi4 = 2 - \dfrac\pi2\)。`
+    ],
+    pit: R`解法二（三角代换 \(x=2\sec t,\,t\in[0,\frac\pi4]\)）同样得 \(2\int_0^{\pi/4}\tan^2 t\,\mathrm{d}t = 2-\frac\pi2\)；注意 \(\int\frac{\mathrm{d}t}{t^2+a^2}=\frac1a\arctan\frac{t}{a}\) 别漏前面的 \(\frac1a\)！`
+  },
+  {
+    id: 'd5-5', ch: 'c5', type: '计算', mode: '【手算到底】', src: '2025-2026 期末大题五(2)（6分）',
+    title: '多项式×指数定积分分部（表格法秒杀）',
+    q: R`计算定积分：\[\int_0^1 (x^2+2x-1)e^x\,\mathrm{d}x\]`,
+    steps: [
+      R`用表格法（多项式逐次求导、\(e^x\) 逐次积分，符号正负交替）：<ul><li>\(+ (x^2+2x-1)e^x\)</li><li>\(- (2x+2)e^x\)</li><li>\(+ 2e^x\)</li></ul>`,
+      R`合并原函数：\(\bigl[(x^2+2x-1)-(2x+2)+2\bigr]e^x = (x^2-1)e^x\)！`,
+      R`代上下限 \([0,1]\)：\(\Bigl[(x^2-1)e^x\Bigr]_0^1 = 0 - (-1)\cdot 1 = 1\)。`
+    ],
+    pit: R`多项式乘 \(e^x\) 强烈推荐把所有同类项合并成 \(P(x)e^x\) 再代上下限，能直接验证原函数导数是否等于被积函数！`
+  },
+  {
+    id: 'd5-6', ch: 'c5', type: '计算', mode: '【手算到底】', src: '2024-2025 期末大题五(1)（7分）',
+    title: '根式换元定积分',
+    q: R`计算定积分：\[\int_0^4\frac{1}{(\sqrt{x}+1)^3}\,\mathrm{d}x\]`,
+    steps: [
+      R`令 \(t=\sqrt{x}\)，则 \(x=t^2,\;\mathrm{d}x=2t\,\mathrm{d}t\)；换限：\(x=0\Rightarrow t=0,\;x=4\Rightarrow t=2\)。`,
+      R`拆分子 \(2t=2(t+1)-2\)：原式 \(=\int_0^2\frac{2t}{(t+1)^3}\,\mathrm{d}t = \int_0^2\left[\frac{2}{(t+1)^2}-\frac{2}{(t+1)^3}\right]\mathrm{d}(t+1)\)。`,
+      R`积分代限：\(=\left[-\frac{2}{t+1}+\frac{1}{(t+1)^2}\right]_0^2 = \left(-\frac23+\frac19\right)-(-2+1) = \dfrac49\)。`
+    ],
+    pit: R`注意 \(\int u^{-3}\,\mathrm{d}u = -\frac12 u^{-2}\)，前面系数 \(-2\times(-\frac12)=+1\)，正负号看清！`
+  },
+  {
+    id: 'd5-7', ch: 'c5', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题五(1) & (2)（共12分）',
+    title: '根式换元 & 分部积分定积分双题',
+    q: R`(1) \(\displaystyle\int_1^{\frac43}\frac{1}{x}\sqrt{\frac{x-1}{x}}\,\mathrm{d}x\)；&emsp; (2) \(\displaystyle\int_0^{\frac\pi4}\frac{x}{\cos^2 x}\,\mathrm{d}x\)。`,
+    steps: [
+      R`(1) 令 \(t=\sqrt{\frac{x-1}{x}}\)，则 \(t^2=1-\frac1x\Rightarrow x=\frac{1}{1-t^2},\;\mathrm{d}x=\frac{2t}{(1-t^2)^2}\,\mathrm{d}t\)，换限 \(t\in[0,\frac12]\)。代入得 \(\int_0^{\frac12}\frac{2t^2}{1-t^2}\,\mathrm{d}t = \int_0^{\frac12}\left(-2+\frac{2}{1-t^2}\right)\mathrm{d}t = \left[-2t+\ln\frac{1+t}{1-t}\right]_0^{\frac12} = \ln 3 - 1\)。`,
+      R`(2) 凑 \(\frac{\mathrm{d}x}{\cos^2 x}=\mathrm{d}(\tan x)\) 分部积分：\(\Bigl[x\tan x\Bigr]_0^{\frac\pi4}-\int_0^{\frac\pi4}\tan x\,\mathrm{d}x = \frac\pi4 + \Bigl[\ln|\cos x|\Bigr]_0^{\frac\pi4} = \dfrac\pi4 - \dfrac12\ln 2\)。`
+    ],
+    pit: R`记住 \(\int\tan x\,\mathrm{d}x = -\ln|\cos x|+C = \ln|\sec x|+C\)，正负号别搞反！`
+  },
+  {
+    id: 'd5-8', ch: 'c5', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题六（8分）',
+    title: '倒代换计算混合反常积分',
+    q: R`求反常积分：\[\int_0^{+\infty}\frac{1}{\sqrt{x(x+1)^3}}\,\mathrm{d}x\]`,
+    steps: [
+      R`令倒代换 \(t=\frac1x\)（\(x=\frac1t,\;\mathrm{d}x=-\frac{1}{t^2}\mathrm{d}t\)），换限：\(x\to0^+\Rightarrow t\to+\infty,\;x\to+\infty\Rightarrow t\to0^+\)。`,
+      R`代入化简：\(\int_{+\infty}^0 \frac{1}{\sqrt{\frac1t(\frac1t+1)^3}}\left(-\frac{\mathrm{d}t}{t^2}\right) = \int_0^{+\infty}\frac{t^2}{\sqrt{(1+t)^3}}\cdot\frac{\mathrm{d}t}{t^2} = \int_0^{+\infty}(t+1)^{-\frac32}\,\mathrm{d}t\)。`,
+      R`直接积分：\(=\left[-2(t+1)^{-\frac12}\right]_0^{+\infty} = 0 - (-2) = 2\)。`
+    ],
+    pit: R`23-24 与 24-25 连续两年大题六都用倒代换 \(t=1/x\) 一秒化简！看到 \(\int_0^{+\infty}\) 或 \(\int_1^{+\infty}\) 带根式，第一时间试倒代换！`
+  },
+  {
+    id: 'd5-9', ch: 'c5', type: '证明', mode: '【证明/分析】', src: '2024-2025 期末大题八（8分）',
+    title: '变上限构造辅助函数证切比雪夫积分不等式',
+    q: R`设 \(f(x)\) 和 \(g(x)\) 在 \([a,b]\) 上严格单调增加且连续，证明：\[\int_a^b f(x)\,\mathrm{d}x\cdot\int_a^b g(x)\,\mathrm{d}x < (b-a)\int_a^b f(x)g(x)\,\mathrm{d}x\]`,
+    steps: [
+      R`<b>把右端点常数 \(b\) 改成变量 \(x\) 构造辅助函数</b>：\[\varphi(x)=(x-a)\int_a^x f(t)g(t)\,\mathrm{d}t - \int_a^x f(t)\,\mathrm{d}t\cdot\int_a^x g(t)\,\mathrm{d}t\]显然 \(\varphi(a)=0\)，目标证 \(\varphi(b)>0\)。`,
+      R`<b>对 \(x\) 求导并合并成一个积分</b>：\[\begin{aligned}\varphi'(x)&=\int_a^x f(t)g(t)\,\mathrm{d}t + (x-a)f(x)g(x) - f(x)\int_a^x g(t)\,\mathrm{d}t - g(x)\int_a^x f(t)\,\mathrm{d}t \\ &= \int_a^x \bigl[f(x)-f(t)\bigr]\bigl[g(x)-g(t)\bigr]\,\mathrm{d}t\end{aligned}\]`,
+      R`<b>用单调性判号</b>：当 \(t\in[a,x)\) 时，由 \(f,g\) 严格单增，有 \(f(x)-f(t)>0\) 且 \(g(x)-g(t)>0\)，故被积函数恒正，\(\varphi'(x)>0\) 对 \(\forall x\in(a,b]\) 成立！因此 \(\varphi(b)>\varphi(a)=0\)，证毕！`
+    ],
+    pit: R`把常数 \((x-a)f(x)g(x)\) 写成 \(\int_a^x f(x)g(x)\,\mathrm{d}t\) 是因式分解出 \([f(x)-f(t)][g(x)-g(t)]\) 的点睛之笔！`
+  },
+  {
+    id: 'd5-10', ch: 'c5', type: '计算', mode: '【手算到底】', src: '自编巩固',
+    title: '区间再现公式（消去乘数 x）与华里士偶次',
+    q: R`(1) \(\displaystyle\int_0^\pi\frac{x\sin x}{1+\cos^2 x}\,\mathrm{d}x\)；&emsp; (2) \(\displaystyle\int_0^{\frac\pi2}\cos^6 x\,\mathrm{d}x\)。`,
+    steps: [
+      R`(1) 令 \(t=\pi-x\)（或直接用公式 \(\int_0^\pi xf(\sin x)\,\mathrm{d}x=\frac\pi2\int_0^\pi f(\sin x)\,\mathrm{d}x\)，注意 \(\cos^2 x=1-\sin^2 x\) 满足条件！）：原式 \(=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2 x}\,\mathrm{d}x = -\frac\pi2\Bigl[\arctan(\cos x)\Bigr]_0^\pi = -\frac\pi2\left(-\frac\pi4-\frac\pi4\right)=\dfrac{\pi^2}{4}\)。`,
+      R`(2) 华里士偶次公式（收尾 \(\times\frac\pi2\)）：\(\frac56\cdot\frac34\cdot\frac12\cdot\frac\pi2 = \dfrac{5\pi}{32}\)。`
+    ],
+    pit: R`华里士公式偶数次千万别忘最后乘 \(\frac\pi2\)！`
+  },
+
+  /* --- Ch.6 (8题) --- */
+  {
+    id: 'd6-1', ch: 'c6', type: '计算', mode: '【手算到底】', src: '2025-2026 期末大题七（14分）',
+    title: '抛物线与直线围成面积＋跨 y 轴旋转体体积',
+    q: R`设 \(D\) 由 \(y=x^2\) 与 \(y=2x+3\) 围成，求：(1) 面积 \(A\)；(2) \(D\) 绕 \(y\) 轴旋转一周的体积 \(V\)。`,
+    steps: [
+      R`(1) 交点 \((-1,1)\) 与 \((3,9)\)：\(A=\int_{-1}^3(2x+3-x^2)\,\mathrm{d}x=\left[x^2+3x-\frac13 x^3\right]_{-1}^3=\dfrac{32}{3}\)。`,
+      R`(2) 区域跨 \(y\) 轴，用沿 \(y\) 轴切片法（\(y\in[0,3]\) 实心圆盘半径 \(\sqrt{y}\)；\(y\in[3,9]\) 挖掉内径 \(\frac{y-3}{2}\) 的圆锥）：\(V=\pi\int_0^9 y\,\mathrm{d}y - \pi\int_3^9\left(\frac{y-3}{2}\right)^2\mathrm{d}y = \frac{81}{2}\pi - 18\pi = \dfrac{45}{2}\pi\)。`
+    ],
+    pit: R`绝对禁止跨 \(y\) 轴盲套柱壳法！先画图确认是否跨轴！`
+  },
+  {
+    id: 'd6-2', ch: 'c6', type: '计算', mode: '【手算到底】', src: '2024-2025 期末大题七（10分）',
+    title: '柱壳法求绕 y 轴旋转体体积',
+    q: R`求由 \(y=\cos^2 x\;(0\le x\le\frac\pi2)\) 与 \(x=0,y=0\) 围成的图形绕 \(y\) 轴旋转一周的体积 \(V\)。`,
+    steps: [
+      R`完全在 \(y\) 轴右侧，用柱壳法：\(V=2\pi\int_0^{\frac\pi2}x\cos^2 x\,\mathrm{d}x = \pi\int_0^{\frac\pi2}x(1+\cos 2x)\,\mathrm{d}x\)。`,
+      R`拆分积分：\(\pi\left[\frac12 x^2\right]_0^{\frac\pi2} + \pi\left[\frac12 x\sin 2x+\frac14\cos 2x\right]_0^{\frac\pi2} = \frac{\pi^3}{8} + \pi\left(-\frac14-\frac14\right) = \dfrac18\pi^3 - \dfrac12\pi\)。`
+    ],
+    pit: R`柱壳法系数是 \(2\pi\)，不是 \(\pi\)！`
+  },
+  {
+    id: 'd6-3', ch: 'c6', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题七（14分）',
+    title: '对数曲线与直线围成面积＋绕 x 轴体积',
+    q: R`设 \(D\) 由 \(y=\ln x\;(x\ge 1)\) 与两直线 \(y=0,\;y=\dfrac{2}{e}x-1\) 围成，求：(1) 面积 \(A\)；(2) \(D\) 绕 \(x\) 轴旋转一周的体积 \(V\)。`,
+    steps: [
+      R`<b>求交点</b>：\(y=\ln x\) 与 \(y=0\) 交于 \((1,0)\)；与 \(y=\frac2e x-1\) 交于 \((e,1)\)；直线 \(y=\frac2e x-1\) 与 \(y=0\) 交于 \((\frac{e}{2},0)\)。`,
+      R`(1) 选 <b>\(Y\)-型</b>不用分段！\(y\in[0,1]\)，取 \(y=0\) 检验左右边界：直线 \(x=\frac{e}{2}\approx1.359 > 1=e^0\)，故<b>直线 \(x=\frac{e}{2}(y+1)\) 在右、曲线 \(x=e^y\) 在左</b>：\(A=\int_0^1\left[\frac{e}{2}(y+1)-e^y\right]\mathrm{d}y = \frac{e}{2}(\frac12+1)-(e-1) = 1-\dfrac14 e\)。`,
+      R`(2) 绕 \(x\) 轴旋转：大体积是 \(y=\ln x\,(x\in[1,e])\) 绕 \(x\) 轴转出，内部挖掉直线 \(y=\frac2e x-1\,(x\in[\frac{e}{2},e])\) 绕 \(x\) 轴转出的<b>圆锥</b>（底半径 \(1\)、高 \(e-\frac{e}{2}=\frac{e}{2}\)，体积 \(\frac13\pi\cdot 1^2\cdot\frac{e}{2}=\frac16\pi e\)）！`,
+      R`算 \(\pi\int_1^e\ln^2 x\,\mathrm{d}x\)（令 \(t=\ln x\Rightarrow \pi\int_0^1 t^2 e^t\,\mathrm{d}t = \pi[(t^2-2t+2)e^t]_0^1 = \pi(e-2)\)），减去圆锥体积：\(V=\pi(e-2)-\frac16\pi e = \dfrac56\pi e - 2\pi\)。`
+    ],
+    pit: R`用几何公式 \(\frac13\pi r^2 h\) 直接扣圆锥体积，比硬算直线平方积分省一半时间还不易算错！`
+  },
+  {
+    id: 'd6-4', ch: 'c6', type: '计算', mode: '【手算到底】', src: '2024-2025 期末大题四（8分）',
+    title: '极坐标心形线全弧长',
+    q: R`求极坐标心形线 \(\rho=1+\cos\theta\;(0\le\theta\le 2\pi)\) 的弧长。`,
+    steps: [
+      R`\(\mathrm{d}s=\sqrt{(1+\cos\theta)^2+(-\sin\theta)^2}\,\mathrm{d}\theta = \sqrt{2(1+\cos\theta)}\,\mathrm{d}\theta = 2\left|\cos\frac\theta2\right|\mathrm{d}\theta\)。`,
+      R`利用对称性取 \([0,\pi]\) 乘 2：\(s=2\int_0^\pi 2\cos\frac\theta2\,\mathrm{d}\theta = \left[8\sin\frac\theta2\right]_0^\pi = 8\)。`
+    ],
+    pit: R`开根号必须加绝对值并利用对称区间 \([0,\pi]\) 去绝对值，否则积分变 0！`
+  },
+  {
+    id: 'd6-5', ch: 'c6', type: '计算', mode: '【手算到底】', src: '2023-2024 期末大题四（8分）',
+    title: '直角坐标曲线弧长计算',
+    q: R`求曲线 \(y=\sqrt{\dfrac23}(x-1)^{\frac32}\) 上相应于 \(1\le x\le 2\) 的一段弧的长度。`,
+    steps: [
+      R`求导：\(y'=\sqrt{\frac23}\cdot\frac32(x-1)^{\frac12}=\sqrt{\frac32(x-1)}\)。`,
+      R`代入弧长微元：\(\sqrt{1+(y')^2}=\sqrt{1+\frac32(x-1)}=\sqrt{\frac{3x-1}{2}}=\frac{\sqrt2}{2}\sqrt{3x-1}\)。`,
+      R`积分：\(s=\frac{\sqrt2}{2}\int_1^2(3x-1)^{\frac12}\,\mathrm{d}x = \frac{\sqrt2}{6}\left[\frac23(3x-1)^{\frac32}\right]_1^2 = \frac{\sqrt2}{9}(5^{\frac32}-2^{\frac32}) = \dfrac{5\sqrt{10}-4}{9}\)。`
+    ],
+    pit: R`凑 \(\mathrm{d}(3x-1)\) 时记得补系数 \(\frac13\)；最后 \(\sqrt2\cdot 5\sqrt5 = 5\sqrt{10}\)，\(\sqrt2\cdot 2\sqrt2 = 4\)！`
+  },
+  {
+    id: 'd6-6', ch: 'c6', type: '填空', mode: '【手算到底】', src: '2024-2025 期末填空 5',
+    title: '凑完全平方型直角坐标弧长',
+    q: R`求曲线 \(y=\dfrac{\sqrt{x}}{3}(3-x)\) 相应于 \(1\le x\le 4\) 的一段弧长。`,
+    steps: [
+      R`改写 \(y=x^{\frac12}-\frac13 x^{\frac32}\)，求导得 \(y'=\frac12 x^{-\frac12}-\frac12 x^{\frac12} = \frac{1-x}{2\sqrt{x}}\)。`,
+      R`凑完全平方（核心爽点！）：\(1+(y')^2 = 1 + \frac{1-2x+x^2}{4x} = \frac{1+2x+x^2}{4x} = \left(\frac{1+x}{2\sqrt{x}}\right)^2\)！`,
+      R`开根号积分（\(x>0\)）：\(s=\int_1^4\frac{1+x}{2\sqrt{x}}\,\mathrm{d}x = \frac12\int_1^4(x^{-\frac12}+x^{\frac12})\,\mathrm{d}x = \left[x^{\frac12}+\frac13 x^{\frac32}\right]_1^4 = \left(2+\frac83\right)-\left(1+\frac13\right)=\dfrac{10}{3}\)。`
+    ],
+    pit: R`遇到 \((a-b)^2+4ab=(a+b)^2\) 的完全平方套路，开方立刻去掉根号！`
+  },
+  {
+    id: 'd6-7', ch: 'c6', type: '填空', mode: '【手算到底】', src: '2025-2026 期末填 4 & 2023-2024 期末填 5',
+    title: '极坐标面积双练（对数螺线 & 双纽线）',
+    q: R`(1) 对数螺线 \(\rho=e^\theta\) 与射线 \(\theta=0,\;\theta=\ln 3\) 围成面积；<br>(2) 双纽线 \(\rho^2=3\cos 2\theta\) 围成总面积。`,
+    steps: [
+      R`(1) \(A=\frac12\int_0^{\ln 3}e^{2\theta}\,\mathrm{d}\theta = \frac14[e^{2\theta}]_0^{\ln 3}=\frac14(9-1)=2\)。`,
+      R`(2) 两瓣对称：\(A=2\cdot\frac12\int_{-\frac\pi4}^{\frac\pi4}3\cos 2\theta\,\mathrm{d}\theta = 3\left[\frac12\sin 2\theta\right]_{-\frac\pi4}^{\frac\pi4}=3\)。`
+    ],
+    pit: R`极坐标面积公式前面永远有个 \(\frac12\)！双纽线给的已经是 \(\rho^2\)，千万别再平方一次！`
+  },
+  {
+    id: 'd6-8', ch: 'c6', type: '计算', mode: '【手算到底】', src: '自编巩固',
+    title: '标准鱼眼区域：面积、绕 x 轴与绕 y 轴体积全算',
+    q: R`设 \(D\) 由 \(y=x^2\) 与 \(y=\sqrt{x}\) 围成，求面积 \(A\)、绕 \(x\) 轴体积 \(V_x\) 与绕 \(y\) 轴体积 \(V_y\)。`,
+    steps: [
+      R`交点 \((0,0)\) 和 \((1,1)\)，区域全在第一象限。面积 \(A=\int_0^1(\sqrt{x}-x^2)\,\mathrm{d}x = \frac23-\frac13=\dfrac13\)。`,
+      R`绕 \(x\) 轴（垫圈法）：\(V_x=\pi\int_0^1\bigl[(\sqrt{x})^2-(x^2)^2\bigr]\mathrm{d}x = \pi\left[\frac12 x^2-\frac15 x^5\right]_0^1=\dfrac{3\pi}{10}\)。`,
+      R`绕 \(y\) 轴（柱壳法，因在第一象限同侧）：\(V_y=2\pi\int_0^1 x(\sqrt{x}-x^2)\,\mathrm{d}x = 2\pi\left[\frac25 x^{\frac52}-\frac14 x^4\right]_0^1 = 2\pi\cdot\frac{3}{20}=\dfrac{3\pi}{10}\)（关于 \(y=x\) 对称，所以 \(V_x=V_y\)！）。`
+    ],
+    pit: R`绕 \(x\) 轴垫圈法是 \(y_{\text{外}}^2 - y_{\text{内}}^2\)，千万不能写成 \((y_{\text{外}}-y_{\text{内}})^2\)！`
+  }
+];
+
+/* ======================= 导航 & 全局统计 ======================= */
+const TABS = [
+  { id: 'map', label: '考点地图' },
+  ...CHAPTERS.map(c => ({ id: c.id, label: c.tab })),
+  { id: 'drill', label: `⚡ 考前刷题 (${DRILL.length})` },
+  { id: 'cards', label: '公式与口诀总卡' }
+];
+
+let CUR_TAB = 'map';
+const DRILL_FILTER = { ch: 'all', type: 'all', st: 'all' };
+
+function updateGlobalStats() {
+  const box = $('#globalStats');
+  if (!box) return;
+  const totalD = DRILL.length;
+  let ok = 0, rev = 0, no = 0;
+  DRILL.forEach(d => {
+    const s = STATE.drill[d.id];
+    if (s === 'ok') ok++; else if (s === 'rev') rev++; else if (s === 'no') no++;
+  });
+  const totalQ = CHAPTERS.reduce((s, c) => s + c.quiz.length, 0);
+  const doneQ = Object.keys(STATE.quiz).length;
+  box.innerHTML = `
+    <span class="badge ok">✓ 刷题已会 <b>${ok}/${totalD}</b></span>
+    <span class="badge warn">⚑ 待复习 <b>${rev}</b></span>
+    <span class="badge hot">✗ 还不会 <b>${no}</b></span>
+    <span class="badge">章节自测 <b>${doneQ}/${totalQ}</b></span>
+  `;
+}
+
+/* ======================= 首页：考点地图 ======================= */
+function renderHome(view) {
+  view.appendChild(card('真题透视', '厦大 2023–2026 连续三年期末卷固定格局（满分 100 分）', R`
+    <div class="focus"><b>核心结论（基于真实 3 套期末卷分析）：</b>因为期中考试已经重点考过第 1–3 章，厦大期末试卷约 <b>80% 分值集中在第 4、5、6 章（不定积分、定积分与反常积分、几何应用）</b>，第 3 章以「极值/拐点选择 + 泰勒填空 + 压轴中值证明」形式稳定占约 15%，第 1–2 章作为工具穿插在「变限积分求极限 / 隐函数求导」里。</div>
+    <div class="scroll"><table>
+      <thead><tr><th>大题序号</th><th>分值</th><th>三年高频固定考法（2023-24 / 2024-25 / 2025-26）</th><th>对应章节</th></tr></thead>
+      <tbody>
+        <tr><td><b>一、选择题（5题）</b></td><td class="num">20 分</td><td>极值/拐点 (1题) · <b>可积性判定 (年年必考!)</b> · 定积分性质/大小比较 · 原函数概念 · 反常积分敛散性</td><td>Ch.3 / Ch.4 / Ch.5</td></tr>
+        <tr><td><b>二、填空题（5题）</b></td><td class="num">20 分</td><td><b>变限积分求导/隐函数/洛必达 (年年必考!)</b> · <b>对称区间奇偶+半圆 (年年必考!)</b> · 极坐标面积 · 直角坐标弧长</td><td>Ch.2 / Ch.5 / Ch.6</td></tr>
+        <tr><td><b>三、不定积分（2题）</b></td><td class="num">12 分</td><td>① 凑微分 / 有理分式配导配方；② <b>三角代换（连续 3 年必考！）</b></td><td><b>Ch.4 ★</b></td></tr>
+        <tr><td><b>四、中档大题（1题）</b></td><td class="num">8 分</td><td>曲线弧长（23-24 直角 / 24-25 极坐标心形线）或 华里士公式递推证明（25-26）</td><td><b>Ch.5 / Ch.6</b></td></tr>
+        <tr><td><b>五、定积分（2题）</b></td><td class="num">12–14 分</td><td>① 定积分根式/三角换元（必换限）；② 定积分分部积分（多项式×指数 / 对数平方 / x·sec²x）</td><td><b>Ch.5 ★★★</b></td></tr>
+        <tr><td><b>六、反常积分（1题）</b></td><td class="num">8 分</td><td>有理分式无穷限（25-26）或 <b>倒代换 \(t=1/x\) 解混合反常积分（23-24 & 24-25 连考两年！）</b></td><td><b>Ch.5 ★★★</b></td></tr>
+        <tr><td><b>七、几何压轴（1题）</b></td><td class="num">10–14 分</td><td><b>平面图形面积 \(A\) + 绕 \(x\) 轴或 \(y\) 轴旋转体体积 \(V\)（切片法 / 柱壳法）</b></td><td><b>Ch.6 ★★★</b></td></tr>
+        <tr><td><b>八、压轴证明（1题）</b></td><td class="num">6–8 分</td><td><b>积分中值+罗尔辅助函数</b>（25-26） / <b>变上限构造辅助函数</b>（24-25） / <b>泰勒公式证积分不等式</b>（23-24）</td><td><b>Ch.3 + Ch.5</b></td></tr>
+      </tbody>
+    </table></div>
+  `));
+
+  const mapCard = card('分章入口', '六章复习地图（点击直达精讲与例题动画）', '<div class="map"></div>');
+  const mapEl = mapCard.querySelector('.map');
+  CHAPTERS.forEach(ch => {
+    const rel = DRILL.filter(d => d.ch === ch.id);
+    const okCnt = rel.filter(d => STATE.drill[d.id] === 'ok').length;
+    const pct = rel.length ? Math.round(okCnt / rel.length * 100) : 0;
+    const b = el('button', ch.hot ? 'hot' : '');
+    b.type = 'button';
+    b.innerHTML = `
+      <div class="mhead"><b>${ch.tab}</b><span class="pill ${ch.hot ? 'src' : ''}">${ch.hot ? '期末核心' : '基础工具'}</span></div>
+      <div class="mdesc">${ch.desc}</div>
+      <div class="mfoot"><span>真题库 ${okCnt}/${rel.length} 会了 · 自测 ${ch.quiz.length} 题</span><span>${pct}%</span></div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+    `;
+    b.onclick = () => goTab(ch.id);
+    mapEl.appendChild(b);
+  });
+  view.appendChild(mapCard);
+
+  view.appendChild(card('冲刺策略', '考前高效复习路线（目标 90+ / 保底稳过）', R`
+    <ol class="rules">
+      <li><b>第一优先（2 天拿下 70+ 分基本盘）</b>：精刷 <b>Ch.4 → Ch.5 → Ch.6</b>，把每个例题动画点一遍，亲手把 2023–2026 三年大题三、五、六、七全部在草稿纸上独立算一遍，确保<b>不跳步、不漏 \(+C\)、换元必换限、绕 \(y\) 轴先看是否跨轴</b>！</li>
+      <li><b>第二优先（1 天攻克选填易丢分与压轴证明）</b>：过一遍 <b>Ch.3</b> 的极值/拐点偶次根坑、麦克劳林展开与三大压轴证明模板（罗尔构造辅助函数、变上限单调性、中点泰勒展开），以及 <b>Ch.1–2</b> 的变限积分求极限/隐函数求导。</li>
+      <li><b>考前一晚（30 分钟）</b>：打开 <a href="#drill" data-jump="drill">⚡ 考前刷题</a> 只筛选「待复习 / 还不会」过一遍错题，再把 <a href="#cards" data-jump="cards">公式与口诀总卡</a> 里的 18 条积分表、三角恒等式、华里士与弧长公式默背一遍！</li>
+    </ol>
+  `));
+  view.querySelectorAll('[data-jump]').forEach(a => {
+    a.onclick = e => { e.preventDefault(); goTab(a.dataset.jump); };
+  });
+}
+
+/* ======================= 分章精讲页 ======================= */
+function renderChapter(view, ch) {
+  view.appendChild(card('从零讲', ch.short, `
+    <div class="focus"><b>期末权重：</b>${ch.weight}</div>
+    <p>${ch.lede}</p>
+    <h3>${ch.stepsTitle}</h3>
+    <ol class="rules">${ch.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${ch.extra || ''}
+  `));
+
+  const stCard = card('手算动画', '真题不跳步拆解（点“下一步”逐行跟算）', '');
+  stCard.appendChild(makeStepper(ch.stepper));
+  view.appendChild(stCard);
+
+  view.appendChild(card('避坑', '高频易错点与考场口诀', `
+    <div class="grid2">
+      <div>
+        <h3>考场口诀</h3>
+        <div class="verse">${ch.verse.map(v => `<p>${v}</p>`).join('')}</div>
+      </div>
+      <div>
+        <h3>高频失分雷区</h3>
+        <ul class="pit">${ch.pits.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `));
+
+  const qCard = card('自测', `本章互动自测（${ch.quiz.length} 题 · 即时逐项解析）`, '');
+  qCard.appendChild(makeQuiz(ch.id, ch.quiz));
+  view.appendChild(qCard);
+
+  const rel = DRILL.filter(d => d.ch === ch.id);
+  const relCard = card('真题库', `本章对应刷题库（${rel.length} 道，点击直达筛选）`, '<div class="plist"></div>');
+  const plist = relCard.querySelector('.plist');
+  rel.forEach(d => {
+    const st = STATE.drill[d.id];
+    const stTxt = st === 'ok' ? '✓ 会了' : st === 'rev' ? '⚑ 待复习' : st === 'no' ? '✗ 还不会' : '未标记';
+    const stCls = st ? `st-${st}` : '';
+    const b = el('button', 'prow');
+    b.type = 'button';
+    b.innerHTML = `<span><b>${d.title}</b> <span class="pill src">${d.src}</span></span><span class="pill ${stCls}">${stTxt}</span>`;
+    b.onclick = () => {
+      DRILL_FILTER.ch = ch.id; DRILL_FILTER.type = 'all'; DRILL_FILTER.st = 'all';
+      goTab('drill');
+    };
+    plist.appendChild(b);
+  });
+  view.appendChild(relCard);
+}
+
+/* ======================= 考前刷题库页 ======================= */
+function renderDrill(view) {
+  const fCard = card('刷题库', `真题导向刷题库（共 ${DRILL.length} 道 · 自动保存进度）`, `
+    <p class="lede">完整覆盖 2023–2026 三年厦大期末真题核心题＋2026 期中真题精华＋针对性巩固题。建议先在草稿纸上独立算完，再点开「展开完整不跳步解析」，并标记掌握状态。</p>
+    <div class="filters">
+      <label>章节
+        <select id="fCh">
+          <option value="all">全部章节</option>
+          ${CHAPTERS.map(c => `<option value="${c.id}">${c.tab}</option>`).join('')}
+        </select>
+      </label>
+      <label>题型
+        <select id="fType">
+          <option value="all">全部题型</option>
+          <option value="选择">选择题</option>
+          <option value="填空">填空题</option>
+          <option value="计算">计算大题</option>
+          <option value="证明">证明大题</option>
+        </select>
+      </label>
+      <label>掌握状态
+        <select id="fSt">
+          <option value="all">全部状态</option>
+          <option value="todo">未做</option>
+          <option value="no">还不会</option>
+          <option value="rev">待复习</option>
+          <option value="ok">会了</option>
+        </select>
+      </label>
+      <button type="button" id="btnExpandAll">全部展开解析</button>
+      <button type="button" id="btnResetFilter">重置筛选</button>
+    </div>
+  `);
+  view.appendChild(fCard);
+
+  const fCh = fCard.querySelector('#fCh');
+  const fType = fCard.querySelector('#fType');
+  const fSt = fCard.querySelector('#fSt');
+  fCh.value = DRILL_FILTER.ch;
+  fType.value = DRILL_FILTER.type;
+  fSt.value = DRILL_FILTER.st;
+
+  const listWrap = el('div', 'dlist');
+  view.appendChild(listWrap);
+
+  let expandedAll = false;
+  function drawList() {
+    const items = DRILL.filter(d => {
+      if (DRILL_FILTER.ch !== 'all' && d.ch !== DRILL_FILTER.ch) return false;
+      if (DRILL_FILTER.type !== 'all' && d.type !== DRILL_FILTER.type) return false;
+      const st = STATE.drill[d.id] || 'todo';
+      if (DRILL_FILTER.st !== 'all' && st !== DRILL_FILTER.st) return false;
+      return true;
+    });
+    listWrap.innerHTML = '';
+    if (!items.length) {
+      listWrap.appendChild(el('div', 'card', '<p class="dim" style="text-align:center;padding:18px 0">当前筛选条件下没有题目，点「重置筛选」查看全部题目。</p>'));
+      return;
+    }
+    items.forEach((d, idx) => {
+      const st = STATE.drill[d.id] || '';
+      const chObj = CHAPTERS.find(c => c.id === d.ch);
+      const box = el('article', 'ditem');
+      box.innerHTML = `
+        <div class="dhead">
+          <div><b>#${idx + 1} ${d.title}</b></div>
+          <div class="dtags">
+            <span class="pill">${chObj ? chObj.tab.split(' ')[0] : d.ch}</span>
+            <span class="pill">${d.type}</span>
+            <span class="pill mode">${d.mode}</span>
+            <span class="pill src">${d.src}</span>
+          </div>
+        </div>
+        <div class="dbody">${d.q}</div>
+        <details class="sol" ${expandedAll ? 'open' : ''}>
+          <summary>查看完整不跳步解析</summary>
+          <div class="sol-steps">
+            ${d.steps.map((s, i) => `<div><b>Step ${i + 1}：</b>${s}</div>`).join('')}
+          </div>
+          <div class="sol-pit"><b>易错提醒：</b>${d.pit}</div>
+        </details>
+        <div class="markbar">
+          <span class="dim" style="font-size:.84rem">掌握标记：</span>
+          <button type="button" data-st="ok" class="${st === 'ok' ? 'on-ok' : ''}">✓ 会了</button>
+          <button type="button" data-st="rev" class="${st === 'rev' ? 'on-rev' : ''}">⚑ 待复习</button>
+          <button type="button" data-st="no" class="${st === 'no' ? 'on-no' : ''}">✗ 还不会</button>
+        </div>
+      `;
+      box.querySelectorAll('.markbar button').forEach(btn => {
+        btn.onclick = () => {
+          const val = btn.dataset.st;
+          if (STATE.drill[d.id] === val) delete STATE.drill[d.id];
+          else STATE.drill[d.id] = val;
+          saveState();
+          updateGlobalStats();
+          drawList();
+        };
+      });
+      box.querySelector('details.sol').ontoggle = () => typeset(box);
+      listWrap.appendChild(box);
+    });
+    typeset(listWrap);
+  }
+
+  fCh.onchange = () => { DRILL_FILTER.ch = fCh.value; drawList(); };
+  fType.onchange = () => { DRILL_FILTER.type = fType.value; drawList(); };
+  fSt.onchange = () => { DRILL_FILTER.st = fSt.value; drawList(); };
+  fCard.querySelector('#btnExpandAll').onclick = () => {
+    expandedAll = !expandedAll;
+    fCard.querySelector('#btnExpandAll').textContent = expandedAll ? '全部收起解析' : '全部展开解析';
+    drawList();
+  };
+  fCard.querySelector('#btnResetFilter').onclick = () => {
+    DRILL_FILTER.ch = 'all'; DRILL_FILTER.type = 'all'; DRILL_FILTER.st = 'all';
+    fCh.value = 'all'; fType.value = 'all'; fSt.value = 'all';
+    drawList();
+  };
+  drawList();
+}
+
+/* ======================= 公式与口诀总卡 ======================= */
+function renderCards(view) {
+  view.appendChild(card('考前急救', '公式与口诀总卡（手机横滑 / 直接打印）', `
+    <p class="lede">考前一晚只看这一页就够！所有公式均严格对照厦大 2026–2027 课程大纲、老师发放的《常用的一些三角恒等式》及 2023–2026 真题整理。</p>
+  `));
+
+  view.appendChild(card('卡 1', '等价无穷小与常用麦克劳林展开（x → 0）', R`
+    <div class="scroll"><table>
+      <thead><tr><th>等价无穷小（乘除直接换）</th><th>常用麦克劳林展开（加减消去用）</th></tr></thead>
+      <tbody>
+        <tr><td>\(\sin x \sim \tan x \sim \arcsin x \sim \arctan x \sim x\)</td><td>\(e^x = 1 + x + \frac{1}{2!}x^2 + \frac{1}{3!}x^3 + o(x^3)\)</td></tr>
+        <tr><td>\(\ln(1+x) \sim e^x - 1 \sim x\)</td><td>\(\sin x = x - \frac{1}{3!}x^3 + \frac{1}{5!}x^5 + o(x^5)\)</td></tr>
+        <tr><td>\(1-\cos x \sim \frac12 x^2,\quad (1+x)^\alpha-1\sim \alpha x\)</td><td>\(\cos x = 1 - \frac{1}{2!}x^2 + \frac{1}{4!}x^4 + o(x^4)\)</td></tr>
+        <tr><td>\(a^x-1\sim x\ln a,\quad \log_a(1+x)\sim\frac{x}{\ln a}\)</td><td>\(\ln(1+x) = x - \frac12 x^2 + \frac13 x^3 + o(x^3)\)</td></tr>
+        <tr><td>\(x-\sin x\sim\frac16 x^3,\quad \tan x-x\sim\frac13 x^3\)</td><td>\(\frac{1}{1-x}=1+x+x^2+x^3+o(x^3),\quad \tan x=x+\frac13 x^3+o(x^3)\)</td></tr>
+        <tr><td>\(\tan x-\sin x\sim\frac12 x^3,\quad \arcsin x-x\sim\frac16 x^3\)</td><td>\((1+x)^\alpha = 1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+o(x^2)\)</td></tr>
+      </tbody>
+    </table></div>
+  `));
+
+  view.appendChild(card('卡 2', '常用三角恒等式（对照厦大课件《常用的一些三角恒等式》）', R`
+    <div class="calc">
+      <p><b>倒数与平方关系：</b>\(\sec^2 x = \tan^2 x + 1\)，\(\csc^2 x = \cot^2 x + 1\)，\(\sin^2 x+\cos^2 x=1\)。</p>
+      <p><b>二倍角与降幂（积分最高频！）：</b>\(\sin 2x=2\sin x\cos x\)；\(\cos^2 x=\dfrac{1+\cos 2x}{2}\)；\(\sin^2 x=\dfrac{1-\cos 2x}{2}\)；\(1+\cos\theta=2\cos^2\dfrac\theta2\)；\(1-\cos\theta=2\sin^2\dfrac\theta2\)。</p>
+      <p><b>万能公式（令 \(t=\tan\frac{x}{2}\)）：</b>\(\sin x=\dfrac{2t}{1+t^2}\)，\(\cos x=\dfrac{1-t^2}{1+t^2}\)，\(\mathrm{d}x=\dfrac{2}{1+t^2}\,\mathrm{d}t\)。</p>
+    </div>
+  `));
+
+  view.appendChild(card('卡 3', '核心导数与 18 条基本不定积分总表（闭眼必默！）', R`
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>基本积分公式（绝不漏 +C）</th><th>#</th><th>基本积分公式（绝不漏 +C）</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>\(\int x^\mu\,\mathrm{d}x = \frac{x^{\mu+1}}{\mu+1}+C\;(\mu\ne -1)\)</td><td class="c">10</td><td>\(\int \frac{\mathrm{d}x}{a^2+x^2}=\frac1a\arctan\frac{x}{a}+C\)</td></tr>
+        <tr><td class="c">2</td><td>\(\int \frac{\mathrm{d}x}{x} = \ln|x|+C\)</td><td class="c">11</td><td>\(\int \frac{\mathrm{d}x}{x^2-a^2}=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C\)</td></tr>
+        <tr><td class="c">3</td><td>\(\int a^x\,\mathrm{d}x = \frac{a^x}{\ln a}+C\)</td><td class="c">12</td><td>\(\int \frac{\mathrm{d}x}{a^2-x^2}=\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|+C\)</td></tr>
+        <tr><td class="c">4</td><td>\(\int \cos x\,\mathrm{d}x=\sin x+C,\;\int \sin x\,\mathrm{d}x=-\cos x+C\)</td><td class="c">13</td><td>\(\int \frac{\mathrm{d}x}{\sqrt{a^2-x^2}}=\arcsin\frac{x}{a}+C\)</td></tr>
+        <tr><td class="c">5</td><td>\(\int \sec^2 x\,\mathrm{d}x=\tan x+C,\;\int\csc^2 x\,\mathrm{d}x=-\cot x+C\)</td><td class="c">14</td><td>\(\int \frac{\mathrm{d}x}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|+C\)</td></tr>
+        <tr><td class="c">6</td><td>\(\int \sec x\tan x\,\mathrm{d}x=\sec x+C\)</td><td class="c">15</td><td>\(\int \tan x\,\mathrm{d}x=-\ln|\cos x|+C\)</td></tr>
+        <tr><td class="c">7</td><td>\(\int \csc x\cot x\,\mathrm{d}x=-\csc x+C\)</td><td class="c">16</td><td>\(\int \cot x\,\mathrm{d}x=\ln|\sin x|+C\)</td></tr>
+        <tr><td class="c">8</td><td>\(\int \sec x\,\mathrm{d}x=\ln|\sec x+\tan x|+C\)</td><td class="c">17</td><td>\(\int \sqrt{a^2-x^2}\,\mathrm{d}x=\frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\frac{x}{a}+C\)</td></tr>
+        <tr><td class="c">9</td><td>\(\int \csc x\,\mathrm{d}x=\ln|\csc x-\cot x|+C\)</td><td class="c">18</td><td>\(\int e^{ax}\cos bx\,\mathrm{d}x=\frac{e^{ax}}{a^2+b^2}(a\cos bx+b\sin bx)+C\)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="dim" style="font-size:.88rem">高阶求导莱布尼茨公式：\((uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}\)；常用高阶导：\((\sin x)^{(n)}=\sin(x+\frac{n\pi}{2})\)，\((\ln x)^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n}\)。</p>
+  `));
+
+  view.appendChild(card('卡 4', '定积分超级结论与反常积分 p-判别法', R`
+    <div class="kgrid">
+      <div class="kcard">
+        <h3>华里士公式（点火公式）</h3>
+        <p>\[\int_0^{\frac\pi2}\sin^n x\,\mathrm{d}x = \int_0^{\frac\pi2}\cos^n x\,\mathrm{d}x\]</p>
+        <p>递推 \(I_n=\frac{n-1}{n}I_{n-2}\)：奇数结尾 \(\times 1\)，偶数结尾 \(\times\frac\pi2\)。</p>
+        <p class="dim">速记：\(I_3=\frac23,\;I_4=\frac{3\pi}{16},\;I_5=\frac{8}{15},\;I_6=\frac{5\pi}{32},\;I_7=\frac{16}{35}\)。</p>
+      </div>
+      <div class="kcard">
+        <h3>反常积分 p-判别基准</h3>
+        <p>① 无穷限 \(\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\;(a>0)\)：<b>\(p>1\) 收敛</b>，\(p\le 1\) 发散。</p>
+        <p>② 瑕点 \(\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\)：<b>\(q<1\) 收敛</b>，\(q\ge 1\) 发散。</p>
+        <p class="no-t">⚠ 遇 \(\int_{-1}^1\frac{\mathrm{d}x}{x^2}\) 必查内部瑕点 \(x=0\)（发散）！</p>
+      </div>
+      <div class="kcard">
+        <h3>变限积分求导 + 积分中值</h3>
+        <p>\(\frac{\mathrm{d}}{\mathrm{d}x}\int_{\varphi(x)}^{\psi(x)}f(t)\,\mathrm{d}t = f(\psi(x))\psi'(x)-f(\varphi(x))\varphi'(x)\)</p>
+        <p>积分中值：\(f\in C[a,b]\Rightarrow\exists\xi\in(a,b)\)，使 \(\int_a^b f(x)\,\mathrm{d}x = f(\xi)(b-a)\)。</p>
+      </div>
+      <div class="kcard">
+        <h3>对称区间与半圆面积</h3>
+        <p>\(\int_{-a}^a\text{奇}\,\mathrm{d}x = 0\)；\(\int_{-a}^a\text{偶}\,\mathrm{d}x = 2\int_0^a\text{偶}\,\mathrm{d}x\)。</p>
+        <p>\(\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm{d}x=\dfrac{\pi a^2}{2}\)；\(\int_0^\pi x f(\sin x)\,\mathrm{d}x = \dfrac\pi2\int_0^\pi f(\sin x)\,\mathrm{d}x\)。</p>
+      </div>
+    </div>
+  `));
+
+  view.appendChild(card('卡 5', '定积分几何应用三坐标系全公式（压轴 20+ 分必背！）', R`
+    <div class="scroll"><table>
+      <thead><tr><th>几何量</th><th>直角坐标 \(y=f(x)\)</th><th>参数方程 \(x(t),y(t)\)</th><th>极坐标 \(\rho=\rho(\theta)\)</th></tr></thead>
+      <tbody>
+        <tr><td><b>平面面积 \(A\)</b></td><td>\(\int_a^b(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\) 或 \(\int_c^d(x_{\text{右}}-x_{\text{左}})\,\mathrm{d}y\)</td><td>\(\int_\alpha^\beta |y(t)x'(t)|\,\mathrm{d}t\)</td><td>\(\dfrac12\int_\alpha^\beta \rho^2(\theta)\,\mathrm{d}\theta\)</td></tr>
+        <tr><td><b>绕 \(x\) 轴体积 \(V_x\)</b></td><td>\(\pi\int_a^b\bigl(y_{\text{外}}^2 - y_{\text{内}}^2\bigr)\,\mathrm{d}x\)</td><td>\(\pi\int_\alpha^\beta y^2(t)|x'(t)|\,\mathrm{d}t\)</td><td>化为参数方程套公式</td></tr>
+        <tr><td><b>绕 \(y\) 轴体积 \(V_y\)</b></td><td>① 同侧<b>柱壳法</b>：\(2\pi\int_a^b x(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\)<br>② 跨轴<b>切片法</b>：\(\pi\int_c^d(x_{\text{外}}^2-x_{\text{内}}^2)\,\mathrm{d}y\)</td><td>\(2\pi\int_\alpha^\beta |x(t)y(t)x'(t)|\,\mathrm{d}t\)（同侧）</td><td>化为参数方程套公式</td></tr>
+        <tr><td><b>已知截面立体体积</b></td><td colspan="3">\(V = \int_a^b A(x)\,\mathrm{d}x\)（\(A(x)\) 为垂直于 \(x\) 轴的截面面积）</td></tr>
+        <tr><td><b>曲线弧长 \(s\)</b></td><td>\(\int_a^b\sqrt{1+(y')^2}\,\mathrm{d}x\)</td><td>\(\int_\alpha^\beta\sqrt{(x')^2+(y')^2}\,\mathrm{d}t\)</td><td>\(\int_\alpha^\beta\sqrt{\rho^2+(\rho')^2}\,\mathrm{d}\theta\)</td></tr>
+      </tbody>
+    </table></div>
+  `));
+
+  view.appendChild(card('卡 6', '中值定理与压轴证明：辅助函数 8 大速查模型', R`
+    <div class="scroll"><table>
+      <thead><tr><th>题目欲证结论特征</th><th>构造方法 / 选用定理</th></tr></thead>
+      <tbody>
+        <tr><td>\(f'(\xi)+k f(\xi)=0\)</td><td>\(\varphi(x)=e^{kx}f(x)\) → 罗尔定理</td></tr>
+        <tr><td>\(f'(\xi)+g'(\xi)f(\xi)=0\)</td><td>\(\varphi(x)=e^{g(x)}f(x)\) → 罗尔定理</td></tr>
+        <tr><td>\(f'(\xi)g(\xi)+f(\xi)g'(\xi)=0\)</td><td>\(\varphi(x)=f(x)g(x)\) → 罗尔定理</td></tr>
+        <tr><td>\(f'(\xi)g(\xi)-f(\xi)g'(\xi)=0\)</td><td>\(\varphi(x)=\dfrac{f(x)}{g(x)}\) → 罗尔定理</td></tr>
+        <tr><td>\(\xi f'(\xi)+n f(\xi)=0\)</td><td>\(\varphi(x)=x^n f(x)\) → 罗尔定理</td></tr>
+        <tr><td>\(\xi\ln\xi\,f'(\xi)+f(\xi)=0\)（25-26 真题）</td><td>\(\varphi(x)=f(x)\ln x\)，先用积分中值定理找零点！</td></tr>
+        <tr><td>含 \(f''(\xi)\) 的不等式 / 中点积分不等式（23-24 真题）</td><td>在极值点或中点 \(a/2\) 处写<b>泰勒公式（带拉格朗日余项）</b>！</td></tr>
+        <tr><td>含 \(\int_a^b\) 的双函数不等式（24-25 真题）</td><td>把上限常数 \(b\) 改为变量 \(x\) 构造变上限函数 \(\varphi(x)\)，求导判单调性！</td></tr>
+      </tbody>
+    </table></div>
+  `));
+}
+
+/* ======================= 路由与初始化 ======================= */
+function renderTabs() {
+  const nav = $('#tabs');
+  nav.innerHTML = '';
+  TABS.forEach(t => {
+    const b = el('button', t.id === CUR_TAB ? 'on' : '', t.label);
+    b.type = 'button';
+    b.dataset.id = t.id;
+    b.onclick = () => goTab(t.id);
+    nav.appendChild(b);
+  });
+}
+
+function renderView(id) {
+  CUR_TAB = TABS.some(t => t.id === id) ? id : 'map';
+  [...$('#tabs').children].forEach(b => b.classList.toggle('on', b.dataset.id === CUR_TAB));
+  const view = $('#view');
+  if (window.MathJax && MathJax.typesetClear) { try { MathJax.typesetClear([view]); } catch (e) {} }
+  view.innerHTML = '';
+  if (CUR_TAB === 'map') renderHome(view);
+  else if (CUR_TAB === 'drill') renderDrill(view);
+  else if (CUR_TAB === 'cards') renderCards(view);
+  else {
+    const ch = CHAPTERS.find(c => c.id === CUR_TAB);
+    if (ch) renderChapter(view, ch);
+  }
+  updateGlobalStats();
+  typeset(view);
+}
+
+function goTab(id) {
+  if (location.hash.slice(1) === id) renderView(id);
+  else location.hash = id;
+}
+
+window.addEventListener('hashchange', () => {
+  renderView(location.hash.slice(1) || 'map');
+  window.scrollTo({ top: 0 });
+  const active = $('#tabs button.on');
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+});
+
+renderTabs();
+renderView(location.hash.slice(1) || 'map');
+window.__GAOSHU1 = { CHAPTERS, DRILL, TABS, renderView, makeStepper, makeQuiz };
+})();</script>
+</body>
+</html>

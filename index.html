@@ -2,124 +2,442 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>课程期末复习导航</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>厦大管科 · 期末 8 科复习总导航</title>
 <style>
 :root{
   --bg:#f4f6fa; --paper:#ffffff; --ink:#1a2233; --muted:#5d6779; --line:#d9dfea;
-  --accent:#2f5d8a; --accent-soft:#e3ecf6; --hot:#d9480f; --hot-soft:#fdeee6;
-  --ok:#2b8a3e; --ok-soft:#e6f4ea;
+  --accent:#2f5d8a; --accent-soft:#e3ecf6; --hot:#c8430b; --hot-soft:#fdeee6;
+  --ok:#1f7a4c; --ok-soft:#e6f4ea; --warn:#b7791f; --warn-soft:#fbf1df;
   --display:"Songti SC","Noto Serif SC",Georgia,serif;
   --body:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
-    --bg:#12161f; --paper:#1a202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3445;
-    --accent:#7fb0e0; --accent-soft:#22324a; --hot:#ff8a4c; --hot-soft:#3a2418;
-    --ok:#69c47f; --ok-soft:#1d3324; color-scheme:dark;
+  :root:not([data-theme="light"]){
+    --bg:#10151e; --paper:#18202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3546;
+    --accent:#7fb0e0; --accent-soft:#203149; --hot:#ff8c52; --hot-soft:#3a2216;
+    --ok:#69c47f; --ok-soft:#193425; --warn:#e8b860; --warn-soft:#392d17;
+    color-scheme:dark;
   }
+}
+:root[data-theme="dark"]{
+  --bg:#10151e; --paper:#18202c; --ink:#e6eaf2; --muted:#9aa4b7; --line:#2c3546;
+  --accent:#7fb0e0; --accent-soft:#203149; --hot:#ff8c52; --hot-soft:#3a2216;
+  --ok:#69c47f; --ok-soft:#193425; --warn:#e8b860; --warn-soft:#392d17;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.7 var(--body);
+  background:var(--bg);color:var(--ink);font:15px/1.68 var(--body);
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:28px 28px;
-  background-attachment:fixed;
+  background-size:28px 28px;background-attachment:fixed;
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.86;z-index:-1}
-.wrap{max-width:960px;margin:0 auto;padding:44px 18px 72px}
-header{margin-bottom:28px}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.88;z-index:-1}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 16px 68px}
+header.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
 .kicker{
-  display:inline-block;padding:3px 10px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:10px;
+  display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;margin-bottom:8px;
 }
-h1{font:700 30px/1.25 var(--display);margin:0 0 8px;letter-spacing:.01em}
-.sub{margin:0;color:var(--muted);font-size:14.5px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:24px}
+h1{font:700 28px/1.25 var(--display);margin:0 0 6px;letter-spacing:.01em}
+.sub{margin:0;color:var(--muted);font-size:14.2px;max-width:66ch}
+.theme-btn{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;
+  min-height:36px;white-space:nowrap;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Countdown & alert bar */
+.dash{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:18px}
+@media (max-width:740px){.dash{grid-template-columns:1fr}}
+.panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:15px 18px;
+}
+.panel.next-box{border-left:4px solid var(--accent)}
+.panel.warn-box{border-left:4px solid var(--hot);background:var(--hot-soft);border-color:color-mix(in srgb,var(--hot) 32%,var(--line))}
+.panel-label{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.panel.warn-box .panel-label{color:var(--hot)}
+.next-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.next-name{font:700 20px/1.3 var(--display)}
+.next-cd{font:700 18px/1.2 var(--mono);color:var(--accent)}
+.next-meta{margin-top:5px;font-size:13.2px;color:var(--muted)}
+.warn-text{margin:0;font-size:13.4px;line-height:1.6}
+.warn-text b{color:var(--hot)}
+
+/* Schedule strip */
+.sched-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-bottom:22px;
+}
+.sched-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sched-head h2{font:700 16.5px/1.3 var(--display);margin:0}
+.sched-note{font-size:12.5px;color:var(--muted)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.sched{width:100%;border-collapse:collapse;font-size:13.4px;min-width:620px}
+table.sched th,table.sched td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+table.sched th{color:var(--muted);font-weight:600;font-size:12.5px;background:var(--bg)}
+table.sched tr:last-child td{border-bottom:none}
+table.sched tr.is-next td{background:var(--accent-soft)}
+table.sched tr.is-done td{opacity:.52;text-decoration:line-through}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.badge{
+  display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;
+  font-weight:600;border:1px solid transparent;
+}
+.badge.soon{background:var(--hot-soft);color:var(--hot)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.wait{background:var(--accent-soft);color:var(--accent)}
+.badge.done{background:var(--bg);color:var(--muted);border-color:var(--line)}
+
+/* Filter & cards */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.bar h2{font:700 18px/1.3 var(--display);margin:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  border:1px solid var(--line);background:var(--paper);color:var(--muted);
+  border-radius:999px;padding:4px 12px;font:inherit;font-size:12.8px;cursor:pointer;min-height:32px;
+}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+:root[data-theme="dark"] .pill.on{color:#0e1520}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.on{color:#0e1520}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px}
 .card{
   display:flex;flex-direction:column;justify-content:space-between;
   background:var(--paper);border:1px solid var(--line);border-radius:14px;
-  padding:20px 20px 18px;text-decoration:none;color:inherit;
+  padding:18px 18px 16px;text-decoration:none;color:inherit;
   transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  position:relative;
 }
 .card:hover{
   transform:translateY(-2px);border-color:var(--accent);
-  box-shadow:0 8px 24px rgba(26,34,51,.08);
+  box-shadow:0 8px 24px rgba(20,30,48,.09);
 }
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.card.urgent{border-top:3px solid var(--hot)}
+.card.core{border-top:3px solid var(--accent)}
+.card.late{border-top:3px solid var(--ok)}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;align-items:center}
 .tag{
-  font-size:12px;padding:2px 9px;border-radius:999px;
+  font-size:11.8px;padding:2px 8px;border-radius:999px;
   background:var(--bg);color:var(--muted);border:1px solid var(--line);
 }
-.tag.accent{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:500}
-.card h2{font:700 20px/1.3 var(--display);margin:0 0 8px}
-.card p{margin:0 0 16px;color:var(--muted);font-size:13.8px}
-.go{
-  display:inline-flex;align-items:center;gap:6px;
-  color:var(--accent);font-weight:600;font-size:14px;
+.tag.accent{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.tag.hot{background:var(--hot-soft);color:var(--hot);border-color:transparent;font-weight:600}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent;font-weight:600}
+.card h3{font:700 19px/1.3 var(--display);margin:0 0 6px}
+.exam-line{
+  font:500 12.6px/1.5 var(--mono);color:var(--accent);
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:5px 9px;margin-bottom:9px;
 }
-.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+.card p{margin:0 0 13px;color:var(--muted);font-size:13.5px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.go{color:var(--accent);font-weight:600;font-size:13.6px}
+.card:hover .go{text-decoration:underline;text-underline-offset:3px}
+.prog{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.prog.has{color:var(--ok);font-weight:600}
+
 footer{
   margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  color:var(--muted);font-size:12.8px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+}
+@media (max-width:520px){
+  h1{font-size:23px}
+  .wrap{padding:20px 12px 54px}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header>
-    <span class="kicker">在线复习站 · 电脑与手机均可用</span>
-    <h1>课程期末复习导航</h1>
-    <p class="sub">收录线性代数、宏观经济学与运筹学三门课程的整理讲义、题型讲解与自测题库。点开对应卡片即可直接开始复习，无需登录。</p>
+  <header class="hero">
+    <div>
+      <span class="kicker">2026–2027 第一学期 · 期末 8 科全收录 · 电脑/手机直开</span>
+      <h1>期末全科复习导航站</h1>
+      <p class="sub">按官方考试时间顺序收录全部 8 门期末课：每科均含精讲、分步例题/记忆动画、互动自测、刷题库与考前总卡，点开即学、进度本地保存。</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">切换明暗</button>
   </header>
 
-  <section class="grid" aria-label="课程列表">
-    <a class="card" href="./xiandai/">
-      <div>
-        <div class="tag-row">
-          <span class="tag accent">数学基础</span>
-          <span class="tag">第 1–6 章 + 题库</span>
-        </div>
-        <h2>线性代数 I 复习</h2>
-        <p>包含各章核心概念、步骤拆解、教材与期中刷题题库，支持暗色模式与分题练习。</p>
+  <section class="dash" aria-label="考前提醒与倒计时">
+    <div class="panel next-box" id="nextBox">
+      <div class="panel-label">下一场考试倒计时</div>
+      <div class="next-main">
+        <span class="next-name" id="nextName">加载中…</span>
+        <span class="next-cd" id="nextCd">--</span>
       </div>
-      <span class="go">进入线性代数复习 →</span>
-    </a>
-
-    <a class="card" href="./hongjing/">
-      <div>
-        <div class="tag-row">
-          <span class="tag accent">经济核心</span>
-          <span class="tag">期末全梳理</span>
-        </div>
-        <h2>宏观经济学期末复习</h2>
-        <p>整理宏观经济学核心模型、公式推导、图形分析与期末高频考点，适合考前系统过一遍。</p>
-      </div>
-      <span class="go">进入宏观经济学复习 →</span>
-    </a>
-
-    <a class="card" href="./yunchouxue/">
-      <div>
-        <div class="tag-row">
-          <span class="tag accent">管科专业</span>
-          <span class="tag">总复习版</span>
-        </div>
-        <h2>运筹学总复习</h2>
-        <p>覆盖线性规划、单纯形法、对偶灵敏度、运输问题与典型题型梳理（仅供复习参考）。</p>
-      </div>
-      <span class="go">进入运筹学复习 →</span>
-    </a>
+      <div class="next-meta" id="nextMeta"></div>
+    </div>
+    <div class="panel warn-box">
+      <div class="panel-label">⚠ 考场动线高危提醒（连考必看）</div>
+      <p class="warn-text"><b>12 月 29 日（周二）连考两场且跨楼：</b>08:00–10:00 <b>海韵 204</b>（线性代数 I）→ 10:30–12:30 <b>庄汉水楼（南强二）105</b>（宏观经济学），中间仅隔 <b>30 分钟</b>！建议提前熟悉海韵到南强二最快路线，交卷即走、备好水与证件。</p>
+    </div>
   </section>
 
+  <section class="sched-card" aria-label="期末考试时间表">
+    <div class="sched-head">
+      <h2>2026–2027 第一学期期末考试日程表（全部线下）</h2>
+      <span class="sched-note" id="nowStr"></span>
+    </div>
+    <div class="scroll">
+      <table class="sched">
+        <thead>
+          <tr><th>序号</th><th>考试时间</th><th>课程</th><th>考场地点</th><th>倒计时</th><th>复习入口</th></tr>
+        </thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="bar">
+    <h2>8 门课程复习站（按考期先后）</h2>
+    <div class="pills" id="filterPills">
+      <button type="button" class="pill on" data-cat="all">全部 8 科</button>
+      <button type="button" class="pill" data-cat="math">数理计算 (4)</button>
+      <button type="button" class="pill" data-cat="major">经管专业 (2)</button>
+      <button type="button" class="pill" data-cat="theory">思政军理 (2)</button>
+    </div>
+  </div>
+
+  <section class="grid" id="courseGrid" aria-label="课程列表"></section>
+
   <footer>
-    <span>提示：单页内容较大时首次打开可能需要 1–3 秒加载公式渲染。</span>
-    <span>内容仅作课程学习与考前复习参考</span>
+    <span>提示：所有复习站右上/左上均支持一键返回本导航页；单页含公式渲染时首次打开约需 1–2 秒。</span>
+    <span>内容整理自课程大纲、教材与课堂资料，仅供个人考前复习使用</span>
   </footer>
 </main>
+
+<script>
+(() => {
+  const COURSES = [
+    {
+      id: 'xiandai', href: './xiandai/', cat: 'math', tier: 'urgent',
+      name: '线性代数 I', short: '线代 I',
+      date: '2026-12-29', start: '08:00', end: '10:00', week: '周二',
+      room: '海韵教学楼 204',
+      tags: ['12/29 首战', '第 1–6 章', '197 题库'],
+      desc: '覆盖行列式、矩阵、向量组、方程组、相似对角化与二次型（含无平方项配方法、惯性定理与课件习题五 31 证明）。',
+      lsKeys: ['la_state_v1', 'xiandai_state', 'review_hub_xiandai_v1']
+    },
+    {
+      id: 'hongjing', href: './hongjing/', cat: 'major', tier: 'urgent',
+      name: '宏观经济学', short: '宏经',
+      date: '2026-12-29', start: '10:30', end: '12:30', week: '周二',
+      room: '庄汉水楼（南强二）105',
+      tags: ['12/29 跨楼连考', 'SVG 联动图', '219 题库'],
+      desc: '全书 1–10 章精讲与自绘联动 SVG；专项补齐流动性陷阱（名义利率纵轴+通缩）、IS-LM 推 AD、超额准备金、索洛 6 行表与开放经济大题。',
+      lsKeys: ['macro_drill_v1', 'hj_state', 'review_hub_hongjing_v1']
+    },
+    {
+      id: 'gaitong', href: './gaitong/', cat: 'math', tier: 'urgent',
+      name: '概率统计 I', short: '概率统计',
+      date: '2026-12-30', start: '08:00', end: '10:00', week: '周三',
+      room: '海韵教学楼 201',
+      tags: ['12/30 上午', '1–9 章含回归/ANOVA', '38 刷题 + 30 自测'],
+      desc: '紧贴厦大大纲与期末重点（CLT、矩/极大似然估计、区间估计、假设检验与 χ² 拟合、单因素方差分析、一元线性回归），针对期中薄弱点强化。',
+      lsKeys: ['review_hub_gaitong_v1']
+    },
+    {
+      id: 'shangda', href: './shangda/', cat: 'major', tier: 'core',
+      name: '商业大数据分析', short: '商大分析',
+      date: '2026-12-30', start: '16:30', end: '18:30', week: '周三',
+      room: '庄汉水楼（南强二）105',
+      tags: ['12/30 下午', '对齐 2025 考例', '40 题 + 6 套代码模板'],
+      desc: '覆盖 Python 容器/函数/蒙特卡罗、BS4/XPath 爬虫、Matplotlib/Pyecharts/词云、Pandas 清洗、Sklearn 混淆矩阵与 5 大分析题采分模板。',
+      lsKeys: ['review_hub_shangda_v1']
+    },
+    {
+      id: 'yunchouxue', href: './yunchouxue/', cat: 'math', tier: 'core',
+      name: '运筹学', short: '运筹学',
+      date: '2026-12-31', start: '08:00', end: '10:00', week: '周四',
+      room: '庄汉水楼（南强二）108',
+      tags: ['12/31 上午', '清华 5 版全补齐', '160 题 + 76 判断'],
+      desc: '深度重写 9 大考点，按清华第 5 版补齐报童模型、(s,S)、M/G/1 P-K 公式、双矩阵纳什均衡、参数线性规划、中国邮递员与二分图匹配。',
+      lsKeys: ['or_drill_v1', 'ycx_state']
+    },
+    {
+      id: 'maogai', href: './maogai/', cat: 'theory', tier: 'core',
+      name: '毛概（概论）', short: '毛概',
+      date: '2026-12-31', start: '14:00', end: '16:00', week: '周四',
+      room: '海韵教学楼 101',
+      tags: ['12/31 下午', '2023 统编教材', '16 大题模板 + 68 题'],
+      desc: '导论 + 第 1–8 章精讲、一键遮词自背模式、16 道高频简答/材料分析采分模板、会议/著作/易混关键词总卡与 68 道多题型刷题库。',
+      lsKeys: ['review_hub_maogai_v1']
+    },
+    {
+      id: 'gaoshu1', href: './gaoshu1/', cat: 'math', tier: 'late',
+      name: '微积分 I-1', short: '微积分 I-1',
+      date: '2027-01-05', start: '08:00', end: '10:00', week: '周二',
+      room: '海韵教学楼 204',
+      tags: ['1/5 压轴数学', '3 年厦大期末真题', '公式总卡 + 刷题'],
+      desc: '紧扣 2023–2025 三年厦大期末真题与大纲：极限/等价/泰勒、求导、中值定理构造辅助函数、不定/定积分与反常积分、面积体积应用。',
+      lsKeys: ['review_hub_gaoshu1_v1']
+    },
+    {
+      id: 'junli', href: './junli/', cat: 'theory', tier: 'late',
+      name: '军事理论', short: '军事理论',
+      date: '2027-01-06', start: '10:30', end: '12:30', week: '周三',
+      room: '庄汉水楼（南强二）401',
+      tags: ['1/6 收官战', '五大模块 + 2024 改革', '60 题 + 法条总卡'],
+      desc: '按教育部大纲构建中国国防、国家安全、军事思想、现代战争、信息化装备五大模块，纳入 2024 军兵种改革与新国防教育法、10 道简答模板与数字法条卡。',
+      lsKeys: ['review_hub_junli_v1']
+    }
+  ];
+
+  /* Theme toggle */
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('review_hub_theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+  const themeBtn = document.getElementById('themeBtn');
+  const syncThemeLabel = () => {
+    const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+    themeBtn.textContent = isDark ? '☀ 切换浅色' : '🌙 切换深色';
+  };
+  syncThemeLabel();
+  themeBtn.onclick = () => {
+    const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('review_hub_theme', next);
+    syncThemeLabel();
+  };
+
+  /* Progress reader from localStorage */
+  function readProgress(c) {
+    for (const k of c.lsKeys) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== 'object') continue;
+        const src = obj.mastery || obj.status || obj.done || obj.drill || obj;
+        if (src && typeof src === 'object') {
+          const vals = Object.values(src);
+          const ok = vals.filter(v => v === 'ok' || v === 'mastered' || v === 'know' || v === true).length;
+          if (ok > 0) return `已掌握 ${ok} 项`;
+        }
+      } catch (e) {}
+    }
+    return '点击开始复习';
+  }
+
+  /* Time helpers (Asia/Shanghai fixed offset +08:00) */
+  const toTs = (d, t) => new Date(`${d}T${t}:00+08:00`).getTime();
+  function fmtDiff(ms) {
+    if (ms <= 0) return '进行中/已结束';
+    const mins = Math.floor(ms / 60000);
+    const days = Math.floor(mins / 1440);
+    const hrs = Math.floor((mins % 1440) / 60);
+    const m = mins % 60;
+    if (days >= 1) return `${days} 天 ${hrs} 小时`;
+    if (hrs >= 1) return `${hrs} 小时 ${m} 分`;
+    return `${m} 分钟`;
+  }
+
+  function renderSchedule() {
+    const now = Date.now();
+    const dNow = new Date(now);
+    document.getElementById('nowStr').textContent =
+      `当前时间：${dNow.getFullYear()}-${String(dNow.getMonth()+1).padStart(2,'0')}-${String(dNow.getDate()).padStart(2,'0')} ${String(dNow.getHours()).padStart(2,'0')}:${String(dNow.getMinutes()).padStart(2,'0')}`;
+
+    let nextCourse = null;
+    const tbody = document.getElementById('schedBody');
+    tbody.innerHTML = '';
+
+    COURSES.forEach((c, idx) => {
+      const sTs = toTs(c.date, c.start);
+      const eTs = toTs(c.date, c.end);
+      const isDone = now > eTs;
+      const isLive = now >= sTs && now <= eTs;
+      if (!isDone && !nextCourse) nextCourse = { ...c, sTs, eTs, isLive };
+
+      const tr = document.createElement('tr');
+      if (isDone) tr.className = 'is-done';
+      else if (nextCourse && nextCourse.id === c.id) tr.className = 'is-next';
+
+      let badgeHtml = '';
+      if (isDone) badgeHtml = '<span class="badge done">已考完</span>';
+      else if (isLive) badgeHtml = '<span class="badge soon">考试中</span>';
+      else {
+        const diffDays = (sTs - now) / 86400000;
+        const cls = diffDays <= 5 ? 'soon' : diffDays <= 18 ? 'wait' : 'ok';
+        badgeHtml = `<span class="badge ${cls}">剩 ${fmtDiff(sTs - now)}</span>`;
+      }
+
+      tr.innerHTML = `
+        <td class="mono">${idx + 1}</td>
+        <td class="mono">${c.date.slice(5)} (${c.week}) ${c.start}–${c.end}</td>
+        <td><b>${c.name}</b></td>
+        <td>${c.room}</td>
+        <td>${badgeHtml}</td>
+        <td><a href="${c.href}" style="color:var(--accent);font-weight:600;text-decoration:none">进入 →</a></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const nextName = document.getElementById('nextName');
+    const nextCd = document.getElementById('nextCd');
+    const nextMeta = document.getElementById('nextMeta');
+    if (nextCourse) {
+      nextName.textContent = nextCourse.name;
+      nextCd.textContent = nextCourse.isLive ? '正在考试中！' : `距开考 ${fmtDiff(nextCourse.sTs - now)}`;
+      nextMeta.textContent = `${nextCourse.date}（${nextCourse.week}）${nextCourse.start}–${nextCourse.end} · ${nextCourse.room}`;
+    } else {
+      nextName.textContent = '全部 8 门期末考已结束！';
+      nextCd.textContent = '🎉 寒假快乐';
+      nextMeta.textContent = '所有课程均已完成考核，辛苦了！';
+    }
+  }
+
+  let curCat = 'all';
+  function renderCards() {
+    const grid = document.getElementById('courseGrid');
+    grid.innerHTML = '';
+    COURSES.filter(c => curCat === 'all' || c.cat === curCat).forEach(c => {
+      const progText = readProgress(c);
+      const hasProg = progText.startsWith('已掌握');
+      const a = document.createElement('a');
+      a.className = `card ${c.tier}`;
+      a.href = c.href;
+      const tCls = c.tier === 'urgent' ? 'hot' : c.tier === 'core' ? 'accent' : 'ok';
+      a.innerHTML = `
+        <div>
+          <div class="tag-row">
+            <span class="tag ${tCls}">${c.tags[0]}</span>
+            <span class="tag">${c.tags[1]}</span>
+            <span class="tag">${c.tags[2]}</span>
+          </div>
+          <h3>${c.name}</h3>
+          <div class="exam-line">${c.date.slice(5)} (${c.week}) ${c.start}–${c.end} · ${c.room}</div>
+          <p>${c.desc}</p>
+        </div>
+        <div class="card-foot">
+          <span class="prog ${hasProg ? 'has' : ''}">${progText}</span>
+          <span class="go">进入复习 →</span>
+        </div>
+      `;
+      grid.appendChild(a);
+    });
+  }
+
+  document.getElementById('filterPills').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    curCat = btn.dataset.cat;
+    document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.toggle('on', p === btn));
+    renderCards();
+  });
+
+  renderSchedule();
+  renderCards();
+  setInterval(renderSchedule, 60000);
+})();
+</script>
 </body>
 </html>
