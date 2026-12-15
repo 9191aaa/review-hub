@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>C程序设计基础 · 期末复习 · 厦门大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
+  --accent:#2C4F9E; --accent-soft:#E1E7F6; --basic:#EEF0F5; --code-bg:#F6F8FB;
+  --plus:#1B7652; --plus-soft:#E1F1E8; --minus:#B5432D; --minus-soft:#F8E6E1;
+  --warn:#9A6700; --warn-soft:#FFF4D6;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+    --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734; --code-bg:#131924;
+    --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+    --warn:#E6B84C; --warn-soft:#362B14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
+  --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734; --code-bg:#131924;
+  --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+  --warn:#E6B84C; --warn-soft:#362B14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:15.5px; line-height:1.75; overflow-x:clip;
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));
+}
+main{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.76rem}
+h2{font-size:1.25rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body);font-size:.75rem;font-weight:600;letter-spacing:.03em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 8px}
+h2 .tag.hot{color:var(--minus);border-color:var(--minus);background:var(--minus-soft)}
+h3{font-size:1rem;font-family:var(--font-body);font-weight:700;color:var(--accent);margin-top:2px}
+p{margin:0;max-width:74ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.lede{color:var(--muted);font-size:.94rem}
+.dim{color:var(--muted)}
+.ok{color:var(--plus);font-weight:700}
+.neg{color:var(--minus);font-weight:700}
+.warn-t{color:var(--warn);font-weight:700}
+
+/* Topbar & Header */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.back{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:.88rem;font-weight:500;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:36px}
+.back:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.theme-btn{font-size:.86rem;padding:4px 12px;min-height:36px}
+header{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow{font-size:.84rem;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.badge.exam{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.badge.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+
+/* Sticky nav */
+nav.lessons{
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0 6px;-webkit-overflow-scrolling:touch;
+  position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+}
+nav.lessons button{flex:0 0 auto;font-size:.88rem;padding:6px 12px;min-height:38px}
+button{
+  font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:8px;padding:7px 14px;cursor:pointer;line-height:1.38;min-height:38px;
+  transition:border-color .15s,background .15s;
+}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+button:disabled{opacity:.42;cursor:default}
+
+/* Cards & Callouts */
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.focus{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:11px 14px;font-size:.94rem}
+.focus b{color:var(--accent)}
+.plain{border:1px dashed var(--plus);background:var(--plus-soft);border-radius:8px;padding:11px 14px;font-size:.94rem}
+.plain b{color:var(--plus)}
+.warnbox{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0;padding:11px 14px;font-size:.94rem}
+.warnbox b{color:var(--minus)}
+.amberbox{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:11px 14px;font-size:.94rem}
+.amberbox b{color:var(--warn)}
+.verse{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 6px 6px 0;font-weight:500}
+.verse p+p{margin-top:4px}
+ol.rules,ul.pit,ul.bullets{margin:0;padding-left:1.45em;max-width:74ch}
+ol.rules li,ul.pit li,ul.bullets li{margin:5px 0}
+ul.pit li::marker{content:"✗ ";color:var(--minus);font-weight:700}
+
+/* Code blocks */
+code{
+  font-family:var(--font-mono);font-size:.87em;background:var(--basic);
+  padding:1px 5px;border-radius:4px;word-break:break-word;
+}
+pre.codebox{
+  margin:0;padding:12px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--code-bg);overflow-x:auto;font-family:var(--font-mono);
+  font-size:.86rem;line-height:1.64;color:var(--ink);tab-size:4;
+}
+pre.codebox code{background:transparent;padding:0;font-size:inherit;word-break:normal}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-8px}
+.code-lbl{font-size:.79rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.copy-btn{min-height:30px;padding:3px 11px;font-size:.8rem}
+.copy-btn.copied{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.hl-line{display:block;background:var(--accent-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--accent);font-weight:600}
+.hl-ok{display:block;background:var(--plus-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--plus);font-weight:600}
+.hl-bad{display:block;background:var(--minus-soft);margin:0 -14px;padding:0 14px;border-left:3px solid var(--minus);font-weight:600}
+.blank-slot{display:inline-block;padding:0 6px;border-radius:4px;background:var(--warn-soft);border:1px dashed var(--warn);color:var(--warn);font-weight:700}
+
+/* Tables */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+table{border-collapse:collapse;font-size:.9rem;width:100%;margin:0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--basic);font-weight:600;white-space:nowrap}
+table.center td,table.center th{text-align:center}
+td.hc{background:var(--accent-soft)!important;color:var(--accent);font-weight:700}
+td.good{background:var(--plus-soft)!important;color:var(--plus);font-weight:700}
+td.bad{background:var(--minus-soft)!important;color:var(--minus);font-weight:700}
+
+/* Memory boxes & pointer visualization */
+.mem-wrap{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.mem-caption{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+.mem-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.mbox{
+  min-width:86px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);
+  padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-family:var(--font-mono);transition:all .15s;
+}
+.mbox .m-ptr{font-size:.74rem;font-weight:700;color:var(--minus);min-height:16px}
+.mbox .m-name{font-size:.76rem;color:var(--muted)}
+.mbox .m-val{font-size:1rem;font-weight:700;color:var(--ink)}
+.mbox .m-addr{font-size:.72rem;color:var(--muted)}
+.mbox.hi{border-color:var(--accent);background:var(--accent-soft)}
+.mbox.hi .m-val{color:var(--accent)}
+.mbox.ok{border-color:var(--plus);background:var(--plus-soft)}
+.mbox.ok .m-val{color:var(--plus)}
+.mbox.rd{border-color:var(--minus);background:var(--minus-soft)}
+.mbox.rd .m-val{color:var(--minus)}
+.mbox.null{border-style:dashed;border-color:var(--minus);background:var(--minus-soft)}
+.mem-strip{display:flex;flex-wrap:wrap;gap:5px}
+.mslot{padding:4px 8px;border:1px solid var(--line);border-radius:6px;font-family:var(--font-mono);font-size:.8rem;background:var(--bg)}
+.mslot.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.mslot.null{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+
+/* Mini interactive lab inside chapter */
+.lab-box{border:1px solid var(--accent);border-radius:10px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.lab-hd{font-weight:700;font-size:.94rem;color:var(--accent)}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab-input{
+  font-family:var(--font-mono);font-size:.9rem;padding:6px 10px;border:1px solid var(--line);
+  border-radius:7px;background:var(--paper);color:var(--ink);min-height:36px;
+}
+.mat-grid{display:inline-grid;grid-template-columns:repeat(4,minmax(62px,1fr));gap:6px;max-width:300px}
+.mat-cell{min-height:36px;padding:4px 6px;font-family:var(--font-mono);font-size:.82rem}
+
+/* Stepper */
+.stepper{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.vars{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.vars button{font-size:.85rem;padding:5px 12px;min-height:34px}
+.ftitle{text-align:center;font-weight:700;color:var(--accent);font-size:.96rem}
+.fbar{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.stage{min-height:80px;display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.note p+p{margin-top:6px}
+.ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.ctrl .count{font-family:var(--font-mono);color:var(--muted);font-size:.88rem;text-align:center}
+.ctrl .nx{justify-self:end}
+.ctrl .pr{justify-self:start}
+.ctrl2{display:flex;justify-content:center;gap:8px}
+
+/* Chapter Quiz */
+.quiz{display:flex;flex-direction:column;gap:10px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:.88rem;flex-wrap:wrap;gap:6px}
+.qtext{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;padding:9px 14px;font-size:.93rem}
+.opts button.right{background:var(--plus-soft);border-color:var(--plus);color:var(--ink);font-weight:600}
+.opts button.wrong{background:var(--minus-soft);border-color:var(--minus);color:var(--ink)}
+.explain{border-left:3px solid var(--plus);background:var(--plus-soft);padding:9px 13px;border-radius:0 6px 6px 0;font-size:.92rem}
+.explain.bad{border-left-color:var(--minus);background:var(--minus-soft)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Fill-in-the-blank Lab (程序填空专练) */
+.bcard{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.bcard.is-pass{border-left:4px solid var(--plus)}
+.bcard.is-fail{border-left:4px solid var(--minus)}
+.blank-inputs{display:flex;flex-direction:column;gap:8px}
+.blank-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.blank-lbl{font-family:var(--font-mono);font-size:.86rem;font-weight:700;color:var(--accent);min-width:56px}
+.blank-inp{
+  flex:1 1 220px;min-width:180px;font-family:var(--font-mono);font-size:.9rem;
+  padding:7px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px;
+}
+.blank-inp.ok{border-color:var(--plus);background:var(--plus-soft)}
+.blank-inp.bad{border-color:var(--minus);background:var(--minus-soft)}
+.blank-hint{font-size:.82rem;color:var(--muted)}
+.blank-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.blank-acts button{min-height:34px;padding:5px 12px;font-size:.86rem}
+.blank-acts button.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.blank-feedback{padding:10px 13px;border-radius:8px;font-size:.91rem;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.blank-feedback.ok{border-color:var(--plus);background:var(--plus-soft)}
+.blank-feedback.bad{border-color:var(--minus);background:var(--minus-soft)}
+
+/* Drill & Filters */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 11px;border-radius:999px;font-size:.85rem;min-height:34px}
+.dbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pitem{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:.76rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.src{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.pill.mode{background:var(--basic);border-color:var(--line);color:var(--ink)}
+.pill.ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:600}
+.pill.no{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+.pill.rv{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+details.sol{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+details.sol summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+details.sol .sbody{margin-top:8px;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.mark{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mark button{font-size:.83rem;padding:4px 11px;min-height:34px}
+.mark .mk-ok.on{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.mark .mk-no.on{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.mark .mk-rv.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
+
+/* Home Map & Progress */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.map button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px 14px;min-height:78px;align-items:stretch}
+.map button b{font-family:var(--font-display);font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.map button span{font-size:.83rem;color:var(--muted);line-height:1.45}
+.map button.hot{border-color:var(--accent);background:var(--accent-soft)}
+.map button.warn-card{border-color:var(--warn);background:var(--warn-soft)}
+.recite-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border:1px solid var(--accent);border-left:4px solid var(--accent);background:var(--paper);border-radius:8px}
+.recite-cta .rc-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recite-cta .rc-txt b{font-family:var(--font-display);color:var(--ink);font-size:1.04rem}
+.recite-cta .rc-txt span{color:var(--muted);font-size:.86rem}
+.recite-cta button{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700;padding:7px 16px}
+.recite-cta button:hover{opacity:.92}
+.meter{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--plus);transition:width .25s}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+
+/* Recite Study Manual (背诵提纲) & Flashcard Self-Test (抽卡自测) - Zero Emoji */
+.recite-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.recite-modes{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.recite-modes button{border:1px solid transparent;background:transparent;padding:5px 14px;min-height:34px;font-size:.89rem;border-radius:6px}
+.recite-modes button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.ol-toolbar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:2px}
+.ol-seg-inline{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.ol-seg-inline button{border:1px solid transparent;background:transparent;padding:4px 11px;min-height:32px;font-size:.84rem;border-radius:6px}
+.ol-seg-inline button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.recite-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recite-tools button{font-size:.84rem;padding:4px 11px;min-height:34px}
+.recite-tools button.danger-confirm{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.ol-toc{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.ol-toc button{font-size:.83rem;padding:4px 10px;min-height:32px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ol-toc button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ol-toc button.core{color:var(--ink)}
+.ol-toc button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.ol-chap{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ol-chap.base{border-top-color:var(--muted)}
+.ol-chhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.ol-chhead h2{font-family:var(--font-display);font-size:1.16rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ol-chmeta{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+.ol-tag{font-family:var(--font-body);font-size:.73rem;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap}
+.ol-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.pit{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.ol-list{display:flex;flex-direction:column}
+.ol-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--grid)}
+.ol-row:last-child{border-bottom:none;padding-bottom:2px}
+.ol-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ol-row-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;font-family:var(--font-display);font-size:1.01rem;font-weight:700;color:var(--ink);line-height:1.45}
+.ol-row-num{font-family:var(--font-mono);font-size:.9rem;color:var(--accent);font-weight:600}
+.ol-row.done .ol-row-title{color:var(--muted)}
+.ol-intuition{font-size:.92rem;color:var(--ink);line-height:1.68}
+.ol-intuition .ol-lbl{font-weight:700;color:var(--plus);margin-right:4px}
+.ol-fbox{position:relative;background:var(--basic);border:1px solid var(--line);border-radius:7px;padding:9px 13px;overflow-x:auto;line-height:1.72;font-size:.92rem;min-width:0}
+.ol-pit{position:relative;border-left:2.5px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:7px 12px;font-size:.89rem;line-height:1.65;color:var(--ink)}
+.ol-pit .ol-lbl{font-weight:700;color:var(--minus);margin-right:4px}
+/* Code-safe cloze blanks */
+.ol-mask{cursor:pointer;transition:background .15s,border-color .15s}
+.ol-mask.is-hidden{background:var(--basic);border:1px dashed var(--accent);border-bottom:2px solid var(--accent);border-radius:6px;user-select:none;overflow:hidden}
+.ol-pit.ol-mask.is-hidden{border-left:2.5px solid var(--accent);border-top:1px dashed var(--accent);border-right:1px dashed var(--accent);border-bottom:2px solid var(--accent);background:var(--basic)}
+.ol-mask.is-hidden .ol-mask-inner{opacity:0;visibility:hidden;pointer-events:none}
+.ol-mask.is-hidden::after{content:attr(data-placeholder);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 10px;color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.03em;pointer-events:none;text-align:center}
+.ol-mask.is-hidden:hover{background:var(--accent-soft)}
+.ol-mask.is-open{border-color:var(--accent)}
+.ol-chk{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:.8rem;border-radius:6px;color:var(--muted);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ol-chk:hover{border-color:var(--accent);color:var(--accent)}
+.ol-chk.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.ol-chk.fuzzy{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.ol-chk.again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+/* Flashcard self-test */
+.fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.fc-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fc-front{display:flex;flex-direction:column;gap:10px;cursor:pointer;padding:6px 2px;min-width:0}
+.fc-title{font-size:.85rem;font-weight:700;color:var(--accent)}
+.fc-q{font-family:var(--font-display);font-size:1.14rem;line-height:1.6;color:var(--ink)}
+.fc-hint-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fc-hint-btn{font-size:.84rem;padding:4px 11px;min-height:34px;border-style:dashed}
+.fc-hint-box{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:.92rem;color:var(--ink)}
+.fc-flip-btn{width:100%;padding:11px 16px;font-weight:700;background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-size:.95rem}
+.fc-flip-btn:hover{background:var(--accent);color:var(--paper)}
+.fc-back{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.fc-sec{border-radius:8px;padding:10px 14px;min-width:0}
+.fc-sec .fc-lbl{font-size:.82rem;font-weight:700;margin-bottom:4px;display:block}
+.fc-sec.fc-plain{border-left:3px solid var(--plus);background:var(--plus-soft);border-radius:0 8px 8px 0}
+.fc-sec.fc-plain .fc-lbl{color:var(--plus)}
+.fc-sec.fc-formula{border:1px solid var(--accent);background:var(--basic);overflow-x:auto}
+.fc-sec.fc-formula .fc-lbl{color:var(--accent)}
+.fc-sec.fc-trap{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0}
+.fc-sec.fc-trap .fc-lbl{color:var(--minus)}
+.fc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.fc-actions button{font-weight:700;font-size:.9rem;padding:10px;min-height:44px}
+.fc-act-again{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.fc-act-again:hover{background:var(--minus);color:var(--paper)}
+.fc-act-fuzzy{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.fc-act-fuzzy:hover{background:var(--warn);color:var(--paper)}
+.fc-act-known{border-color:var(--plus);color:var(--plus);background:var(--plus-soft)}
+.fc-act-known:hover{background:var(--plus);color:var(--paper)}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.fc-keys{font-size:.8rem;color:var(--muted)}
+.fc-toast{font-size:.86rem;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent)}
+.fc-done{text-align:center;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+@media (max-width:640px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  section.card,.ol-chap,.bcard{padding:15px 14px}
+  h1{font-size:1.48rem}
+  th,td{padding:5px 7px;font-size:.84rem}
+  .stepper{padding:10px}
+  .fc-wrap{padding:14px}
+  .fc-q{font-size:1.04rem}
+  .fc-actions{grid-template-columns:minmax(0,1fr)}
+  .ol-row{flex-direction:column;gap:8px}
+  .ol-chk{align-self:flex-end}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  nav.lessons,.topbar,.ctrl,.ctrl2,.mark,.recite-tools,.recite-modes,.ol-toolbar-row,.ol-toc,.ol-chk,.fc-actions,.fc-nav,.recite-cta,.copy-btn,.blank-acts,header .lede{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:13.5px;line-height:1.6}
+  main{max-width:none;gap:12px}
+  section.card,.bcard{break-inside:avoid;border:1px solid #bbb;box-shadow:none}
+  .ol-chap{border:1px solid #bbb;border-top:2px solid #222;break-inside:auto;padding:12px 14px;gap:10px}
+  .ol-row,.ol-fbox,.ol-pit{break-inside:avoid}
+  .ol-mask.is-hidden{background:transparent!important;border:1px dashed #666!important;border-bottom:1.5px solid #333!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">← 返回复习导航</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="切换浅色或深色主题">切换深色</button>
+  </div>
+  <header>
+    <div class="eyebrow">厦门大学 信息学院 ·《C程序设计基础》· 任课教师：张丽丽 (zhangll)</div>
+    <h1>C程序设计基础 · 期末复习</h1>
+    <p class="lede">依据 2627-1 教学大纲（第 1–11 章）、第 13–14 周官方讲义与 PTA 题单整理；针对编程题满分、程序填空题易失分的个人特征定制专项训练。</p>
+    <div class="badges">
+      <span class="badge exam">2027-01-02 (周六) 16:00–17:40 · 嘉五 R502 机房</span>
+      <span class="badge">闭卷 PTA 机考 · 期末占总评 50%</span>
+      <span class="badge warn">个人重点补强：程序填空题</span>
+    </div>
+  </header>
+  <nav class="lessons" id="lessons" aria-label="复习模块导航"></nav>
+  <div id="view"></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 1. 存储、主题与通用工具 ---------- */
+const STORAGE_KEY = 'review_hub_clang_v1';
+const RECITE_KEY  = 'review_hub_clang_recite_v1';
+
+function loadJSON(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    const obj = JSON.parse(raw);
+    return (obj && typeof obj === 'object') ? Object.assign({}, fallback, obj) : fallback;
+  } catch(e){ return fallback; }
+}
+function saveJSON(key, val){
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
+}
+
+const STATE = loadJSON(STORAGE_KEY, {
+  tab: 'home',
+  theme: '',
+  marks: {},
+  quiz: {},
+  drillAns: {},
+  blanksRec: {},
+  blanksMark: {}
+});
+if(!STATE.marks) STATE.marks = {};
+if(!STATE.quiz) STATE.quiz = {};
+if(!STATE.drillAns) STATE.drillAns = {};
+if(!STATE.blanksRec) STATE.blanksRec = {};
+if(!STATE.blanksMark) STATE.blanksMark = {};
+
+const RECITE_STATE = loadJSON(RECITE_KEY, {
+  mode: 'outline',
+  cloze: false,
+  cat: 'all',
+  onlyCore: false,
+  onlyUnmastered: false,
+  marks: {}
+});
+if(!RECITE_STATE.marks) RECITE_STATE.marks = {};
+if(RECITE_STATE.mode !== 'outline' && RECITE_STATE.mode !== 'flash') RECITE_STATE.mode = 'outline';
+
+function saveState(){ saveJSON(STORAGE_KEY, STATE); }
+function saveReciteState(){ saveJSON(RECITE_KEY, RECITE_STATE); }
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function normCode(str){
+  return String(str || '').trim().replace(/;+$/g,'').replace(/\s+/g,'');
+}
+function codeBlock(code, label){
+  const hdr = label ? `<div class="code-hdr"><span class="code-lbl">${esc(label)}</span></div>` : '';
+  return `${hdr}<pre class="codebox"><code>${esc(code)}</code></pre>`;
+}
+function focusBox(html){ return `<div class="focus">${html}</div>`; }
+function plainBox(html){ return `<div class="plain">${html}</div>`; }
+function warnBox(html){ return `<div class="warnbox">${html}</div>`; }
+function amberBox(html){ return `<div class="amberbox">${html}</div>`; }
+function makeTable(headers, rows, opts){
+  const cls = (opts && opts.center) ? ' class="center"' : '';
+  return `<div class="scroll"><table${cls}><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function initTheme(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  function apply(th){
+    if(th === 'dark' || th === 'light') root.setAttribute('data-theme', th);
+    else root.removeAttribute('data-theme');
+    const isDark = th === 'dark' || (!th && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if(btn) btn.textContent = isDark ? '切换浅色' : '切换深色';
+  }
+  apply(STATE.theme);
+  if(btn){
+    btn.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      STATE.theme = isDark ? 'light' : 'dark';
+      saveState();
+      apply(STATE.theme);
+    });
+  }
+}
+
+function copyText(text, btn){
+  function done(){
+    if(!btn) return;
+    const old = btn.textContent;
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
+  }
+  if(navigator && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => done());
+  } else {
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){}
+    done();
+  }
+}
+
+/* ---------- 2. 背诵提纲与抽卡自测数据（零装饰表情，7 大专题 · 42 条） ---------- */
+const RECITE_CATS = [
+  { id:'r_base',   label:'一、基础语法与运算符优先级', short:'一、基础与优先级', hot:false },
+  { id:'r_ctrl',   label:'二、分支循环与函数作用域',   short:'二、流程与函数',   hot:true },
+  { id:'r_arr',    label:'三、一维/二维数组与字符串',  short:'三、数组与字符串', hot:true },
+  { id:'r_struct', label:'四、结构体/共用体/枚举/typedef', short:'四、构造类型', hot:true },
+  { id:'r_pre',    label:'五、编译预处理',             short:'五、预处理',       hot:true },
+  { id:'r_ptr',    label:'六、指针（期末压轴）',       short:'六、指针压轴',     hot:true },
+  { id:'r_file',   label:'七、文件操作',               short:'七、文件操作',     hot:true }
+];
+
+const RECITE_CARDS = [
+  /* 一、基础语法与运算符优先级 (Ch.1-3) */
+  {
+    id:'rc01', cat:'r_base', hot:false,
+    title:'整型除法与取余运算符规则',
+    q:'整数相除 3/2 与 -7/2 结果分别是多少？取余运算 % 对操作数有什么限制？',
+    hint:'向零截断；取余只要整数。',
+    plain:'两个整数做除法只保留整数部分（小数直接截断，不四舍五入）；要得到小数结果，分子或分母至少有一个必须写成浮点型。',
+    formula:'<code>3 / 2 == 1</code>；<code>-7 / 2 == -3</code>（C99 起向零截断）；<code>3.0 / 2 == 1.5</code>。<br><code>a % b</code>：左右操作数必须均为整型；结果符号与被除数 <code>a</code> 一致（如 <code>-7 % 2 == -1</code>）。',
+    trap:'写平均值或比率时，<code>double avg = sum / n;</code> 若 <code>sum</code> 与 <code>n</code> 皆为 <code>int</code>，会先整除再转 <code>double</code>！必须写 <code>(double)sum / n</code> 或 <code>1.0 * sum / n</code>。'
+  },
+  {
+    id:'rc02', cat:'r_base', hot:false,
+    title:'前置自增 ++i 与后置自增 i++',
+    q:'y = ++i 与 y = i++ 的执行顺序有何区别？哪些对象不能做自增？',
+    hint:'前置先加后用，后置先用后加；常量与表达式不能自增。',
+    plain:'看加号在变量前还是后：加号在前就先加 1 再拿新值参与运算；加号在后就先拿旧值参与运算，整条子表达式用完后再加 1。',
+    formula:'设 <code>i = 3</code>：<code>y = ++i</code> 得 <code>i=4, y=4</code>；<code>y = i++</code> 得 <code>i=4, y=3</code>。<br>非法写法：<code>5++</code>、<code>(a+b)++</code>（只能用于可修改左值变量）。',
+    trap:'避免在同一表达式中对同一变量多次修改又读取（如 <code>i++ + ++i</code>），属于 C 语言未定义行为；考题多考 <code>a++ > 3 && ++b > 4</code> 这类带序列点的短路判断。'
+  },
+  {
+    id:'rc03', cat:'r_base', hot:false,
+    title:'运算符优先级四条核心防错线',
+    q:'C 语言运算符优先级中最容易踩坑的 4 组高低关系是什么？',
+    hint:'成员后缀最高；单目高于算术；关系高于位与；逻辑与高于逻辑或；赋值与逗号最低。',
+    plain:'不必死背 15 级全表，考场上真正扣分的是那 4 组反直觉的高低顺序。',
+    formula:'1. <code>() [] -&gt; .</code>（最高，左结合） &gt; 单目 <code>! ~ ++ -- * &amp; (type) sizeof</code>（右结合）<br>2. 算术 <code>* / %</code> &gt; <code>+ -</code> &gt; 移位 <code>&lt;&lt; &gt;&gt;</code> &gt; 关系 <code>&lt; &gt; == !=</code> &gt; <b>位运算 <code>&amp; ^ |</code></b><br>3. 逻辑 <code>&amp;&amp;</code> &gt; <code>||</code> &gt; 条件 <code>?:</code>（右结合） &gt; 赋值 <code>= +=</code>（右结合） &gt; 逗号 <code>,</code>（最低）',
+    trap:'三大经典坑：① <code>if (x &amp; 1 == 0)</code> 错！<code>==</code> 高于 <code>&amp;</code>，须写 <code>(x &amp; 1) == 0</code>；② <code>*p.x</code> 错！<code>.</code> 高于 <code>*</code>，须写 <code>(*p).x</code> 或 <code>p-&gt;x</code>；③ <code>a = (b = 3, b + 5)</code> 逗号表达式取最后一个子表达式值 <code>8</code>。'
+  },
+  {
+    id:'rc04', cat:'r_base', hot:false,
+    title:'逻辑短路求值 && 与 ||',
+    q:'执行 (a++ > 3) && (++b > 4) 时，如果左侧为假，右侧还会执行吗？',
+    hint:'&& 遇假即停，|| 遇真即停。',
+    plain:'逻辑表达式从左往右算，一旦整体真假已经铁板钉钉，右边表达式直接跳过，里面的自增和赋值统统不会发生。',
+    formula:'<code>expr1 &amp;&amp; expr2</code>：<code>expr1 == 0</code> 时直接返回 <code>0</code>，不计算 <code>expr2</code>。<br><code>expr1 || expr2</code>：<code>expr1 != 0</code> 时直接返回 <code>1</code>，不计算 <code>expr2</code>。',
+    trap:'读程序写输出必考题！遇到 <code>&amp;&amp;</code> 或 <code>||</code> 右侧出现 <code>++b</code>、<code>b=0</code> 等副作用时，先算左边真假，被短路时右侧变量保持原值不变。'
+  },
+  {
+    id:'rc05', cat:'r_base', hot:false,
+    title:'scanf 格式串与缓冲区换行残留',
+    q:'scanf 读入 %d、%lf、%c、%s 时分别如何处理空白符？常见易错点有哪些？',
+    hint:'%d/%lf/%s 自动跳过前导空白，唯独 %c 不跳过！',
+    plain:'%d、%lf、%s 都会忽略前面的空格和回车，但 %c 极其老实，缓冲区里残余的回车符 \'\\n\' 或空格都会被它直接当字符读走。',
+    formula:'1. <code>double</code> 输入必须用 <code>%lf</code>（用 <code>%f</code> 会出错），输出 <code>%f</code> 或 <code>%lf</code> 均可。<br>2. <code>scanf("%d", &amp;n);</code> 后接 <code>%c</code> 或 <code>gets/fgets</code> 时，缓冲区仍留着 <code>\'\\n\'</code>。<br>3. 消解方法：写成 <code>scanf(" %c", &amp;ch);</code>（前加空格跳过空白），或在 <code>scanf("%d", &amp;n)</code> 后加 <code>getchar();</code>。',
+    trap:'输入普通变量别漏取地址符 <code>&amp;</code>；输入字符数组名 <code>scanf("%s", str)</code> 不能加 <code>&amp;</code>；<code>scanf</code> 格式串内不要随手写多余字符（如逗号），否则输入必须原样匹配。'
+  },
+
+  /* 二、分支循环与函数作用域 (Ch.4-6) */
+  {
+    id:'rc06', cat:'r_ctrl', hot:false,
+    title:'switch 语句穿透机制（fall-through）',
+    q:'switch 分支中如果漏写 break 会发生什么？case 后面可以放浮点数或变量吗？',
+    hint:'case 只是入口标签，没 break 就一路往下掉。',
+    plain:'switch 根据表达式的值跳到匹配的 case 入口，之后顺次执行下去，直到遇到 break 或整个 switch 结束才会离开。',
+    formula:'<code>switch (整型/字符型表达式)</code>；每个 <code>case</code> 后必须是互不相同的<b>整型常量表达式</b>（不可用 <code>float/double</code> 或非常量变量）。',
+    trap:'读代码题常故意省略某个 case 的 <code>break;</code> 来考累加结果；写完一个 case 的执行体后顺手核对是否需要 <code>break;</code>。'
+  },
+  {
+    id:'rc07', cat:'r_ctrl', hot:false,
+    title:'break 与 continue 在循环中的区别',
+    q:'在 for 循环与 while 循环中，continue 分别跳转到哪里？break 能一次跳出双层循环吗？',
+    hint:'break 跳出一层，continue 跳过本轮剩余语句；while 中 continue 易造成死循环。',
+    plain:'break 直接结束当前所在的那一层循环；continue 只放弃本轮循环后面没执行的语句，马上进入下一轮判断。',
+    formula:'1. <code>for(init; cond; step)</code> 中执行 <code>continue</code> → 先执行 <code>step</code>，再判 <code>cond</code>。<br>2. <code>while(cond)</code> 中执行 <code>continue</code> → 直接跳回 <code>cond</code>（若更新语句 <code>i++</code> 写在后面就会死循环）。<br>3. <code>break</code> 只能跳出最内层循环或 <code>switch</code>，无法直接跳出外层循环。',
+    trap:'do-while 循环末尾的 <code>while (条件);</code> 绝对不能漏写分号，且循环体至少执行一次。'
+  },
+  {
+    id:'rc08', cat:'r_ctrl', hot:true,
+    title:'函数参数传递：值传递 vs 地址传递',
+    q:'什么时候在函数内修改形参会影响实参？什么时候不会？',
+    hint:'传变量值改不动原件，传指针或数组名改的是原内存。',
+    plain:'普通变量和结构体变量传进函数时，形参拿到的是实参的一份复印件，改复印件不影响原件；传数组名或变量地址时，函数顺着地址直接改原件。',
+    formula:'值传递（不影响实参）：<code>void f(int x)</code>、<code>void f(struct Stu s)</code>。<br>地址传递（会修改实参）：<code>void swap(int *a, int *b)</code>、<code>void f(int a[], int n)</code>、<code>void f(struct Stu *p)</code>。',
+    trap:'经典判断题：传结构体变量是值传递，传结构体数组名或结构体指针才是地址传递！另外，形参与实参名字完全可以不同。'
+  },
+  {
+    id:'rc09', cat:'r_ctrl', hot:true,
+    title:'局部静态变量 static 的生命周期与初始化',
+    q:'函数内部定义的 static int x = 1; 多次调用函数时，x 会重新初始化为 1 吗？',
+    hint:'只初始化一次，离开函数不销毁，作用域仍限本函数内。',
+    plain:'普通局部变量像一次性纸杯，函数结束就销毁；static 局部变量像存钱罐，只在程序首次进入时初始化一次，后面每次调用都接着上次的余额继续算。',
+    formula:'<code>int f(void) { static int x = 1; x += 2; return x; }</code><br>连续调用三次依次返回：<code>3</code>、<code>5</code>、<code>7</code>。未显式初始化的 <code>static</code> 变量与全局变量默认初值为 <code>0</code>。',
+    trap:'普通未初始化局部变量是随机垃圾值；<code>static</code> 局部变量与全局变量默认是 <code>0</code>。注意 <code>static</code> 局部变量的作用域依然只在当前函数内部，函数外不能访问。'
+  },
+  {
+    id:'rc10', cat:'r_ctrl', hot:true,
+    title:'全局变量、局部变量与同名遮蔽',
+    q:'如果函数内部定义了与全局变量同名的局部变量，函数内读写的是哪一个？',
+    hint:'就近原则：局部变量遮蔽全局变量。',
+    plain:'在函数作用域内，局部定义（含形参）优先级高于外部全局变量；出了这个函数后，全局变量不受影响。',
+    formula:'全局变量作用域：从定义位置起到本源文件结束；生命周期：整个程序运行期。<br>形参也是局部变量，若形参名与全局变量同名，修改形参不会修改全局变量。',
+    trap:'读程序写输出常设一个全局 <code>int x = 10;</code>，再在 <code>func(int x)</code> 里改 <code>x = 20;</code>，回到 <code>main</code> 后全局 <code>x</code> 仍是 <code>10</code>！'
+  },
+  {
+    id:'rc11', cat:'r_ctrl', hot:true,
+    title:'递归函数的两要素与调用栈追踪',
+    q:'写出正确递归函数必须具备哪两个部分？递归追踪时怎么不出错？',
+    hint:'递归出口（基例）+ 递推关系（规模缩小）；画栈展开再逐层回代。',
+    plain:'递归就是把大问题拆成同构小问题，拆到最小能直接给答案的出口，再一层一层把返回值带回来。',
+    formula:'示例（欧几里得 GCD）：<br><code>int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }</code><br>示例（阶乘）：<code>if (n &lt;= 1) return 1; return n * fact(n - 1);</code>',
+    trap:'注意递归调用语句<b>之后</b>的代码（如先递归再 <code>printf</code>）是按回溯逆序执行的！常用来考十进制转二进制或逆序打印数字。'
+  },
+
+  /* 三、一维/二维数组与字符串 (Ch.8) */
+  {
+    id:'rc12', cat:'r_arr', hot:true,
+    title:'一维数组初始化与合法下标范围',
+    q:'部分初始化 int a[5] = {1, 2}; 后剩余元素是什么值？数组名能被赋值吗？',
+    hint:'写了花括号剩余补 0；数组名是地址常量不能赋值。',
+    plain:'只要写了花括号初始化，没写到的元素编译器一律补 0；只有完全不初始化的局部数组才是随机垃圾值。',
+    formula:'<code>int a[5] = {0};</code> 全 0；<code>int a[] = {1, 2, 3};</code> 自动定长 3。<br>合法下标：<code>0</code> 到 <code>n - 1</code>；数组元素个数 = <code>sizeof(a) / sizeof(a[0])</code>。',
+    trap:'① <code>int a[5], b[5]; a = b;</code> 编译错误！数组不能整体赋值；② 局部数组不初始化直接累加是未定义垃圾值；③ 删除前移循环边界是 <code>i &lt; n - 1</code> 不是 <code>i &lt; n</code>。'
+  },
+  {
+    id:'rc13', cat:'r_arr', hot:true,
+    title:'二维数组定义、省行不省列与形参写法',
+    q:'二维数组初始化和作函数形参时，哪一维可以省略，哪一维绝对不能省略？',
+    hint:'口诀：省行不省列！编译器必须知道列数才能换行算地址。',
+    plain:'二维数组在内存里按行拉成一条直线，如果不告诉编译器每行有几列，它就不知道下一行该从哪里开始。',
+    formula:'初始化合法：<code>int a[][3] = {1,2,3,4};</code>（自动推导 2 行，缺位补 0 为 <code>{{1,2,3},{4,0,0}}</code>）。<br>初始化非法：<code>int a[2][] = {1,2,3,4};</code>（编译错误）。<br>函数形参：<code>void f(int a[][4], int rows)</code>（必须写明列数）。',
+    trap:'访问元素只能写 <code>a[i][j]</code>，写成 <code>a[i, j]</code> 是逗号表达式错误！'
+  },
+  {
+    id:'rc14', cat:'r_arr', hot:true,
+    title:'二维数组行主序内存地址公式',
+    q:'已知 int a[M][N] 首地址 base 及元素字节数 size，元素 a[i][j] 的内存地址怎么算？',
+    hint:'地址 = base + (行下标 * 列数 + 列下标) * sizeof(元素)。',
+    plain:'先跳过前面完整的 i 行（每行有 N 列），再在当前行里往右走 j 格，最后乘上每格占用的字节数。',
+    formula:'<code>addr(a[i][j]) = base + (i * N + j) * sizeof(元素)</code><br>讲义例题：<code>int a[8][10]</code>（int 占 4B，首地址 1000），<code>a[1][1] = 1000 + (1 * 10 + 1) * 4 = 1044</code>。',
+    trap:'公式里乘的一定是<b>列数 N</b>，绝对不是行数 M！选择题最爱把行数当干扰项混在选项里。'
+  },
+  {
+    id:'rc15', cat:'r_arr', hot:true,
+    title:'经典矩阵下标规律与原地转置',
+    q:'n 阶方阵的主对角线、副对角线下标条件是什么？原地转置为何不能 j 从 0 开始？',
+    hint:'主 i==j，副 i+j==n-1；原地转置只扫上三角 j=i+1。',
+    plain:'原地转置把 (i, j) 和 (j, i) 互换，如果整张表全扫一遍，每对元素会被换两次，结果等于白换一场变回原矩阵。',
+    formula:'主对角线：<code>i == j</code>；副对角线：<code>i + j == n - 1</code>；上三角：<code>i &lt;= j</code>。<br>原地转置：<code>for(i=0; i&lt;n; i++) for(j=i+1; j&lt;n; j++) swap(a[i][j], a[j][i]);</code>',
+    trap:'PTA 与讲义高频程序填空：内层循环初值填 <code>i + 1</code>，千万别手滑填 <code>0</code> 或 <code>i</code>（填 <code>i</code> 虽不错但白换对角线，标准空常考 <code>i + 1</code>）。'
+  },
+  {
+    id:'rc16', cat:'r_arr', hot:true,
+    title:'冒泡排序（含 flag 提前退出）与选择排序',
+    q:'冒泡排序 N 个元素最多排几轮？如何用 flag 优化提前结束？与选择排序有何区别？',
+    hint:'最多 N-1 轮；某轮零交换则已有序直接 break；选择排序每轮只交换一次。',
+    plain:'冒泡是相邻两两比较，每轮把最大值沉到末尾；选择排序是每轮先找未排区间的最小值下标 minIdx，一轮结束再统一换到前面。',
+    formula:'冒泡（j 从 1 起，讲义写法）：外层 <code>i=1; i&lt;N; i++</code>，内层 <code>j=1; j&lt;=N-i; j++</code> 比较 <code>a[j-1] &gt; a[j]</code>；若 <code>flag == 0</code> 则 <code>break;</code>。<br>若 j 从 0 起：内层 <code>j=0; j&lt;N-1-i; j++</code> 比较 <code>a[j] &gt; a[j+1]</code>。',
+    trap:'程序填空必看清外层 <code>i</code> 和内层 <code>j</code> 是从 <code>0</code> 还是 <code>1</code> 开始！边界错 1 位就会下标越界或少排一个数。'
+  },
+  {
+    id:'rc17', cat:'r_arr', hot:true,
+    title:'字符串结束符 \'\\0\'、长度 +1 铁律与 strlen vs sizeof',
+    q:'char s1[] = {\'a\',\'b\'}; 与 char s2[] = "ab"; 的 sizeof 有何区别？strlen 与 sizeof 差在哪？',
+    hint:'双引号自带 \'\\0\'；strlen 算有效字符不含 \'\\0\'，sizeof 算数组总字节。',
+    plain:'C 语言没有独立 string 类型，靠末尾的空字符 \'\\0\'（数值 0）标记终点。装 n 个字符的字符串，数组长度至少要开 n + 1。',
+    formula:'<code>char s1[] = {\'a\',\'b\'};</code> → <code>sizeof(s1)==2</code>（无 <code>\'\\0\'</code>，不是合法字符串）。<br><code>char s2[] = "ab";</code> → <code>sizeof(s2)==3</code>，<code>strlen(s2)==2</code>。<br><code>char s3[20] = "ab";</code> → <code>sizeof(s3)==20</code>，<code>strlen(s3)==2</code>。',
+    trap:'① <code>\'\\0\'</code>（0）≠ <code>\' \'</code>（32）≠ <code>\'0\'</code>（48）；② <code>printf("%s", str)</code> 遇第一个 <code>\'\\0\'</code> 即停；③ 手写构造新字符串循环结束后必须补 <code>s2[k] = \'\\0\';</code>！'
+  },
+  {
+    id:'rc18', cat:'r_arr', hot:true,
+    title:'字符串库函数与输入方式对比',
+    q:'strcpy、strcmp、strcat 各自作用和返回值是什么？scanf("%s") 与 fgets 有什么区别？',
+    hint:'strcmp 相等返回 0（不是 1！）；scanf 遇空格停，fgets 读整行但保留 \'\\n\'。',
+    plain:'字符数组不能用 = 赋值、不能用 == 判相等、不能用 + 拼接，全靠 <string.h> 库函数或手写循环完成。',
+    formula:'1. <code>strcpy(dst, src)</code>：拷贝含 <code>\'\\0\'</code>；<code>strcat(dst, src)</code>：拼接。<br>2. <code>strcmp(s1, s2)</code>：按字典序比较，<b>相等返回 0</b>，<code>s1 &gt; s2</code> 返回正数，<code>s1 &lt; s2</code> 返回负数。<br>3. <code>fgets(s, sizeof(s), stdin)</code> 读整行并保留末尾 <code>\'\\n\'</code>，需手动去换行。',
+    trap:'头号大坑：写成 <code>if (strcmp(s1, s2))</code> 以为相等进分支！错！相等返回 <code>0</code>（假），必须写 <code>if (strcmp(s1, s2) == 0)</code>！'
+  },
+
+  /* 四、结构体/共用体/枚举/typedef (Ch.9) */
+  {
+    id:'rc19', cat:'r_struct', hot:true,
+    title:'结构体 struct 定义、变量名与类型名辨析',
+    q:'struct Student { int id; } stu; 中，stu 是类型名还是变量名？定义末尾能省分号吗？',
+    hint:'无 typedef 是变量名，有 typedef 才是类型名；末尾必须有分号。',
+    plain:'struct 像自定义一张档案表格，把不同类型的成员打包在一起，每个成员各占独立内存空间。',
+    formula:'无 <code>typedef</code>：<code>struct Student { int id; } stu;</code> → <code>struct Student</code> 是类型名，<code>stu</code> 是变量名。<br>有 <code>typedef</code>：<code>typedef struct Student { int id; } Stu;</code> → <code>Stu</code> 是类型别名，须再写 <code>Stu s1;</code>。',
+    trap:'PTA 第 14 次作业 2-1 原考点：看到大括号后面紧跟名字，第一时间抬头看最前面有没有 <code>typedef</code>！'
+  },
+  {
+    id:'rc20', cat:'r_struct', hot:true,
+    title:'结构体成员访问、整体赋值与禁止操作',
+    q:'结构体变量之间哪些操作可以整体进行，哪些绝对不行？成员是字符数组怎么赋值？',
+    hint:'同类型可整体赋值 s2=s1；不能整体输入输出或 == 比较；字符数组成员用 strcpy。',
+    plain:'结构体打包后可以整袋复印（s2 = s1），但 C 语言没有给结构体定义自动打印或自动比较规则，必须逐个成员处理。',
+    formula:'合法：<code>s2 = s1;</code>、<code>c[0].y</code>、<code>&amp;s1.id</code>、<code>p-&gt;score</code>（等价 <code>(*p).score</code>）。<br>非法：<code>s1 == s2</code>、<code>scanf("%...", &amp;s1)</code>、<code>s1.name = "lisi"</code>（须 <code>strcpy(s1.name, "lisi")</code>）、<code>c.y[0]</code>。',
+    trap:'点运算符 <code>.</code> 和箭头 <code>-&gt;</code> 优先级全 C 语言最高，所以 <code>&amp;s1.id</code> 等价 <code>&amp;(s1.id)</code>，<code>*p.id</code> 会错解析为 <code>*(p.id)</code>！'
+  },
+  {
+    id:'rc21', cat:'r_struct', hot:true,
+    title:'结构体大小 sizeof（课程口径与对齐辨析）',
+    q:'如何计算结构体所占字节数？本课程客观题与实际编译器对齐有何区别？',
+    hint:'先看选项有没有内存对齐值；有对齐看最大基本成员倍数，无对齐按成员字节直接相加。',
+    plain:'实际 64 位编译器为了读写加速会对结构体做内存对齐（总大小 >= 各成员之和），但传统教材客观题常直接把各成员字节相加。',
+    formula:'PTA 第 14 次 2-4 原题：<code>struct worker { char name[17]; int age; int score; } x;</code>（int=4B）。<br>直接相加 <code>17 + 4 + 4 = 25</code>（选项无 28，故答 25）；实际 4 字节对齐下 <code>char[17]</code> 后补 3B 填充，共 <code>28</code> 字节。',
+    trap:'做选择题先算“直接相加”和“按最大基本类型对齐”两个值，看选项给的是哪一套口径，切忌死板二选一。'
+  },
+  {
+    id:'rc22', cat:'r_struct', hot:true,
+    title:'共用体 union 内存共享、大小与覆盖效应',
+    q:'共用体各成员如何存放？sizeof(union) 如何计算？初始化有什么硬性限制？',
+    hint:'共享起始地址；大小取最大成员；初始化只能给 1 个初值；后写覆盖前写。',
+    plain:'struct 是成员各住独立房间，union 是所有成员合租同一间屋子，同一时刻只能有效住最后写进去的那个成员。',
+    formula:'1. <code>sizeof(union)</code> = 最大成员所占字节数（对齐倍数）。例：<code>char(1B) + int(4B)</code> 为 <code>4</code> 字节。<br>2. 初始化：<code>union U u = {65};</code> 大括号不可省，且只能给<b>第 1 个成员</b>提供 1 个初值（写 <code>{10, 3.5}</code> 报错）。<br>3. 覆盖：<code>u.a = 1; u.f = 3.0f;</code> 后再读 <code>u.a</code>，原值 <code>1</code> 已被浮点编码彻底冲掉。',
+    trap:'共用体不能整体赋标量（<code>x = 10.5</code> 错）或整体 <code>printf("%d", x)</code>，必须落到具体成员 <code>x.c = 101;</code>。'
+  },
+  {
+    id:'rc23', cat:'r_struct', hot:true,
+    title:'枚举 enum 默认递增值与语法禁忌',
+    q:'enum Color { RED, GREEN=5, BLUE, YELLOW=2, BLACK }; 各常量值是多少？枚举常量能被赋值吗？',
+    hint:'首项默认 0，后面未指定项等于前一项 + 1；是整型常量，不是字符串。',
+    plain:'枚举是给一组离散整数起可读的英文代号，本质仍然是整型常量。',
+    formula:'上例依次为：<code>RED=0, GREEN=5, BLUE=6, YELLOW=2, BLACK=3</code>。<br>合法：<code>enum Color c = RED; printf("%d", c);</code>。<br>非法：<code>RED = 10;</code>（常量不可赋值）、<code>c = "RED";</code>（不是字符串）。',
+    trap:'切记首元素默认从 <code>0</code> 开始（不是 1）；每个未赋值的项只看它紧挨着的前一个项加 1。'
+  },
+  {
+    id:'rc24', cat:'r_struct', hot:true,
+    title:'typedef 与 #define 的本质区别',
+    q:'typedef char* PSTR; 与 #define PSTR2 char* 声明两个变量时有何区别？typedef 创造新类型了吗？',
+    hint:'typedef 编译期处理、不创类型、必加分号、两个都是指针；#define 纯文本替换，第二个不是指针。',
+    plain:'typedef 是编译器认可的“类型外号”，#define 是编译前机械的“查找替换”。',
+    formula:'<code>typedef char* PSTR; PSTR a, b;</code> → <code>a</code> 与 <code>b</code> <b>均是</b> <code>char*</code> 指针。<br><code>#define PSTR2 char*</code> 后 <code>PSTR2 c, d;</code> 展开为 <code>char* c, d;</code> → 仅 <code>c</code> 是指针，<code>d</code> 只是普通 <code>char</code>！',
+    trap:'选择题秒杀点：凡是出现“typedef 可以增加/创造一种新数据类型”直接判错！另外 <code>typedef</code> 末尾必须加分号，<code>#define</code> 末尾不加分号。'
+  },
+
+  /* 五、编译预处理 (Ch.7) */
+  {
+    id:'rc25', cat:'r_pre', hot:true,
+    title:'预处理命令特征与 #define 末尾分号陷阱',
+    q:'预处理命令在什么阶段执行？#define PI 3.14; 末尾多写一个分号会怎样？',
+    hint:'# 开头、编译前纯文本替换、不是 C 语句、末尾不加分号。',
+    plain:'预处理器根本不懂 C 语法，只在真正编译前把代码里的宏名机械替换成后面的整串文本。',
+    formula:'错误写法：<code>#define PI 3.14;</code> → <code>s = PI * r * r;</code> 展开成 <code>s = 3.14; * r * r;</code> 直接编译报错！<br>字符串常量双引号内同名文字不会被替换（<code>printf("PI");</code> 仍输出 <code>PI</code>）。',
+    trap:'拿不准宏替换结果时，绝对不要心算，在草稿纸上原封不动抄一遍替换后的文本再算优先级。'
+  },
+  {
+    id:'rc26', cat:'r_pre', hot:true,
+    title:'无参宏与带参宏的括号防坑法则',
+    q:'设 #define M 2+3 与 #define MULT(a,b) a*b，则 M*M 和 MULT(1+2, 3+4) 分别等于多少？',
+    hint:'原样贴进去再算乘除优先：均为 11，绝不是 25 和 21！',
+    plain:'宏替换绝不先算实参的值，也不自动帮你补括号，所以乘法会抢走紧挨着的加数。',
+    formula:'<code>M * M</code> → <code>2+3 * 2+3 = 2 + 6 + 3 = 11</code>。<br><code>MULT(1+2, 3+4)</code> → <code>1+2 * 3+4 = 1 + 6 + 4 = 11</code>。<br>规范写法：每个形参和整体都要加括号：<code>#define MULT(a, b) ((a) * (b))</code>。',
+    trap:'只给形参加括号仍不够！若 <code>#define F(x) (x)*(x)</code>，则 <code>10 / F(2)</code> 展开为 <code>10 / (2) * (2) = 10</code>，必须再包一层外括号 <code>((x)*(x))</code>。'
+  },
+  {
+    id:'rc27', cat:'r_pre', hot:true,
+    title:'带参宏的空格禁令与自增副作用',
+    q:'为什么 #define S (x) ((x)*(x)) 是错的？为什么不能给带参宏传 SQ(i++)？',
+    hint:'宏名与左括号间绝不能有空格；实参含自增会被展开求值两次。',
+    plain:'宏名后面一加空格，预处理器就认为它是无参宏；而带参宏如果把形参用了两次，实参里的自增就会执行两次。',
+    formula:'1. <code>#define S(x) ((x)*(x))</code> 正确；<code>#define S (x) ...</code> 错误（变成了无参宏 <code>S</code>）。<br>2. <code>SQ(i++)</code> 展开为 <code>((i++) * (i++))</code>，导致 <code>i</code> 自增两次（副作用）。',
+    trap:'带参宏 vs 函数对比：宏无类型检查、无函数调用开销、不分配形参内存，但会增大代码体积且有多次求值副作用。'
+  },
+  {
+    id:'rc28', cat:'r_pre', hot:true,
+    title:'文件包含 #include <> 与 "" 的查找顺序',
+    q:'#include <stdio.h> 与 #include "myhead.h" 的查找路径有什么区别？',
+    hint:'尖括号直查系统目录；双引号先查当前目录，找不到再查系统目录。',
+    plain:'系统标准库头文件用尖括号，自己写的同目录头文件用双引号。',
+    formula:'<code>#include &lt;stdio.h&gt;</code>：直接在系统标准 include 目录查找。<br><code>#include "myhead.h"</code>：先在当前源文件所在目录查找，找不到再去系统目录查找。',
+    trap:'C 语言中头文件扩展名 <code>.h</code> 不能省略；<code>#include</code> 同样不加分号。'
+  },
+  {
+    id:'rc29', cat:'r_pre', hot:true,
+    title:'#undef 与条件编译 #ifdef / #ifndef',
+    q:'#undef 的作用是什么？头文件防重复包含的标准条件编译写法是什么？',
+    hint:'#undef 终止宏作用域；#ifndef ... #define ... #endif 防止头文件重复包含。',
+    plain:'条件编译在编译前决定哪些代码块参与编译、哪些直接剔除，常用于调试开关和防止头文件被多次引入导致重复定义。',
+    formula:'1. <code>#undef PI</code>：提前结束宏 <code>PI</code> 的作用域（重定义同名宏前须先 <code>#undef</code>）。<br>2. 头文件保护：<code>#ifndef MY_H</code> / <code>#define MY_H</code> / ... / <code>#endif</code>。',
+    trap:'条件编译里的 <code>#if 常量表达式</code> 只能使用编译期常量，不能使用运行期普通变量。'
+  },
+
+  /* 六、指针（期末压轴，Ch.10） */
+  {
+    id:'rc30', cat:'r_ptr', hot:true,
+    title:'指针本质：初始化 int *p = &a、解引用 * 与 &* 互逆辨析',
+    q:'int a, *p = &a; 与 int a, *p; *p = &a; 为何一个对一个错？*&x、&*x、&*p 哪个非法？输出 b 打印的是什么？',
+    hint:'定义时 *p=&a 是初始化指针 p；定义后 *p=&a 是把地址塞给 int；普通变量不能 *x；b 的值就是 a 的地址。',
+    plain:'声明语句里的 * 只说明“p 是指针”，等号右边是给 p 本身赋地址；而普通语句里的 *p 已经解引用成 int 变量，不能再往里塞地址。',
+    formula:'1. 合法：<code>int a, *p = &amp;a;</code>、<code>p = &amp;a;</code>、<code>*p = *p + 10;</code>。<br>2. 非法：<code>int a, *p; *p = &amp;a;</code>（类型错且野指针）、<code>*p = a;</code>（p 未初始化）、<code>p = *a;</code>（a 非指针）。<br>3. 互逆辨析（设 <code>int x, *p = &amp;x;</code>）：<code>*&amp;x</code>（等价 <code>x</code>）、<code>*&amp;p</code>（等价 <code>p</code>）、<code>&amp;*p</code>（等价 <code>p</code>）均合法；<b><code>&amp;*x</code> 非法</b>（不能对非指针 <code>x</code> 用 <code>*</code>）。<br>4. 设 <code>int a = 1, *b = &amp;a;</code>：<code>b</code> 既是 <b><code>a</code> 的地址</b>，也是 <b><code>b</code> 的值</b>；<code>*b</code> 是 <b><code>a</code> 的值</b>；<code>&amp;b</code> 是 <code>b</code> 自身的地址。',
+    trap:'第 15 周随堂测试高频连环坑：① 看到 <code>*p = &amp;a;</code> 独立成句立刻判错；② <code>&amp;*x</code> 从右向左先算 <code>*x</code> 报错；③ 同一行定义两指针须写 <code>int *p1, *p2;</code>。'
+  },
+  {
+    id:'rc31', cat:'r_ptr', hot:true,
+    title:'指针算术运算：p + k 跨步、p1 - p2 合法而 p1 + p2 严禁',
+    q:'若 int *p 指向地址 1000（int 占 4 字节），p + 2 的地址是多少？p1 - p2 与 p1 + p2 哪个合法？',
+    hint:'加 1 跨一个元素字节（sizeof(*p)）；同对象/同数组两指针可相减得整数差，两指针绝对不能相加！',
+    plain:'指针加减整数表示按元素跨步移动；同数组两指针相减表示中间隔了几个元素；但把两个门牌号相加没有任何物理意义，C 语言直接禁止。',
+    formula:'<code>p + k</code> 实际地址 = <code>p + k * sizeof(*p)</code>（上例为 <code>1000 + 2 * 4 = 1008</code>）。<br>设 <code>int x, *p, *p1 = &amp;x, *p2 = &amp;x;</code>：<code>p = p1</code>、<code>x = *p1 + *p2</code>、<code>x = p1 - p2</code>（值为 <code>0</code>）均合法；<b><code>p = p1 + p2</code> 编译错误！</b>',
+    trap:'指针允许加减整数、允许同数组/同对象指针相减或比较大小（<code>p &lt; q</code>），但<b>两个指针绝对不能相加、相乘或相除</b>！'
+  },
+  {
+    id:'rc32', cat:'r_ptr', hot:true,
+    title:'压轴必考四兄弟：*p++、(*p)++、*++p、++*p',
+    q:'设 a[]={10,20,30}, *p=a; 这四个表达式的值分别是多少？分别改变了指针 p 还是数组元素？',
+    hint:'无括号看右侧结合：*p++ 移指针取旧值；(*p)++ 改元素不动指针；*++p 先移再取；++*p 先改再取。',
+    plain:'把四个式子按“改指针还是改值”“先用还是先加”分成 2x2 象限，考场一秒不乱。',
+    formula:'初态 <code>a={10,20,30}, p=&amp;a[0]</code>：<br>1. <code>*p++</code> 等价 <code>*(p++)</code>：表达式值 <code>10</code>，随后 <code>p</code> 移到 <code>&amp;a[1]</code>，数组不变。<br>2. <code>(*p)++</code>：表达式值 <code>10</code>，随后 <code>a[0]</code> 变 <code>11</code>，<code>p</code> 不动。<br>3. <code>*++p</code> 等价 <code>*(++p)</code>：先移 <code>p</code> 到 <code>&amp;a[1]</code>，表达式值 <code>20</code>，数组不变。<br>4. <code>++*p</code> 等价 <code>++(*p)</code>：先将 <code>a[0]</code> 变 <code>11</code>，表达式值 <code>11</code>，<code>p</code> 不动。',
+    trap:'核心口诀：单目 <code>*</code> 和 <code>++</code> 同优先级、<b>右结合</b>（从右往左配对），所以 <code>*p++</code> 是 <code>++</code> 先黏住 <code>p</code>，绝不是给 <code>*p</code> 加 1！'
+  },
+  {
+    id:'rc33', cat:'r_ptr', hot:true,
+    title:'一维数组名与指针的等价关系、++a 禁令与 p[k] 偏移',
+    q:'若 int a[]={1,2,3,4}, *p=a+1; 则 p[2] 等于几？*(++a) 为何错？p2-p1 是字节差还是元素个数差？',
+    hint:'数组名是指针常量（p=a 等价 p=&a[0]），严禁 ++a；p[k] 等价 *(p+k)；两指针相减得元素个数差。',
+    plain:'数组名代表数组首地址，是一个钉死不动的指针常量；而指针变量可以自由加减，甚至像数组一样使用下标 p[k]。',
+    formula:'1. <code>p = a;</code> 完全等价 <code>p = &amp;a[0];</code>；访问等价：<code>a[i] == *(a+i) == *(p+i) == p[i]</code>。<br>2. <code>int a[]={1,2,3,4}, *p=a;</code> → <code>*(a+1)</code>、<code>*(p+1)</code>、<code>*(++p)</code> 均为 <code>2</code>，唯独 <b><code>*(++a)</code> 编译错</b>（数组名是常量不可自增）。<br>3. 若 <code>p = a + 1</code>，则 <code>p[2] == *(p+2) == a[3] == 4</code>。<br>4. <code>p2 - p1</code> 得到的是<b>元素个数差</b>（不是内存地址字节差值！）。',
+    trap:'第 15 周随堂测试高频判断：① 数组名是指针常量（对）；② <code>p2 - p1</code> 是地址字节差值（错！是元素个数差，且 <code>int *p1 = a[0]</code> 漏了 <code>&amp;</code>）；③ 两个指针不能相加（对）。'
+  },
+  {
+    id:'rc34', cat:'r_ptr', hot:true,
+    title:'行指针 int (*p)[N] vs 指针数组 int *p[N]',
+    q:'int (*p)[3] 与 int *p[3] 有什么本质区别？如何用行指针访问二维数组 a[i][j]？',
+    hint:'有括号是“指向数组的指针”（行指针），无括号 [] 优先是“装指针的数组”。',
+    plain:'因为 [] 优先级高于 *，不加括号时 p 先和 [3] 结合成为数组；加上括号强迫 p 先和 * 结合，才是指向整行一维数组的指针。',
+    formula:'1. <code>int (*p)[3] = a;</code>：<code>p</code> 是行指针，<code>p + 1</code> 跳过一整行（<code>3 * sizeof(int)</code> 字节）。<br>2. 访问 <code>a[i][j]</code>：<code>*(*(p + i) + j)</code> 或 <code>p[i][j]</code>（同样 <code>*(*(a + i) + j)</code>）。<br>3. <code>int *p[3];</code>：长度为 3 的数组，每个元素都是 <code>int *</code> 指针。',
+    trap:'选择题高频陷阱：<code>int a[2][3]; int *p = a;</code> 类型不匹配（<code>a</code> 是 <code>int (*)[3]</code>，不是 <code>int *</code>），要指向首元素须写 <code>int *p = &amp;a[0][0];</code> 或 <code>int *p = a[0];</code>。'
+  },
+  {
+    id:'rc35', cat:'r_ptr', hot:true,
+    title:'字符指针 char *s 与字符数组 char s[] 的赋值与 \'\\0\' 陷阱',
+    q:'char *a; a="OK"; 与 char a[10]; a="OK"; 哪个对哪个错？char str[]="abcd", *ptr=str; 则 *(ptr+4) 是什么？',
+    hint:'字符指针可先定义后指向字符串常量；数组定义后不能 a="OK"；字符串末尾 *(ptr+4) 是整数 0（\'\\0\'），不是字符 \'0\'！',
+    plain:'char *a 只是一张可改写的地址条，可以随时改指 "OK"（但不能涂改 "OK" 内容）；char a[10] 是固定地址的草稿纸，可以改内容但不能用 = 整张替换。',
+    formula:'1. 合法：<code>char a[]="OK";</code>、<code>char *a="OK";</code>、<code>char *a; a="OK";</code>。<br>2. 非法：<b><code>char a[10]; a="OK";</code></b>（数组名不可赋值，须 <code>strcpy</code>）、<code>p[0]=\'X\'</code>（写只读常量区崩溃）。<br>3. 偏移输出：<code>char s[]="ABCD"; printf("%s", s+1);</code> 输出 <b><code>BCD</code></b>；<code>char str[]="abcd", *ptr=str;</code> 中 <code>*(ptr+4)</code> 是 <code>\'\\0\'</code>，其值为整数 <b><code>0</code></b>（不是 <code>\'0\'</code>！）。',
+    trap:'第 15 周随堂测试连环坑：千万别把末尾结束符 <code>\'\\0\'</code>（整数 <code>0</code>）选成数字字符 <code>\'0\'</code>（ASCII 48）！'
+  },
+  {
+    id:'rc36', cat:'r_ptr', hot:true,
+    title:'结构体指针 -> 与自增组合优先级',
+    q:'设 struct P *p 指向结构体数组，(*p).x、p->x、*p.x、p->x++、(p++)->x 分别什么意思？',
+    hint:'-> 和 . 优先级最高，p->x++ 改成员，(p++)->x 移指针，*p.x 语法错。',
+    plain:'拿到结构体指针最稳妥的就是用箭头 p->成员；看到箭头和 ++ 混用时，记住箭头牢牢粘住左边。',
+    formula:'1. <code>p-&gt;x</code> 完全等价 <code>(*p).x</code>；<code>*p.x</code> 编译错误。<br>2. <code>p-&gt;x++</code> 等价 <code>(p-&gt;x)++</code>（成员值加 1，<code>p</code> 不动）；<code>++p-&gt;x</code> 等价 <code>++(p-&gt;x)</code>。<br>3. <code>(p++)-&gt;x</code>：先取当前 <code>p-&gt;x</code>，随后指针 <code>p</code> 移向下一个结构体元素。',
+    trap:'不要把 <code>p-&gt;x++</code> 误认为指针移到了下一个结构体！想移指针必须把 <code>p++</code> 用括号括起来：<code>(p++)-&gt;x</code>。'
+  },
+  {
+    id:'rc37', cat:'r_ptr', hot:true,
+    title:'指针作函数参数：正确 swap 与“假交换”坑',
+    q:'为什么 void swap(int *a, int *b) 里写 int *t = a; a = b; b = t; 依然不能交换主函数里的两个数？',
+    hint:'交换形参指针的指向只改了副本，必须解引用 *a 和 *b 改内存里的值！',
+    plain:'想把两个房间里的家具互换，必须进屋搬家具（*a 和 *b），只把手里两张门牌纸条互换（a = b）屋里什么也没变。',
+    formula:'正确交换：<br><code>void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }</code><br>调用：<code>swap(&amp;x, &amp;y);</code>。同样可用于让一个函数“返回多个结果”（如同时返回最大值和最小值）。',
+    trap:'错误写法 1（未初始化野指针）：<code>int *t; *t = *a;</code>（崩溃！）；错误写法 2（只换指针形参）：<code>int *t = a; a = b; b = t;</code>（实参不变！）。'
+  },
+
+  /* 七、文件操作 (Ch.11) */
+  {
+    id:'rc38', cat:'r_file', hot:true,
+    title:'FILE 指针与 fopen 打开模式速记',
+    q:'fopen 的 "r"、"w"、"a"、"r+"、"w+" 模式在文件不存在和已有内容时分别怎么处理？',
+    hint:'r 须存在只读；w 不存在新建、存在必清空；a 末尾追加不清空；加 + 可读写，加 b 为二进制。',
+    plain:'区分 r/w/a 只需问两句话：文件不存在会不会新建？文件已存在会不会把旧内容清空？',
+    formula:'<code>"r"</code>：只读，文件不存在返回 <code>NULL</code>。<br><code>"w"</code>：只写，不存在新建，<b>已存在直接清空覆盖</b>。<br><code>"a"</code>：追加写，不存在新建，已存在保留原内容写到末尾。<br><code>"r+"</code>：读写（须存在，不清空）；<code>"w+"</code>：读写（新建或清空）；加 <code>b</code>（如 <code>"rb"</code>）为二进制模式。',
+    trap:'打开文件后必须先检查 <code>if (fp == NULL)</code> 防空指针崩溃；操作完毕必须调用 <code>fclose(fp);</code> 刷新缓冲区并释放句柄。'
+  },
+  {
+    id:'rc39', cat:'r_file', hot:true,
+    title:'字符读写 fgetc / fputc 与 EOF 返回类型',
+    q:'用 fgetc(fp) 逐字符读文件时，接收变量 ch 应该定义成 char 还是 int？为什么？',
+    hint:'必须用 int 接收！因为 EOF 是 -1，需与合法字符 0~255 区分。',
+    plain:'fgetc 正常时返回无符号字符转换成的 int，读到文件尾或出错时返回宏 EOF（通常为 -1）。',
+    formula:'标准循环模板：<br><code>int ch; while ((ch = fgetc(fp)) != EOF) { putchar(ch); }</code><br>写入单字符：<code>fputc(ch, fp);</code>（注意文件指针 <code>fp</code> 在第二个参数位置）。',
+    trap:'<code>while (ch = fgetc(fp) != EOF)</code> 错！<code>!=</code> 优先级高于 <code>=</code>，会先把 <code>0/1</code> 赋给 <code>ch</code>，必须给 <code>(ch = fgetc(fp))</code> 加括号！'
+  },
+  {
+    id:'rc40', cat:'r_file', hot:true,
+    title:'行读写 fgets / fputs 与格式化 fscanf / fprintf',
+    q:'fgets(buf, n, fp) 最多读入几个有效字符？fscanf 和 fprintf 的第一个参数是什么？',
+    hint:'fgets 最多读 n-1 个字符并补 \'\\0\'；fscanf/fprintf 第一个参数都是 fp。',
+    plain:'文件版的读写函数几乎和键盘屏幕版长得一模一样，只是多了一个文件指针参数 fp。',
+    formula:'1. <code>fgets(buf, n, fp)</code>：最多读 <code>n - 1</code> 个字符（遇 <code>\'\\n\'</code> 或 <code>EOF</code> 提前停），末尾自动补 <code>\'\\0\'</code>，到达文件尾返回 <code>NULL</code>。<br>2. <code>fputs(str, fp)</code>：写字符串，<b>不自动追加换行符</b>（与 <code>puts</code> 不同！）。<br>3. <code>fscanf(fp, "%d", &amp;x)</code>、<code>fprintf(fp, "%d\\n", x)</code>。',
+    trap:'牢记参数位置差异：<code>fscanf / fprintf</code> 的 <code>fp</code> 在<b>最前面</b>，而 <code>fgetc / fputc / fgets / fputs / fread / fwrite</code> 的 <code>fp</code> 在<b>最后面</b>！'
+  },
+  {
+    id:'rc41', cat:'r_file', hot:true,
+    title:'while (!feof(fp)) 多读一次的经典陷阱',
+    q:'为什么 C 语言里不推荐直接写 while (!feof(fp)) { fscanf(fp, "%d", &x); ... }？正确写法是什么？',
+    hint:'feof 只在尝试越过末尾读取失败后才置真，会导致最后一个数据被重复处理一次！',
+    plain:'feof(fp) 不是“预言下一次要到文件尾”，而是“刚刚已经撞墙读失败了才举红旗”。',
+    formula:'错误写法：<code>while (!feof(fp)) { fscanf(fp, "%d", &amp;x); sum += x; }</code>（最后一行/最后一个数会被多算一遍！）。<br>正确写法：直接判断读函数的返回值：<br><code>while (fscanf(fp, "%d", &amp;x) == 1) { sum += x; }</code> 或 <code>while (fgets(buf, sizeof(buf), fp) != NULL)</code>。',
+    trap:'考题如果问 <code>feof(fp)</code> 何时返回非 0，标准答法：只有当读操作试图读取文件结束标志之后失败时，<code>feof(fp)</code> 才返回非 0 值。'
+  },
+  {
+    id:'rc42', cat:'r_file', hot:true,
+    title:'文件位置指针定位：rewind 与 fseek',
+    q:'想把刚写完的文件位置指针重新移回文件开头应该调用什么函数？fseek 的三个基准常量是什么？',
+    hint:'rewind(fp) 回开头；fseek 基准为 SEEK_SET(0)、SEEK_CUR(1)、SEEK_END(2)。',
+    plain:'文件内部有一个读写光标（位置指针），每读写一部分就自动往后挪；需要回头重读或跳读时用 rewind 或 fseek。',
+    formula:'1. <code>rewind(fp);</code>：将位置指针移回文件开头。<br>2. <code>fseek(fp, offset, origin)</code>：<code>SEEK_SET</code>（0，文件头）、<code>SEEK_CUR</code>（1，当前位置）、<code>SEEK_END</code>（2，文件尾）。<br>3. <code>ftell(fp)</code>：返回当前位置相对于文件头的字节偏移量。',
+    trap:'在 <code>"r+"</code> / <code>"w+"</code> 读写切换之间，按 C 标准应调用 <code>fseek</code> 或 <code>rewind</code> 或 <code>fflush</code> 定位刷新，避免缓冲区错乱。'
+  }
+];
+
+/* ---------- 3. 六大章节精讲（概念 + 内存箱分步动画 + 互动实验 + 本章自测） ---------- */
+function memBoxes(caption, boxes){
+  return `<div class="mem-wrap">
+    <div class="mem-caption">${caption}</div>
+    <div class="mem-row">${boxes.map(b => `
+      <div class="mbox ${b.cls || ''}">
+        <div class="m-ptr">${b.ptr || ''}</div>
+        <div class="m-name">${b.name}</div>
+        <div class="m-val">${b.val}</div>
+        <div class="m-addr">${b.addr || ''}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+const CHAPTERS = [
+  /* ===== 第一章 ===== */
+  {
+    id:'ch1', short:'一、基础与流程控制', title:'一、C 语言基础与流程控制', tag:'Ch.1–5 基础必稳', hot:false,
+    summary:'数据类型与整型除法、自增自减、运算符优先级、scanf 缓冲区陷阱、位运算、switch 穿透与 break/continue。',
+    intro:[
+      plainBox('<b>一句话建立直觉：</b>前 5 章在期末机考中主要以选择题、读程序写输出以及大题里的细节防坑形式出现——把“整型除法、短路求值、scanf 吃换行、位运算优先级、switch 漏 break”五道关卡守住即可满分。'),
+      makeTable(
+        ['核心考点','关键规则 / 写法','最易失分反例'],
+        [
+          ['整型除法与取余','<code>int/int</code> 向零截断（<code>-7/2=-3</code>）；<code>%</code> 仅限整型，结果符号随被除数','<code>double avg = sum / n;</code> 错！须 <code>1.0 * sum / n</code>'],
+          ['自增自减','<code>++i</code> 先加后用；<code>i++</code> 先用后加；仅限可修改左值','<code>5++</code>、<code>(a+b)++</code> 编译报错'],
+          ['短路求值','<code>A &amp;&amp; B</code> 若 A 为 0 跳过 B；<code>A || B</code> 若 A 非 0 跳过 B','忘记 B 里的 <code>++b</code> 被跳过而错算 <code>b</code> 的最终值'],
+          ['scanf 缓冲区','<code>%d/%lf/%s</code> 跳过空白；<code>%c</code> 和 <code>gets/fgets</code> 直接吃残余 <code>\'\\n\'</code>','<code>scanf("%d",&amp;n); scanf("%c",&amp;ch);</code> 读到换行，须 <code>" %c"</code>'],
+          ['位运算','<code>&amp;</code> 按位与、<code>|</code> 按位或、<code>^</code> 异或、<code>~</code> 取反、<code>&lt;&lt;</code> 乘 2、<code>&gt;&gt;</code> 除 2','<code>x &amp; 1 == 0</code> 错！<code>==</code> 高于 <code>&amp;</code>，须 <code>(x &amp; 1) == 0</code>'],
+          ['break vs continue','<code>break</code> 结束本层循环/switch；<code>continue</code> 跳过本轮剩余语句','<code>while</code> 里 <code>continue</code> 跳过后面的 <code>i++</code> 导致死循环']
+        ]
+      )
+    ],
+    steppers:[
+      {
+        label:'变体 1：自增与逻辑短路追踪',
+        frames:[
+          {
+            t:'初始状态',
+            viz:() => codeBlock('int a = 3, b = 4, c = 9;\nc = (a++ > 3) && (++b > 4);\nprintf("%d %d %d\\n", a, b, c);', '目标代码') +
+              memBoxes('内存快照 · 执行前', [{name:'a',val:'3'},{name:'b',val:'4'},{name:'c',val:'9'}]),
+            note:'<p>先看表达式主运算符：<code>&amp;&amp;</code> 从左到右求值，先算左侧 <code>(a++ &gt; 3)</code>。</p>'
+          },
+          {
+            t:'计算左侧 (a++ > 3)',
+            viz:() => memBoxes('内存快照 · 算完左侧', [{name:'a',val:'4',cls:'hi',ptr:'先用3比较，再+1'},{name:'b',val:'4'},{name:'c',val:'9'}]),
+            note:'<p><code>a++</code> 是后置自增：先拿出旧值 <code>3</code> 参与比较 <code>3 &gt; 3</code>，结果为 <b>0（假）</b>；随后 <code>a</code> 自增为 <code>4</code>。</p>'
+          },
+          {
+            t:'触发 && 短路：跳过右侧 (++b > 4)',
+            viz:() => memBoxes('内存快照 · 短路结束', [{name:'a',val:'4',cls:'ok'},{name:'b',val:'4',cls:'rd',ptr:'未执行 ++b！'},{name:'c',val:'0',cls:'hi'}]),
+            note:'<p>因为 <code>&amp;&amp;</code> 左侧已为假（0），整个逻辑与必为 <code>0</code>，右侧 <code>++b &gt; 4</code> <b>完全不执行</b>！最终输出：<code>4 4 0</code>。</p>'
+          }
+        ]
+      },
+      {
+        label:'变体 2：for 中 continue vs break',
+        frames:[
+          {
+            t:'看清循环体结构',
+            viz:() => codeBlock('int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 2) continue;\n    if (i == 4) break;\n    sum += i;\n}\n// 最终 sum = ?', '循环追踪'),
+            note:'<p>注意 <code>for</code> 循环执行 <code>continue</code> 后仍会执行步进 <code>i++</code>，而 <code>break</code> 会直接跳出整个 <code>for</code>。</p>'
+          },
+          {
+            t:'i=1 正常累加；i=2 触发 continue',
+            viz:() => memBoxes('第 1–2 轮后', [{name:'i',val:'2',cls:'hi',ptr:'跳过 sum+=2'},{name:'sum',val:'1',cls:'ok'}]),
+            note:'<p><code>i=1</code>：<code>sum = 0 + 1 = 1</code>。<br><code>i=2</code>：命中 <code>continue</code>，跳过 <code>sum += i</code>，直接去执行 <code>i++</code> 变成 <code>3</code>。</p>'
+          },
+          {
+            t:'i=3 累加；i=4 触发 break 终止',
+            viz:() => memBoxes('最终结果', [{name:'i',val:'4',cls:'rd',ptr:'立即跳出循环'},{name:'sum',val:'4',cls:'ok',ptr:'1 + 3 = 4'}]),
+            note:'<p><code>i=3</code>：<code>sum = 1 + 3 = 4</code>。<br><code>i=4</code>：命中 <code>break</code>，循环立即结束（<code>i=5</code> 不会执行）。最终 <code>sum == 4</code>。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '<code>double</code> 变量用 <code>scanf</code> 输入必须写 <code>%lf</code>，写成 <code>%f</code> 会写入错误字节！',
+      '<code>switch</code> 中若某 <code>case</code> 没写 <code>break;</code>，会继续穿透执行后续 <code>case</code> 语句体直到遇到 <code>break</code> 或大括号结束。',
+      '判断 <code>x</code> 是否在区间 <code>[1, 10]</code> 必须写 <code>x &gt;= 1 &amp;&amp; x &lt;= 10</code>，绝不能写数学连写 <code>1 &lt;= x &lt;= 10</code>（后者会先算 <code>1 &lt;= x</code> 得 0 或 1，恒 &lt;= 10 永远为真！）。',
+      '<code>do { ... } while (cond);</code> 末尾分号不能漏，且循环体至少执行 1 次。'
+    ],
+    quiz:[
+      {
+        q:'执行 <code>int a = 3, b = 4; int c = (a++ &gt; 3) &amp;&amp; (++b &gt; 4);</code> 后，<code>a, b, c</code> 依次为：',
+        opts:['4, 5, 0','4, 4, 0','3, 4, 0','4, 5, 1'], ans:1,
+        exp:'<code>a++ &gt; 3</code> 先用旧值 3 比较得假（0），随后 <code>a</code> 变 4；因 <code>&amp;&amp;</code> 短路，右侧 <code>++b</code> 不执行，<code>b</code> 仍为 4，<code>c</code> 为 0。'
+      },
+      {
+        q:'要判断正整数 <code>x</code> 是否为偶数，以下写法中<b>错误</b>的是：',
+        opts:['<code>x % 2 == 0</code>','<code>(x &amp; 1) == 0</code>','<code>x &amp; 1 == 0</code>','<code>!(x % 2)</code>'], ans:2,
+        exp:'关系运算符 <code>==</code> 优先级高于按位与 <code>&amp;</code>，<code>x &amp; 1 == 0</code> 等价于 <code>x &amp; (1 == 0)</code> 即 <code>x &amp; 0</code>，结果恒为 0！'
+      },
+      {
+        q:'执行 <code>int x = 1, s = 0; switch(x){ case 1: s+=1; case 2: s+=2; break; default: s+=10; }</code> 后，<code>s</code> 的值是：',
+        opts:['1','3','13','0'], ans:1,
+        exp:'<code>case 1</code> 后没有 <code>break</code>，执行 <code>s+=1</code> 后穿透进 <code>case 2</code> 执行 <code>s+=2</code>，遇到 <code>break</code> 退出，故 <code>s = 3</code>。'
+      },
+      {
+        q:'表达式 <code>1 &lt;= x &lt;= 10</code> 当 <code>x = 100</code> 时的值是：',
+        opts:['0','1','100','语法错误'], ans:1,
+        exp:'关系运算左结合：先算 <code>1 &lt;= 100</code> 得 <code>1</code>，再算 <code>1 &lt;= 10</code> 得 <code>1</code>（真）！区间判断必须用 <code>&amp;&amp;</code> 连接。'
+      }
+    ]
+  },
+
+  /* ===== 第二章 ===== */
+  {
+    id:'ch2', short:'二、函数与预处理', title:'二、函数、作用域与编译预处理', tag:'Ch.6–7 期末核心', hot:true,
+    summary:'值传递 vs 地址传递、递归栈展开、局部/全局/static 静态变量存活期、#define 宏展开括号陷阱、#include 与条件编译。',
+    intro:[
+      plainBox('<b>一句话建立直觉：</b>函数考“传值改不了原件、<code>static</code> 局部变量跨调用记住余额、递归归程逆序执行”；预处理考“呆板的纯文本查找替换，绝不先算值也不补括号”。'),
+      makeTable(
+        ['变量 / 预处理','存储期与作用域 / 处理时机','核心考场规律'],
+        [
+          ['普通局部变量','进入函数创建、退出销毁；仅本函数可见','未初始化时是<b>随机垃圾值</b>'],
+          ['<code>static</code> 局部变量','整个程序运行期存活；仅本函数可见','<b>只初始化一次</b>，未初始化默认 <code>0</code>，下次调用保留上次结果'],
+          ['全局变量','整个程序运行期存活；定义处到文件尾','未初始化默认 <code>0</code>；会被同名局部变量/形参遮蔽'],
+          ['<code>#define</code> 宏','编译前纯文本替换，末尾<b>不加分号</b>','带参宏名与 <code>(</code> 间<b>无空格</b>；参数与整体都要加括号 <code>((a)*(b))</code>'],
+          ['<code>#include</code>','编译前将目标文件内容原样插入','<code>&lt;&gt;</code> 查系统目录；<code>""</code> 先查当前目录再查系统目录']
+        ]
+      )
+    ],
+    lab:'lab-macro',
+    steppers:[
+      {
+        label:'变体 1：static 局部变量连续调用追踪',
+        frames:[
+          {
+            t:'查看函数定义',
+            viz:() => codeBlock('int f(int a) {\n    int b = 0;\n    static int c = 3;\n    b++; c++;\n    return a + b + c;\n}\n// main 中连续调用 f(2) 两次', 'static 追踪'),
+            note:'<p>重点区分：<code>b</code> 是普通局部变量（每次重置为 0），<code>c</code> 是 <code>static</code> 局部变量（只初始化一次为 3）。</p>'
+          },
+          {
+            t:'第 1 次调用 f(2)',
+            viz:() => memBoxes('第 1 次调用结束后', [{name:'a (形参)',val:'2'},{name:'b (普通)',val:'0→1',cls:'hi'},{name:'c (static)',val:'3→4',cls:'ok',ptr:'保留为 4！'},{name:'返回值',val:'7',cls:'hi'}]),
+            note:'<p><code>b</code> 从 0 变 1，<code>c</code> 从 3 变 4，返回 <code>2 + 1 + 4 = 7</code>。函数退出后 <code>b</code> 销毁，<code>c = 4</code> 留在静态存储区。</p>'
+          },
+          {
+            t:'第 2 次调用 f(2)',
+            viz:() => memBoxes('第 2 次调用结束后', [{name:'a (形参)',val:'2'},{name:'b (重新建)',val:'0→1',cls:'hi'},{name:'c (沿用4)',val:'4→5',cls:'ok',ptr:'跳过 =3 初始化'},{name:'返回值',val:'8',cls:'ok'}]),
+            note:'<p>第 2 次进入时 <code>b</code> 重新置 0 再变 1；<code>static int c = 3;</code> 不再执行，直接在 4 上加 1 变 5，返回 <code>2 + 1 + 5 = 8</code>！</p>'
+          }
+        ]
+      },
+      {
+        label:'变体 2：带参宏展开两级括号陷阱',
+        frames:[
+          {
+            t:'看清三种宏定义对比',
+            viz:() => codeBlock('#define F1(x) x * x         // 错：无括号\n#define F2(x) (x) * (x)     // 仍错：缺外括号！\n#define F3(x) ((x) * (x))   // 正确', '三种宏定义'),
+            note:'<p>很多同学只记得给形参 <code>(x)</code> 加括号，却忘了最外层还要套一对括号，遇到除法就会翻车！</p>'
+          },
+          {
+            t:'对比 F1(1+2) 与 F2(1+2)',
+            viz:() => memBoxes('纯文本替换结果', [{name:'F1(1+2)',val:'1+2*1+2 = 5',cls:'rd'},{name:'F2(1+2)',val:'(1+2)*(1+2) = 9',cls:'ok'}]),
+            note:'<p><code>F1(1+2)</code> 展开为 <code>1 + 2 * 1 + 2 = 5</code>；加上形参括号后 <code>F2(1+2)</code> 得到 <code>9</code>。</p>'
+          },
+          {
+            t:'致命考验：10 / F2(2) vs 10 / F3(2)',
+            viz:() => memBoxes('外层除法展开对比', [{name:'10 / F2(2)',val:'10/(2)*(2) = 10',cls:'rd',ptr:'左结合先除后乘！'},{name:'10 / F3(2)',val:'10/((2)*(2)) = 2',cls:'ok',ptr:'整数除 10/4=2'}]),
+            note:'<p><code>10 / F2(2)</code> 展开成 <code>10 / (2) * (2) = 5 * 2 = 10</code>！只有内外全加括号的 <code>F3</code> 才能算出正确的 <code>10 / 4 = 2</code>。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '宏定义末尾误加分号：<code>#define PI 3.14;</code> 会把 <code>s = PI * r * r;</code> 展开成 <code>s = 3.14; * r * r;</code> 报错！',
+      '带参宏名和左括号间不能有空格：<code>#define S (x) ((x)*(x))</code> 会被当成无参宏 <code>S</code>！',
+      '<code>#define SQ(x) ((x)*(x))</code> 调用 <code>SQ(i++)</code> 会展开成 <code>((i++)*(i++))</code>，使 <code>i</code> 自增两次（副作用大坑）。',
+      '递归函数一定要有清晰的终止出口（基例），且注意递归调用语句之后的 <code>printf</code> 是按回溯逆序打印的。'
+    ],
+    quiz:[
+      {
+        q:'设有 <code>#define MULT(a, b) a * b</code>，则 <code>MULT(1+2, 3+4)</code> 的值为：',
+        opts:['21','11','13','9'], ans:1,
+        exp:'纯文本展开为 <code>1 + 2 * 3 + 4 = 1 + 6 + 4 = 11</code>（第 7 章讲义原例题）。'
+      },
+      {
+        q:'执行 <code>int f(void){ static int x = 1; x += 2; return x; }</code> 后，连续两次输出 <code>f()</code> 的结果是：',
+        opts:['3 3','3 5','1 3','2 4'], ans:1,
+        exp:'<code>static</code> 局部变量只初始化一次，第 1 次 <code>1+2=3</code>，第 2 次沿用 3 得 <code>3+2=5</code>。'
+      },
+      {
+        q:'关于函数参数传递，下列叙述正确的是：',
+        opts:['形参和实参必须同名','修改普通形参会同步修改实参','一维数组名作实参传的是首元素地址，函数内修改会影响原数组','传结构体变量是地址传递'], ans:2,
+        exp:'普通变量和结构体变量均为单向值传递；数组名作实参传首元素地址，修改会影响原数组。'
+      },
+      {
+        q:'设 <code>void rev(int n){ if(n==0) return; rev(n/10); printf("%d", n%10); }</code>，调用 <code>rev(123)</code> 输出：',
+        opts:['321','123','12','32'], ans:1,
+        exp:'先递归到 <code>n=1</code> 才开始回溯打印：依次输出 <code>1</code>、<code>2</code>、<code>3</code>，即 <code>123</code>。若把 <code>printf</code> 放在递归前面则输出 <code>321</code>。'
+      }
+    ]
+  },
+
+  /* ===== 第三章 ===== */
+  {
+    id:'ch3', short:'三、数组与字符串 ★', title:'三、一维/二维数组与字符串', tag:'Ch.8 期末核心 · PTA 高频', hot:true,
+    summary:'行主序地址计算、省行不省列、二维数组传参、冒泡/选择排序、字符数组 \'\\0\' 与 +1 铁律、strlen vs sizeof、字符串库函数与输入换行坑。',
+    intro:[
+      plainBox('<b>一句话建立直觉：</b>二维数组在内存里就是按行拉直的一维数组（所以必须知道列数才能换行）；C 语言字符串就是“末尾带 <code>\'\\0\'</code> 的字符数组”，少算这 1 字节或漏补 <code>\'\\0\'</code> 是程序填空头号扣分点。'),
+      makeTable(
+        ['核心专题','必背规则（对齐第 13–14 周张丽丽讲义）','高频考点'],
+        [
+          ['二维数组定义与传参','<b>省行不省列</b>：<code>int a[][3]={1,2,3,4};</code> 合法；形参 <code>void f(int a[][N], int m)</code>','<code>int a[2][]</code> 编译错；<code>a[0,1]</code> 语法/语义错'],
+          ['行主序地址计算','<code>addr(a[i][j]) = base + (i * 列数 + j) * sizeof(T)</code>','<code>int a[8][10]</code> 首址 1000 → <code>a[1][1] = 1044</code>'],
+          ['方阵下标与转置','主对角线 <code>i==j</code>；副对角线 <code>i+j==n-1</code>；原地转置 <code>j=i+1</code>','两层都从 0 到 n-1 会换两次变回原样'],
+          ['字符数组 +1 铁律','长度上限 100 至少开 <code>char s[101]</code>；双引号自带 <code>\'\\0\'</code>','<code>char s1[]={\'a\',\'b\'}</code> 占 2B；<code>"ab"</code> 占 3B'],
+          ['字符串比较与拷贝','<code>strcpy(dst,src)</code>、<code>strcmp(s1,s2)==0</code>（相等为 0）','不能 <code>s="abc"</code>、不能 <code>s1==s2</code>'],
+          ['输入与换行坑','<code>scanf("%s")</code> 不读空格；<code>fgets</code> 读整行保留 <code>\'\\n\'</code>','<code>scanf("%d",&amp;n)</code> 后接 <code>gets/fgets</code> 须先吃换行']
+        ]
+      )
+    ],
+    lab:'lab-2d',
+    steppers:[
+      {
+        label:'变体 1：冒泡排序（flag 提前退出）逐步演示',
+        frames:[
+          {
+            t:'初始数组 a = {2, 5, 3, 8}（N = 4）',
+            viz:() => memBoxes('初始状态 · 第 1 轮开始 (flag = 0)', [{name:'a[0]',val:'2'},{name:'a[1]',val:'5'},{name:'a[2]',val:'3'},{name:'a[3]',val:'8'}]),
+            note:'<p>按讲义写法：外层 <code>i = 1..3</code>，内层 <code>j = 1..N-i</code>，比较 <code>a[j-1] &gt; a[j]</code>。</p>'
+          },
+          {
+            t:'第 1 轮 (i=1, j=1..3)：5 与 3 逆序交换',
+            viz:() => memBoxes('第 1 轮后 · flag = 1', [{name:'a[0]',val:'2'},{name:'a[1]',val:'3',cls:'hi',ptr:'交换后'},{name:'a[2]',val:'5',cls:'hi'},{name:'a[3]',val:'8',cls:'ok',ptr:'归位'}]),
+            note:'<p><code>j=1</code>: 2&lt;5 不换；<code>j=2</code>: 5&gt;3 <b>交换</b>，置 <code>flag = 1</code>；<code>j=3</code>: 5&lt;8 不换。第 1 轮结束，最大值 8 归位。</p>'
+          },
+          {
+            t:'第 2 轮 (i=2, j=1..2)：零交换触发提前结束！',
+            viz:() => memBoxes('第 2 轮后 · flag = 0 → break!', [{name:'a[0]',val:'2',cls:'ok'},{name:'a[1]',val:'3',cls:'ok'},{name:'a[2]',val:'5',cls:'ok'},{name:'a[3]',val:'8',cls:'ok'}]),
+            note:'<p>本轮开头重置 <code>flag = 0</code>；<code>j=1</code> (2&lt;3)、<code>j=2</code> (3&lt;5) 均无交换，循环后 <code>if (flag == 0) break;</code> 省掉第 3 轮直接结束！</p>'
+          }
+        ]
+      },
+      {
+        label:'变体 2：字符数组 \'\\0\' 截断与封尾演示',
+        frames:[
+          {
+            t:'对比 s1 与 s2 内存分布',
+            viz:() => memBoxes('char s[] = {\'a\',\'b\',\'\\0\',\'c\',\'d\',\'\\0\'};', [{name:'[0]',val:"'a'",cls:'ok'},{name:'[1]',val:"'b'",cls:'ok'},{name:'[2]',val:"'\\0'",cls:'rd',ptr:'%s 在此停止'},{name:'[3]',val:"'c'"},{name:'[4]',val:"'d'"},{name:'[5]',val:"'\\0'"}]),
+            note:'<p><code>printf("%s", s)</code> 与 <code>strlen(s)</code> 遇到<b>第一个 <code>\'\\0\'</code></b> 就停止，因此输出 <code>ab</code>，<code>strlen(s) == 2</code>，但 <code>sizeof(s) == 6</code>！</p>'
+          },
+          {
+            t:'手写复制新字符串为什么必须补 \'\\0\'',
+            viz:() => memBoxes('循环拷贝 s1="Hi" 到 s2 后（未封尾前）', [{name:'s2[0]',val:"'H'",cls:'ok'},{name:'s2[1]',val:"'i'",cls:'ok'},{name:'s2[2]',val:'???',cls:'rd',ptr:'垃圾值！须补 \'\\0\''}]),
+            note:'<p>当 <code>while (s1[k] != \'\\0\')</code> 结束时，<code>k</code> 正好停在 <code>2</code>，必须执行 <code>s2[k] = \'\\0\';</code> 封尾，否则 <code>puts(s2)</code> 会越界吐乱码！</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '二维数组地址公式乘的是<b>列数</b>不是行数；初始化与形参都是<b>省行不省列</b>。',
+      '<code>\'\\0\'</code>（ASCII 0）≠ 空格 <code>\' \'</code>（32）≠ 数字字符 <code>\'0\'</code>（48）；数字字符转数字必须减 <code>\'0\'</code>！',
+      '<code>scanf("%d", &amp;n)</code> 后紧接 <code>gets/fgets</code> 会读到空行，须在 <code>scanf</code> 后加 <code>getchar();</code> 或 <code>scanf("%d\\n", &amp;n);</code>。',
+      '<code>strcmp(s1, s2) == 0</code> 才是相等！直接写 <code>if (strcmp(s1, s2))</code> 刚好判反。'
+    ],
+    quiz:[
+      {
+        q:'设 <code>int a[8][10];</code>（int 占 4 字节，首地址 1000），按行主序存放，<code>a[1][1]</code> 的地址是：',
+        opts:['1004','1036','1040','1044'], ans:3,
+        exp:'<code>1000 + (1 * 10 + 1) * 4 = 1044</code>（第 8 章数组 3 讲义原题）。'
+      },
+      {
+        q:'以下二维数组定义与初始化中，编译会报错的是：',
+        opts:['<code>int a[2][3]={1,2,3,4};</code>','<code>int a[][3]={1,2,3,4};</code>','<code>int a[2][]={1,2,3,4};</code>','<code>int a[2][3]={{1},{4,5}};</code>'], ans:2,
+        exp:'二维数组“省行不省列”，省略第二维列数必然编译报错。'
+      },
+      {
+        q:'设 <code>char s1[]={\'a\',\'b\',\'c\'}; char s2[]="abc";</code>，则 <code>sizeof(s1)</code> 与 <code>sizeof(s2)</code> 分别为：',
+        opts:['3 和 3','3 和 4','4 和 4','4 和 3'], ans:1,
+        exp:'<code>s1</code> 不含 <code>\'\\0\'</code> 占 3 字节；<code>s2</code> 字符串字面量自动附带 <code>\'\\0\'</code> 占 4 字节。'
+      },
+      {
+        q:'已有 <code>char s1[10]="cat", s2[10]="cat";</code>，正确判断两字符串内容相等的条件是：',
+        opts:['<code>s1 == s2</code>','<code>strcmp(s1, s2) == 1</code>','<code>strcmp(s1, s2) == 0</code>','<code>strcpy(s1, s2)</code>'], ans:2,
+        exp:'<code>s1 == s2</code> 比较的是两个数组的首地址（恒假）；<code>strcmp</code> 内容相等时返回 <code>0</code>。'
+      }
+    ]
+  },
+
+  /* ===== 第四章 ===== */
+  {
+    id:'ch4', short:'四、构造类型 ★', title:'四、结构体、共用体、枚举与 typedef', tag:'Ch.9 · PTA #14 核心', hot:true,
+    summary:'struct 定义/变量与类型辨析/数组与整体赋值、union 共享内存与覆盖效应、enum 递增规律、typedef 与 #define 经典对比。',
+    intro:[
+      plainBox('<b>一句话建立直觉：</b><code>struct</code> 是“多成员独立房间打包”，<code>union</code> 是“多成员合租一间房（大小看最大、后写冲前写）”，<code>enum</code> 是“给整型常量起别名（默认从 0 递增）”，<code>typedef</code> 是“给已有类型起外号（不创类型、必加分号）”。'),
+      makeTable(
+        ['构造类型','核心规则（对齐第 14 周讲义 &amp; PTA #14）','头号考场陷阱'],
+        [
+          ['<code>struct</code>','末尾须有 <code>;</code>；同类型可 <code>s2=s1</code>；成员用 <code>.</code> 或 <code>-&gt;</code>','无 <code>typedef</code> 结尾是<b>变量名</b>；不能 <code>s1==s2</code>；字符数组成员须用 <code>strcpy</code>'],
+          ['<code>union</code>','所有成员起始地址相同；<code>sizeof</code> = 最大成员字节数','初始化<b>只能给 1 个初值</b>（大括号不可省）；后赋值彻底覆盖先前成员'],
+          ['<code>enum</code>','首元素默认 <code>0</code>，后续未指定项 = 前项 <code>+1</code>','枚举元素是<b>整型常量</b>（不可赋值、不是字符串）'],
+          ['<code>typedef</code>','编译阶段处理、末尾须加 <code>;</code>、不创造新类型','<code>typedef char* P; P a,b;</code> 全是指针；<code>#define</code> 展开后 <code>b</code> 非指针']
+        ]
+      )
+    ],
+    lab:'lab-union',
+    steppers:[
+      {
+        label:'变体 1：结构体数组按成绩降序冒泡（整体交换）',
+        frames:[
+          {
+            t:'定义结构体与数组',
+            viz:() => codeBlock('typedef struct {\n    char name[10];\n    int score;\n} Stu;\nStu s[3] = {{"Li", 82}, {"Wang", 95}, {"Chen", 88}};', '结构体数组'),
+            note:'<p>因为用了 <code>typedef</code>，这里 <code>Stu</code> 是<b>类型名</b>，可直接声明 <code>Stu s[3]</code> 和临时变量 <code>Stu tmp</code>。</p>'
+          },
+          {
+            t:'比较 s[0].score < s[1].score → 整体交换',
+            viz:() => memBoxes('第 1 次交换 s[0] 与 s[1]（s[0]=s[1] 整体拷贝！）', [{name:'s[0]',val:'Wang / 95',cls:'ok',ptr:'连 name 一起换'},{name:'s[1]',val:'Li / 82',cls:'hi'},{name:'s[2]',val:'Chen / 88'}]),
+            note:'<p>同类型结构体支持整体赋值：<code>Stu t = s[j]; s[j] = s[j+1]; s[j+1] = t;</code>，内部的 <code>char name[10]</code> 也会一并拷贝，无需单独 <code>strcpy</code>！</p>'
+          },
+          {
+            t:'继续比较 s[1] 与 s[2] 完成降序',
+            viz:() => memBoxes('最终降序结果', [{name:'s[0]',val:'Wang / 95',cls:'ok'},{name:'s[1]',val:'Chen / 88',cls:'ok'},{name:'s[2]',val:'Li / 82',cls:'ok'}]),
+            note:'<p>注意访问格式：下标紧跟数组名 <code>s[0].score</code>，绝不能写成 <code>s.score[0]</code>！</p>'
+          }
+        ]
+      },
+      {
+        label:'变体 2：typedef vs #define 声明指针逐行拆解',
+        frames:[
+          {
+            t:'看似相同的两段代码',
+            viz:() => codeBlock('typedef char* PSTR;\nPSTR a, b;\n\n#define PSTR2 char*\nPSTR2 c, d;', '经典对比'),
+            note:'<p>问：<code>a, b, c, d</code> 四个变量中，究竟有几个是真正的 <code>char*</code> 指针？</p>'
+          },
+          {
+            t:'编译期 vs 预处理展开结果',
+            viz:() => memBoxes('4 个变量的真实类型', [{name:'a',val:'char *',cls:'ok'},{name:'b',val:'char *',cls:'ok',ptr:'typedef 整体生效'},{name:'c',val:'char *',cls:'ok'},{name:'d',val:'char',cls:'rd',ptr:'普通字符！'}]),
+            note:'<p><code>PSTR2 c, d;</code> 被机械展开成 <code>char* c, d;</code>，在 C 语法中 <code>*</code> 只修饰紧跟的 <code>c</code>，所以 <code>d</code> 只是普通 <code>char</code>！答案：共 <b>3 个</b>指针。</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '【PTA #14 2-1】<code>struct student { ... } stu;</code> 没有 <code>typedef</code>，<code>stu</code> 是<b>结构体变量名</b>不是类型名！',
+      '【PTA #14 2-4 口径提醒】本课客观题未强调内存对齐时，<code>sizeof(struct)</code> 常直接按成员字节相加（如 <code>char[17]+int+int=25</code>）；先核对选项有没有对齐值 28。',
+      '共用体不能写 <code>union Data d = {10, 3.5};</code>（最多只能给 1 个初值，且大括号不能省）。',
+      '【PTA #14 2-5】凡是说“<code>typedef</code> 可以增加一种新的数据类型”一律判错！'
+    ],
+    quiz:[
+      {
+        q:'【PTA #14 2-1】若有 <code>struct student{ int num; char name[20]; float score; } stu;</code>，叙述<b>不正确</b>的是：',
+        opts:['struct 是结构体类型的关键字','struct student 是用户定义的结构体类型','num、score 都是结构体成员名','stu 是用户定义的结构体类型名'], ans:3,
+        exp:'没有 <code>typedef</code>，末尾的 <code>stu</code> 是结构体变量名而非类型名。'
+      },
+      {
+        q:'【PTA #14 2-2】设有 <code>union un{ char c; int i; double d; } x; int y;</code>，下列语句正确的是：',
+        opts:['<code>x = 10.5;</code>','<code>y = x;</code>','<code>x.c = 101;</code>','<code>printf("%d", x);</code>'], ans:2,
+        exp:'共用体变量必须通过成员运算符操作具体成员，不能整体赋标量或整体输出。'
+      },
+      {
+        q:'设 <code>enum Color { RED, GREEN=5, BLUE, YELLOW=2, BLACK };</code>，则 <code>RED, BLUE, BLACK</code> 依次为：',
+        opts:['0, 6, 3','1, 6, 3','0, 5, 2','1, 6, 7'], ans:0,
+        exp:'首项默认 0（RED=0），后续未指定项等于前一项 +1（BLUE=6, BLACK=3）。'
+      },
+      {
+        q:'设 <code>union U { int a; float f; } u;</code> 执行 <code>u.a = 1; u.f = 3.0f;</code> 后输出 <code>u.a</code> 的结果是：',
+        opts:['1','3','0','既非 1 也非 3（已被浮点编码覆盖）'], ans:3,
+        exp:'<code>u.f = 3.0f</code> 写入 IEEE 754 编码 <code>00 00 40 40</code>（int 值 1077936128），覆盖了原来的 <code>u.a</code>。'
+      }
+    ]
+  },
+
+  /* ===== 第五章：指针（期末压轴） ===== */
+  {
+    id:'ch5', short:'五、指针 ★★★', title:'五、指针（期末压轴重点）', tag:'Ch.10 · 第15周随堂测试核心', hot:true,
+    summary:'取地址 & 与解引用 *、初始化 vs 赋值坑、&* 互逆辨析、指针算术（严禁 p1+p2）、*p++ 四兄弟、数组名与行指针 int (*p)[N]、字符指针只读区、结构体指针 -> 与指针传参。',
+    intro:[
+      focusBox('<b>第 15 周随堂测试（指针 + 指针与函数 + 指针与数组，共 20 题）刚考的 6 个核心易错点：</b><br>1. <code>int a, *p = &amp;a;</code>（定义初始化）合法，但 <code>int a, *p; *p = &amp;a;</code>（把地址塞给 <code>int</code> 类型的 <code>*p</code>）<b>错误</b>！<br>2. 设 <code>int x, *p = &amp;x;</code>：<code>*&amp;x</code>、<code>*&amp;p</code>、<code>&amp;*p</code> 均合法，但 <b><code>&amp;*x</code> 错误</b>（<code>x</code> 非指针不可 <code>*x</code>）！<br>3. 设 <code>int a = 1, *b = &amp;a;</code>：<code>printf("%d", b)</code> 输出的既是 <b><code>a</code> 的地址</b>，也是 <b><code>b</code> 的值</b>（多选双选！）；<code>*b</code> 才是 <b><code>a</code> 的值</b>。<br>4. <b>两指针严禁相加</b>（<code>p1 + p2</code> 错）；同数组 <code>p2 - p1</code> 得到的是<b>相差的元素个数</b>（不是地址字节差值！）。<br>5. 数组名是<b>指针常量</b>：<code>p = a</code> 等价 <code>p = &amp;a[0]</code>，<b><code>*(++a)</code> 非法</b>；<code>p = a + 1</code> 时 <code>p[2] == a[3]</code>。<br>6. 字符指针与数组：<code>char *a; a = "OK";</code> 合法，<code>char a[10]; a = "OK";</code> 非法；<code>"abcd"</code> 的 <code>*(ptr + 4)</code> 为整数 <b><code>0</code></b>（<code>\'\\0\'</code>），不是字符 <code>\'0\'</code>！'),
+      makeTable(
+        ['指针专题','正确语法与等价关系','高频反例 / 坑点'],
+        [
+          ['定义与解引用','<code>int a=10, *p=&amp;a; *p = *p + 10;</code> → <code>a == 20</code>','<code>int a,*p; *p=a;</code>（野指针）；<code>*p=&amp;a;</code>（类型错）'],
+          ['指针算术','<code>p + k</code> 跨 <code>k * sizeof(*p)</code> 字节；同数组 <code>q - p</code> 得元素个数差','<code>p1 + p2</code>、<code>p1 * p2</code> 均编译错误'],
+          ['*p++ 四兄弟','<code>*p++</code> 取旧值移指针；<code>(*p)++</code> 取旧值改元素；<code>*++p</code> 先移再取；<code>++*p</code> 先改再取','单目 <code>*</code> 与 <code>++</code> 同级右结合，<code>*p++</code> 是 <code>*(p++)</code>'],
+          ['数组与指针','<code>a[i] == *(a+i) == *(p+i) == p[i]</code>；<code>sizeof(a)</code> 为总字节','<code>a++</code> 编译错（数组名是地址常量）；形参 <code>int a[]</code> 退化为指针'],
+          ['行指针 vs 指针数组','<code>int (*p)[3] = a;</code> 访问 <code>*(*(p+i)+j)</code>；<code>int *q[3]</code> 装 3 个指针','<code>int *p = a;</code>（二维数组名类型不匹配）'],
+          ['字符串指针 vs 数组','<code>char *p = "abc";</code> 可换指向不可改内容；<code>char s[]="abc";</code> 可改内容','<code>p[0] = \'X\'</code> 运行崩溃（写只读常量区）'],
+          ['结构体指针','<code>p-&gt;x</code> 等价 <code>(*p).x</code>；<code>(p++)-&gt;x</code> 移指针','<code>*p.x</code> 编译错；<code>p-&gt;x++</code> 改成员不移指针']
+        ]
+      )
+    ],
+    steppers:[
+      {
+        label:'变体 1：*p++ / (*p)++ / *++p / ++*p 内存箱对比',
+        frames:[
+          {
+            t:'统一初态：int a[3] = {10, 20, 30}, *p = a;',
+            viz:() => memBoxes('初始内存箱（假定 int 占 4B）', [
+              {name:'a[0]',val:'10',addr:'0x100',ptr:'↑ p',cls:'hi'},
+              {name:'a[1]',val:'20',addr:'0x104'},
+              {name:'a[2]',val:'30',addr:'0x108'},
+              {name:'p',val:'0x100',cls:'hi'}
+            ]),
+            note:'<p>下面每一步都从这个统一初态出发，对比 4 个表达式的<b>返回值</b>、<b>数组变化</b>与<b>指针移动</b>。</p>'
+          },
+          {
+            t:'① 执行 v = *p++; （等价 *(p++)）',
+            viz:() => memBoxes('执行 v = *p++ 后', [
+              {name:'a[0]',val:'10',addr:'0x100'},
+              {name:'a[1]',val:'20',addr:'0x104',ptr:'↑ p 移到这里',cls:'hi'},
+              {name:'a[2]',val:'30',addr:'0x108'},
+              {name:'v',val:'10',cls:'ok',ptr:'拿到旧 *p'}
+            ]),
+            note:'<p>右结合 <code>*(p++)</code>：先用旧指针解引用得 <b>10</b> 赋给 <code>v</code>，随后 <code>p</code> 跨 4 字节移到 <code>&amp;a[1]</code>，数组元素完全未改！</p>'
+          },
+          {
+            t:'② 从初态执行 v = (*p)++;',
+            viz:() => memBoxes('执行 v = (*p)++ 后', [
+              {name:'a[0]',val:'10→11',addr:'0x100',ptr:'↑ p 没动',cls:'rd'},
+              {name:'a[1]',val:'20',addr:'0x104'},
+              {name:'a[2]',val:'30',addr:'0x108'},
+              {name:'v',val:'10',cls:'ok',ptr:'后置取旧值'}
+            ]),
+            note:'<p>括号强迫先取 <code>a[0]</code>，再用后置 <code>++</code>：<code>v</code> 拿到旧值 <b>10</b>，随后 <code>a[0]</code> 变为 <b>11</b>，指针 <code>p</code> 原地不动！</p>'
+          },
+          {
+            t:'③ 从初态执行 v = *++p; vs ④ v = ++*p;',
+            viz:() => memBoxes('③ v = *++p 结果（先移指针再取）', [
+              {name:'a[0]',val:'10',addr:'0x100'},
+              {name:'a[1]',val:'20',addr:'0x104',ptr:'↑ p 先移再取',cls:'hi'},
+              {name:'v',val:'20',cls:'ok'}
+            ]) + memBoxes('④ v = ++*p 结果（先改元素再取）', [
+              {name:'a[0]',val:'10→11',addr:'0x100',ptr:'↑ p 没动',cls:'rd'},
+              {name:'a[1]',val:'20',addr:'0x104'},
+              {name:'v',val:'11',cls:'ok'}
+            ]),
+            note:'<p>口诀总结：<b>有括号 <code>(*p)++</code> 或加号紧贴星号 <code>++*p</code> 改的是元素；加号紧贴 <code>p</code>（<code>*p++</code> / <code>*++p</code>）移的是指针！</b></p>'
+          }
+        ]
+      },
+      {
+        label:'变体 2：swap(&x, &y) 真交换 vs 假交换内存追踪',
+        frames:[
+          {
+            t:'调用 swap(&x, &y) 进入函数',
+            viz:() => codeBlock('void swap(int *a, int *b) {\n    int t = *a;  // 进屋取 x 的值 3\n    *a = *b;     // 把 y 的值 8 写进 x\n    *b = t;      // 把 3 写进 y\n}', '正确地址传递') +
+              memBoxes('刚进入 swap 时', [
+                {name:'main::x',val:'3',addr:'0x200',ptr:'↑ a 指向'},
+                {name:'main::y',val:'8',addr:'0x204',ptr:'↑ b 指向'},
+                {name:'swap::a',val:'0x200',cls:'hi'},
+                {name:'swap::b',val:'0x204',cls:'hi'}
+              ]),
+            note:'<p>形参 <code>a</code> 和 <code>b</code> 分别保存了 <code>main</code> 里 <code>x</code> 和 <code>y</code> 的内存地址。</p>'
+          },
+          {
+            t:'通过 *a 与 *b 改写原内存',
+            viz:() => memBoxes('执行完 *a=*b; *b=t; 后', [
+              {name:'main::x',val:'8',addr:'0x200',cls:'ok',ptr:'成功改为 8'},
+              {name:'main::y',val:'3',addr:'0x204',cls:'ok',ptr:'成功改为 3'},
+              {name:'swap::t',val:'3',cls:'hi'}
+            ]),
+            note:'<p>因为使用了 <code>*a</code> 和 <code>*b</code> 解引用，写入直接落在了 <code>0x200</code> 与 <code>0x204</code> 原地址上，退出函数后 <code>x=8, y=3</code>！</p>'
+          },
+          {
+            t:'反面教材：只换形参指针（假交换！）',
+            viz:() => codeBlock('void badSwap(int *a, int *b) {\n    int *t = a; a = b; b = t; // 只换了形参纸条！\n}', '经典假交换坑') +
+              memBoxes('badSwap 结束后', [
+                {name:'main::x',val:'3',addr:'0x200',cls:'rd',ptr:'纹丝不动！'},
+                {name:'main::y',val:'8',addr:'0x204',cls:'rd',ptr:'纹丝不动！'},
+                {name:'bad::a',val:'0x204'},
+                {name:'bad::b',val:'0x200'}
+              ]),
+            note:'<p>只把形参指针 <code>a</code> 和 <code>b</code> 的值互换，函数一结束形参销毁，<code>main</code> 里的 <code>x</code> 和 <code>y</code> 根本没变！</p>'
+          }
+        ]
+      },
+      {
+        label:'变体 3：行指针 int (*p)[3] 遍历二维数组',
+        frames:[
+          {
+            t:'初始化行指针 int (*p)[3] = a;',
+            viz:() => codeBlock('int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint (*p)[3] = a;  // p 指向第 0 行（含 3 个 int）', '二维数组行指针') +
+              memBoxes('行主序内存（每行 12 字节）', [
+                {name:'a[0][0..2]',val:'1, 2, 3',addr:'0x300',ptr:'↑ p (第 0 行)',cls:'hi'},
+                {name:'a[1][0..2]',val:'4, 5, 6',addr:'0x30C',ptr:'p + 1 (第 1 行)'}
+              ]),
+            note:'<p><code>p</code> 的基类型是 <code>int [3]</code>（一整行），因此 <code>p + 1</code> 一次性跳过 <code>3 × 4 = 12</code> 字节到达第 1 行。</p>'
+          },
+          {
+            t:'拆解 *(*(p + 1) + 2)',
+            viz:() => memBoxes('第 1 行内部展开', [
+              {name:'*(p+1)+0',val:'4',addr:'0x30C'},
+              {name:'*(p+1)+1',val:'5',addr:'0x310'},
+              {name:'*(p+1)+2',val:'6',addr:'0x314',ptr:'↑ 最终解引用',cls:'ok'}
+            ]),
+            note:'<p>第 1 步：<code>p + 1</code> 指第 1 行；第 2 步：<code>*(p + 1)</code> 降维成第 1 行首元素地址 <code>&amp;a[1][0]</code>；第 3 步：<code>+ 2</code> 右移 2 个 <code>int</code> 到 <code>&amp;a[1][2]</code>；第 4 步：外层 <code>*</code> 取出值 <b>6</b>！</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '【第 15 周随堂测试】<code>int a, *p; *p = &amp;a;</code> 错！定义时的 <code>int *p = &amp;a;</code> 才是给指针 <code>p</code> 初始化；定义后须写 <code>p = &amp;a;</code>。',
+      '【第 15 周随堂测试】<code>&amp;*x</code> 错（<code>x</code> 非指针不可解引用）；<code>p = p1 + p2</code> 错（两指针严禁相加）。',
+      '<code>int *p1, p2;</code> 中只有 <code>p1</code> 是指针，<code>p2</code> 是普通 <code>int</code>！',
+      '<code>char *p = "hello"; p[0] = \'H\';</code> 修改字符串字面量只读区会直接运行时崩溃！'
+    ],
+    quiz:[
+      {
+        q:'【第15周随堂测试·指针】已定义 <code>int a, *p;</code>，下列赋值表达式中正确的是：',
+        opts:['<code>*p = a</code>','<code>p = *a</code>','<code>p = &amp;a</code>','<code>*p = &amp;a</code>'], ans:2,
+        exp:'<code>p</code> 尚未初始化，不能 <code>*p</code>；<code>a</code> 非指针，不能 <code>*a</code>；正确写法是把 <code>a</code> 的地址赋给 <code>p</code>：<code>p = &amp;a</code>。'
+      },
+      {
+        q:'【第15周随堂测试·指针】已定义 <code>int x, *p = &amp;x;</code>，则下列表达式中<b>错误</b>的是：',
+        opts:['<code>*&amp;x</code>','<code>&amp;*x</code>','<code>*&amp;p</code>','<code>&amp;*p</code>'], ans:1,
+        exp:'<code>&amp;*x</code> 按右结合先算 <code>*x</code>，但 <code>x</code> 是普通整型不是指针，编译报错！其余三项分别等价于 <code>x</code>、<code>p</code>、<code>p</code>。'
+      },
+      {
+        q:'【第15周随堂测试·指针】已定义 <code>int x, *p, *p1=&amp;x, *p2=&amp;x;</code>，下列表达式中<b>错误</b>的是：',
+        opts:['<code>x = *p1 + *p2</code>','<code>p = p1</code>','<code>p = p1 + p2</code>','<code>x = p1 - p2</code>'], ans:2,
+        exp:'C 语言严禁两个指针相加（<code>p1 + p2</code> 非法）；同对象/同数组指针可以相减得到整型偏移差（此处 <code>p1 - p2 == 0</code>）。'
+      },
+      {
+        q:'设 <code>int a[] = {10, 20, 30}, *p = a;</code>，执行 <code>printf("%d ", *p++); printf("%d", (*p)++);</code> 输出：',
+        opts:['10 20','10 11','20 20','10 21'], ans:0,
+        exp:'第一个 <code>*p++</code> 输出 <code>a[0]=10</code> 并把 <code>p</code> 移到 <code>&amp;a[1]</code>；第二个 <code>(*p)++</code> 先输出 <code>a[1]=20</code> 再将 <code>a[1]</code> 变为 21，故屏幕输出 <code>10 20</code>。'
+      },
+      {
+        q:'下列声明中，<code>p</code> 是一个指向含 4 个 <code>int</code> 元素的一维数组的行指针的是：',
+        opts:['<code>int *p[4];</code>','<code>int (*p)[4];</code>','<code>int *p(4);</code>','<code>int *(p[4]);</code>'], ans:1,
+        exp:'<code>[]</code> 优先级高于 <code>*</code>，必须加括号 <code>int (*p)[4]</code> 才是行指针；<code>int *p[4]</code> 是指针数组。'
+      }
+    ]
+  },
+
+  /* ===== 第六章：文件操作 ===== */
+  {
+    id:'ch6', short:'六、文件操作', title:'六、文件操作（标准 I/O）', tag:'Ch.11 期末收尾', hot:true,
+    summary:'FILE *fp、fopen 各种模式对比、fclose、fgetc/fputc、fgets/fputs、fscanf/fprintf、rewind/fseek 与 while(!feof(fp)) 多读一次坑。',
+    intro:[
+      plainBox('<b>一句话建立直觉：</b>C 语言把磁盘文件抽象成一个 <code>FILE *fp</code> 流——固定四步走：<b>① <code>fopen</code> 打开 → ② 判 <code>fp == NULL</code> → ③ 循环读写直到返回 <code>EOF</code> 或 <code>NULL</code> → ④ <code>fclose(fp)</code> 关闭</b>。'),
+      makeTable(
+        ['模式 / 函数','核心语义','高频考点'],
+        [
+          ['<code>"r"</code> / <code>"rb"</code>','只读；文件<b>必须存在</b>，否则返回 <code>NULL</code>','不会新建文件，不会清空'],
+          ['<code>"w"</code> / <code>"wb"</code>','只写；不存在新建，<b>存在直接清空</b>','小心覆盖原有数据'],
+          ['<code>"a"</code> / <code>"ab"</code>','追加写；不存在新建，存在保留原内容写末尾','不能覆盖前面已有内容'],
+          ['<code>"r+"</code> vs <code>"w+"</code>','均可读写；<code>r+</code> 须存在不清空，<code>w+</code> 新建或清空','带 <code>+</code> 表示同时支持读写'],
+          ['<code>fgetc / fputc</code>','逐字符读写；<code>fgetc</code> 到尾返回 <code>EOF(-1)</code>','接收变量须为 <b><code>int</code></b>；<code>fp</code> 在末尾'],
+          ['<code>fgets / fputs</code>','逐行读写；<code>fgets(s,n,fp)</code> 最多读 <code>n-1</code> 字符','<code>fgets</code> 到尾返回 <code>NULL</code>；<code>fputs</code> 不自动加换行'],
+          ['<code>fscanf / fprintf</code>','格式化读写；<code>fscanf</code> 返回成功读入项数','<code>fp</code> 在<b>第一个参数</b>位置！']
+        ]
+      )
+    ],
+    steppers:[
+      {
+        label:'变体 1：文件标准读写周期 vs feof 多读一次坑',
+        frames:[
+          {
+            t:'第一步：打开并检查 NULL',
+            viz:() => codeBlock('FILE *fp = fopen("data.txt", "r");\nif (fp == NULL) {\n    printf("Open failed\\n");\n    return 1;\n}', '安全打开模板'),
+            note:'<p>以 <code>"r"</code> 只读打开不存在的文件时，<code>fopen</code> 返回 <code>NULL</code>，必须判空再继续读写。</p>'
+          },
+          {
+            t:'第二步：正确读取循环 vs while(!feof(fp)) 坑',
+            viz:() => codeBlock('// 假设 data.txt 内容只有两个整数：10 20\n// [正确] 用 fscanf 返回值控制循环：\nint x, sum = 0;\nwhile (fscanf(fp, "%d", &x) == 1) sum += x; // sum = 30\n\n// [错误] while (!feof(fp)) 坑：\nwhile (!feof(fp)) {\n    fscanf(fp, "%d", &x); // 读完 20 后 feof 仍为 0！\n    sum += x;             // 第 3 轮读失败 x 仍是 20，sum 错成 50！\n}', 'feof 经典陷阱'),
+            note:'<p>读完 <code>20</code> 时指针刚停在末尾尚未“撞墙”，<code>feof(fp)</code> 仍返回 <code>0</code>；再进循环 <code>fscanf</code> 失败不改 <code>x</code>，导致最后一个 <code>20</code> 被重复加了一遍！</p>'
+          },
+          {
+            t:'第三步：fclose(fp) 关闭文件',
+            viz:() => memBoxes('文件流状态机', [{name:'fopen',val:'建立缓冲流',cls:'hi'},{name:'read/write',val:'判断返回值',cls:'ok'},{name:'fclose(fp)',val:'刷新缓冲并释放',cls:'ok'}]),
+            note:'<p>写文件如果忘记 <code>fclose(fp)</code>，滞留在内存缓冲区的数据可能根本来不及落盘！</p>'
+          }
+        ]
+      }
+    ],
+    pitfalls:[
+      '<code>int ch; while ((ch = fgetc(fp)) != EOF)</code>：必须用 <code>int</code> 存返回值，且 <code>(ch = fgetc(fp))</code> 外层括号不能漏！',
+      '切记 <code>fp</code> 参数位置：<code>fscanf/fprintf</code> 的 <code>fp</code> 在<b>最前面</b>，<code>fgetc/fputc/fgets/fputs/fread/fwrite</code> 的 <code>fp</code> 在<b>最后面</b>。',
+      '<code>fputs(str, fp)</code> 不会像 <code>puts(str)</code> 那样自动输出换行符。',
+      '不要用 <code>while (!feof(fp))</code> 直接驱动读循环，容易把最后一条数据重复处理一次。'
+    ],
+    quiz:[
+      {
+        q:'若要打开一个已存在的文本文件并在其<b>末尾追加</b>内容（不清空原有内容），<code>fopen</code> 的模式应为：',
+        opts:['<code>"r"</code>','<code>"w"</code>','<code>"a"</code>','<code>"w+"</code>'], ans:2,
+        exp:'<code>"w"</code> 和 <code>"w+"</code> 都会清空已有内容，<code>"r"</code> 只读，只有 <code>"a"</code>（或 <code>"a+"</code>）保留原内容并追加到末尾。'
+      },
+      {
+        q:'以下逐字符读取文本文件直到结尾的语句中，写法完全正确的是：',
+        opts:['<code>char ch; while (ch = fgetc(fp) != EOF)</code>','<code>int ch; while ((ch = fgetc(fp)) != EOF)</code>','<code>int ch; while (fgetc(fp, ch) != EOF)</code>','<code>char ch; while ((ch = fgetc(fp)) != NULL)</code>'], ans:1,
+        exp:'<code>fgetc</code> 返回 <code>int</code>（含 <code>EOF = -1</code>），且 <code>!=</code> 高于 <code>=</code> 必须加括号。'
+      },
+      {
+        q:'调用 <code>fgets(buf, 10, fp)</code> 从文件读取一行很长的英文字符串，最多会存入 <code>buf</code> 多少个有效字符（不含末尾 <code>\'\\0\'</code>）？',
+        opts:['10','9','8','11'], ans:1,
+        exp:'<code>fgets(buf, n, fp)</code> 最多读入 <code>n - 1</code> 个字符，留最后 1 字节自动存放字符串结束符 <code>\'\\0\'</code>。'
+      },
+      {
+        q:'关于 <code>feof(fp)</code> 的说法正确的是：',
+        opts:['只要读到最后一个字符，feof 立刻返回非 0','只有当读操作试图越过文件尾读取失败后，feof 才返回非 0','feof 用于打开文件','feof 和 rewind 功能相同'], ans:1,
+        exp:'<code>feof(fp)</code> 检查的是文件结束标志位，只有在尝试读取越过末尾失败后才会被置位，这就是 <code>while(!feof(fp))</code> 容易多处理一次的原因。'
+      }
+    ]
+  }
+];
+
+/* ---------- 4. 程序填空专练（17 题 · 针对个人唯一失分题型） ---------- */
+const BLANKS_LAB = [
+  {
+    id:'bk01', cat:'数组排序', src:'PTA第13次作业 / 讲义', title:'冒泡排序优化（含 flag 提前退出）',
+    desc:'对长度为 N 的数组 a 升序冒泡排序，若某轮未发生任何交换则提前结束循环。',
+    code:`for (i = 1; i < N; i++) {
+    int flag = 0;
+    for (j = 1; j <= ____(1)____; j++) {
+        if (a[j - 1] > a[j]) {
+            int t = a[j - 1]; a[j - 1] = a[j]; a[j] = t;
+            ____(2)____;
+        }
+    }
+    if (____(3)____) break;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['N-i','N - i'], hint:'每轮已有 i-1 个最大值归位，且内层比较 a[j-1] 和 a[j]' },
+      { label:'空 (2)', ans:['flag=1','flag = 1'], hint:'标记本轮发生过交换' },
+      { label:'空 (3)', ans:['flag==0','flag == 0','!flag','0==flag'], hint:'本轮未交换说明已完全有序' }
+    ],
+    trace:'① 看内层下标起点：<code>j = 1</code> 且比较 <code>a[j-1]</code> 与 <code>a[j]</code>，第 1 轮（<code>i=1</code>）最后下标为 <code>N-1</code>，故上限为 <code>N - i</code>。<br>② 交换后必须把标记置 <code>flag = 1</code>。<br>③ 循环结束后 <code>flag == 0</code>（或 <code>!flag</code>）则 <code>break</code>。',
+    pitfall:'如果题目里 <code>i</code> 和 <code>j</code> 从 <code>0</code> 开始，比较 <code>a[j]</code> 与 <code>a[j+1]</code>，边界就变成 <code>j &lt; N - 1 - i</code>，务必先看下标起点！'
+  },
+  {
+    id:'bk02', cat:'数组排序', src:'期末仿真', title:'选择排序（记录最小值下标 minIdx）',
+    desc:'对长度 n 的数组 a 升序选择排序：每轮在 [i, n-1] 中找最小值下标 minIdx，与 a[i] 交换。',
+    code:`for (int i = 0; i < n - 1; i++) {
+    int minIdx = ____(1)____;
+    for (int j = ____(2)____; j < n; j++) {
+        if (a[j] < a[minIdx]) {
+            ____(3)____;
+        }
+    }
+    if (minIdx != i) {
+        int t = a[i]; a[i] = a[minIdx]; a[minIdx] = t;
+    }
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['i'], hint:'初始假设当前区间首位 i 就是最小值位置' },
+      { label:'空 (2)', ans:['i+1','i + 1'], hint:'从 i 的下一个元素开始打擂台' },
+      { label:'空 (3)', ans:['minIdx=j','minIdx = j'], hint:'更新最小值下标，不要立刻交换！' }
+    ],
+    trace:'① 第 <code>i</code> 轮未排区间是 <code>[i, n-1]</code>，先设 <code>minIdx = i</code>。<br>② 内层从 <code>j = i + 1</code> 往后找更小元素，只更新下标 <code>minIdx = j</code>。<br>③ 内层结束后再把 <code>a[i]</code> 与 <code>a[minIdx]</code> 交换一次。',
+    pitfall:'不要把 <code>minIdx = j</code> 错写成 <code>minIdx = a[j]</code>（存的是下标，不是元素值）！'
+  },
+  {
+    id:'bk03', cat:'数组排序', src:'期末仿真', title:'有序数组二分查找（折半查找）',
+    desc:'在升序数组 a[0..n-1] 中查找目标值 key，找到返回下标，找不到返回 -1。',
+    code:`int binSearch(int a[], int n, int key) {
+    int left = 0, right = n - 1;
+    while (____(1)____) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] == key) return mid;
+        else if (a[mid] < key) ____(2)____;
+        else ____(3)____;
+    }
+    return -1;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['left<=right','left <= right'], hint:'闭区间 [left, right] 非空条件' },
+      { label:'空 (2)', ans:['left=mid+1','left = mid + 1'], hint:'key 在右半段，排除 mid' },
+      { label:'空 (3)', ans:['right=mid-1','right = mid - 1'], hint:'key 在左半段，排除 mid' }
+    ],
+    trace:'① 初始 <code>right = n - 1</code> 是闭区间，所以 <code>left == right</code> 时仍有 1 个元素待查，循环条件必须带等号 <code>left &lt;= right</code>。<br>② <code>a[mid] &lt; key</code> 说明答案必在 <code>mid</code> 右边，更新 <code>left = mid + 1</code>；反之 <code>right = mid - 1</code>。',
+    pitfall:'漏掉 <code>=</code>（写成 <code>left &lt; right</code>）会漏判单元素区间；漏掉 <code>+1/-1</code>（写成 <code>left = mid</code>）会死循环！'
+  },
+  {
+    id:'bk04', cat:'数组排序', src:'PTA第12次作业 5-3', title:'一维数组原地倒置',
+    desc:'将长度为 n 的数组 a 原地逆序存放（首尾对称交换）。',
+    code:`for (int i = 0; i < ____(1)____; i++) {
+    int t = a[i];
+    a[i] = ____(2)____;
+    a[n - 1 - i] = t;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['n/2','n / 2'], hint:'只需交换前半段与后半段' },
+      { label:'空 (2)', ans:['a[n-1-i]','a[n - 1 - i]'], hint:'和 a[i] 对称的后端元素' }
+    ],
+    trace:'① 下标 <code>i</code> 的对称位置是 <code>n - 1 - i</code>（可代 <code>i=0</code> 验算得 <code>n-1</code>）。<br>② 循环只走到 <code>i &lt; n / 2</code>，走完整个 <code>n</code> 会换两次变回原数组。',
+    pitfall:'对称下标切记是 <code>n - 1 - i</code>（不是 <code>n - i</code>，后者当 <code>i=0</code> 时访问 <code>a[n]</code> 越界）。'
+  },
+  {
+    id:'bk05', cat:'数组排序', src:'PTA第12次作业 5-6', title:'一维数组删除下标 pos 处元素',
+    desc:'删除长度为 n 的数组 a 中下标为 pos（0 <= pos < n）的元素，后续元素依次前移 1 位。',
+    code:`for (int i = pos; i < ____(1)____; i++) {
+    ____(2)____;
+}
+n--;`,
+    blanks:[
+      { label:'空 (1)', ans:['n-1','n - 1'], hint:'防止 a[i+1] 越界！' },
+      { label:'空 (2)', ans:['a[i]=a[i+1]','a[i] = a[i + 1]'], hint:'后一个元素覆盖当前位置' }
+    ],
+    trace:'① 要用 <code>a[i+1]</code> 覆盖 <code>a[i]</code>，故 <code>i+1</code> 最大只能是 <code>n-1</code> → <code>i &lt; n - 1</code>。<br>② 循环外别忘数组有效长度 <code>n--</code>。',
+    pitfall:'如果是“插入元素后移”，必须从后往前 <code>for (int i = n; i &gt; pos; i--) a[i] = a[i-1];</code>，不要和删除的方向搞混！'
+  },
+  {
+    id:'bk06', cat:'二维矩阵', src:'第13-14周讲义', title:'n×n 方阵原地转置',
+    desc:'将 n×n 二维方阵 a 沿主对角线原地转置（行变列、列变行）。',
+    code:`for (int i = 0; i < n; i++) {
+    for (int j = ____(1)____; j < n; j++) {
+        int t = a[i][j];
+        ____(2)____;
+        a[j][i] = t;
+    }
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['i+1','i + 1'], hint:'仅遍历主对角线右上方（上三角）' },
+      { label:'空 (2)', ans:['a[i][j]=a[j][i]','a[i][j] = a[j][i]'], hint:'交换第二步（空外已有分号）' }
+    ],
+    trace:'① 主对角线 <code>i == j</code> 无需交换，上三角元素满足 <code>j &gt; i</code>，故内层初值为 <code>j = i + 1</code>。<br>② 完整三步交换：<code>t = a[i][j]; a[i][j] = a[j][i]; a[j][i] = t;</code>。',
+    pitfall:'内层从 <code>j = 0</code> 开始会把每对元素交换两次，矩阵纹丝不动！'
+  },
+  {
+    id:'bk07', cat:'二维矩阵', src:'期末仿真', title:'二维数组找鞍点（行最大且列最小）',
+    desc:'在 m×n 矩阵 a 中寻找鞍点：在所在行最大，且在所在列最小。',
+    code:`int found = 0;
+for (int i = 0; i < m; i++) {
+    int maxCol = 0;
+    for (int j = 1; j < n; j++) {
+        if (a[i][j] > a[i][maxCol]) ____(1)____;
+    }
+    int isMin = 1;
+    for (int k = 0; k < m; k++) {
+        if (____(2)____) {
+            isMin = 0;
+            break;
+        }
+    }
+    if (____(3)____) {
+        printf("(%d,%d)=%d\\n", i, maxCol, a[i][maxCol]);
+        found = 1;
+    }
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['maxCol=j','maxCol = j'], hint:'记录第 i 行最大值的列号' },
+      { label:'空 (2)', ans:['a[k][maxCol]<a[i][maxCol]','a[k][maxCol] < a[i][maxCol]'], hint:'同一列若存在比它更小的元素，则不是列最小' },
+      { label:'空 (3)', ans:['isMin','isMin==1','isMin == 1'], hint:'通过了列最小检验' }
+    ],
+    trace:'① 第一个内循环扫第 <code>i</code> 行找最大值所在列 <code>maxCol</code>。<br>② 第二个内循环固定列号 <code>maxCol</code>，行号 <code>k</code> 从 0 到 <code>m-1</code>，若发现 <code>a[k][maxCol] &lt; a[i][maxCol]</code> 说明它不是该列最小，置 <code>isMin = 0</code> 跳出。<br>③ 若 <code>isMin == 1</code> 则为鞍点。',
+    pitfall:'第二个循环里行下标是 <code>k</code>，列下标固定是 <code>maxCol</code>，切忌写反成 <code>a[maxCol][k]</code>！'
+  },
+  {
+    id:'bk08', cat:'字符串', src:'PTA第14次作业 5-2', title:'字符数组大小写互换并存入新串 s2',
+    desc:'将 s1 中的小写转大写、大写转小写、其余不变，结果存入 s2 并输出。',
+    code:`int k = 0;
+while (s1[k] != '\\0') {
+    if (s1[k] >= 'a' && s1[k] <= 'z')
+        s2[k] = s1[k] - 32;
+    else if (s1[k] >= 'A' && s1[k] <= 'Z')
+        s2[k] = s1[k] + 32;
+    else
+        ____(1)____;
+    k++;
+}
+____(2)____;
+puts(s2);`,
+    blanks:[
+      { label:'空 (1)', ans:['s2[k]=s1[k]','s2[k] = s1[k]'], hint:'非字母字符原样复制到 s2' },
+      { label:'空 (2)', ans:["s2[k]='\\0'","s2[k] = '\\0'",'s2[k]=0','s2[k] = 0'], hint:'给新字符串手动补结束符！' }
+    ],
+    trace:'① 大写与小写 ASCII 码差 <code>32</code>（<code>\'a\'=97, \'A\'=65</code>），非字母原样赋值 <code>s2[k] = s1[k]</code>。<br>② 循环结束时 <code>k</code> 指向末尾下一位，必须补 <code>s2[k] = \'\\0\'</code>！',
+    pitfall:'循环外漏写 <code>s2[k] = \'\\0\';</code> 是 PTA 字符数组程序填空失分率最高的坑。'
+  },
+  {
+    id:'bk09', cat:'字符串', src:'PTA第14次作业 5-3', title:'桶计数：统计数字字符 \'0\'~\'9\' 出现次数',
+    desc:'用计数数组 A[10] 统计字符串 s1 中每个数字字符的出现次数。',
+    code:`int A[10] = {0};
+for (int k = 0; s1[k] != '\\0'; k++) {
+    if (s1[k] >= '0' && s1[k] <= '9')
+        ____(1)____;
+}
+for (int i = 0; i < 10; i++)
+    printf("%d出现%d次\\n", i, ____(2)____);`,
+    blanks:[
+      { label:'空 (1)', ans:["A[s1[k]-'0']++","A[s1[k] - '0']++","++A[s1[k]-'0']","A[s1[k]-48]++","A[s1[k]-'0']+=1"], hint:'字符减 \'0\' 映射为 0~9 下标再自增' },
+      { label:'空 (2)', ans:['A[i]'], hint:'数字 i 对应的计数' }
+    ],
+    trace:'① 核心映射：<code>\'0\'</code> 的 ASCII 是 48，因此 <code>s1[k] - \'0\'</code> 把字符 <code>\'0\'..\'9\'</code> 精确转为下标 <code>0..9</code>。<br>② 对应桶 <code>A[s1[k] - \'0\']++</code> 累加，最后打印 <code>A[i]</code>。',
+    pitfall:'忘减 <code>\'0\'</code> 直接写 <code>A[s1[k]]++</code> 会访问 <code>A[48..57]</code> 严重越界！'
+  },
+  {
+    id:'bk10', cat:'字符串', src:'PTA第14次作业 5-4', title:'提取字符串中所有数字字符拼成整数',
+    desc:'函数 fun 提取字符串 s 中所有数字字符（如 "1ae7$23" → 1723）并返回。',
+    code:`int fun(char s[]) {
+    int i, x = 0;
+    for (i = 0; ____(1)____; i++) {
+        if (____(2)____)
+            x = ____(3)____;
+    }
+    return x;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:["s[i]!='\\0'","s[i] != '\\0'",'s[i]!=0','s[i]'], hint:'遍历直到字符串结束符' },
+      { label:'空 (2)', ans:["s[i]>='0'&&s[i]<='9'","s[i] >= '0' && s[i] <= '9'","'0'<=s[i]&&s[i]<='9'"], hint:'判断当前字符是否为数字' },
+      { label:'空 (3)', ans:["x*10+s[i]-'0'","x*10+(s[i]-'0')","x * 10 + s[i] - '0'","x * 10 + (s[i] - '0')"], hint:'十进制左移一位再加当前数字值' }
+    ],
+    trace:'① <code>for</code> 条件为 <code>s[i] != \'\\0\'</code>。<br>② 判断 <code>s[i] &gt;= \'0\' &amp;&amp; s[i] &lt;= \'9\'</code>。<br>③ 十进制拼数套路：<code>x = x * 10 + (s[i] - \'0\')</code>。',
+    pitfall:'不要漏掉 <code>\'0\'</code> 的单引号写成 <code>s[i] - 0</code>！'
+  },
+  {
+    id:'bk11', cat:'字符串', src:'第13-14周讲义', title:'统计一行字符串中的单词个数（连续空格处理）',
+    desc:'单词间可能有一个或多个空格，也可能有首尾空格，统计单词总数。',
+    code:`int i, num = 0;
+if (str[0] != ' ' && str[0] != '\\0')
+    num = 1;
+for (i = 0; str[i + 1] != '\\0'; i++) {
+    if (____(1)____)
+        num++;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:["str[i]==' '&&str[i+1]!=' '","str[i] == ' ' && str[i+1] != ' '","str[i] == ' ' && str[i + 1] != ' '","str[i+1]!=' '&&str[i]==' '"], hint:'前一个字符是空格，且紧接着的下一个字符不是空格' }
+    ],
+    trace:'① 首字符非空格时先记 1 个单词。<br>② 之后每出现一次“空格 → 非空格”的跳变（<code>str[i] == \' \' &amp;&amp; str[i + 1] != \' \'</code>），就表示一个新单词开始！',
+    pitfall:'循环条件已写 <code>str[i + 1] != \'\\0\'</code>，保证 <code>str[i + 1]</code> 绝不会越界，也天然避免了结尾空格被多算。'
+  },
+  {
+    id:'bk12', cat:'字符串', src:'期末仿真', title:'字符串原地删除指定字符 ch（双下标读写）',
+    desc:'不开辅助数组，原地删除字符串 s 中所有等于 ch 的字符。',
+    code:`void delChar(char s[], char ch) {
+    int i, j = 0;
+    for (i = 0; s[i] != '\\0'; i++) {
+        if (____(1)____) {
+            ____(2)____;
+        }
+    }
+    ____(3)____;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['s[i]!=ch','s[i] != ch','ch!=s[i]'], hint:'保留不等于 ch 的字符' },
+      { label:'空 (2)', ans:['s[j++]=s[i]','s[j++] = s[i]'], hint:'把有效字符写到前方的写下标 j 处并递增 j' },
+      { label:'空 (3)', ans:["s[j]='\\0'","s[j] = '\\0'",'s[j]=0'], hint:'在新长度 j 处补结束符！' }
+    ],
+    trace:'① 读下标 <code>i</code> 遍历原串，写下标 <code>j</code> 指向新串尾部。<br>② 凡是 <code>s[i] != ch</code> 的字符执行 <code>s[j++] = s[i]</code>。<br>③ 循环结束后务必用 <code>s[j] = \'\\0\'</code> 截断旧尾巴！',
+    pitfall:'忘记 <code>s[j] = \'\\0\'</code> 会把原来留在后面的多余字符也一起输出！'
+  },
+  {
+    id:'bk13', cat:'结构体与指针', src:'期末仿真', title:'结构体数组按成绩降序排序',
+    desc:'对 n 个学生结构体数组 stu 按 score 从高到低冒泡排序，同分保持原顺序。',
+    code:`typedef struct { char name[20]; int score; } Stu;
+void sortStu(Stu stu[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (____(1)____) {
+                Stu t = stu[j];
+                ____(2)____;
+                stu[j + 1] = t;
+            }
+        }
+    }
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['stu[j].score<stu[j+1].score','stu[j].score < stu[j + 1].score','stu[j].score < stu[j+1].score'], hint:'降序：前面的分数严格小于后面才交换' },
+      { label:'空 (2)', ans:['stu[j]=stu[j+1]','stu[j] = stu[j + 1]','stu[j] = stu[j+1]'], hint:'同类型结构体直接整体赋值' }
+    ],
+    trace:'① 降序且保持同分顺序稳定：当 <code>stu[j].score &lt; stu[j + 1].score</code> 时交换。<br>② 同类型结构体可直接整体赋值 <code>stu[j] = stu[j + 1]</code>，姓名数组也会一起拷贝。',
+    pitfall:'切忌写成 <code>stu[j] &lt; stu[j+1]</code>（结构体不能直接用关系运算符比较），也不要写成 <code>stu.score[j]</code>！'
+  },
+  {
+    id:'bk14', cat:'结构体与指针', src:'期末仿真', title:'双指针实现一维数组原地反转',
+    desc:'用头指针 p 和尾指针 q 相向移动，原地反转长度 n 的整型数组 a。',
+    code:`void reverseArr(int *a, int n) {
+    int *p = a, *q = ____(1)____;
+    while (____(2)____) {
+        int t = *p;
+        *p = *q;
+        *q = t;
+        ____(3)____;
+    }
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['a+n-1','a + n - 1','&a[n-1]','&a[n - 1]'], hint:'指向数组最后一个元素' },
+      { label:'空 (2)', ans:['p<q','p < q'], hint:'头指针在尾指针左侧时继续交换' },
+      { label:'空 (3)', ans:['p++,q--','p++, q--','++p,--q','p++;q--'], hint:'头指针右移一位、尾指针左移一位（逗号表达式或分号皆可）' }
+    ],
+    trace:'① <code>q</code> 必须指向尾元素 <code>a + n - 1</code>（绝不是 <code>a + n</code>！）。<br>② 当 <code>p &lt; q</code> 时交换 <code>*p</code> 与 <code>*q</code>，然后 <code>p++, q--</code> 向中间靠拢。',
+    pitfall:'<code>q = a + n</code> 会越界访问垃圾内存！一定要减 1。'
+  },
+  {
+    id:'bk15', cat:'结构体与指针', src:'期末仿真', title:'指针手写字符串拷贝函数 my_strcpy',
+    desc:'不使用库函数，用指针把 src 指向的字符串（含末尾 \'\\0\'）完整拷贝到 dest。',
+    code:`void my_strcpy(char *dest, const char *src) {
+    while (____(1)____) {
+        *dest = *src;
+        ____(2)____;
+    }
+    ____(3)____;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:["*src!='\\0'","*src != '\\0'",'*src!=0','*src'], hint:'源指针尚未指向字符串结束符' },
+      { label:'空 (2)', ans:['dest++,src++','dest++, src++','dest++;src++','++dest,++src'], hint:'两个指针同步后移一位' },
+      { label:'空 (3)', ans:["*dest='\\0'","*dest = '\\0'",'*dest=0'], hint:'给目标字符串补结束符！' }
+    ],
+    trace:'① 循环条件判断源指针所指字符 <code>*src != \'\\0\'</code>。<br>② 逐字符拷贝后 <code>dest++, src++</code> 同步推进。<br>③ 跳出循环后一定别漏 <code>*dest = \'\\0\'</code>！',
+    pitfall:'也可以简写为单句 <code>while ((*dest++ = *src++) != \'\\0\');</code>，但在分步填空里看到循环外留了一行空，一定是用来补 <code>*dest = \'\\0\'</code>！'
+  },
+  {
+    id:'bk16', cat:'递归与文件', src:'期末仿真', title:'递归求最大公约数 GCD（辗转相除法）',
+    desc:'利用欧几里得算法 gcd(a, b) = gcd(b, a % b) 递归求两个正整数的最大公约数。',
+    code:`int gcd(int a, int b) {
+    if (____(1)____)
+        return ____(2)____;
+    return ____(3)____;
+}`,
+    blanks:[
+      { label:'空 (1)', ans:['b==0','b == 0','!b','0==b'], hint:'余数降为 0 时到达递归出口' },
+      { label:'空 (2)', ans:['a'], hint:'此时另一个参数 a 就是最大公约数' },
+      { label:'空 (3)', ans:['gcd(b,a%b)','gcd(b, a % b)','gcd(b, a%b)'], hint:'用 b 和 a%b 继续递归' }
+    ],
+    trace:'① 举例验算：<code>gcd(18, 12) → gcd(12, 6) → gcd(6, 0) → 返回 6</code>。<br>② 最小公倍数顺带记住：<code>lcm(a, b) = a / gcd(a, b) * b</code>（先除后乘防溢出）。',
+    pitfall:'不要写反参数顺序成 <code>gcd(a % b, b)</code>，会导致无限递归！'
+  },
+  {
+    id:'bk17', cat:'递归与文件', src:'期末仿真', title:'文本文件逐字符读取并统计大写字母个数',
+    desc:'以只读方式打开 in.txt，逐字符读取直到文件尾，统计其中大写字母个数并关闭文件。',
+    code:`FILE *fp = fopen("in.txt", ____(1)____);
+if (fp == NULL) return 1;
+int ch, cnt = 0;
+while ((ch = ____(2)____) != EOF) {
+    if (ch >= 'A' && ch <= 'Z') cnt++;
+}
+____(3)____;
+printf("%d\\n", cnt);`,
+    blanks:[
+      { label:'空 (1)', ans:['"r"'], hint:'文本只读模式字符串（带双引号）' },
+      { label:'空 (2)', ans:['fgetc(fp)','getc(fp)'], hint:'从文件流 fp 读取一个字符' },
+      { label:'空 (3)', ans:['fclose(fp)'], hint:'关闭文件指针释放资源' }
+    ],
+    trace:'① 只读文本模式用双引号 <code>"r"</code>（绝不能用单引号 <code>\'r\'</code>！）。<br>② 逐字符读取用 <code>fgetc(fp)</code>，且接收变量 <code>ch</code> 是 <code>int</code>。<br>③ 读完立刻 <code>fclose(fp)</code>。',
+    pitfall:'模式参数 <code>"r"</code> 必须是字符串（双引号），写成单引号 <code>\'r\'</code> 会直接编译报错！'
+  }
+];
+
+/* ---------- 5. 考前综合刷题库（60 题 · 吸收原有 36 题 + 第15周随堂测试 10 题 + 期末仿真） ---------- */
+const DRILL = [
+  /* ===== 第一章：基础与流程控制 (ch1, 7 题) ===== */
+  {
+    id:'d01', ch:'ch1', type:'单选', src:'期末仿真',
+    q:'执行 <code>int a = 3, b = 4; int c = (a++ &gt; 3) &amp;&amp; (++b &gt; 4);</code> 后，<code>a, b, c</code> 的值分别是：',
+    opts:['4, 5, 0','4, 4, 0','3, 4, 0','4, 4, 1'], ans:1,
+    hint:'先算左侧 a++ > 3 的真假，再看是否触发 && 短路。',
+    sol:'<code>a++</code> 先用旧值 3 比较 <code>3 &gt; 3</code> 得 <code>0</code>（假），随后 <code>a</code> 变 4；因 <code>&amp;&amp;</code> 左假短路，右侧 <code>++b</code> 不执行，故 <code>a=4, b=4, c=0</code>。'
+  },
+  {
+    id:'d02', ch:'ch1', type:'单选', src:'期末仿真',
+    q:'设有 <code>int a = 7, b = 2;</code>，以下表达式中值为 <code>3.5</code> 的是：',
+    opts:['<code>(double)(a / b)</code>','<code>(double)a / b</code>','<code>a / b * 1.0</code>','<code>1.0 * (a / b)</code>'], ans:1,
+    hint:'先整除再强转小数已经丢了！必须让除法发生前至少一边是浮点。',
+    sol:'A/C/D 都是先算整型除法 <code>7 / 2 = 3</code> 再转浮点得 <code>3.0</code>；只有 B 先把 <code>a</code> 转为 <code>7.0</code> 再除以 <code>2</code> 得 <code>3.5</code>。'
+  },
+  {
+    id:'d03', ch:'ch1', type:'单选', src:'期末仿真',
+    q:'已知 <code>int x = 5, y = 3;</code>，表达式 <code>(x &amp; y) + (x | y) + (x ^ y)</code> 的值是：',
+    opts:['12','14','15','16'], ans:1,
+    hint:'把 5 和 3 写成 4 位二进制：5 = 0101，3 = 0011。',
+    sol:'<code>5 &amp; 3 = 0001 (1)</code>，<code>5 | 3 = 0111 (7)</code>，<code>5 ^ 3 = 0110 (6)</code>；总和 <code>1 + 7 + 6 = 14</code>。'
+  },
+  {
+    id:'d04', ch:'ch1', type:'读程序写输出', src:'期末仿真',
+    q:'写出下面程序段的输出结果：' + codeBlock('int x = 2, s = 0;\nswitch (x) {\n    case 1: s += 1;\n    case 2: s += 2;\n    case 3: s += 3; break;\n    default: s += 10;\n}\nprintf("%d\\n", s);'),
+    hint:'注意 case 2 末尾有没有 break！',
+    sol:'从 <code>case 2</code> 进入，执行 <code>s += 2</code>（得 2）；无 <code>break</code> 穿透到 <code>case 3</code>，执行 <code>s += 3</code>（得 5），遇到 <code>break</code> 退出。最终输出：<b><code>5</code></b>。'
+  },
+  {
+    id:'d05', ch:'ch1', type:'单选', src:'期末仿真',
+    q:'执行语句 <code>int a = 2, b = 3; int k = (a += 2, b = a * 3, b - 1);</code> 后，<code>k</code> 的值为：',
+    opts:['4','11','12','2'], ans:1,
+    hint:'逗号表达式从左到右依次求值，整个表达式的值等于最后一个子表达式的值。',
+    sol:'先 <code>a += 2</code> 得 <code>a = 4</code>；再 <code>b = 4 * 3 = 12</code>；最后 <code>b - 1 = 11</code> 作为整个逗号表达式的值赋给 <code>k</code>。'
+  },
+  {
+    id:'d06', ch:'ch1', type:'判断', src:'期末仿真',
+    q:'在 <code>while (i &lt; 5) { if (i == 2) continue; i++; }</code> 中，当 <code>i</code> 初值为 <code>0</code> 时，循环会正常结束。',
+    opts:['正确','错误'], ans:1,
+    hint:'想想 i == 2 执行 continue 之后跳到哪一行，i++ 还会执行吗？',
+    sol:'<b>错误！</b>当 <code>i == 2</code> 时执行 <code>continue</code> 直接跳回 <code>while (i &lt; 5)</code>，后面的 <code>i++</code> 永远执行不到，造成<b>死循环</b>！'
+  },
+  {
+    id:'d07', ch:'ch1', type:'单选', src:'期末仿真',
+    q:'下列语句用于读入一个 <code>double</code> 变量 <code>x</code> 和一个字符 <code>ch</code>（输入为 <code>3.14\\nA</code>），写法最稳妥的是：',
+    opts:['<code>scanf("%f%c", &amp;x, &amp;ch);</code>','<code>scanf("%lf%c", &amp;x, &amp;ch);</code>','<code>scanf("%lf %c", &amp;x, &amp;ch);</code>','<code>scanf("%lf %c", x, ch);</code>'], ans:2,
+    hint:'double 用 %lf，且 %c 前加空格可以吃掉换行符。',
+    sol:'<code>double</code> 必须用 <code>%lf</code>，<code>%c</code> 前加空格跳过 <code>3.14</code> 后的回车符 <code>\'\\n\'</code>，且两个普通变量均须加 <code>&amp;</code>，故选 C。'
+  },
+
+  /* ===== 第二章：函数与预处理 (ch2, 9 题，吸收原自测 pp-1~5, bf-1~2) ===== */
+  {
+    id:'d08', ch:'ch2', type:'单选', src:'原有自测题库 / 讲义',
+    q:'设有宏定义 <code>#define M 2+3</code>，则表达式 <code>M * M</code> 的值是：',
+    opts:['25','11','10','13'], ans:1,
+    hint:'纯文本替换，绝不自动加括号！',
+    sol:'<code>M * M</code> 展开为 <code>2 + 3 * 2 + 3 = 2 + 6 + 3 = 11</code>。'
+  },
+  {
+    id:'d09', ch:'ch2', type:'单选', src:'第13-14周讲义',
+    q:'【第 7 章讲义原题】设有 <code>#define MULT(a, b) a * b</code>，则 <code>MULT(1+2, 3+4)</code> 展开计算后的结果是：',
+    opts:['21','11','13','9'], ans:1,
+    hint:'把 1+2 和 3+4 原样贴进 a * b 里。',
+    sol:'纯文本替换为 <code>1 + 2 * 3 + 4 = 1 + 6 + 4 = 11</code>。规范写法为 <code>#define MULT(a,b) ((a)*(b))</code>。'
+  },
+  {
+    id:'d10', ch:'ch2', type:'单选', src:'原有自测题库',
+    q:'设有 <code>#define SQ(x) ((x)*(x))</code>，若 <code>int i = 3; int y = SQ(i++);</code> 与调用函数 <code>sq(i++)</code> 相比，带参宏引发的问题是：',
+    opts:['编译一定报错','i 会被自增两次（多次求值副作用），结果与函数不同','带参宏必须检查参数类型','宏调用运行开销比函数更大'], ans:1,
+    hint:'把 i++ 原样代入两个 x 位置看看。',
+    sol:'展开为 <code>((i++) * (i++))</code>，实参表达式被求值两次导致 <code>i</code> 自增两次（副作用）。'
+  },
+  {
+    id:'d11', ch:'ch2', type:'单选', src:'第13-14周讲义',
+    q:'关于 <code>#include &lt;stdio.h&gt;</code> 与 <code>#include "myhead.h"</code> 的区别，正确的是：',
+    opts:['两者查找路径完全相同','尖括号直接查系统目录；双引号先查当前源文件目录，找不到再查系统目录','双引号不能包含系统头文件','包含头文件时可省略 .h 扩展名'], ans:1,
+    hint:'回顾讲义第 7 章 p.10-12。',
+    sol:'<code>&lt;&gt;</code> 直接找系统标准目录；<code>""</code> 先找当前目录，找不到再找系统目录；扩展名 <code>.h</code> 不能省。'
+  },
+  {
+    id:'d12', ch:'ch2', type:'判断', src:'第13-14周讲义',
+    q:'宏定义 <code>#define PI 3.14159;</code> 末尾多写一个分号没关系，语句 <code>s = PI * r * r;</code> 仍能正常编译。',
+    opts:['正确','错误'], ans:1,
+    hint:'把 3.14159; 原样贴进 s = PI * r * r; 里看看！',
+    sol:'<b>错误！</b>展开成 <code>s = 3.14159; * r * r;</code> 直接语法错误。预处理命令末尾不加分号。'
+  },
+  {
+    id:'d13', ch:'ch2', type:'单选', src:'原有自测题库',
+    q:'有以下函数定义，在 <code>main</code> 中连续执行 <code>printf("%d ", f()); printf("%d", f());</code> 的输出是：' + codeBlock('int f(void) {\n    static int x = 1;\n    x += 2;\n    return x;\n}'),
+    opts:['3 3','3 5','1 3','2 4'], ans:1,
+    hint:'static 局部变量只初始化一次，退出函数后值保留。',
+    sol:'第 1 次 <code>1 + 2 = 3</code>；第 2 次保留 3 再加 2 得 <code>5</code>，输出 <code>3 5</code>。'
+  },
+  {
+    id:'d14', ch:'ch2', type:'单选', src:'原有自测题库',
+    q:'关于 C 语言函数参数传递的说法正确的是：',
+    opts:['普通变量作实参时，修改形参会同时改变实参','一维数组名作实参时，传首元素地址，函数内修改会影响原数组','数组名作实参时会把整个数组复制一份传给形参','形参和实参必须同名'], ans:1,
+    hint:'值传递 vs 地址传递核心区分。',
+    sol:'普通变量与结构体变量是值传递；一维数组名作实参传递首元素地址，修改会影响原数组。'
+  },
+  {
+    id:'d15', ch:'ch2', type:'读程序写输出', src:'期末仿真',
+    q:'写出以下递归程序的输出结果：' + codeBlock('void bin(int n) {\n    if (n == 0) return;\n    bin(n / 2);\n    printf("%d", n % 2);\n}\nint main(void) { bin(6); return 0; }'),
+    hint:'注意 printf 在递归调用之后——回溯时才打印！',
+    sol:'调用链 <code>bin(6)→bin(3)→bin(1)→bin(0)</code>；回溯依次打印 <code>1%2=1</code>、<code>3%2=1</code>、<code>6%2=0</code>，输出 6 的二进制：<b><code>110</code></b>。'
+  },
+  {
+    id:'d16', ch:'ch2', type:'单选', src:'期末仿真',
+    q:'设有 <code>#define F(x) (x)*(x)</code>，则表达式 <code>12 / F(2)</code> 的值是：',
+    opts:['3','12','6','4'], ans:1,
+    hint:'没有最外层括号！展开后乘除同级从左到右算。',
+    sol:'展开为 <code>12 / (2) * (2) = 6 * 2 = 12</code>！必须定义成 <code>((x)*(x))</code> 才能得到 3。'
+  },
+
+  /* ===== 第三章：数组与字符串 (ch3, 14 题，全部吸收原自测 2d-1~6, str-1~6, bf-3~7) ===== */
+  {
+    id:'d17', ch:'ch3', type:'单选', src:'第13-14周讲义',
+    q:'【第 8 章数组 3 讲义原题】设有 <code>int a[8][10];</code>（int 占 4 字节，首地址 <code>a[0][0]</code> 为 1000），按行主序存放，则 <code>a[1][1]</code> 的地址是：',
+    opts:['1004','1036','1040','1044'], ans:3,
+    hint:'地址 = base + (行下标 × 列数 + 列下标) × sizeof(int)。',
+    sol:'<code>1000 + (1 * 10 + 1) * 4 = 1044</code>。公式里乘的是<b>列数 10</b>，不是行数 8！'
+  },
+  {
+    id:'d18', ch:'ch3', type:'单选', src:'原有自测题库',
+    q:'下列二维数组的定义与初始化中，编译会报错的是：',
+    opts:['<code>int a[2][3] = {1, 2, 3, 4};</code>','<code>int a[][3] = {1, 2, 3, 4};</code>','<code>int a[2][] = {1, 2, 3, 4};</code>','<code>int a[2][3] = {{1}, {4, 5}};</code>'], ans:2,
+    hint:'口诀：省行不省列！',
+    sol:'选项 C 省略了第二维（列数），编译器无法确定每行跨度，必然编译错误。'
+  },
+  {
+    id:'d19', ch:'ch3', type:'单选', src:'原有自测题库',
+    q:'若有定义 <code>int a[][3] = {1, 2, 3, 4, 5, 6, 7, 8, 9};</code>，则元素 <code>a[1][2]</code> 的值是：',
+    opts:['4','5','6','8'], ans:2,
+    hint:'下标从 0 起：第 0 行 {1,2,3}，第 1 行 {4,5,6}。',
+    sol:'<code>a[1][2]</code> 是第 1 行第 2 列，即 <code>6</code>。'
+  },
+  {
+    id:'d20', ch:'ch3', type:'单选', src:'原有自测题库',
+    q:'若有定义 <code>int a[2][3] = {{1}, {4, 5}};</code>，则表达式 <code>a[0][2] + a[1][2]</code> 的值为：',
+    opts:['0','5','6','不确定（随机值）'], ans:0,
+    hint:'花括号部分初始化时，剩余未写元素自动补 0。',
+    sol:'<code>a[0] = {1, 0, 0}</code>，<code>a[1] = {4, 5, 0}</code>，故 <code>0 + 0 = 0</code>。'
+  },
+  {
+    id:'d21', ch:'ch3', type:'判断', src:'第13-14周讲义',
+    q:'在 C 语言中，访问二维数组 <code>a</code> 的第 1 行第 2 列元素既可以写成 <code>a[1][2]</code>，也可以简写成 <code>a[1, 2]</code>。',
+    opts:['正确','错误'], ans:1,
+    hint:'1, 2 在 C 里是逗号表达式！',
+    sol:'<b>错误！</b><code>a[1, 2]</code> 等价于 <code>a[2]</code>（第 2 行首地址），不是单个元素。'
+  },
+  {
+    id:'d22', ch:'ch3', type:'单选', src:'第13-14周讲义',
+    q:'设有 <code>char s1[] = {\'S\',\'t\',\'r\',\'i\',\'n\',\'g\'};</code> 和 <code>char s2[] = "String";</code>，则 <code>sizeof(s1)</code> 与 <code>sizeof(s2)</code> 分别为：',
+    opts:['6 和 6','6 和 7','7 和 7','7 和 6'], ans:1,
+    hint:'双引号字符串常量末尾自动补 \'\\0\'。',
+    sol:'<code>s1</code> 不含 <code>\'\\0\'</code> 占 6 字节；<code>s2</code> 末尾自动带 <code>\'\\0\'</code> 占 7 字节。'
+  },
+  {
+    id:'d23', ch:'ch3', type:'单选', src:'第13-14周讲义',
+    q:'执行 <code>char str[] = {\'a\', \'b\', \'\\0\', \'c\', \'d\', \'\\0\'}; printf("%s", str);</code> 后的输出是：',
+    opts:['abcd','ab cd','ab','编译错误'], ans:2,
+    hint:'%s 遇到第一个 \'\\0\' 就会立刻停止。',
+    sol:'遇到下标 2 处的 <code>\'\\0\'</code> 立即停止打印，仅输出 <code>ab</code>。'
+  },
+  {
+    id:'d24', ch:'ch3', type:'单选', src:'原有自测题库',
+    q:'已有定义 <code>char str[20];</code>，以下能正确将字符串 <code>"XMU"</code> 存入 <code>str</code> 的语句是：',
+    opts:['<code>str = "XMU";</code>','<code>str[20] = "XMU";</code>','<code>strcpy(str, "XMU");</code>','<code>str == "XMU";</code>'], ans:2,
+    hint:'数组名是地址常量，不能用 = 直接赋值。',
+    sol:'必须使用 <code>strcpy(str, "XMU");</code>（头文件 <code>&lt;string.h&gt;</code>）。'
+  },
+  {
+    id:'d25', ch:'ch3', type:'判断', src:'第13-14周讲义',
+    q:'若题目规定输入一行长度不超过 100 个字符的字符串，定义 <code>char s[100];</code> 用来存放该字符串是完全安全且正确的。',
+    opts:['正确','错误'], ans:1,
+    hint:'长度 +1 铁律！',
+    sol:'<b>错误！</b>长度 100 的字符串加上末尾 <code>\'\\0\'</code> 共需 101 字节，至少开 <code>char s[101]</code>。'
+  },
+  {
+    id:'d26', ch:'ch3', type:'程序填空', src:'PTA第14次作业 5-2',
+    q:'将 <code>s1</code> 大小写互换存入 <code>s2</code>（其余字符不变）：' + codeBlock('int k = 0;\nwhile (s1[k] != \'\\0\') {\n    if (s1[k] >= \'a\' && s1[k] <= \'z\') s2[k] = s1[k] - 32;\n    else if (s1[k] >= \'A\' && s1[k] <= \'Z\') s2[k] = s1[k] + 32;\n    else ____(1)____;\n    k++;\n}\n____(2)____;\nputs(s2);'),
+    hint:'非字母原样拷贝；循环外给新串封尾！',
+    sol:'空 (1)：<code>s2[k] = s1[k]</code>；空 (2)：<code>s2[k] = \'\\0\'</code>（缺封尾会导致 <code>puts</code> 越界吐乱码）。'
+  },
+  {
+    id:'d27', ch:'ch3', type:'程序填空', src:'PTA第14次作业 5-4',
+    q:'提取字符串 <code>s</code> 中所有数字字符拼成整数返回（如 <code>"1ae7$23"</code> → <code>1723</code>）：' + codeBlock('int fun(char s[]) {\n    int i, x = 0;\n    for (i = 0; ____(1)____; i++)\n        if (____(2)____) x = ____(3)____;\n    return x;\n}'),
+    hint:'遍历到 \'\\0\'，判 \'0\'~\'9\'，十进制累乘累加。',
+    sol:'空 (1)：<code>s[i] != \'\\0\'</code>；空 (2)：<code>s[i] &gt;= \'0\' &amp;&amp; s[i] &lt;= \'9\'</code>；空 (3)：<code>x * 10 + (s[i] - \'0\')</code>。'
+  },
+  {
+    id:'d28', ch:'ch3', type:'程序填空', src:'PTA第13次作业',
+    q:'冒泡排序优化（<code>j</code> 从 1 起，每轮无交换提前结束）：' + codeBlock('for (i = 1; i < N; i++) {\n    int flag = 0;\n    for (j = 1; j <= ____(1)____; j++)\n        if (a[j-1] > a[j]) { int t=a[j-1]; a[j-1]=a[j]; a[j]=t; flag=1; }\n    if (____(2)____) break;\n}'),
+    hint:'比较 a[j-1] 和 a[j]，第 i 轮尾部已有 i-1 个元素归位。',
+    sol:'空 (1)：<code>N - i</code>；空 (2)：<code>flag == 0</code>（或 <code>!flag</code>）。'
+  },
+  {
+    id:'d29', ch:'ch3', type:'编程模板', src:'PTA第14次作业 7-1/7-7',
+    q:'【PTA #14 编程双核心】总结 <code>7-1 组个最小数</code>（50 位大数）与 <code>7-7 字符串中的最大正整数</code>（以 <code>#</code> 结束）的核心防坑模板。',
+    hint:'50 位不能用 long long；流式读取紧贴 # 前的数字段别漏结算！',
+    sol:'<b>7-1 组个最小数：</b>先从 <code>1..9</code> 找最小非零数字输出一次并 <code>cnt[i]--</code>，再从 <code>0..9</code> 依次打印剩余全部数字（直接逐字符打印，绝不拼整数）。<br><b>7-7 最大正整数：</b>用 <code>getchar()</code> 读到 <code>#</code>，数字段累乘进 <code>cur</code>，遇非数字结算最大值；<b>退出循环后再补结算一次</b>防止漏掉紧贴 <code>#</code> 的数字段（如 <code>abc999#</code>）！'
+  },
+  {
+    id:'d30', ch:'ch3', type:'编程模板', src:'PTA第14次作业 7-6',
+    q:'【PTA #14 7-6 多行字符串转带符号整数】遇到 <code>"###"</code> 结束；首数字前出现 <code>\'-\'</code> 才判负，且不能输出 <code>-0</code>。关键状态变量怎么设？',
+    hint:'维护 hasDigit 与 neg 两个标记，只有 !hasDigit 时遇到的 \'-\' 才置 neg=1。',
+    sol:'用 <code>fgets</code> 读行并去 <code>\\r\\n</code>，判 <code>strcmp(s, "###") == 0</code> 退出；遍历时若 <code>!hasDigit &amp;&amp; s[i] == \'-\'</code> 则 <code>neg = 1</code>；最后仅当 <code>neg &amp;&amp; num != 0</code> 才输出负号。'
+  },
+
+  /* ===== 第四章：构造类型 (ch4, 13 题，全部吸收 PTA #14 2-1~2-6 与原自测 st-1~7, et-1~5) ===== */
+  {
+    id:'d31', ch:'ch4', type:'单选', src:'PTA第14次作业 2-1',
+    q:'若有定义 <code>struct student { int num; char name[20]; float score; } stu;</code>，下列叙述<b>不正确</b>的是：',
+    opts:['struct 是结构体类型的关键字','struct student 是用户定义的结构体类型','num、score 都是结构体成员名','stu 是用户定义的结构体类型名'], ans:3,
+    hint:'没有 typedef 时，大括号后面的标识符是变量名！',
+    sol:'<code>stu</code> 是结构体<b>变量名</b>而非类型名，选 D。'
+  },
+  {
+    id:'d32', ch:'ch4', type:'单选', src:'PTA第14次作业 2-2',
+    q:'设有 <code>union un { char c; int i; double d; } x; int y;</code>，下列语句正确的是：',
+    opts:['<code>x = 10.5;</code>','<code>y = x;</code>','<code>x.c = 101;</code>','<code>printf("%d", x);</code>'], ans:2,
+    hint:'共用体必须落到具体成员才能赋值或打印。',
+    sol:'<code>x.c = 101;</code> 合法（将 ASCII 101 字符 <code>\'e\'</code> 存入成员 <code>c</code>），选 C。'
+  },
+  {
+    id:'d33', ch:'ch4', type:'单选', src:'PTA第14次作业 2-3',
+    q:'设有 <code>struct worker { int x; float y; } a;</code>，以下赋值语句正确的是：',
+    opts:['<code>worker.x = 10;</code>','<code>a = 10;</code>','<code>a.x = 10;</code>','<code>struct worker.x = 10;</code>'], ans:2,
+    hint:'必须用“结构体变量名.成员名”。',
+    sol:'<code>worker</code> 是类型标签名不是变量，正确写法为 <code>a.x = 10;</code>，选 C。'
+  },
+  {
+    id:'d34', ch:'ch4', type:'单选', src:'PTA第14次作业 2-4',
+    q:'设有 <code>struct worker { char name[17]; int age; int score; } x;</code>（设 <code>sizeof(int)=4</code>），按本课传统题口径 <code>x</code> 所占字节数为：',
+    opts:['17','21','25','4'], ans:2,
+    hint:'看清四个选项里有没有 4 字节对齐值 28！',
+    sol:'选项中没有对齐值 28，按成员直接相加 <code>17 + 4 + 4 = 25</code>，选 C。（若选项出现 28 且题目强调内存对齐，则按 4 字节对齐选 28。）'
+  },
+  {
+    id:'d35', ch:'ch4', type:'单选', src:'PTA第14次作业 2-5',
+    q:'关于 <code>typedef</code> 的叙述中，<b>错误</b>的是：',
+    opts:['用 typedef 可以增加一种新的数据类型','typedef 只是将已存在的类型用一个新的名字来代表','typedef 可以为各种类型说明一个新名，但不能为变量说明新名','用 typedef 为类型起别名通常能增强程序可读性'], ans:0,
+    hint:'typedef 起外号，绝不创造新类型！',
+    sol:'<code>typedef</code> 不会增加/创造新类型，选 A。'
+  },
+  {
+    id:'d36', ch:'ch4', type:'单选', src:'PTA第14次作业 2-6',
+    q:'执行 <code>struct { int x, y; } s[2] = { {1, 3}, {2, 7} }; printf("%d\\n", s[0].y / s[1].x);</code> 的输出结果是：',
+    opts:['0','1','2','3'], ans:1,
+    hint:'先取 s[0].y 和 s[1].x，再做整型除法！',
+    sol:'<code>s[0].y = 3</code>，<code>s[1].x = 2</code>，整型除法 <code>3 / 2 = 1</code>，选 B。'
+  },
+  {
+    id:'d37', ch:'ch4', type:'单选', src:'第13-14周讲义',
+    q:'【第 9 章讲义原题】若有 <code>struct cmplx { int x, y; } c[] = {1, 2, 3, 4};</code>，访问第 1 个结构体元素的 <code>y</code> 成员（值为 2）应写为：',
+    opts:['<code>c.y[0]</code>','<code>c[0].y</code>','<code>cmplx[0].y</code>','<code>c[1].y</code>'], ans:1,
+    hint:'下标 [0] 紧跟结构体数组名 c。',
+    sol:'<code>c[0]</code> 是 <code>{1, 2}</code>，其 <code>y</code> 成员为 <code>c[0].y</code>，选 B。'
+  },
+  {
+    id:'d38', ch:'ch4', type:'单选', src:'第13-14周讲义',
+    q:'若有 <code>union U { int a; int b; float c; } vu;</code>，执行 <code>vu.a=1; vu.b=2; vu.c=3.0f;</code> 后，<code>printf("%d", vu.a);</code> 的结果是：',
+    opts:['1','2','3','既不是 1 也不是 2 或 3（已被浮点编码覆盖）'], ans:3,
+    hint:'共用体同一时刻只有最后写入的成员有效！',
+    sol:'<code>vu.c = 3.0f</code> 写入 4 字节 IEEE 754 编码（<code>00 00 40 40</code>），完全冲掉了先前的整型值，选 D。'
+  },
+  {
+    id:'d39', ch:'ch4', type:'判断', src:'原有自测题库',
+    q:'同类型的两个结构体变量 <code>s1</code> 和 <code>s2</code>，既可直接 <code>s1 = s2;</code> 整体赋值，也可直接 <code>if (s1 == s2)</code> 整体判等。',
+    opts:['正确','错误'], ans:1,
+    hint:'整体赋值可以，整体比较可以吗？',
+    sol:'<b>错误！</b>同类型结构体可以整体赋值，但<b>不能</b>用 <code>==</code> 整体比较，必须逐成员比较。'
+  },
+  {
+    id:'d40', ch:'ch4', type:'判断', src:'第13-14周讲义',
+    q:'定义共用体变量时可以同时给多个成员赋初值：<code>union Data { int a; double b; } d = {10, 3.5};</code>。',
+    opts:['正确','错误'], ans:1,
+    hint:'共用体合租同一块内存！',
+    sol:'<b>错误！</b>共用体初始化只能提供一个初值（赋给第一个成员），且花括号不能省。'
+  },
+  {
+    id:'d41', ch:'ch4', type:'单选', src:'原有自测题库',
+    q:'设有 <code>enum Color { RED, GREEN = 5, BLUE, YELLOW = 2, BLACK };</code>，则 <code>RED, BLUE, BLACK</code> 依次为：',
+    opts:['0, 6, 3','1, 6, 3','0, 5, 2','1, 6, 7'], ans:0,
+    hint:'首元素默认 0，其余未指定项 = 前项 + 1。',
+    sol:'<code>RED=0, GREEN=5, BLUE=6, YELLOW=2, BLACK=3</code>，选 A。'
+  },
+  {
+    id:'d42', ch:'ch4', type:'单选', src:'第13-14周讲义',
+    q:'【第 9 章讲义原题】若有 <code>enum date { year, month, day } d;</code>，下列语句合法的是：',
+    opts:['<code>year = 1;</code>','<code>d = "year";</code>','<code>d = year;</code>','<code>date = month;</code>'], ans:2,
+    hint:'枚举元素是整型常量，不是变量也不是字符串。',
+    sol:'<code>d = year;</code> 合法，选 C。'
+  },
+  {
+    id:'d43', ch:'ch4', type:'单选', src:'原有自测题库',
+    q:'设有如下两段代码，其中真正属于<b>指针变量</b>的一共有几个？' + codeBlock('typedef char* PSTR;\nPSTR a, b;\n#define PSTR2 char*\nPSTR2 c, d;'),
+    opts:['2 个（a, c）','3 个（a, b, c）','4 个（a, b, c, d）','1 个（a）'], ans:1,
+    hint:'把 #define 纯文本展开成 char* c, d; 看看 d 是什么类型！',
+    sol:'<code>typedef</code> 使 <code>a, b</code> 均为 <code>char*</code>；<code>#define</code> 展开为 <code>char* c, d;</code>，仅 <code>c</code> 是指针、<code>d</code> 是普通 <code>char</code>，共 <b>3 个</b>，选 B。'
+  },
+
+  /* ===== 第五章：指针（13 题：含全部 7 道第15周随堂测试·指针 + 3 道第15周随堂测试·指针与函数 + 3 道压轴进阶） ===== */
+  {
+    id:'d44', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'已定义 <code>int a, *p;</code>，下列赋值表达式中正确的是：',
+    opts:['<code>*p = a</code>','<code>p = *a</code>','<code>p = &amp;a</code>','<code>*p = &amp;a</code>'], ans:2,
+    hint:'p 尚未指向有效内存，a 也不是指针。',
+    sol:'<code>p</code> 未初始化不能解引用 <code>*p</code>（A/D 错）；<code>a</code> 是普通 <code>int</code> 不能 <code>*a</code>（B 错）；<code>p = &amp;a</code> 将 <code>a</code> 的地址赋给指针 <code>p</code>，正确！选 C。'
+  },
+  {
+    id:'d45', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'下列语句<b>不正确</b>的是：',
+    opts:['<code>int a, *p = &amp;a;</code>','<code>int a, *p; *p = &amp;a;</code>','<code>int a, *p; p = &amp;a;</code>','<code>int a, *p; p = &amp;a; *p = *p + 10;</code>'], ans:1,
+    hint:'分清“定义初始化时的 *p=&a”与“定义后的赋值语句 *p=&a”！',
+    sol:'A 是定义时初始化指针 <code>p</code>（合法）；B 中独立语句 <code>*p = &amp;a;</code> 试图把 <code>int*</code> 地址赋给 <code>int</code> 类型的 <code>*p</code>（且 <code>p</code> 是野指针），<b>错误</b>！选 B。'
+  },
+  {
+    id:'d46', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'执行以下程序段后的输出结果是：' + codeBlock('int a = 10, *p = &a;\n*p = *p + 10;\nprintf("a=%d\\n", a);'),
+    opts:['<code>a=10</code>','<code>a=11</code>','<code>a=20</code>','<code>a=21</code>'], ans:2,
+    hint:'p 指向 a，*p 等价于变量 a 本身。',
+    sol:'<code>*p = *p + 10;</code> 等价于 <code>a = a + 10;</code>，故 <code>a</code> 变为 <code>20</code>，输出 <code>a=20</code>，选 C。'
+  },
+  {
+    id:'d47', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'已定义 <code>int x, *p = &amp;x;</code>，则下列表达式中<b>错误</b>的是：',
+    opts:['<code>*&amp;x</code>','<code>&amp;*x</code>','<code>*&amp;p</code>','<code>&amp;*p</code>'], ans:1,
+    hint:'单目运算符 * 和 & 都是右结合（从右往左算）！',
+    sol:'<code>*&amp;x</code> 等价 <code>x</code>，<code>*&amp;p</code> 等价 <code>p</code>，<code>&amp;*p</code> 等价 <code>&amp;x</code> 即 <code>p</code>；唯独 <code>&amp;*x</code> 先算 <code>*x</code>，但 <code>x</code> 不是指针，编译报错！选 B。'
+  },
+  {
+    id:'d48', ch:'ch5', type:'多选', src:'第15周随堂测试·指针',
+    q:'【多选题】已定义 <code>int a = 1, *b = &amp;a;</code>，则 <code>printf("%d\\n", b);</code> 的输出结果为（请选择所有正确项）：',
+    opts:['a 的值','a 的地址','b 的值','b 的地址'], ans:[1, 2],
+    hint:'指针变量 b 里面装的是什么？它和 a 的地址是什么关系？',
+    sol:'因为 <code>b = &amp;a</code>，指针变量 <code>b</code> 中存放的值<b>正是变量 <code>a</code> 的地址</b>，因此打印 <code>b</code> 输出的既是 <b>B. <code>a</code> 的地址</b>，也是 <b>C. <code>b</code> 的值</b>！（注：<code>*b</code> 才是 <code>a</code> 的值，<code>&amp;b</code> 才是 <code>b</code> 的地址。）'
+  },
+  {
+    id:'d49', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'已定义 <code>int x, *p, *p1 = &amp;x, *p2 = &amp;x;</code>，则下列表达式中<b>错误</b>的是：',
+    opts:['<code>x = *p1 + *p2</code>','<code>p = p1</code>','<code>p = p1 + p2</code>','<code>x = p1 - p2</code>'], ans:2,
+    hint:'C 语言对两个指针之间允许做减法，禁止做什么运算？',
+    sol:'两个指针<b>严禁相加</b>（<code>p1 + p2</code> 编译报错）；同对象/同数组指针可以相减得到整型偏移差（<code>p1 - p2 == 0</code>），选 C。'
+  },
+  {
+    id:'d50', ch:'ch5', type:'单选', src:'第15周随堂测试·指针',
+    q:'已定义 <code>int a = 1, *b = &amp;a;</code>，则 <code>printf("%d\\n", *b);</code> 的输出结果为：',
+    opts:['a 的值','a 的地址','b 的值','b 的地址'], ans:0,
+    hint:'对比上一道打印 b 的多选题，这里加了 * 解引用！',
+    sol:'<code>*b</code> 解引用取出 <code>b</code> 所指对象 <code>a</code> 的内容（即 <code>1</code>），也就是 <b>A. <code>a</code> 的值</b>。'
+  },
+  {
+    id:'d51', ch:'ch5', type:'读程序写输出', src:'第15周随堂测试·指针与函数',
+    q:'写出下面程序的输出结果：' + codeBlock('void fun(int x, int *y) {\n    x = 5;\n    *y = 5;\n}\nint main(void) {\n    int a = 2, b = 2;\n    fun(a, &b);\n    printf("%d\\n%d\\n", a, b);\n    return 0;\n}'),
+    hint:'x 是值传递，*y 是地址传递！',
+    sol:'<code>x = 5</code> 只改了形参副本，不影响实参 <code>a</code>（仍为 <code>2</code>）；<code>*y = 5</code> 通过地址 <code>&amp;b</code> 直接修改了 <code>b</code>（变为 <code>5</code>）。<br>输出两行：<b><code>2</code></b> 和 <b><code>5</code></b>。'
+  },
+  {
+    id:'d52', ch:'ch5', type:'读程序写输出', src:'第15周随堂测试·指针与函数',
+    q:'写出下面程序的输出结果：' + codeBlock('int fun(int a, int *b) {\n    a++;\n    (*b)++;\n    return a + *b;\n}\nint main(void) {\n    int x = 1, y = 2;\n    printf("%d\\n", fun(x, &y));\n    printf("%d\\n", fun(x, &y));\n    return 0;\n}'),
+    hint:'第一次调用结束后，x 和 y 各自变成了多少？',
+    sol:'第 1 次调用 <code>fun(1, &amp;y)</code>：形参 <code>a</code> 变 <code>2</code>（实参 <code>x</code> 仍为 <code>1</code>），<code>(*b)++</code> 使 <code>y</code> 从 <code>2→3</code>，返回 <code>2 + 3 = 5</code>。<br>第 2 次调用 <code>fun(1, &amp;y)</code>：<code>x</code> 仍为 <code>1</code> 故 <code>a</code> 变 <code>2</code>，<code>y</code> 从 <code>3→4</code>，返回 <code>2 + 4 = 6</code>。<br>输出两行：<b><code>5</code></b> 和 <b><code>6</code></b>。'
+  },
+  {
+    id:'d53', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与函数',
+    q:'设有函数 <code>void p(int *x) { printf("%d\\n", *x); }</code> 与 <code>int a = 3;</code>，以下正确调用该函数的是：',
+    opts:['<code>p(a);</code>','<code>p(&amp;a);</code>','<code>p(*a);</code>','<code>p(int *a);</code>'], ans:1,
+    hint:'形参类型是 int *，实参必须传 int 变量的地址！',
+    sol:'实参须为 <code>int *</code> 类型的地址 <code>&amp;a</code>，选 B。'
+  },
+  {
+    id:'d54', ch:'ch5', type:'读程序写输出', src:'期末仿真',
+    q:'写出以下指针自增与结构体指针程序的输出结果：' + codeBlock('struct P { int x, y; } a[2] = {{10, 20}, {30, 40}}, *p = a;\nprintf("%d ", p->x++);\nprintf("%d ", (p++)->y);\nprintf("%d\\n", p->x);'),
+    hint:'分清 p->x++（改成员不动指针）与 (p++)->y（取当前 y 后移动指针）！',
+    sol:'① <code>p-&gt;x++</code> 输出 <code>10</code>，<code>a[0].x</code> 变 <code>11</code>，<code>p</code> 仍指 <code>a[0]</code>。<br>② <code>(p++)-&gt;y</code> 输出 <code>a[0].y</code> 即 <code>20</code>，随后 <code>p</code> 移到 <code>a[1]</code>。<br>③ <code>p-&gt;x</code> 输出 <code>a[1].x</code> 即 <code>30</code>。<br>最终输出：<b><code>10 20 30</code></b>。'
+  },
+  {
+    id:'d55', ch:'ch5', type:'单选', src:'期末仿真',
+    q:'设有 <code>int a[2][3] = {{1,2,3}, {4,5,6}}; int (*p)[3] = a;</code>，则表达式 <code>*(*(p + 1) + 2)</code> 的值是：',
+    opts:['3','4','5','6'], ans:3,
+    hint:'p 是行指针，p+1 跳到第 1 行，再 +2 到第 2 列。',
+    sol:'<code>*(*(p + 1) + 2)</code> 完全等价于 <code>a[1][2]</code>，即 <code>6</code>，选 D。'
+  },
+  {
+    id:'d56', ch:'ch5', type:'单选', src:'期末仿真',
+    q:'设有 <code>char *p = "hello"; char s[] = "hello";</code>，以下语句中<b>安全合法</b>的是：',
+    opts:['<code>p[0] = \'H\';</code>','<code>s = "world";</code>','<code>p = "world"; s[0] = \'H\';</code>','<code>strcpy(p, "world");</code>'], ans:2,
+    hint:'字符指针可换指向不可改内容；字符数组可改内容不可换指向。',
+    sol:'<code>p</code> 指向只读常量区不能写入（A/D 崩溃）；<code>s</code> 是数组名不能整体赋值（B 编译错）；只有 C 中 <code>p = "world"</code>（换指向）和 <code>s[0] = \'H\'</code>（改栈数组）均合法，选 C。'
+  },
+  {
+    id:'d61', ch:'ch5', type:'判断', src:'第15周随堂测试·指针与数组',
+    q:'数组名代表该数组的首地址，是一个指针常量。',
+    opts:['正确','错误'], ans:0,
+    hint:'数组名的值固定为首元素地址，不能在运行时被重新赋值或自增。',
+    sol:'<b>正确（是）！</b>数组名代表该数组首地址，是一个不可修改的指针常量（因此 <code>a++</code>、<code>a = ...</code> 均非法）。'
+  },
+  {
+    id:'d62', ch:'ch5', type:'判断', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>int a[10], *p; p = a;</code>，这相当于把数组 <code>a</code> 的首元素的地址赋给指针变量 <code>p</code>。',
+    opts:['正确','错误'], ans:0,
+    hint:'数组名在赋值表达式中退化为什么？',
+    sol:'<b>正确（是）！</b><code>p = a;</code> 就是把 <code>a[0]</code> 的地址赋给 <code>p</code>。'
+  },
+  {
+    id:'d63', ch:'ch5', type:'判断', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>int a[10], *p;</code>，语句 <code>p = a;</code> 等价于 <code>p = &amp;a[0];</code>。',
+    opts:['正确','错误'], ans:0,
+    hint:'一维数组名 a 与 &a[0] 在地址值和类型上完全一致。',
+    sol:'<b>正确（是）！</b><code>a</code> 与 <code>&amp;a[0]</code> 均为 <code>int *</code> 类型且指向首元素，完全等价。'
+  },
+  {
+    id:'d64', ch:'ch5', type:'判断', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>int a[10]; int *p1 = a[0], *p2 = &amp;a[9];</code>，则 <code>p2 - p1</code> 得到两个数组元素地址的差值。',
+    opts:['正确','错误'], ans:1,
+    hint:'看两处破绽：p2-p1 算的是“地址字节差值”还是“元素个数差”？另外 p1=a[0] 对吗？',
+    sol:'<b>错误（否）！</b>① 同一数组两指针相减 <code>p2 - p1</code> 得到的是相差的<b>元素个数</b>（此处应为 9），而不是内存地址的字节差值（36）；② 题干 <code>int *p1 = a[0]</code> 还漏了取地址符 <code>&amp;</code>！'
+  },
+  {
+    id:'d65', ch:'ch5', type:'判断', src:'第15周随堂测试·指针与数组',
+    q:'在 C 语言中，两个指针不能相加。',
+    opts:['正确','错误'], ans:0,
+    hint:'指针可以加减整数、同数组指针可以相减，但能 p1 + p2 吗？',
+    sol:'<b>正确（是）！</b>C 语言严禁两个指针相加（两个内存地址相加无意义）。'
+  },
+  {
+    id:'d66', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>int a[] = {1, 2, 3, 4}, *p = a;</code>，下列表达式中值<b>不等于 2</b>（甚至非法）的是：',
+    opts:['<code>*(a + 1)</code>','<code>*(p + 1)</code>','<code>*(++a)</code>','<code>*(++p)</code>'], ans:2,
+    hint:'数组名 a 是指针常量，能做 ++a 吗？',
+    sol:'<code>*(a+1)</code>、<code>*(p+1)</code>、<code>*(++p)</code> 值均为 <code>a[1] == 2</code>；而数组名 <code>a</code> 是常量，<code>++a</code> 直接<b>编译错误</b>！选 C。'
+  },
+  {
+    id:'d67', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>int a[] = {1, 2, 3, 4}, *p = a + 1;</code>，则 <code>p[2]</code> 的值是：',
+    opts:['2','3','4','无意义'], ans:2,
+    hint:'记住 p[2] 完全等价于 *(p + 2)！',
+    sol:'<code>p</code> 指向 <code>a[1]</code>，所以 <code>p[2] == *(p + 2) == *(a + 1 + 2) == a[3] == 4</code>，选 C。'
+  },
+  {
+    id:'d68', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与数组',
+    q:'执行 <code>char s[] = "ABCD"; printf("%s", s + 1);</code> 的输出结果是：',
+    opts:['<code>ABCD1</code>','<code>B</code>','<code>BCD</code>','<code>ABCD</code>'], ans:2,
+    hint:'s + 1 指向字符 \'B\'，%s 会从该地址一直打印到 \'\\0\'！',
+    sol:'<code>s + 1</code> 是 <code>&amp;s[1]</code>，<code>%s</code> 从 <code>\'B\'</code> 开始连续输出直到 <code>\'\\0\'</code>，得 <code>BCD</code>，选 C。'
+  },
+  {
+    id:'d69', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与数组',
+    q:'设有 <code>char str[] = "abcd", *ptr = str;</code>，则 <code>*(ptr + 4)</code> 的值为：',
+    opts:['<code>d</code>','<code>0</code>','<code>\'0\'</code>','字符 d 的地址'], ans:1,
+    hint:'数清下标：str[0]=\'a\', str[1]=\'b\', str[2]=\'c\', str[3]=\'d\'，那 str[4] 是什么？',
+    sol:'<code>*(ptr + 4)</code> 即 <code>str[4]</code>，是字符串自动附带的结束符 <code>\'\\0\'</code>，其 ASCII 数值为整数 <b><code>0</code></b>（绝不是字符 <code>\'0\'</code>，后者是 48），选 B。'
+  },
+  {
+    id:'d70', ch:'ch5', type:'单选', src:'第15周随堂测试·指针与数组',
+    q:'下列对字符串变量初始化或赋值<b>错误</b>的是：',
+    opts:['<code>char a[] = "OK";</code>','<code>char *a = "OK";</code>','<code>char a[10]; a = "OK";</code>','<code>char *a; a = "OK";</code>'], ans:2,
+    hint:'数组只能在定义时初始化，定义之后还能用 = 整体赋值吗？',
+    sol:'C 中 <code>a</code> 是字符数组名（地址常量），定义后不能直接 <code>a = "OK";</code>，必须用 <code>strcpy(a, "OK");</code>；而 D 中 <code>a</code> 是 <code>char*</code> 指针变量，可以先定义再指向 <code>"OK"</code>，完全合法！选 C。'
+  },
+
+  /* ===== 第六章：文件操作 (ch6, 4 题) ===== */
+  {
+    id:'d57', ch:'ch6', type:'单选', src:'期末仿真',
+    q:'若文件 <code>a.txt</code> 已存在且内有旧数据，以哪个模式调用 <code>fopen("a.txt", mode)</code> 会<b>清空原有数据</b>？',
+    opts:['<code>"r"</code>','<code>"a"</code>','<code>"r+"</code>','<code>"w"</code>'], ans:3,
+    hint:'只有带 w 的模式会清空已存在文件。',
+    sol:'<code>"w"</code>（及 <code>"w+"</code>）打开已存在文件时会直接截断清空，选 D。'
+  },
+  {
+    id:'d58', ch:'ch6', type:'单选', src:'期末仿真',
+    q:'下列文件读写函数调用中，文件指针 <code>fp</code> 参数位置写法正确的是：',
+    opts:['<code>fputc(fp, \'A\');</code>','<code>fprintf("%d", fp, x);</code>','<code>fgets(buf, 80, fp);</code>','<code>fscanf("%d", &amp;x, fp);</code>'], ans:2,
+    hint:'fscanf/fprintf 的 fp 在最前；fgetc/fputc/fgets/fputs 的 fp 在最后！',
+    sol:'<code>fgets(buf, 80, fp)</code> 的 <code>fp</code> 在最后，完全正确，选 C。'
+  },
+  {
+    id:'d59', ch:'ch6', type:'判断', src:'期末仿真',
+    q:'使用 <code>fputs("hello", fp);</code> 向文件写入字符串时，函数会自动在 <code>"hello"</code> 末尾追加一个换行符 <code>\'\\n\'</code>。',
+    opts:['正确','错误'], ans:1,
+    hint:'对比 puts 和 fputs 的唯一行为差异！',
+    sol:'<b>错误！</b><code>puts</code> 会自动追加换行，但 <code>fputs</code> <b>不会</b>自动追加换行符。'
+  },
+  {
+    id:'d60', ch:'ch6', type:'单选', src:'期末仿真',
+    q:'想把刚写入内容的文件位置指针重新移回文件开头，应调用的标准库函数是：',
+    opts:['<code>feof(fp)</code>','<code>rewind(fp)</code>','<code>fclose(fp)</code>','<code>ftell(fp)</code>'], ans:1,
+    hint:'相当于 fseek(fp, 0L, SEEK_SET)。',
+    sol:'<code>rewind(fp)</code> 将文件位置指针重置到文件开头并清除错误标志，选 B。'
+  }
+];
+
+/* ---------- 6. 考前代码模板卡（9 大机考速抄模板，1 键复制） ---------- */
+const TEMPLATES = [
+  {
+    id:'tpl1', title:'1. 安全快读整行字符串（含处理 scanf 换行残留）', tag:'字符串必用',
+    note:'需要读取含空格的整行字符串时优先用 <code>fgets</code>；若前面先读了整数 <code>n</code>，记得用 <code>getchar()</code> 或 <code>scanf("%d\\n", &amp;n)</code> 吃掉回车。',
+    code:`#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    int n;
+    char s[205];
+    scanf("%d", &n);
+    getchar(); // 吃掉数字后面的 '\\n'
+    for (int i = 0; i < n; i++) {
+        if (!fgets(s, sizeof(s), stdin)) break;
+        int len = (int)strlen(s);
+        while (len > 0 && (s[len - 1] == '\\n' || s[len - 1] == '\\r')) {
+            s[--len] = '\\0';
+        }
+        // 此时 s[0..len-1] 为纯净整行字符串
+    }
+    return 0;
+}`
+  },
+  {
+    id:'tpl2', title:'2. 冒泡排序（含 flag 提前结束优化 · 对齐讲义）', tag:'PTA 高频',
+    note:'降序只需把 <code>a[j - 1] &gt; a[j]</code> 改为 <code>&lt;</code>。',
+    code:`void bubbleSort(int a[], int n) {
+    for (int i = 1; i < n; i++) {
+        int flag = 0;
+        for (int j = 1; j <= n - i; j++) {
+            if (a[j - 1] > a[j]) {
+                int t = a[j - 1];
+                a[j - 1] = a[j];
+                a[j] = t;
+                flag = 1;
+            }
+        }
+        if (flag == 0) break;
+    }
+}`
+  },
+  {
+    id:'tpl3', title:'3. 选择排序（升序通用）', tag:'排序基础',
+    note:'每轮最多交换 1 次；记住 <code>minIdx</code> 存的是下标不是元素值。',
+    code:`void selectSort(int a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[minIdx]) minIdx = j;
+        }
+        if (minIdx != i) {
+            int t = a[i]; a[i] = a[minIdx]; a[minIdx] = t;
+        }
+    }
+}`
+  },
+  {
+    id:'tpl4', title:'4. qsort 结构体多关键字排序（总分降序、学号升序）', tag:'机考提速神器',
+    note:'引入 <code>&lt;stdlib.h&gt;</code>；比较函数用三元比较避免直接相减溢出的风险。',
+    code:`#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    int id;
+    char name[25];
+    int score;
+} Stu;
+
+int cmpStu(const void *pa, const void *pb) {
+    const Stu *a = (const Stu *)pa;
+    const Stu *b = (const Stu *)pb;
+    if (a->score != b->score) return (b->score > a->score) ? 1 : -1; // 分数降序
+    return (a->id > b->id) - (a->id < b->id);                         // 学号升序
+}
+
+// 调用方式：qsort(stu, n, sizeof(Stu), cmpStu);`
+  },
+  {
+    id:'tpl5', title:'5. 素数判断 + 最大公约数 GCD + 最小公倍数 LCM', tag:'数论常考',
+    note:'素数特判 <code>n &lt; 2</code>，循环写 <code>i &lt;= n / i</code> 防 <code>i * i</code> 溢出；LCM 先除后乘防溢出。',
+    code:`int isPrime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i <= n / i; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+int gcd(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+long long lcm(int a, int b) {
+    return (long long)(a / gcd(a, b)) * b;
+}`
+  },
+  {
+    id:'tpl6', title:'6. 二维数组输入输出、原地转置与函数传参', tag:'矩阵必备',
+    note:'形参必须标明第二维列数 <code>int a[][MAXN]</code>；原地转置内层 <code>j = i + 1</code>。',
+    code:`#define MAXN 105
+
+void transpose(int a[][MAXN], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            int t = a[i][j];
+            a[i][j] = a[j][i];
+            a[j][i] = t;
+        }
+    }
+}
+
+void printMatrix(int a[][MAXN], int m, int n) {
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (j > 0) putchar(' ');
+            printf("%d", a[i][j]);
+        }
+        putchar('\\n');
+    }
+}`
+  },
+  {
+    id:'tpl7', title:'7. 指针高频操作：swap 交换、双指针反转、返回多值', tag:'第 10 章压轴',
+    note:'想改实参必须传地址并解引用；多返回值通过输出型指针参数写回。',
+    code:`void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void reverseArr(int *a, int n) {
+    for (int *p = a, *q = a + n - 1; p < q; p++, q--) {
+        swap(p, q);
+    }
+}
+
+void findMinMax(const int *a, int n, int *outMin, int *outMax) {
+    *outMin = *outMax = a[0];
+    for (int i = 1; i < n; i++) {
+        if (a[i] < *outMin) *outMin = a[i];
+        if (a[i] > *outMax) *outMax = a[i];
+    }
+}`
+  },
+  {
+    id:'tpl8', title:'8. 文本文件安全读写（避免 while(!feof(fp)) 坑）', tag:'第 11 章标准模板',
+    note:'牢记 4 步：<code>fopen</code> → 判 <code>NULL</code> → 用读函数返回值控循环 → <code>fclose</code>。',
+    code:`#include <stdio.h>
+
+int main(void) {
+    FILE *fin = fopen("in.txt", "r");
+    FILE *fout = fopen("out.txt", "w");
+    if (fin == NULL || fout == NULL) {
+        if (fin) fclose(fin);
+        if (fout) fclose(fout);
+        return 1;
+    }
+    int x, sum = 0;
+    while (fscanf(fin, "%d", &x) == 1) {
+        sum += x;
+    }
+    fprintf(fout, "sum=%d\\n", sum);
+    fclose(fin);
+    fclose(fout);
+    return 0;
+}`
+  }
+];
+
+/* ---------- 7. 背诵提纲与抽卡自测引擎（零装饰表情） ---------- */
+const RECITE_RUNTIME = {
+  queue: [],
+  idx: 0,
+  flipped: false,
+  showHint: false,
+  toast: '',
+  resetArmed: false,
+  clozeRevealed: {}
+};
+
+function getFilteredReciteCards(){
+  return RECITE_CARDS.filter(c => {
+    if(RECITE_STATE.cat !== 'all' && c.cat !== RECITE_STATE.cat) return false;
+    if(RECITE_STATE.onlyCore && !c.hot) return false;
+    if(RECITE_STATE.onlyUnmastered && RECITE_STATE.marks[c.id] === 'known') return false;
+    return true;
+  });
+}
+
+function getReciteStats(){
+  let known = 0, fuzzy = 0, again = 0;
+  RECITE_CARDS.forEach(c => {
+    const m = RECITE_STATE.marks[c.id];
+    if(m === 'known') known++;
+    else if(m === 'fuzzy') fuzzy++;
+    else if(m === 'again') again++;
+  });
+  const total = RECITE_CARDS.length;
+  const pct = total ? Math.round((known / total) * 100) : 0;
+  return { total, known, fuzzy, again, pct };
+}
+
+function buildReciteQueue(shuffle){
+  const list = getFilteredReciteCards().map(c => ({ id: c.id, requeued: false }));
+  if(shuffle){
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+  }
+  RECITE_RUNTIME.queue = list;
+  RECITE_RUNTIME.idx = 0;
+  RECITE_RUNTIME.flipped = false;
+  RECITE_RUNTIME.showHint = false;
+  RECITE_RUNTIME.toast = '';
+}
+buildReciteQueue(false);
+
+function reciteSetMode(mode){
+  RECITE_STATE.mode = (mode === 'flash') ? 'flash' : 'outline';
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  if(RECITE_STATE.mode === 'flash') buildReciteQueue(false);
+  renderRecite();
+}
+function reciteSetCloze(on){
+  RECITE_STATE.cloze = Boolean(on);
+  RECITE_RUNTIME.clozeRevealed = {};
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  renderRecite();
+}
+function reciteToggleCore(){
+  RECITE_STATE.onlyCore = !RECITE_STATE.onlyCore;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  renderRecite();
+}
+function reciteToggleUnmastered(){
+  RECITE_STATE.onlyUnmastered = !RECITE_STATE.onlyUnmastered;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  renderRecite();
+}
+function reciteSetCat(catId){
+  RECITE_STATE.cat = catId;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  renderRecite();
+}
+function reciteClozeAll(open){
+  RECITE_RUNTIME.clozeRevealed = {};
+  if(open){
+    RECITE_CARDS.forEach(c => {
+      RECITE_RUNTIME.clozeRevealed[c.id + '_f'] = true;
+      RECITE_RUNTIME.clozeRevealed[c.id + '_t'] = true;
+    });
+  }
+  renderRecite();
+}
+function reciteToggleItemDone(id){
+  if(RECITE_STATE.marks[id] === 'known') delete RECITE_STATE.marks[id];
+  else RECITE_STATE.marks[id] = 'known';
+  saveReciteState();
+  renderRecite();
+}
+function reciteFlip(){
+  if(RECITE_RUNTIME.idx >= RECITE_RUNTIME.queue.length) return;
+  RECITE_RUNTIME.flipped = !RECITE_RUNTIME.flipped;
+  RECITE_RUNTIME.toast = '';
+  renderRecite();
+}
+function reciteShuffle(){
+  buildReciteQueue(true);
+  RECITE_RUNTIME.toast = '已随机打乱当前卡片顺序。';
+  renderRecite();
+}
+function reciteRate(level){
+  if(RECITE_RUNTIME.idx >= RECITE_RUNTIME.queue.length) return;
+  const entry = RECITE_RUNTIME.queue[RECITE_RUNTIME.idx];
+  RECITE_STATE.marks[entry.id] = level;
+  saveReciteState();
+  let msg = '';
+  if(level === 'again'){
+    const insertAt = Math.min(RECITE_RUNTIME.idx + 4, RECITE_RUNTIME.queue.length);
+    RECITE_RUNTIME.queue.splice(insertAt, 0, { id: entry.id, requeued: true });
+    msg = '已标记为待巩固，将在 3 张卡片后自动重测。';
+  } else if(level === 'fuzzy'){
+    msg = '已标记为模糊，建议考前复盘。';
+  } else {
+    msg = '已标记为已背熟。';
+  }
+  RECITE_RUNTIME.idx++;
+  RECITE_RUNTIME.flipped = false;
+  RECITE_RUNTIME.showHint = false;
+  RECITE_RUNTIME.toast = msg;
+  renderRecite();
+}
+
+function renderRecite(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  const st = getReciteStats();
+  const isOutline = RECITE_STATE.mode === 'outline';
+  const catChips = [
+    { id:'all', label:`全部 (${RECITE_CARDS.length})`, hot:false },
+    ...RECITE_CATS.map(c => ({ id:c.id, label:c.short, hot:c.hot }))
+  ];
+
+  const headerHtml = `
+    <section class="card">
+      <div class="recite-top">
+        <h2>背诵提纲 <span class="tag">共 ${st.total} 条 · 已背 ${st.known} 条 (${st.pct}%)</span></h2>
+        <div class="recite-modes" role="tablist" aria-label="背诵模式切换">
+          <button type="button" class="${isOutline?'on':''}" data-rmode="outline">分章提纲</button>
+          <button type="button" class="${!isOutline?'on':''}" data-rmode="flash">抽卡自测</button>
+        </div>
+      </div>
+      <div class="meter"><i style="width:${st.pct}%"></i></div>
+      <div class="ol-toolbar-row">
+        ${isOutline ? `
+          <div class="ol-seg-inline" role="group" aria-label="全文或挖空切换">
+            <button type="button" class="${!RECITE_STATE.cloze?'on':''}" data-rcloze="0">显示全文</button>
+            <button type="button" class="${RECITE_STATE.cloze?'on':''}" data-rcloze="1">挖空背诵</button>
+          </div>
+          <div class="recite-tools">
+            ${RECITE_STATE.cloze ? `
+              <button type="button" data-ract="hideAll">全部遮住</button>
+              <button type="button" data-ract="showAll">全部展开</button>
+            ` : ''}
+            <button type="button" class="${RECITE_STATE.onlyCore?'on':''}" data-ract="onlyCore">${RECITE_STATE.onlyCore?'仅看期末核心（6–11章）：开':'仅看期末核心（6–11章）'}</button>
+            <button type="button" class="${RECITE_STATE.onlyUnmastered?'on':''}" data-ract="unmastered">${RECITE_STATE.onlyUnmastered?'只看未背：开':'只看未背'}</button>
+            <button type="button" data-ract="print">打印 / 存PDF</button>
+            <button type="button" class="${RECITE_RUNTIME.resetArmed?'danger-confirm':''}" data-ract="resetProgress">${RECITE_RUNTIME.resetArmed?'确认清空进度？再点一次':'重置进度'}</button>
+          </div>
+        ` : `
+          <div class="recite-tools">
+            <button type="button" class="${RECITE_STATE.onlyCore?'on':''}" data-ract="onlyCore">${RECITE_STATE.onlyCore?'仅看期末核心（6–11章）：开':'仅看期末核心（6–11章）'}</button>
+            <button type="button" class="${RECITE_STATE.onlyUnmastered?'on':''}" data-ract="unmastered">${RECITE_STATE.onlyUnmastered?'只背未背熟：开':'只背未背熟'}</button>
+            <button type="button" data-ract="shuffle">随机打乱</button>
+            <button type="button" data-ract="restart">重开本轮</button>
+            <button type="button" class="${RECITE_RUNTIME.resetArmed?'danger-confirm':''}" data-ract="resetProgress">${RECITE_RUNTIME.resetArmed?'确认清空进度？再点一次':'重置进度'}</button>
+          </div>
+        `}
+      </div>
+      <div class="ol-toc" role="group" aria-label="专题筛选">
+        ${catChips.map(c => `<button type="button" class="${c.hot?'core':''} ${RECITE_STATE.cat===c.id?'on':''}" data-rcat="${c.id}">${c.label}</button>`).join('')}
+      </div>
+    </section>`;
+
+  let bodyHtml = '';
+  if(isOutline){
+    const filtered = getFilteredReciteCards();
+    if(!filtered.length){
+      bodyHtml = `<section class="card fc-done">
+        <h3>当前筛选条件下暂无条目</h3>
+        <p class="dim">可取消“仅看期末核心（6–11章）”或“只看未背”，或切回“全部”专题查看完整提纲。</p>
+        <div class="recite-tools">
+          ${RECITE_STATE.onlyUnmastered ? '<button type="button" class="on" data-ract="unmastered">显示全部已背与未背</button>' : ''}
+          ${RECITE_STATE.onlyCore ? '<button type="button" class="on" data-ract="onlyCore">显示全部考点</button>' : ''}
+          ${RECITE_STATE.cat !== 'all' ? '<button type="button" data-rcat="all">切回全部专题</button>' : ''}
+        </div>
+      </section>`;
+    } else {
+      const visibleCats = RECITE_STATE.cat === 'all' ? RECITE_CATS : RECITE_CATS.filter(c => c.id === RECITE_STATE.cat);
+      bodyHtml = visibleCats.map(cat => {
+        const items = filtered.filter(c => c.cat === cat.id);
+        if(!items.length) return '';
+        const catAll = RECITE_CARDS.filter(c => c.cat === cat.id);
+        const catDone = catAll.filter(c => RECITE_STATE.marks[c.id] === 'known').length;
+        const rowsHtml = items.map((card, idx) => {
+          const mk = RECITE_STATE.marks[card.id] || '';
+          const isDone = mk === 'known';
+          const btnCls = isDone ? 'done' : mk === 'fuzzy' ? 'fuzzy' : mk === 'again' ? 'again' : '';
+          const btnTxt = isDone ? '已背' : mk === 'fuzzy' ? '模糊' : mk === 'again' ? '待巩固' : '未背';
+          const isCloze = RECITE_STATE.cloze;
+          const fOpen = !isCloze || Boolean(RECITE_RUNTIME.clozeRevealed[card.id + '_f']);
+          const tOpen = !isCloze || Boolean(RECITE_RUNTIME.clozeRevealed[card.id + '_t']);
+          const fAttr = isCloze ? `role="button" tabindex="0" data-cloze="${card.id}_f" data-placeholder="点击核对核心语法与规则"` : '';
+          const tAttr = isCloze ? `role="button" tabindex="0" data-cloze="${card.id}_t" data-placeholder="点击核对考场防坑"` : '';
+          const fCls = isCloze ? (fOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+          const tCls = isCloze ? (tOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+          return `
+            <article class="ol-row ${isDone?'done':''}" data-cid="${card.id}">
+              <div class="ol-row-main">
+                <div class="ol-row-title">
+                  <span class="ol-row-num">${idx + 1}.</span>
+                  <span>${card.title}</span>
+                  ${card.hot ? '<span class="ol-tag core">期末核心</span>' : '<span class="ol-tag">基础必背</span>'}
+                </div>
+                <div class="ol-intuition"><span class="ol-lbl">要点：</span>${card.plain}</div>
+                <div class="ol-fbox ${fCls}" ${fAttr}>
+                  <div class="ol-mask-inner">${card.formula}</div>
+                </div>
+                <div class="ol-pit ${tCls}" ${tAttr}>
+                  <div class="ol-mask-inner"><span class="ol-lbl">考场防坑：</span>${card.trap}</div>
+                </div>
+              </div>
+              <button type="button" class="ol-chk ${btnCls}" data-olchk="${card.id}" aria-pressed="${isDone?'true':'false'}">${btnTxt}</button>
+            </article>`;
+        }).join('');
+        return `
+          <section class="ol-chap ${cat.hot?'':'base'}" id="ol-sec-${cat.id}">
+            <div class="ol-chhead">
+              <h2>${cat.label} <span class="ol-tag ${cat.hot?'core':''}">${cat.hot?'期末核心':'基础必背'}</span></h2>
+              <span class="ol-chmeta">已背 ${catDone} / ${catAll.length} 条</span>
+            </div>
+            <div class="ol-list">${rowsHtml}</div>
+          </section>`;
+      }).join('');
+    }
+  } else {
+    const qLen = RECITE_RUNTIME.queue.length;
+    if(qLen === 0){
+      bodyHtml = `<section class="card fc-done">
+        <h3>当前筛选下已无待测卡片</h3>
+        <p class="dim">可关闭“只背未背熟”整轮复习，或切回“分章提纲”通读。</p>
+        <div class="recite-tools">
+          ${RECITE_STATE.onlyUnmastered ? '<button type="button" class="on" data-ract="unmastered">查看本组全部卡片</button>' : ''}
+          <button type="button" data-rcat="all">切回全部 ${RECITE_CARDS.length} 条</button>
+          <button type="button" data-rmode="outline">返回分章提纲</button>
+        </div>
+      </section>`;
+    } else if(RECITE_RUNTIME.idx >= qLen){
+      bodyHtml = `<section class="card fc-done">
+        <h3>本轮抽卡自测已完成（共 ${qLen} 次出题）</h3>
+        <p class="dim">累计已背 ${st.known} / ${st.total} 条（${st.pct}%），模糊 ${st.fuzzy} 条，待巩固 ${st.again} 条。</p>
+        <div class="recite-tools">
+          <button type="button" class="on" data-ract="drillUnmastered">只测未背熟条目</button>
+          <button type="button" data-ract="shuffle">随机再来一轮</button>
+          <button type="button" data-rmode="outline">返回分章提纲</button>
+        </div>
+      </section>`;
+    } else {
+      const entry = RECITE_RUNTIME.queue[RECITE_RUNTIME.idx];
+      const card = RECITE_CARDS.find(c => c.id === entry.id);
+      const catObj = RECITE_CATS.find(c => c.id === card.cat);
+      const mk = RECITE_STATE.marks[card.id] || '';
+      const mkPill = mk === 'known' ? '<span class="pill ok">已背熟</span>'
+        : mk === 'fuzzy' ? '<span class="pill rv">模糊</span>'
+        : mk === 'again' ? '<span class="pill no">待巩固</span>'
+        : '<span class="pill">未背</span>';
+      const pctQ = Math.round(((RECITE_RUNTIME.idx + 1) / qLen) * 100);
+      bodyHtml = `
+        <div class="fc-wrap" id="reciteCard">
+          ${RECITE_RUNTIME.toast ? `<div class="fc-toast">${RECITE_RUNTIME.toast}</div>` : ''}
+          <div class="fbar"><i style="width:${pctQ}%"></i></div>
+          <div class="fc-meta">
+            <div class="fc-tags">
+              <span class="pill src">${catObj ? catObj.short : card.cat}</span>
+              ${card.hot ? '<span class="ol-tag core">期末核心</span>' : ''}
+              ${entry.requeued ? '<span class="ol-tag pit">重测</span>' : ''}
+              ${mkPill}
+            </div>
+            <span class="dim" style="font-family:var(--font-mono)">第 ${RECITE_RUNTIME.idx + 1} / ${qLen} 张</span>
+          </div>
+          <div class="fc-front" data-ract="flip" role="button" tabindex="0">
+            <div class="fc-title">${card.title}</div>
+            <div class="fc-q">${card.q}</div>
+          </div>
+          ${!RECITE_RUNTIME.flipped ? `
+            <div class="fc-hint-bar">
+              <button type="button" class="fc-hint-btn" data-ract="hint">${RECITE_RUNTIME.showHint?'收起提示 (H)':'查看口诀提示 (H)'}</button>
+            </div>
+            ${RECITE_RUNTIME.showHint ? `<div class="fc-hint-box"><b>口诀提示：</b>${card.hint}</div>` : ''}
+            <button type="button" class="fc-flip-btn" data-ract="flip">翻面核对答案（Space）</button>
+          ` : `
+            <div class="fc-back">
+              <div class="fc-sec fc-plain"><span class="fc-lbl">核心直觉</span><div>${card.plain}</div></div>
+              <div class="fc-sec fc-formula"><span class="fc-lbl">语法规则与代码示例</span><div>${card.formula}</div></div>
+              <div class="fc-sec fc-trap"><span class="fc-lbl">考场防坑</span><div>${card.trap}</div></div>
+              <div class="fc-actions">
+                <button type="button" class="fc-act-again" data-rate="again">没记住（3张后重测） [1]</button>
+                <button type="button" class="fc-act-fuzzy" data-rate="fuzzy">模糊 [2]</button>
+                <button type="button" class="fc-act-known" data-rate="known">已背熟 [3]</button>
+              </div>
+            </div>
+          `}
+          <div class="fc-nav">
+            <button type="button" data-ract="prev" ${RECITE_RUNTIME.idx===0?'disabled':''}>上一张</button>
+            <span class="fc-keys">快捷键：Space 翻面 · H 提示 · 1 没记住 · 2 模糊 · 3 已背熟 · 左右方向键切卡</span>
+            <button type="button" data-ract="next" ${RECITE_RUNTIME.idx>=qLen-1?'disabled':''}>跳过 / 下一张</button>
+          </div>
+        </div>`;
+    }
+  }
+  view.innerHTML = headerHtml + bodyHtml;
+  bindRecite();
+}
+
+function bindRecite(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  view.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => reciteSetMode(b.dataset.rmode)));
+  view.querySelectorAll('[data-rcloze]').forEach(b => b.addEventListener('click', () => reciteSetCloze(b.dataset.rcloze === '1')));
+  view.querySelectorAll('[data-rcat]').forEach(b => b.addEventListener('click', () => reciteSetCat(b.dataset.rcat)));
+  view.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => reciteRate(b.dataset.rate)));
+  view.querySelectorAll('[data-olchk]').forEach(b => b.addEventListener('click', () => reciteToggleItemDone(b.dataset.olchk)));
+  view.querySelectorAll('[data-ract]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.ract;
+    if(act === 'flip'){ reciteFlip(); }
+    else if(act === 'hint'){ RECITE_RUNTIME.showHint = !RECITE_RUNTIME.showHint; renderRecite(); }
+    else if(act === 'prev'){ if(RECITE_RUNTIME.idx > 0){ RECITE_RUNTIME.idx--; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+    else if(act === 'next'){ if(RECITE_RUNTIME.idx < RECITE_RUNTIME.queue.length - 1){ RECITE_RUNTIME.idx++; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+    else if(act === 'onlyCore'){ reciteToggleCore(); }
+    else if(act === 'unmastered'){ reciteToggleUnmastered(); }
+    else if(act === 'shuffle'){ reciteShuffle(); }
+    else if(act === 'restart'){ buildReciteQueue(false); RECITE_RUNTIME.toast = '已重置本组队列，从第 1 张重新开始。'; renderRecite(); }
+    else if(act === 'drillUnmastered'){ RECITE_STATE.onlyUnmastered = true; saveReciteState(); buildReciteQueue(false); renderRecite(); }
+    else if(act === 'hideAll'){ reciteClozeAll(false); }
+    else if(act === 'showAll'){ reciteClozeAll(true); }
+    else if(act === 'print'){ if(window.print) window.print(); }
+    else if(act === 'resetProgress'){
+      if(!RECITE_RUNTIME.resetArmed){ RECITE_RUNTIME.resetArmed = true; renderRecite(); }
+      else {
+        RECITE_STATE.marks = {};
+        RECITE_STATE.onlyUnmastered = false;
+        RECITE_RUNTIME.resetArmed = false;
+        RECITE_RUNTIME.clozeRevealed = {};
+        saveReciteState();
+        buildReciteQueue(false);
+        RECITE_RUNTIME.toast = '已清空全部背诵进度记录。';
+        renderRecite();
+      }
+    }
+  }));
+  view.querySelectorAll('[data-cloze]').forEach(box => {
+    const toggle = () => {
+      const key = box.dataset.cloze;
+      const isHidden = box.classList.contains('is-hidden');
+      RECITE_RUNTIME.clozeRevealed[key] = isHidden;
+      box.classList.toggle('is-hidden', !isHidden);
+      box.classList.toggle('is-open', isHidden);
+    };
+    box.addEventListener('click', toggle);
+    box.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+function initReciteKeys(){
+  if(window.__clangKeysBound) return;
+  window.__clangKeysBound = true;
+  if(!window.addEventListener) return;
+  window.addEventListener('keydown', e => {
+    if(STATE.tab !== 'recite' || RECITE_STATE.mode !== 'flash') return;
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if(e.code === 'Space' || e.key === ' '){ e.preventDefault(); reciteFlip(); }
+    else if((e.key === 'h' || e.key === 'H') && !RECITE_RUNTIME.flipped){ RECITE_RUNTIME.showHint = !RECITE_RUNTIME.showHint; renderRecite(); }
+    else if(e.key === '1' && RECITE_RUNTIME.flipped){ reciteRate('again'); }
+    else if(e.key === '2' && RECITE_RUNTIME.flipped){ reciteRate('fuzzy'); }
+    else if(e.key === '3' && RECITE_RUNTIME.flipped){ reciteRate('known'); }
+    else if(e.key === 'ArrowLeft'){ if(RECITE_RUNTIME.idx > 0){ RECITE_RUNTIME.idx--; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+    else if(e.key === 'ArrowRight'){ if(RECITE_RUNTIME.idx < RECITE_RUNTIME.queue.length - 1){ RECITE_RUNTIME.idx++; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+  });
+}
+
+/* ---------- 8. 导航与全局掌握度统计 ---------- */
+const NAV_ITEMS = [
+  { id:'home',   label:'考点地图' },
+  { id:'recite', label:'背诵提纲' },
+  ...CHAPTERS.map(c => ({ id:c.id, label:c.short })),
+  { id:'blanks', label:'程序填空专练 ★★★' },
+  { id:'drill',  label:'刷题库' },
+  { id:'cheat',  label:'考前代码模板卡' }
+];
+
+function getMasteryStats(){
+  let ok = 0, no = 0, rv = 0;
+  DRILL.forEach(d => {
+    const m = STATE.marks[d.id];
+    if(m === 'ok') ok++; else if(m === 'no') no++; else if(m === 'rv') rv++;
+  });
+  let blankPass = 0;
+  BLANKS_LAB.forEach(b => {
+    if(STATE.blanksRec[b.id] && STATE.blanksRec[b.id].allOk) blankPass++;
+  });
+  const totalQuiz = CHAPTERS.reduce((s, c) => s + c.quiz.length, 0);
+  const doneQuiz = Object.keys(STATE.quiz).length;
+  return { ok, no, rv, totalDrill: DRILL.length, blankPass, totalBlanks: BLANKS_LAB.length, doneQuiz, totalQuiz };
+}
+
+/* ---------- 9. 考点地图（Home） ---------- */
+function renderHome(){
+  const st = getMasteryStats();
+  const rst = getReciteStats();
+  const drillPct = st.totalDrill ? Math.round((st.ok / st.totalDrill) * 100) : 0;
+  const blankPct = st.totalBlanks ? Math.round((st.blankPass / st.totalBlanks) * 100) : 0;
+
+  const chCards = CHAPTERS.map(c => {
+    const chDrills = DRILL.filter(d => d.ch === c.id);
+    const chOk = chDrills.filter(d => STATE.marks[d.id] === 'ok').length;
+    return `<button type="button" class="${c.hot?'hot':''}" data-go="${c.id}">
+      <b><span>${c.short}</span><span class="pill ${c.hot?'no':''}">${c.hot?'期末核心':'基础'}</span></b>
+      <span>${c.summary.slice(0, 46)}…</span>
+      <span class="dim">刷题进度：${chOk} / ${chDrills.length}</span>
+    </button>`;
+  }).join('');
+
+  return `
+    <section class="card">
+      <h2>期末复习总览 <span class="tag hot">闭卷 PTA 机考 · 占总评 50%</span></h2>
+      <div class="recite-cta">
+        <div class="rc-txt">
+          <b>背诵提纲 · C 语言全书分章语法与防坑手册（${rst.total} 条）</b>
+          <span>覆盖基础优先级、函数作用域、数组字符串、构造类型、预处理、指针压轴与文件操作；支持全文通读、挖空背诵、抽卡自测与打印 · 已背 <b>${rst.known} / ${rst.total}</b> 条（${rst.pct}%）</span>
+        </div>
+        <button type="button" data-go="recite">进入背诵提纲</button>
+      </div>
+
+      ${amberBox(`<b>个人专属提分告警 · 唯一薄弱点 = 程序填空题：</b><br>
+        依据 PTA 第 1–14 次作业记录，你的<b>编程题与函数题几乎全部满分</b>，唯一失分集中在<b>程序填空题</b>（第 12 次 48/60、第 8 次 29/32、程序填空专练 89/100）。<br>
+        考前务必刷完本页 <b>「程序填空专练 ★★★」（${st.totalBlanks} 题，已全对 ${st.blankPass} 题）</b>，把漏 <code>'\\0'</code>、漏 <code>-'0'</code>、边界差 1、变量名写串彻底清零！
+        <div style="margin-top:8px"><button type="button" class="on" data-go="blanks">直达程序填空专练（${st.totalBlanks} 题）→</button></div>`)}
+
+      ${focusBox('<b>2627-1 厦大课程大纲与期末重心（Ch.1–11）：</b><br>总评 = 平时 20% + 期中 30% + 期末 50%。后半学期新增 <b>第 6 章函数、第 7 章预处理、第 8 章数组与字符串、第 9 章构造类型、第 10 章指针（压轴）、第 11 章文件</b> 为期末绝对核心，同时已完整收录<b>第 15 周随堂测试（指针 + 指针与函数 + 指针与数组共 20 题）</b>与 <b>PTA 第 14 次作业</b>高频题！')}
+
+      <div class="grid2">
+        <div>
+          <div class="dbar"><span><b>程序填空专练：</b>${st.blankPass} / ${st.totalBlanks} 题全对（${blankPct}%）</span></div>
+          <div class="meter"><i style="width:${blankPct}%"></i></div>
+        </div>
+        <div>
+          <div class="dbar"><span><b>综合刷题库：</b>${st.ok} / ${st.totalDrill} 题已会（${drillPct}%）</span><span class="dim">章节自测 ${st.doneQuiz}/${st.totalQuiz}</span></div>
+          <div class="meter"><i style="width:${drillPct}%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>模块直达地图 <span class="tag">点击任意模块进入学习或专项刷题</span></h2>
+      <div class="map">
+        <button type="button" class="hot" data-go="recite">
+          <b><span>背诵提纲</span><span class="pill src">${rst.total} 条</span></b>
+          <span>分章提纲（全文 / 挖空 / 打印）+ 抽卡自测，7 大专题零干扰排版</span>
+          <span class="dim">已背 ${rst.known} / ${rst.total}（${rst.pct}%）</span>
+        </button>
+        <button type="button" class="warn-card" data-go="blanks">
+          <b><span>程序填空专练 ★★★</span><span class="pill rv">${st.totalBlanks} 题</span></b>
+          <span>冒泡/选择/二分/矩阵转置鞍点/字符串封尾/结构体/指针/递归/文件</span>
+          <span class="dim">已全对 ${st.blankPass} / ${st.totalBlanks}</span>
+        </button>
+        ${chCards}
+        <button type="button" class="hot" data-go="drill">
+          <b><span>综合刷题库</span><span class="pill src">${st.totalDrill} 题</span></b>
+          <span>含原自测 36 题 + 第 15 周指针随堂测 20 题（含多选）+ PTA #14 + 期末仿真</span>
+          <span class="dim">已会 ${st.ok} / ${st.totalDrill}</span>
+        </button>
+        <button type="button" data-go="cheat">
+          <b><span>考前代码模板卡</span><span class="pill">一键复制</span></b>
+          <span>8 大 PTA 机考速抄模板 + C 运算符优先级速查表</span>
+          <span class="dim">考前一晚与机房实战速览</span>
+        </button>
+      </div>
+    </section>`;
+}
+
+/* ---------- 10. 六章精讲视图（Stepper + Mini-Lab + Quiz） ---------- */
+let LAB_2D = { r: 1, c: 2 };
+let LAB_UNION = 'a';
+
+function buildLabShell(labId){
+  if(labId === 'lab-macro'){
+    return `<section class="card">
+      <h2>互动实验：宏定义纯文本展开透视器 <span class="tag">动手改参数看有无括号的差别</span></h2>
+      <div class="lab-box">
+        <div class="lab-row">
+          <span>a =</span><input class="lab-input" style="width:96px" id="macA" value="1+2" aria-label="宏参数 a">
+          <span>b =</span><input class="lab-input" style="width:96px" id="macB" value="3+4" aria-label="宏参数 b">
+        </div>
+        <div class="note" id="macroLabOut"></div>
+      </div>
+    </section>`;
+  }
+  if(labId === 'lab-2d'){
+    return `<section class="card">
+      <h2>互动实验：二维数组行主序地址模拟器 <span class="tag">点击任意格子算内存地址</span></h2>
+      <div class="lab-box" id="lab2dBox"></div>
+    </section>`;
+  }
+  if(labId === 'lab-union'){
+    return `<section class="card">
+      <h2>互动实验：共用体 union 4 字节合租覆盖演示 <span class="tag">点按不同成员写入看字节变化</span></h2>
+      <div class="lab-box" id="labUnionBox"></div>
+    </section>`;
+  }
+  return '';
+}
+
+function safeArith(expr){
+  if(!/^[0-9+\-*/()\s]+$/.test(expr)) return '非纯算术式';
+  try {
+    const v = Function('"use strict"; return (' + expr + ')')();
+    return Number.isFinite(v) ? String(v) : '无效';
+  } catch(e){ return '语法错'; }
+}
+
+function mountLab(labId){
+  if(labId === 'lab-macro'){
+    const aEl = document.getElementById('macA'), bEl = document.getElementById('macB'), out = document.getElementById('macroLabOut');
+    if(!aEl || !bEl || !out) return;
+    const upd = () => {
+      const a = aEl.value.trim() || '1+2', b = bEl.value.trim() || '3+4';
+      const bad = `${a} * ${b}`, good = `((${a}) * (${b}))`;
+      out.innerHTML =
+        `<p><b class="neg">无括号：</b><code>#define MULT(a,b) a*b</code> → 展开为 <code>${esc(bad)}</code> = <b class="neg">${esc(safeArith(bad))}</b></p>` +
+        `<p><b class="ok">规范括号：</b><code>#define MULT(a,b) ((a)*(b))</code> → 展开为 <code>${esc(good)}</code> = <b class="ok">${esc(safeArith(good))}</b></p>`;
+    };
+    aEl.addEventListener('input', upd);
+    bEl.addEventListener('input', upd);
+    upd();
+  } else if(labId === 'lab-2d'){
+    const box = document.getElementById('lab2dBox');
+    if(!box) return;
+    const draw2d = () => {
+      const cols = 4, base = 1000, sz = 4;
+      let cells = '', strip = '';
+      for(let r = 0; r < 3; r++){
+        for(let c = 0; c < cols; c++){
+          const on = (r === LAB_2D.r && c === LAB_2D.c);
+          const off = r * cols + c;
+          cells += `<button type="button" class="mat-cell ${on?'on':''}" data-2d="${r},${c}">a[${r}][${c}]</button>`;
+          strip += `<span class="mslot ${on?'on':''}">#${off} a[${r}][${c}]</span>`;
+        }
+      }
+      const idx = LAB_2D.r * cols + LAB_2D.c;
+      const addr = base + idx * sz;
+      box.innerHTML = `
+        <div class="dim" style="font-size:.86rem">设 <code>int a[3][4];</code>（首地址 1000，<code>sizeof(int)=4</code>），点击任意格子观察行主序展开：</div>
+        <div class="mat-grid">${cells}</div>
+        <div class="mem-strip">${strip}</div>
+        <div class="note">选中 <b><code>a[${LAB_2D.r}][${LAB_2D.c}]</code></b> → 排在第 <code>${LAB_2D.r} * 4 + ${LAB_2D.c} = ${idx}</code> 位 → 地址 = <code>1000 + ${idx} * 4 = <b>${addr}</b></code></div>`;
+      box.querySelectorAll('[data-2d]').forEach(b => b.addEventListener('click', () => {
+        const [r, c] = b.dataset['2d'].split(',').map(Number);
+        LAB_2D = { r, c };
+        draw2d();
+      }));
+    };
+    draw2d();
+  } else if(labId === 'lab-union'){
+    const box = document.getElementById('labUnionBox');
+    if(!box) return;
+    const STATES = {
+      a: { act:'u.a = 65; (int)', bytes:'41 00 00 00', iv:'65（有效）', cv:"'A'（低字节恰为 0x41）", fv:'9.11e-44（无效乱数）' },
+      c: { act:"u.c = 'B'; (char, 0x42)", bytes:'42 00 00 00', iv:'66（低字节被改写）', cv:"'B'（有效）", fv:'9.25e-44（无效乱数）' },
+      f: { act:'u.f = 3.0f; (float)', bytes:'00 00 40 40', iv:'1077936128（已被浮点编码覆盖！）', cv:"'\\0'（已被覆盖！）", fv:'3.000000（有效）' }
+    };
+    const drawU = () => {
+      const s = STATES[LAB_UNION] || STATES.a;
+      box.innerHTML = `
+        <div class="lab-row">
+          <button type="button" class="${LAB_UNION==='a'?'on':''}" data-u="a">执行 u.a = 65;</button>
+          <button type="button" class="${LAB_UNION==='c'?'on':''}" data-u="c">执行 u.c = 'B';</button>
+          <button type="button" class="${LAB_UNION==='f'?'on':''}" data-u="f">执行 u.f = 3.0f;</button>
+        </div>
+        <div class="note">
+          <p>最后写入：<b><code>${s.act}</code></b> ｜ 4 字节小端内存：<code>${s.bytes}</code></p>
+          <p>读 <code>u.a</code>：<b>${s.iv}</b> ｜ 读 <code>u.c</code>：<b>${s.cv}</b> ｜ 读 <code>u.f</code>：<b>${s.fv}</b></p>
+        </div>`;
+      box.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => {
+        LAB_UNION = b.dataset.u;
+        drawU();
+      }));
+    };
+    drawU();
+  }
+}
+
+function renderChapter(ch){
+  const stepperHtml = `<section class="card">
+    <h2>分步不跳步追踪动画 <span class="tag">${ch.steppers.length} 个变体 · 点击逐步看内存与执行轨</span></h2>
+    <div class="stepper" id="stepperBox"></div>
+  </section>`;
+  const labHtml = ch.lab ? buildLabShell(ch.lab) : '';
+  const pitHtml = `<section class="card">
+    <h2>本章高频防坑清单</h2>
+    <ul class="pit">${ch.pitfalls.map(p => `<li>${p}</li>`).join('')}</ul>
+  </section>`;
+  const quizHtml = `<section class="card">
+    <h2>本章互动自测 <span class="tag">${ch.quiz.length} 题 · 即时解析</span></h2>
+    <div class="quiz" id="quizBox"></div>
+  </section>`;
+
+  return `
+    <section class="card">
+      <h2>${ch.title} <span class="tag ${ch.hot?'hot':''}">${ch.tag}</span></h2>
+      <p class="lede">${ch.summary}</p>
+      ${ch.intro.join('')}
+    </section>
+    ${stepperHtml}
+    ${labHtml}
+    ${pitHtml}
+    ${quizHtml}`;
+}
+
+function mountStepper(ch){
+  const box = document.getElementById('stepperBox');
+  if(!box || !ch.steppers || !ch.steppers.length) return;
+  let vIdx = 0, fIdx = 0;
+  function draw(){
+    const v = ch.steppers[vIdx];
+    const f = v.frames[fIdx];
+    const pct = Math.round(((fIdx + 1) / v.frames.length) * 100);
+    const varBtns = ch.steppers.length > 1
+      ? `<div class="vars">${ch.steppers.map((st, i) => `<button type="button" class="${i===vIdx?'on':''}" data-v="${i}">${st.label}</button>`).join('')}</div>`
+      : `<div class="ftitle">${v.label}</div>`;
+    box.innerHTML = `
+      ${varBtns}
+      <div class="fbar"><i style="width:${pct}%"></i></div>
+      <div class="ftitle">第 ${fIdx+1} 步 / 共 ${v.frames.length} 步：${f.t}</div>
+      <div class="stage">
+        ${f.viz ? f.viz() : ''}
+        <div class="note">${f.note}</div>
+      </div>
+      <div class="ctrl">
+        <button type="button" class="pr" data-act="prev" ${fIdx===0?'disabled':''}>← 上一步</button>
+        <span class="count">${fIdx+1} / ${v.frames.length}</span>
+        <button type="button" class="nx" data-act="next" ${fIdx===v.frames.length-1?'disabled':''}>下一步 →</button>
+      </div>
+      <div class="ctrl2"><button type="button" data-act="reset">重头看本题</button></div>`;
+    box.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { vIdx = +b.dataset.v; fIdx = 0; draw(); }));
+    const pr = box.querySelector('[data-act="prev"]'), nx = box.querySelector('[data-act="next"]'), rs = box.querySelector('[data-act="reset"]');
+    if(pr) pr.addEventListener('click', () => { if(fIdx > 0){ fIdx--; draw(); } });
+    if(nx) nx.addEventListener('click', () => { if(fIdx < v.frames.length - 1){ fIdx++; draw(); } });
+    if(rs) rs.addEventListener('click', () => { fIdx = 0; draw(); });
+  }
+  draw();
+}
+
+function mountQuiz(ch){
+  const box = document.getElementById('quizBox');
+  if(!box || !ch.quiz) return;
+  let qIdx = 0;
+  function draw(){
+    const q = ch.quiz[qIdx];
+    const qKey = `${ch.id}_${qIdx}`;
+    const chosen = STATE.quiz[qKey];
+    const answered = chosen !== undefined;
+    const isRight = chosen === q.ans;
+    box.innerHTML = `
+      <div class="qhead">
+        <span>第 ${qIdx+1} / ${ch.quiz.length} 题</span>
+        <span>${answered ? (isRight ? '<b class="ok">回答正确</b>' : '<b class="neg">再核对一下解析</b>') : '点击选项即时判卷'}</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      <div class="opts">
+        ${q.opts.map((o, i) => {
+          let cls = '';
+          if(answered){ if(i === q.ans) cls = 'right'; else if(i === chosen) cls = 'wrong'; }
+          return `<button type="button" class="${cls}" data-opt="${i}">${String.fromCharCode(65+i)}. ${o}</button>`;
+        }).join('')}
+      </div>
+      ${answered ? `<div class="explain ${isRight?'':'bad'}"><b>${isRight?'答对了！':'正确答案：'+String.fromCharCode(65+q.ans)+'。'}解析：</b>${q.exp}</div>` : ''}
+      <div class="qnav">
+        <button type="button" data-qact="prev" ${qIdx===0?'disabled':''}>← 上一题</button>
+        <button type="button" data-qact="retry" ${!answered?'disabled':''}>重做本题</button>
+        <button type="button" data-qact="next" ${qIdx===ch.quiz.length-1?'disabled':''}>下一题 →</button>
+      </div>`;
+    box.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+      STATE.quiz[qKey] = +b.dataset.opt;
+      saveState();
+      draw();
+    }));
+    const p = box.querySelector('[data-qact="prev"]'), n = box.querySelector('[data-qact="next"]'), r = box.querySelector('[data-qact="retry"]');
+    if(p) p.addEventListener('click', () => { if(qIdx > 0){ qIdx--; draw(); } });
+    if(n) n.addEventListener('click', () => { if(qIdx < ch.quiz.length - 1){ qIdx++; draw(); } });
+    if(r) r.addEventListener('click', () => { delete STATE.quiz[qKey]; saveState(); draw(); });
+  }
+  draw();
+}
+
+/* ---------- 11. 程序填空专练 ★★★（17 题交互批改） ---------- */
+let BLANK_FILT = { cat:'all', st:'all' };
+
+function highlightBlanksInCode(code){
+  return esc(code).replace(/____\(\d+\)____/g, m => `<span class="blank-slot">${m}</span>`);
+}
+
+function renderBlanks(){
+  const cats = ['all','数组排序','二维矩阵','字符串','结构体与指针','递归与文件'];
+  const passCount = BLANKS_LAB.filter(b => STATE.blanksRec[b.id] && STATE.blanksRec[b.id].allOk).length;
+  const failCount = BLANKS_LAB.filter(b => STATE.blanksRec[b.id] && !STATE.blanksRec[b.id].allOk).length;
+  const todoCount = BLANKS_LAB.length - passCount - failCount;
+
+  const list = BLANKS_LAB.filter(b => {
+    if(BLANK_FILT.cat !== 'all' && b.cat !== BLANK_FILT.cat) return false;
+    const rec = STATE.blanksRec[b.id];
+    if(BLANK_FILT.st === 'todo' && rec) return false;
+    if(BLANK_FILT.st === 'pass' && !(rec && rec.allOk)) return false;
+    if(BLANK_FILT.st === 'fail' && !(rec && !rec.allOk)) return false;
+    return true;
+  });
+
+  const cardsHtml = list.length ? list.map((b, idx) => {
+    const rec = STATE.blanksRec[b.id];
+    const cls = rec ? (rec.allOk ? 'is-pass' : 'is-fail') : '';
+    const pill = rec ? (rec.allOk ? '<span class="pill ok">已全对</span>' : '<span class="pill no">有空待补</span>') : '<span class="pill">未提交</span>';
+    const inputsHtml = b.blanks.map((bl, bi) => {
+      const val = rec ? (rec.vals[bi] || '') : '';
+      const icls = rec ? (rec.res[bi] ? 'ok' : 'bad') : '';
+      return `<div class="blank-row">
+        <span class="blank-lbl">${bl.label}</span>
+        <input class="blank-inp ${icls}" type="text" data-bid="${b.id}" data-bi="${bi}" value="${esc(val)}" placeholder="输入 C 表达式/语句（不必管空格）">
+        <span class="blank-hint">${esc(bl.hint)}</span>
+      </div>`;
+    }).join('');
+
+    const fbHtml = rec ? `<div class="blank-feedback ${rec.allOk?'ok':'bad'}">
+      <b>${rec.allOk ? '全部填对！' : '部分空位未匹配，核对标准答案：'}</b>
+      <div>${b.blanks.map((bl, bi) => `${bl.label}：<code>${esc(bl.ans[0])}</code>${rec.res[bi] ? '（正确）' : '（你填：<code>'+esc(rec.vals[bi] || '空')+'</code>）'}`).join(' ｜ ')}</div>
+    </div>` : '';
+
+    return `<article class="bcard ${cls}" data-bcard="${b.id}">
+      <div class="phead">
+        <div class="ptags">
+          <b>#${idx + 1} ${esc(b.title)}</b>
+          <span class="pill">${b.cat}</span>
+          <span class="pill src">${b.src}</span>
+        </div>
+        ${pill}
+      </div>
+      <p class="dim" style="font-size:.9rem">${esc(b.desc)}</p>
+      <pre class="codebox"><code>${highlightBlanksInCode(b.code)}</code></pre>
+      <div class="blank-inputs">${inputsHtml}</div>
+      <div class="blank-acts">
+        <button type="button" class="primary" data-bsub="${b.id}">提交判分</button>
+        <button type="button" data-breset="${b.id}">清空重填</button>
+      </div>
+      ${fbHtml}
+      <details class="sol">
+        <summary>展开“读上下文找空”分步推理与防坑</summary>
+        <div class="sbody">
+          <p><b>参考答案：</b>${b.blanks.map(bl => `${bl.label} <code>${esc(bl.ans[0])}</code>`).join(' ｜ ')}</p>
+          <p>${b.trace}</p>
+          <div class="warnbox"><b>易错防坑：</b>${b.pitfall}</div>
+        </div>
+      </details>
+    </article>`;
+  }).join('') : '<p class="dim" style="text-align:center;padding:24px 0">当前筛选下暂无填空题，点击上方“全部”查看。</p>';
+
+  return `
+    <section class="card">
+      <h2>程序填空专练 ★★★ <span class="tag hot">共 ${BLANKS_LAB.length} 题 · 已全对 ${passCount} 题</span></h2>
+      <div class="verse">
+        <p><b>“读懂上下文找空”四步实战法（专治程序填空手滑丢分）：</b></p>
+        <p>1. <b>先看题意与函数头</b>：明确输入输出类型与数组/指针名；</p>
+        <p>2. <b>锁死下标起点（0 还是 1）</b>：看清 <code>for</code> 的初始值，再推循环上限（<code>n</code>、<code>n-1</code>、<code>n/2</code>、<code>N-i</code>）；</p>
+        <p>3. <b>盯着“循环外那一行空”</b>：新串循环后必补 <code>s2[k]='\\0'</code>，删除后必写 <code>n--</code>，文件读完必写 <code>fclose(fp)</code>；</p>
+        <p>4. <b>交卷前 2 秒核对</b>：变量名是否与原题完全一致？空的外面有没有分号（不要多写或漏写）？字符数字减没减 <code>'0'</code>？</p>
+      </div>
+      <div class="chips" role="group" aria-label="按专题筛选">
+        ${cats.map(c => `<button type="button" class="chip ${BLANK_FILT.cat===c?'on':''}" data-bfcat="${c}">${c==='all'?'全部专题':c}</button>`).join('')}
+      </div>
+      <div class="chips" role="group" aria-label="按状态筛选">
+        <button type="button" class="chip ${BLANK_FILT.st==='all'?'on':''}" data-bfst="all">全部 (${BLANKS_LAB.length})</button>
+        <button type="button" class="chip ${BLANK_FILT.st==='todo'?'on':''}" data-bfst="todo">未提交 (${todoCount})</button>
+        <button type="button" class="chip ${BLANK_FILT.st==='fail'?'on':''}" data-bfst="fail">有空待补 (${failCount})</button>
+        <button type="button" class="chip ${BLANK_FILT.st==='pass'?'on':''}" data-bfst="pass">已全对 (${passCount})</button>
+      </div>
+    </section>
+    <div class="plist">${cardsHtml}</div>`;
+}
+
+function submitBlankCard(id){
+  const b = BLANKS_LAB.find(x => x.id === id);
+  if(!b) return;
+  const view = document.getElementById('view');
+  const vals = b.blanks.map((_, bi) => {
+    const inp = view ? view.querySelector(`input[data-bid="${id}"][data-bi="${bi}"]`) : null;
+    return inp ? inp.value : '';
+  });
+  const res = b.blanks.map((bl, bi) => {
+    const u = normCode(vals[bi]);
+    return bl.ans.some(a => normCode(a) === u);
+  });
+  STATE.blanksRec[id] = { vals, res, allOk: res.every(Boolean) };
+  saveState();
+  renderView();
+}
+
+function bindBlanks(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  view.querySelectorAll('[data-bfcat]').forEach(b => b.addEventListener('click', () => { BLANK_FILT.cat = b.dataset.bfcat; renderView(); }));
+  view.querySelectorAll('[data-bfst]').forEach(b => b.addEventListener('click', () => { BLANK_FILT.st = b.dataset.bfst; renderView(); }));
+  view.querySelectorAll('[data-bsub]').forEach(b => b.addEventListener('click', () => submitBlankCard(b.dataset.bsub)));
+  view.querySelectorAll('[data-breset]').forEach(b => b.addEventListener('click', () => {
+    delete STATE.blanksRec[b.dataset.breset];
+    saveState();
+    renderView();
+  }));
+  view.querySelectorAll('input.blank-inp').forEach(inp => inp.addEventListener('keydown', e => {
+    if(e.key === 'Enter'){ e.preventDefault(); submitBlankCard(inp.dataset.bid); }
+  }));
+}
+
+/* ---------- 12. 综合刷题库（60 题 · 支持单选/判断/多选交互 + 输出/填空/编程解析） ---------- */
+let DRILL_FILT = { ch:'all', type:'all', st:'all', src:'all' };
+
+function renderDrill(){
+  const st = getMasteryStats();
+  const filtered = DRILL.filter(d => {
+    if(DRILL_FILT.ch !== 'all' && d.ch !== DRILL_FILT.ch) return false;
+    if(DRILL_FILT.type !== 'all' && d.type !== DRILL_FILT.type) return false;
+    if(DRILL_FILT.src === 'w15' && !d.src.includes('第15周')) return false;
+    if(DRILL_FILT.src === 'pta14' && !d.src.includes('PTA第14次')) return false;
+    const mk = STATE.marks[d.id] || 'todo';
+    if(DRILL_FILT.st !== 'all' && mk !== DRILL_FILT.st) return false;
+    return true;
+  });
+
+  const chOpts = [['all','全部章节'], ...CHAPTERS.map(c => [c.id, c.short])];
+  const typeOpts = [['all','全部题型'],['单选','单选'],['多选','多选'],['判断','判断'],['读程序写输出','读程序写输出'],['程序填空','程序填空'],['编程模板','编程模板']];
+  const stOpts = [['all',`全部 (${st.totalDrill})`],['todo',`未标记 (${st.totalDrill-st.ok-st.no-st.rv})`],['no',`还不会 (${st.no})`],['rv',`需复习 (${st.rv})`],['ok',`会了 (${st.ok})`]];
+
+  const itemsHtml = filtered.length ? filtered.map((d, idx) => {
+    const mk = STATE.marks[d.id] || '';
+    const chObj = CHAPTERS.find(c => c.id === d.ch);
+    const stPill = mk==='ok' ? '<span class="pill ok">✓ 会了</span>' : mk==='no' ? '<span class="pill no">✗ 还不会</span>' : mk==='rv' ? '<span class="pill rv">★ 需复习</span>' : '<span class="pill">未标记</span>';
+
+    let interactiveHtml = '';
+    if(d.opts && d.type === '多选'){
+      const rec = STATE.drillAns[d.id] || { picked:[], submitted:false };
+      const picked = Array.isArray(rec.picked) ? rec.picked : [];
+      const submitted = Boolean(rec.submitted);
+      const ansArr = Array.isArray(d.ans) ? d.ans : [];
+      const isRight = submitted && picked.length === ansArr.length && ansArr.every(x => picked.includes(x));
+      interactiveHtml = `<div class="opts">
+        ${d.opts.map((o, i) => {
+          const isPicked = picked.includes(i);
+          let cls = isPicked ? 'on' : '';
+          if(submitted){
+            if(ansArr.includes(i)) cls = 'right';
+            else if(isPicked) cls = 'wrong';
+          }
+          return `<button type="button" class="${cls}" data-dmopt="${d.id}:${i}">${isPicked ? '[已选] ' : ''}${String.fromCharCode(65+i)}. ${o}</button>`;
+        }).join('')}
+      </div>
+      <div class="blank-acts">
+        <button type="button" class="primary" data-dmsub="${d.id}">提交多选判卷</button>
+        <button type="button" data-dmclr="${d.id}">重置选项</button>
+      </div>
+      ${submitted ? `<div class="explain ${isRight?'':'bad'}"><b>${isRight ? '多选全对！' : '正确答案：' + ansArr.map(x => String.fromCharCode(65+x)).join('') + '。'}解析：</b>${d.sol}</div>` : ''}`;
+    } else if(d.opts){
+      const chosen = STATE.drillAns[d.id];
+      const answered = typeof chosen === 'number';
+      const isRight = answered && chosen === d.ans;
+      interactiveHtml = `<div class="opts">
+        ${d.opts.map((o, i) => {
+          let cls = '';
+          if(answered){
+            if(i === d.ans) cls = 'right';
+            else if(i === chosen) cls = 'wrong';
+          }
+          return `<button type="button" class="${cls}" data-dopt="${d.id}:${i}">${String.fromCharCode(65+i)}. ${o}</button>`;
+        }).join('')}
+      </div>
+      ${answered ? `<div class="explain ${isRight?'':'bad'}"><b>${isRight ? '答对了！' : '正确答案：' + String.fromCharCode(65+d.ans) + '。'}解析：</b>${d.sol}</div>` : ''}`;
+    }
+
+    return `<article class="pitem" data-did="${d.id}">
+      <div class="phead">
+        <div class="ptags">
+          <b>#${idx + 1}</b>
+          <span class="pill">${chObj ? chObj.short : d.ch}</span>
+          <span class="pill mode">${d.type}</span>
+          <span class="pill src">${d.src}</span>
+        </div>
+        ${stPill}
+      </div>
+      <div>${d.q}</div>
+      ${interactiveHtml}
+      <details class="sol"><summary>看第一步思路提示</summary><div class="sbody"><p>${d.hint}</p></div></details>
+      <details class="sol"><summary>展开完整解析与标准结论</summary><div class="sbody"><p>${d.sol}</p></div></details>
+      <div class="mark">
+        <span class="dim">掌握度标记：</span>
+        <button type="button" class="mk-ok ${mk==='ok'?'on':''}" data-mk="ok" data-id="${d.id}">✓ 会了</button>
+        <button type="button" class="mk-no ${mk==='no'?'on':''}" data-mk="no" data-id="${d.id}">✗ 还不会</button>
+        <button type="button" class="mk-rv ${mk==='rv'?'on':''}" data-mk="rv" data-id="${d.id}">★ 需复习</button>
+      </div>
+    </article>`;
+  }).join('') : '<p class="dim" style="text-align:center;padding:24px 0">当前筛选条件下没有题目，点上方“全部”切换查看。</p>';
+
+  return `
+    <section class="card">
+      <h2>考前综合刷题库 <span class="tag hot">共 ${DRILL.length} 题 · 含第15周指针随堂测 20 题 &amp; 原自测 36 题 &amp; PTA #14</span></h2>
+      <div class="chips" role="group" aria-label="按章节筛选">
+        ${chOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.ch===k?'on':''}" data-fch="${k}">${l}</button>`).join('')}
+      </div>
+      <div class="chips" role="group" aria-label="按题型筛选">
+        ${typeOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.type===k?'on':''}" data-ftype="${k}">${l}</button>`).join('')}
+      </div>
+      <div class="chips" role="group" aria-label="按专项来源筛选">
+        <button type="button" class="chip ${DRILL_FILT.src==='all'?'on':''}" data-fsrc="all">全部来源</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='w15'?'on':''}" data-fsrc="w15">仅看第15周指针随堂测 (20题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='pta14'?'on':''}" data-fsrc="pta14">仅看 PTA 第14次作业</button>
+      </div>
+      <div class="chips" role="group" aria-label="按掌握状态筛选">
+        ${stOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.st===k?'on':''}" data-fst="${k}">${l}</button>`).join('')}
+      </div>
+      <div class="dbar"><span class="dim">当前显示 <b>${filtered.length}</b> 题</span></div>
+    </section>
+    <div class="plist">${itemsHtml}</div>`;
+}
+
+function bindDrill(){
+  const v = document.getElementById('view');
+  if(!v) return;
+  v.querySelectorAll('[data-fch]').forEach(b => b.addEventListener('click', () => { DRILL_FILT.ch = b.dataset.fch; renderView(); }));
+  v.querySelectorAll('[data-ftype]').forEach(b => b.addEventListener('click', () => { DRILL_FILT.type = b.dataset.ftype; renderView(); }));
+  v.querySelectorAll('[data-fsrc]').forEach(b => b.addEventListener('click', () => { DRILL_FILT.src = b.dataset.fsrc; renderView(); }));
+  v.querySelectorAll('[data-fst]').forEach(b => b.addEventListener('click', () => { DRILL_FILT.st = b.dataset.fst; renderView(); }));
+  v.querySelectorAll('[data-mk]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.id, mk = b.dataset.mk;
+    if(STATE.marks[id] === mk) delete STATE.marks[id]; else STATE.marks[id] = mk;
+    saveState();
+    renderView();
+  }));
+  v.querySelectorAll('[data-dopt]').forEach(b => b.addEventListener('click', () => {
+    const [id, idx] = b.dataset.dopt.split(':');
+    const q = DRILL.find(x => x.id === id);
+    STATE.drillAns[id] = +idx;
+    if(q && !STATE.marks[id]) STATE.marks[id] = (+idx === q.ans) ? 'ok' : 'no';
+    saveState();
+    renderView();
+  }));
+  v.querySelectorAll('[data-dmopt]').forEach(b => b.addEventListener('click', () => {
+    const [id, idxStr] = b.dataset.dmopt.split(':');
+    const i = +idxStr;
+    const cur = (STATE.drillAns[id] && typeof STATE.drillAns[id] === 'object') ? STATE.drillAns[id] : { picked:[], submitted:false };
+    const set = new Set(cur.picked || []);
+    if(set.has(i)) set.delete(i); else set.add(i);
+    STATE.drillAns[id] = { picked: Array.from(set).sort((a,b) => a - b), submitted: false };
+    saveState();
+    renderView();
+  }));
+  v.querySelectorAll('[data-dmsub]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.dmsub;
+    const q = DRILL.find(x => x.id === id);
+    const cur = (STATE.drillAns[id] && typeof STATE.drillAns[id] === 'object') ? STATE.drillAns[id] : { picked:[], submitted:false };
+    cur.submitted = true;
+    STATE.drillAns[id] = cur;
+    if(q && Array.isArray(q.ans)){
+      const ok = cur.picked.length === q.ans.length && q.ans.every(x => cur.picked.includes(x));
+      if(!STATE.marks[id]) STATE.marks[id] = ok ? 'ok' : 'no';
+    }
+    saveState();
+    renderView();
+  }));
+  v.querySelectorAll('[data-dmclr]').forEach(b => b.addEventListener('click', () => {
+    delete STATE.drillAns[b.dataset.dmclr];
+    saveState();
+    renderView();
+  }));
+}
+
+/* ---------- 13. 考前代码模板卡（Cheat Sheet） ---------- */
+function renderCheat(){
+  const tplHtml = TEMPLATES.map(t => `
+    <section class="card">
+      <div class="code-hdr" style="margin-bottom:0">
+        <h3>${esc(t.title)} <span class="pill src" style="margin-left:6px">${esc(t.tag)}</span></h3>
+        <button type="button" class="copy-btn" data-copy="${t.id}">一键复制</button>
+      </div>
+      <p class="dim" style="font-size:.89rem">${t.note}</p>
+      <pre class="codebox"><code>${esc(t.code)}</code></pre>
+    </section>`).join('');
+
+  const precTable = makeTable(
+    ['优先级','运算符','结合性','考场高频陷阱'],
+    [
+      ['1（最高）','<code>() [] -&gt; .</code> 后置 <code>++ --</code>','左 → 右','<code>.</code> 与 <code>-&gt;</code> 最高，故 <code>*p.x</code> 错、<code>p-&gt;x++</code> 改成员不移指针'],
+      ['2','单目 <code>! ~ ++ -- + - * &amp; (type) sizeof</code>','<b>右 → 左</b>','<code>*p++</code> 等价 <code>*(p++)</code>；<code>&amp;*x</code> 先算 <code>*x</code> 错'],
+      ['3–4','算术 <code>* / %</code> → <code>+ -</code>','左 → 右','整型相除截断小数；宏展开绝不自动补括号'],
+      ['5','移位 <code>&lt;&lt; &gt;&gt;</code>','左 → 右','低于加减！<code>1 &lt;&lt; 2 + 1</code> 是 <code>1 &lt;&lt; 3 = 8</code>'],
+      ['6–7','关系 <code>&lt; &lt;= &gt; &gt;=</code> → <code>== !=</code>','左 → 右','禁止数学连写 <code>1 &lt;= x &lt;= 10</code>'],
+      ['8–10','位运算 <code>&amp;</code> → <code>^</code> → <code>|</code>','左 → 右','<b>低于 <code>==</code>！</b>写 <code>(x &amp; 1) == 0</code> 必加括号'],
+      ['11–12','逻辑 <code>&amp;&amp;</code> → <code>||</code>','左 → 右','短路求值：左侧定真假后右侧不执行'],
+      ['13','条件 <code>?:</code>','<b>右 → 左</b>','三目运算符优先级高于赋值'],
+      ['14','赋值 <code>= += -= *= /= %=</code>','<b>右 → 左</b>','<code>while((ch=fgetc(fp))!=EOF)</code> 必加括号'],
+      ['15（最低）','逗号 <code>,</code>','左 → 右','取最右侧子表达式的值']
+    ]
+  );
+
+  return `
+    <section class="card">
+      <h2>考前代码模板卡 · PTA 机考速查 <span class="tag">${TEMPLATES.length} 套模板 · 支持一键复制与打印</span></h2>
+      <p class="lede">闭卷机考前把以下 8 个高频代码骨架和运算符优先级表再扫一遍，编程题稳拿满分，程序填空题杜绝低级手滑。</p>
+      <h3>C 语言运算符优先级与结合性实战速查表</h3>
+      ${precTable}
+    </section>
+    ${tplHtml}`;
+}
+
+function bindCheat(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  view.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
+    const t = TEMPLATES.find(x => x.id === btn.dataset.copy);
+    if(t) copyText(t.code, btn);
+  }));
+}
+
+/* ---------- 14. 顶部导航与路由渲染 ---------- */
+function renderNav(){
+  const nav = document.getElementById('lessons');
+  if(!nav) return;
+  nav.innerHTML = NAV_ITEMS.map(it =>
+    `<button type="button" class="${STATE.tab===it.id?'on':''}" data-tab="${it.id}">${it.label}</button>`
+  ).join('');
+  nav.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    STATE.tab = b.dataset.tab;
+    saveState();
+    renderNav();
+    renderView();
+    if(window.scrollTo) window.scrollTo({ top:0, behavior:'smooth' });
+  }));
+}
+
+function renderView(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  const tab = STATE.tab;
+  if(tab === 'home'){
+    view.innerHTML = renderHome();
+    view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+      STATE.tab = b.dataset.go;
+      saveState();
+      renderNav();
+      renderView();
+      if(window.scrollTo) window.scrollTo({ top:0, behavior:'smooth' });
+    }));
+  } else if(tab === 'recite'){
+    renderRecite();
+  } else if(tab === 'blanks'){
+    view.innerHTML = renderBlanks();
+    bindBlanks();
+  } else if(tab === 'drill'){
+    view.innerHTML = renderDrill();
+    bindDrill();
+  } else if(tab === 'cheat'){
+    view.innerHTML = renderCheat();
+    bindCheat();
+  } else {
+    const ch = CHAPTERS.find(c => c.id === tab) || CHAPTERS[0];
+    view.innerHTML = renderChapter(ch);
+    mountStepper(ch);
+    if(ch.lab) mountLab(ch.lab);
+    mountQuiz(ch);
+  }
+}
+
+/* ---------- 15. 启动与自动化 QA 导出 ---------- */
+initTheme();
+initReciteKeys();
+renderNav();
+renderView();
+
+window.__CLANG_QA__ = {
+  STORAGE_KEY, RECITE_KEY, NAV_ITEMS, CHAPTERS, BLANKS_LAB, DRILL, TEMPLATES,
+  RECITE_CATS, RECITE_CARDS, STATE, RECITE_STATE, RECITE_RUNTIME,
+  renderNav, renderView, renderHome, renderRecite, renderChapter, renderBlanks,
+  renderDrill, renderCheat, submitBlankCard, normCode,
+  reciteSetMode, reciteSetCloze, reciteToggleCore, reciteToggleUnmastered,
+  reciteSetCat, reciteClozeAll, reciteToggleItemDone, reciteFlip, reciteRate, reciteShuffle
+};
+})();
+</script>
+</body>
+</html>

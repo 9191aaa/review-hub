@@ -180,22 +180,144 @@ details.sol .sbody{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .map button b{font-family:var(--font-display);font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .map button span{font-size:.83rem;color:var(--muted)}
 .map button.hot{border-color:var(--accent);background:var(--accent-soft)}
-.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.map button.recite-hero{border-color:var(--accent);background:var(--accent-soft)}
+.recite-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border:1px solid var(--accent);border-left:4px solid var(--accent);background:var(--paper);border-radius:8px}
+.recite-cta .rc-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recite-cta .rc-txt b{font-family:var(--font-display);color:var(--ink);font-size:1.04rem}
+.recite-cta .rc-txt span{color:var(--muted);font-size:.86rem}
+.recite-cta button{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700;padding:7px 16px}
+.recite-cta button:hover{opacity:.92}
+/* recite study manual (背诵提纲) & flashcard self-test (抽卡自测) */
+.recite-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.recite-modes{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.recite-modes button{border:1px solid transparent;background:transparent;padding:5px 14px;min-height:34px;font-size:.89rem;border-radius:6px}
+.recite-modes button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ol-toolbar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:2px}
+.ol-seg-inline{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.ol-seg-inline button{border:1px solid transparent;background:transparent;padding:4px 11px;min-height:32px;font-size:.84rem;border-radius:6px}
+.ol-seg-inline button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.recite-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recite-tools button{font-size:.84rem;padding:4px 11px;min-height:34px}
+.recite-tools button.danger-confirm{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.ol-toc{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.ol-toc button{font-size:.83rem;padding:4px 10px;min-height:32px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ol-toc button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ol-toc button.core{color:var(--ink);border-color:var(--line)}
+.ol-toc button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+/* study-manual chapter outline */
+.ol-chap{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ol-chap.base{border-top-color:var(--muted)}
+.ol-chhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.ol-chhead h2{font-family:var(--font-display);font-size:1.18rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ol-chmeta{font-size:.82rem;color:var(--muted);font-family:var(--font-num)}
+.ol-tag{font-family:var(--font-body);font-size:.73rem;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap;letter-spacing:.02em}
+.ol-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.pit{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.ol-list{display:flex;flex-direction:column}
+.ol-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--grid)}
+.ol-row:last-child{border-bottom:none;padding-bottom:2px}
+.ol-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ol-row-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;font-family:var(--font-display);font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.45}
+.ol-row-num{font-family:var(--font-num);font-size:.92rem;color:var(--accent);font-weight:600}
+.ol-row.done .ol-row-title{color:var(--muted)}
+.ol-intuition{font-size:.92rem;color:var(--ink);line-height:1.68}
+.ol-intuition .ol-lbl{font-weight:700;color:var(--plus);margin-right:4px}
+.ol-fbox{position:relative;background:var(--basic);border:1px solid var(--line);border-radius:7px;padding:9px 13px;overflow-x:auto;line-height:1.72;font-size:.94rem;min-width:0}
+.ol-fbox>div+div,.ol-fbox>p+p{margin-top:4px}
+.ol-pit{position:relative;border-left:2.5px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:7px 12px;font-size:.89rem;line-height:1.65;color:var(--ink)}
+.ol-pit .ol-lbl{font-weight:700;color:var(--minus);margin-right:4px}
+/* LaTeX-safe workbook cloze blanks */
+.ol-mask{cursor:pointer;transition:background .15s,border-color .15s}
+.ol-mask.is-hidden{background:var(--basic);border:1px dashed var(--accent);border-bottom:2px solid var(--accent);border-radius:6px;user-select:none;overflow:hidden}
+.ol-pit.ol-mask.is-hidden{border-left:2.5px solid var(--accent);border-top:1px dashed var(--accent);border-right:1px dashed var(--accent);border-bottom:2px solid var(--accent);background:var(--basic)}
+.ol-mask.is-hidden .ol-mask-inner{opacity:0;visibility:hidden;pointer-events:none}
+.ol-mask.is-hidden::after{content:attr(data-placeholder);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 10px;color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.03em;pointer-events:none;text-align:center}
+.ol-mask.is-hidden:hover{background:var(--accent-soft)}
+.ol-mask.is-open{border-color:var(--accent)}
+.ol-chk{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:.8rem;border-radius:6px;color:var(--muted);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ol-chk:hover{border-color:var(--accent);color:var(--accent)}
+.ol-chk.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.ol-chk.fuzzy{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.ol-chk.again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+/* flashcard self-test */
+.fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.fc-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fc-front{display:flex;flex-direction:column;gap:10px;cursor:pointer;padding:6px 2px;min-width:0}
+.fc-title{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.fc-q{font-family:var(--font-display);font-size:1.15rem;line-height:1.6;color:var(--ink)}
+.fc-hint-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fc-hint-btn{font-size:.84rem;padding:4px 11px;min-height:34px;border-style:dashed}
+.fc-hint-box{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:.92rem;color:var(--ink)}
+.fc-flip-btn{width:100%;padding:11px 16px;font-weight:700;background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-size:.95rem}
+.fc-flip-btn:hover{background:var(--accent);color:var(--paper)}
+.fc-back{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.fc-sec{border-radius:8px;padding:10px 14px;min-width:0}
+.fc-sec .fc-lbl{font-size:.82rem;font-weight:700;margin-bottom:4px;display:block}
+.fc-sec.fc-plain{border-left:3px solid var(--plus);background:var(--plus-soft);border-radius:0 8px 8px 0}
+.fc-sec.fc-plain .fc-lbl{color:var(--plus)}
+.fc-sec.fc-formula{border:1px solid var(--accent);background:var(--basic);overflow-x:auto}
+.fc-sec.fc-formula .fc-lbl{color:var(--accent)}
+.fc-sec.fc-trap{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0}
+.fc-sec.fc-trap .fc-lbl{color:var(--minus)}
+.fc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.fc-actions button{font-weight:700;font-size:.9rem;padding:10px 10px;min-height:44px}
+.fc-act-again{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.fc-act-again:hover{background:var(--minus);color:var(--paper)}
+.fc-act-fuzzy{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.fc-act-fuzzy:hover{background:var(--warn);color:var(--paper)}
+.fc-act-known{border-color:var(--plus);color:var(--plus);background:var(--plus-soft)}
+.fc-act-known:hover{background:var(--plus);color:var(--paper)}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.fc-keys{font-size:.8rem;color:var(--muted)}
+.fc-toast{font-size:.86rem;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent)}
+.fc-done{text-align:center;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.meter{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
 .meter i{display:block;height:100%;background:var(--plus);transition:width .25s}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+/* concrete intuition starter & worked mini-examples */
+.scene{border:1px solid var(--line);border-left:4px solid var(--plus);background:var(--basic);border-radius:0 9px 9px 0;padding:13px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.scene-h{font-family:var(--font-display);font-size:.98rem;font-weight:700;color:var(--plus);letter-spacing:.01em}
+.scene p{max-width:none;font-size:.94rem;line-height:1.72}
+.scene ul{margin:2px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px;font-size:.93rem;line-height:1.68}
+.exhead{font-size:.86rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-top:-2px}
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exgrid.cols1{grid-template-columns:minmax(0,1fr)}
+.excard{background:var(--basic);border:1px solid var(--line);border-top:2.5px solid var(--accent);border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;gap:7px;min-width:0;font-size:.9rem;line-height:1.68}
+.excard-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--accent);font-size:.92rem}
+.excard-tag{font-size:.73rem;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.excard p{max-width:none;font-size:.89rem;line-height:1.68}
+.excard .exstep{background:var(--paper);border:1px solid var(--grid);border-radius:6px;padding:7px 10px;overflow-x:auto;font-size:.88rem;line-height:1.72}
+.excard .exstep p+p{margin-top:4px}
+.excard .extip{font-size:.85rem;color:var(--plus);font-weight:600}
+table.cheat-tbl th,table.cheat-tbl td{padding:6px 8px;font-size:.86rem;line-height:1.55}
 mjx-container[jax="SVG"]{margin:0 .05em}
 mjx-container[jax="SVG"][display="true"]{margin:.35em 0!important;overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media (max-width:640px){
-  .grid2{grid-template-columns:minmax(0,1fr)}
-  section.card{padding:16px 14px}
+  .grid2,.exgrid{grid-template-columns:minmax(0,1fr)}
+  section.card,.ol-chap{padding:15px 14px}
+  .scene{padding:11px 12px}
   h1{font-size:1.48rem}
   th,td{padding:5px 7px;font-size:.85rem}
+  table.cheat-tbl th,table.cheat-tbl td{padding:5px 6px;font-size:.82rem}
   .stepper{padding:10px}
+  .fc-wrap{padding:14px}
+  .fc-q{font-size:1.05rem}
+  .fc-actions{grid-template-columns:minmax(0,1fr)}
+  .ol-row{flex-direction:column;gap:8px}
+  .ol-chk{align-self:flex-end}
 }
 @media print{
-  nav.lessons,.topbar,.ctrl,.ctrl2,.mark{display:none!important}
-  body{background:#fff;color:#000;padding:0}
-  section.card{break-inside:avoid;border:1px solid #bbb}
+  @page{size:A4;margin:14mm}
+  nav.lessons,.topbar,.ctrl,.ctrl2,.mark,.recite-tools,.recite-modes,.ol-toolbar-row,.ol-toc,.ol-chk,.fc-actions,.fc-nav,.recite-cta,header .lede{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:13.5px;line-height:1.6}
+  main{max-width:none;gap:12px}
+  section.card{break-inside:avoid;border:1px solid #bbb;box-shadow:none}
+  .scene,.excard{break-inside:avoid}
+  .ol-chap{border:1px solid #bbb;border-top:2px solid #222;break-inside:auto;padding:12px 14px;gap:10px}
+  .ol-row,.ol-fbox,.ol-pit{break-inside:avoid}
+  .ol-mask.is-hidden{background:transparent!important;border:1px dashed #666!important;border-bottom:1.5px solid #333!important}
+  .ol-mask.is-hidden::after{color:#666!important}
 }
 </style>
 <script>
@@ -288,8 +410,10 @@ const MP = s => `<div class="calc">${s}</div>`;
 const plain = s => `<div class="plain"><b>大白话直觉：</b>${s}</div>`;
 const focus = s => `<div class="focus">${s}</div>`;
 const warn = s => `<div class="warnbox">${s}</div>`;
+const scene = (sub, body) => `<div class="scene"><div class="scene-h">这章到底在干嘛：生活场景 + 大白话直觉${sub ? ' · ' + sub : ''}</div>${body}</div>`;
+const excard = (title, tag, body, tip) => `<div class="excard"><div class="excard-h"><span>${title}</span>${tag ? `<span class="excard-tag">${tag}</span>` : ''}</div>${body}${tip ? `<div class="extip">${tip}</div>` : ''}</div>`;
 function tb(head, rows, opt = {}){
-  const cls = opt.wrap ? 'wrap' : '';
+  const cls = [opt.wrap ? 'wrap' : '', opt.cls || ''].filter(Boolean).join(' ');
   const hiCols = new Set(opt.cols || []);
   const hiRows = new Set(opt.rows || []);
   const cells = opt.cells || {};
@@ -923,6 +1047,11 @@ const CHAPTERS = [
     tag:'★期末核心 · 2学时',
     summary:'依概率收敛、切比雪夫/辛钦/伯努利大数定律、林德伯格-列维 CLT（一般之和）与棣莫弗-拉普拉斯 CLT（二项近似）。',
     intro:[
+      scene('无数小波动加总 → 自动逼近钟形正态',
+        `<p><b>生活场景：</b>把一堆互不相关的微小随机误差加在一起——比如 <b>100 个人进电梯的总体重</b>、<b>200 袋味精一箱的总净重</b>、<b>1000 笔订单的日营收波动</b>。</p>
+        <p><b>核心直觉：</b>不管单个变量原本服从什么分布（均匀、二项、指数，甚至连分布形状都不知道），只要独立同分布且数量够多，<b>总和与样本均值都会自动逼近钟形正态分布</b>。</p>
+        <p><b>为什么期末必考？</b>当算不出 100 次独立试验总和的精确分布时，把它标准化成 \\(Z = \\frac{\\sum X_i - n\\mu}{\\sqrt{n}\\sigma}\\)，查一次 \\(\\Phi(z)\\) 表就能秒算近似概率。</p>`
+      ),
       plain('<b>大数定律</b>说的是“样本均值越来越稳（依概率收敛到真均值 \\(\\mu\\)）”；<b>中心极限定理（CLT）</b>说的是“不管单个变量长什么样，只要独立同分布、把足够多个加起来，<b>总和（或均值）标准化后就近似标准正态 \\(N(0,1)\\)</b>”！这是末讲课件点名的第一个期末必考大题！'),
       focus('<b>期末 CLT 答题三步铁律（看到“100 个/200 袋/1000 粒/1100 辆”求和就用它！）：</b><ol class="rules"><li><b>写清单个变量分布或均值方差：</b>\\(X_i\\) 独立同分布，\\(E(X_i)=\\mu,\\ D(X_i)=\\sigma^2\\)（若是二项计数，直接 \\(E(X)=np,\\ D(X)=np(1-p)\\)）。</li><li><b>写出总和（或目标线性函数）的期望与方差：</b>\\(S_n=\\sum_{i=1}^n X_i\\) 近似服从 \\(N(n\\mu,\\ n\\sigma^2)\\)！</li><li><b>标准化查 \\(\\Phi(z)\\)：</b>\\(P(a\\le S_n\\le b)\\approx \\Phi\\!\\left(\\frac{b-n\\mu}{\\sqrt{n}\\sigma}\\right)-\\Phi\\!\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)\\)。</li></ol>'),
       M(R`
@@ -1029,6 +1158,14 @@ CHAPTERS.push(
     tag:'数理统计地基 · 4学时',
     summary:'统计量、样本均值与样本方差（分母 n-1）、χ²/t/F 三大抽样分布构造与分位点换算、单/双正态总体抽样分布定理。',
     intro:[
+      scene('统计量自己怎么晃动的地图 + 三大分布一句话认脸',
+        `<p><b>生活场景：</b>从全校 3 万人里随机抓 \\(n=25\\) 人量身高，算出一组均值 \\(\\bar{X}\\) 和方差 \\(S^2\\)；换一批 25 人再抓，\\(\\bar{X}\\) 和 \\(S^2\\) 自己也会跟着晃动——<b>抽样分布就是“统计量自己怎么晃动”的地图</b>。</p>
+        <ul>
+          <li><b>\\(\\chi^2(n)\\) 卡方分布：</b>\\(n\\) 个独立标准正态的平方和（永远 \\(\\ge 0\\)、右偏），专门用来盯<b>样本方差 \\(S^2\\)（数据波动有多大）</b>。</li>
+          <li><b>\\(t(n)\\) 分布：</b>分子是标准正态、分母拿样本标准差 \\(S\\) 顶替未知 \\(\\sigma\\)；因为多了一层估计误差，比正态更“矮胖/肥尾”，<b>未知 \\(\\sigma\\) 估计或检验均值时必用它</b>。</li>
+          <li><b>\\(F(n_1,n_2)\\) 分布：</b>两个独立卡方各自除以自由度后的比值，专门用来比<b>两组方差谁更散</b>（也是第 9 章方差分析 \\(MS_A/MS_E\\) 的主角）。</li>
+        </ul>`
+      ),
       plain('第 6 章是后面第 7、8、9 章全部公式的<b>发动机</b>！你只需要记住两件事：<b>① 三大分布怎么由标准正态 \\(N(0,1)\\) 拼出来</b>；<b>② 正态总体里 \\(\\bar{X}\\) 和 \\(S^2\\) 相互独立</b>，且各自服从什么分布。'),
       tb(
         ['三大抽样分布','标准构造定义（核心：分子分母独立！）','数字特征 / 重要性质','分位点换算（查表必用！）'],
@@ -1139,6 +1276,14 @@ CHAPTERS.push(
     tag:'★期末重头戏 · 10学时',
     summary:'矩估计、极大似然估计 MLE（求导型 + 边界型）、无偏性/有效性/相合性、单双正态区间估计、(0-1) 分布大样本区间、单侧置信限。',
     intro:[
+      scene('抓一小把样本，反推整批总体的真实参数',
+        `<p><b>生活场景：</b>手里只有一小把样本（比如抽测了 16 个灯泡的寿命），要反推整批 10 万个灯泡的真实参数 \\(\\mu, \\sigma^2\\)。</p>
+        <ul>
+          <li><b>矩估计：</b>“拿样本平均值硬凑总体平均值”——算出 \\(E(X)\\) 令它等于 \\(\\bar{X}\\)，直接解出未知参数。</li>
+          <li><b>极大似然估计（MLE）：</b>“反推哪个参数最容易生出眼前这组数据”——先把密度连乘成似然函数 → 取对数变连加 → 求导令为 0（若参数卡在定义域边界则直接看单调性）。</li>
+          <li><b>区间估计：</b>“只报一个数肯定有抽样偏差，不如给个‘九成五把握罩住真值’的网”——几乎清一色写成 <b>点估计 \\(\\pm\\) 分位点 \\(\\times\\) 标准误</b>。</li>
+        </ul>`
+      ),
       plain('第 7 章是期末考<b>分值最重</b>的章节之一（末讲划重点直接点名 5 项：矩估计、最大似然估计、无偏性、有效性、区间估计）！点估计就是“用一个数猜未知参数 \\(\\theta\\)”，区间估计就是“给一个靠谱的范围 \\((\\hat{\\theta}_L, \\hat{\\theta}_U)\\)”。'),
       focus('<b>点估计两大求法流程（一字不漏照着写就是满分）：</b><ol class="rules"><li><b>矩估计（替换法）：</b>算总体一阶矩 \\(\\mu_1(\\theta)=E(X)\\)（两参数再算 \\(\\mu_2=E(X^2)\\)） → 令 \\(\\mu_1(\\theta)=A_1=\\bar{X}\\)（\\(\\mu_2=A_2=\\frac{1}{n}\\sum X_i^2\\)） → 解出 \\(\\hat{\\theta}\\)。</li><li><b>极大似然估计 MLE：</b>写似然函数 \\(L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)\\) → <b>先看 \\(\\theta\\) 是否出现在定义域边界</b>（如 \\(U(0,\\theta)\\) 或 \\(x\\ge\\theta\\)）！<br>• 若不在边界：取对数 \\(\\ln L(\\theta)\\) → 对 \\(\\theta\\) 求导令为 0 → 解出 \\(\\hat{\\theta}\\)。<br>• 若在边界：<b>不可求导！</b>直接看 \\(L(\\theta)\\) 单调性，往边界极限推得 \\(X_{(n)}=\\max X_i\\) 或 \\(X_{(1)}=\\min X_i\\)！</li><li><b>评选标准：</b>无偏 \\(E(\\hat{\\theta})=\\theta\\)；有效（都是无偏时比方差，\\(D(\\hat{\\theta}_1)<D(\\hat{\\theta}_2)\\) 更有效）；相合 \\(\\hat{\\theta}_n\\xrightarrow{P}\\theta\\)（无偏且 \\(D(\\hat{\\theta}_n)\\to 0\\) 必相合）。</li></ol>'),
       tb(
@@ -1285,6 +1430,11 @@ CHAPTERS.push(
     tag:'★期末核心 · 6学时',
     summary:'原假设与备择假设、两类错误（α 弃真 / β 取伪）、正态总体均值与方差检验（Z/t/χ²/F）、皮尔逊 χ² 分布拟合优度检验、p 值法。',
     intro:[
+      scene('法庭“疑罪从无”的数学版',
+        `<p><b>生活场景与直觉：</b>假设检验的本质就是<b>“法庭疑罪从无”</b>——原假设 \\(H_0\\) 是“被告无罪 / 现状没变”（例如整批灯泡平均寿命仍为 1000 小时），备择假设 \\(H_1\\) 是“原告主张的新情况 / 发生了变化”。</p>
+        <p><b>判决逻辑：</b>先假定 \\(H_0\\) 为真，算眼前这组样本有多极端（检验统计量 / \\(p\\) 值）。如果小概率事件居然发生了（落入拒绝域或 \\(p \\le \\alpha\\)），说明原假设站不住脚 → <b>拒绝 \\(H_0\\)</b>；否则只能说“证据不足，<b>不拒绝 \\(H_0\\)</b>”。</p>
+        <p><b>两类错误一秒分清：</b><b>\\(\\alpha\\) 弃真 = 冤枉好人</b>（\\(H_0\\) 本真却错拒）；<b>\\(\\beta\\) 取伪 = 放走坏人</b>（\\(H_0\\) 本假却错放）。</p>`
+      ),
       warn('<b>资料说明：</b>本地文件夹未单独上传第 8 章上课 PDF，本章严格按照 <b>2627-1 厦大《概率统计 I》教学大纲与进度表（§8.1、§8.2、§8.3、§8.6、§8.8）</b>、<b>末讲划重点（9.3.pdf p.48）</b>及指定教材<b>《概率论与数理统计》（浙大第五版）</b>编写，全部公式与记号与本校教学完全一致。'),
       plain('假设检验就是<b>“概率论里的反证法”</b>：先假定 \\(H_0\\) 为真，算一个检验统计量；如果这个统计量落进了“在 \\(H_0\\) 成立时几乎不可能出现的小概率尾巴（拒绝域，总面积 \\(\\alpha\\)）”，我们就推翻 \\(H_0\\)！'),
       focus('<b>假设检验规范五步法（考试大题照这 5 步写一分不扣！）：</b><ol class="rules"><li><b>提出假设：</b>写清 \\(H_0\\)（必带等号 \\(=, \\le, \\ge\\)）与 \\(H_1\\)（你想证明有差异/上升/下降的放在 \\(H_1\\)！）。</li><li><b>选定检验统计量（在 \\(H_0\\) 成立时的分布）：</b>均值已知 \\(\\sigma\\) 选 \\(Z\\)，未知 \\(\\sigma\\) 选 \\(t\\)；单方差选 \\(\\chi^2\\)；双方差比选 \\(F\\)；分布拟合选皮尔逊 \\(\\chi^2\\)。</li><li><b>写出拒绝域：</b>双边 \\(\\neq\\) 把 \\(\\alpha\\) 拆两半（\\(\\alpha/2\\)），右侧 \\(>\\) 看右尾 \\(\\alpha\\)，左侧 \\(<\\) 看左尾 \\(\\alpha\\)（或 \\(1-\\alpha\\)）。</li><li><b>代入样本算检验值：</b>算得 \\(z, t, \\chi^2, F\\) 具体数值。</li><li><b>比较下结论：</b>落入拒绝域 → “在显著性水平 \\(\\alpha\\) 下<b>拒绝 \\(H_0\\)</b>”；否则 → “<b>不拒绝 \\(H_0\\)</b>（或接受 \\(H_0\\)）”。</li></ol>'),
@@ -1407,6 +1557,13 @@ CHAPTERS.push(
     tag:'★期末压轴 · 4学时',
     summary:'§9.1 单因素方差分析（S_T=S_A+S_E、ANOVA 表、F 检验、参数估计）；§9.3 一元线性回归（最小二乘、Q_e、t 检验、b/μ(x₀) 置信区间与 Y₀ 预测区间）。',
     intro:[
+      scene('拆开“信号 vs 噪声” + 画一条最贴合的预测直线',
+        `<ul>
+          <li><b>单因素方差分析（ANOVA）：</b>种了 3 种不同肥料的小麦，每种测 5 块田——把总波动 \\(S_T\\) 拆成 <b>组间差异 \\(S_A\\)（肥料真有区别带来的信号）+ 组内误差 \\(S_E\\)（同种肥料田间纯噪声）</b>，算信噪比 \\(F = MS_A / MS_E\\)（即 \\(\\bar{S}_A/\\bar{S}_E\\)）。比值远大于 1，就说明肥料真有显著影响。</li>
+          <li><b>一元线性回归：</b>给散点画一条“纵向误差平方和最小”的最佳直线 \\(\\hat{y} = \\hat{a} + \\hat{b}x\\)，斜率 \\(\\hat{b} = S_{xy}/S_{xx}\\)（常记作 \\(L_{xy}/L_{xx}\\)）看每多投 1 单位 \\(x\\) 平均带动多少 \\(y\\)。</li>
+          <li><b>均值置信区间（CI）vs 个值预测区间（PI）：</b>CI 预测的是“所有取值为 \\(x_0\\) 的客户的<b>平均水平</b>”，PI 预测的是“<b>下一个单个客户</b>的具体值”——单个个体多了一份自身随机波动，所以 PI 根号里必然多一个 <b>\\(+1\\)</b>，区间永远更宽。</li>
+        </ul>`
+      ),
       plain('第 9 章大纲只考两节，而且末讲课件明确划为期末重点，属于<b>套路极固定、背熟公式就能稳拿满分的送分大题</b>！<br>• <b>§9.1 单因素方差分析（ANOVA）</b>：检验 \\(s\\) 组均值是否全相等（\\(H_0:\\mu_1=\\cdots=\\mu_s\\)），核心是把总波动 \\(S_T\\) 拆成“组间差异 \\(S_A\\)”+“组内误差 \\(S_E\\)”，用均方比 \\(F=\\bar{S}_A/\\bar{S}_E\\) 做<b>单侧右尾检验</b>！<br>• <b>§9.3 一元线性回归</b>：拿 \\((x_i,y_i)\\) 配一条直线 \\(\\hat{y}=\\hat{a}+\\hat{b}x\\)，再做显著性检验和区间估计/预测。'),
       tb(
         ['ANOVA 方差来源','平方和（计算简式）','自由度','均方','\\(F\\) 比与拒绝域'],
@@ -1758,9 +1915,1009 @@ const DRILL = [
    sol:`<p>约束条件：\\(\\sum_{j=1}^s n_j\\delta_j=0\\)，\\(\\varepsilon_{ij}\\stackrel{\\text{i.i.d.}}{\\sim} N(0,\\sigma^2)\\)。在 \\(H_0:\\delta_1=\\cdots=\\delta_s=0\\) 成立时：\\(\\frac{S_A}{\\sigma^2}\\sim\\chi^2(s-1)\\)，\\(\\frac{S_E}{\\sigma^2}\\sim\\chi^2(n-s)\\)，且 \\(S_A\\) 与 \\(S_E\\) 相互独立，因此 \\(F=\\frac{S_A/(s-1)}{S_E/(n-s)}\\sim F(s-1, n-s)\\)。</p>`}
 ];
 
+/* ---------- 6.5 背诵提纲与抽卡自测数据与状态 (review_hub_gaitong_recite_v1) ---------- */
+const RECITE_KEY = 'review_hub_gaitong_recite_v1';
+const RECITE_CATS = [
+  { id:'prob_rv',   short:'一、事件与常见分布', label:'一、事件概率与常见分布',             hot:false },
+  { id:'multi_num', short:'二、多维与CLT',      label:'二、多维分布、数字特征与中心极限定理', hot:true  },
+  { id:'sample',    short:'三、抽样分布',       label:'三、三大抽样分布与正态总体抽样定理',   hot:false },
+  { id:'est_test',  short:'四、估计与假设检验', label:'四、点估计、区间估计与假设检验',       hot:true  },
+  { id:'anova_reg', short:'五、方差分析与回归', label:'五、单因素方差分析与一元线性回归',     hot:true  }
+];
+
+const RECITE_CARDS = [
+  /* ===== 1. 事件概率 & 常见分布 (prob_rv, 13 张) ===== */
+  {
+    id:'r01', cat:'prob_rv', hot:false,
+    title:'独立 vs 互斥（Yuri 期中高频易错点）',
+    q:R`事件 \(A\) 与 \(B\) 「相互独立」和「互斥（互不相容）」的公式有什么本质区别？两者能同时成立吗？`,
+    hint:R`互斥看交集为空（\(P(AB)=0\)），独立看乘积拆开（\(P(AB)=P(A)P(B)\)）——概率都大于 0 时水火不容！`,
+    plain:R`<b>互斥</b>是“有你没我、绝不撞车”；<b>独立</b>是“各干各的、互不影响”。只要两件事都有可能发生，就绝不可能既互斥又独立！`,
+    formula:R`<div>• <b>互斥：</b>\(AB=\varnothing \implies P(AB)=0,\quad P(A\cup B)=P(A)+P(B)\)</div><div>• <b>独立：</b>\(P(AB)=P(A)P(B),\quad P(A\cup B)=P(A)+P(B)-P(A)P(B)\)</div><div>• <b>水火不容定理：</b>若 \(P(A)>0,P(B)>0\)，互斥 \(\implies\) 不独立，独立 \(\implies\) 不互斥。</div>`,
+    trap:R`看到“相互独立”求 \(P(A\cup B)\)，<b>千万别直接 \(P(A)+P(B)\)</b>，必须减掉 \(P(A)P(B)\)！算“至少一个发生”优先用对立事件 \(1-P(\bar{A})P(\bar{B})\)。`
+  },
+  {
+    id:'r02', cat:'prob_rv', hot:false,
+    title:'条件概率与乘法公式',
+    q:R`已知事件 \(A\) 发生求 \(B\) 发生的条件概率 \(P(B\mid A)\) 怎么算？乘法公式怎么连写？`,
+    hint:R`竖杠后面是谁，分母就是谁的局部宇宙！`,
+    plain:R`条件概率就是“把样本空间缩小到已知发生的 \(A\) 里面”，看同时满足 \(AB\) 的占 \(A\) 多大比例。`,
+    formula:R`<div>• <b>条件概率：</b>\(P(B\mid A)=\dfrac{P(AB)}{P(A)}\quad (P(A)>0)\)</div><div>• <b>乘法公式：</b>\(P(AB)=P(A)P(B\mid A)=P(B)P(A\mid B)\)</div><div>• <b>连乘推广：</b>\(P(ABC)=P(A)P(B\mid A)P(C\mid AB)\)</div>`,
+    trap:R`题里出现“在……条件下”“已知……”，立刻写条件概率；不放回抽球（抓阄）连续取件直接用乘法公式连乘，分母别忘扣掉已抽走的个数！`
+  },
+  {
+    id:'r03', cat:'prob_rv', hot:false,
+    title:'全概率公式（由因推果）',
+    q:R`什么时候用全概率公式？它的完整表达式和适用前提是什么？`,
+    hint:R`把所有“原因”切成不重叠的几块，每块“因的概率 × 导致果的概率”全加起来！`,
+    plain:R`<b>由因推果：</b>结果 \(A\) 可以通过好几条路走到，把每条路的“走这条路的概率 × 在这条路上出结果的概率”全部求和。`,
+    formula:R`<div>设 \(B_1,B_2,\dots,B_n\) 两两互斥且 \(\bigcup_{i=1}^n B_i=\Omega\)（完备事件组），则：</div><div>\[P(A)=\sum_{i=1}^n P(B_i)P(A\mid B_i)\]</div>`,
+    trap:R`看到“多个工厂/箱子/机器先选一个，再抽一件求次品率”，100% 是全概率！先检查各原因概率之和 \(\sum P(B_i)\) 是否等于 1。`
+  },
+  {
+    id:'r04', cat:'prob_rv', hot:false,
+    title:'贝叶斯公式（由果溯因）',
+    q:R`已知结果 \(A\) 已经发生，反推它来自第 \(k\) 个原因 \(B_k\) 的概率怎么算？`,
+    hint:R`分子挑出目标那一条路，分母就是刚算好的全概率！`,
+    plain:R`<b>由果溯因：</b>已经抓出一个次品了，问“它是甲厂造的概率有多大”——用“甲厂贡献的那一份”除以“全部工厂的总贡献”。`,
+    formula:R`<div>\[P(B_k\mid A)=\frac{P(B_k)P(A\mid B_k)}{\sum_{i=1}^n P(B_i)P(A\mid B_i)}\]</div>`,
+    trap:R`看到“已知抽到的是次品 / 检验呈阳性，求来自某厂 / 真患病的概率”，立刻触发贝叶斯！第 1 问常考全概率，第 2 问直接拿第 1 问结果当分母。`
+  },
+  {
+    id:'r05', cat:'prob_rv', hot:false,
+    title:'0-1 分布与二项分布 B(n,p)',
+    q:R`写出 0-1 分布 \(B(1,p)\) 与二项分布 \(B(n,p)\) 的分布律、期望 \(E(X)\) 与方差 \(D(X)\)。`,
+    hint:R`独立重复做 \(n\) 次成功率为 \(p\) 的试验，数成功次数 \(k\)！`,
+    plain:R`丢 \(n\) 次硬币数正面个数就是二项分布；只丢 1 次就是 0-1 分布。期望是 \(np\)，方差再乘个失败率 \((1-p)\)。`,
+    formula:R`<div>• <b>0-1 分布 \(B(1,p)\)：</b>\(P\{X=k\}=p^k(1-p)^{1-k}\ (k=0,1)\)，\(E=p,\ D=p(1-p)\)</div><div>• <b>二项分布 \(B(n,p)\)：</b>\(P\{X=k\}=C_n^k p^k(1-p)^{n-k}\ (k=0,1,\dots,n)\)，\(E=np,\ D=np(1-p)\)</div>`,
+    trap:R`触发词：“独立重复试验 / 有放回抽样 / 每件合格率均为 \(p\)”。注意必须<b>独立且每次 \(p\) 相同</b>；\(n\) 很大时期末常转用中心极限定理近似！`
+  },
+  {
+    id:'r06', cat:'prob_rv', hot:false,
+    title:'泊松分布 P(λ)',
+    q:R`写出泊松分布 \(P(\lambda)\) 的分布律、期望、方差，以及独立可加性与二项近似条件。`,
+    hint:R`泊松分布最好记：期望方差都是 \(\lambda\)，独立相加直接加 \(\lambda\)！`,
+    plain:R`单位时间里“稀有随机事件”（来电数、事故数、次品数）发生多少次，就找泊松分布，它的期望和方差一模一样都是 \(\lambda\)。`,
+    formula:R`<div>• \(P\{X=k\}=\dfrac{\lambda^k}{k!}e^{-\lambda}\ (k=0,1,2,\dots,\ \lambda>0)\)</div><div>• \(E(X)=\lambda,\quad D(X)=\lambda\)</div><div>• <b>可加性：</b>独立 \(P(\lambda_1)+P(\lambda_2)\sim P(\lambda_1+\lambda_2)\)；<b>近似：</b>\(n\) 大 \(p\) 小则 \(B(n,p)\approx P(np)\)。</div>`,
+    trap:R`考题里见到 \(E(X^2)\) 别傻算级数，直接用 \(E(X^2)=D(X)+[E(X)]^2=\lambda+\lambda^2\)！注意 \(k\) 从 \(0\) 开始，\(P\{X\ge 1\}=1-e^{-\lambda}\)。`
+  },
+  {
+    id:'r07', cat:'prob_rv', hot:false,
+    title:'几何分布 G(p)',
+    q:R`写出几何分布 \(G(p)\) 的分布律、期望、方差与“无记忆性”。`,
+    hint:R`前面连败 \(k-1\) 次、第 \(k\) 次终于成功；平均要试 \(1/p\) 次！`,
+    plain:R`一直做试验直到“第一次成功”为止，总共做了几次就是几何分布。前面失败多少次都不影响后面还要试几次（无记忆）。`,
+    formula:R`<div>• \(P\{X=k\}=(1-p)^{k-1}p\quad (k=1,2,\dots)\)</div><div>• \(E(X)=\dfrac{1}{p},\qquad D(X)=\dfrac{1-p}{p^2}\)</div><div>• <b>无记忆性：</b>\(P\{X>m+n\mid X>m\}=P\{X>n\}=(1-p)^n\)</div>`,
+    trap:R`注意 \(k\) 从 <b>1</b> 开始（至少试 1 次），且 \(P\{X>m\}=(1-p)^m\)（前 \(m\) 次全失败）。别把 \(E(X)=1/p\) 记反成 \(p\)！`
+  },
+  {
+    id:'r08', cat:'prob_rv', hot:false,
+    title:'均匀分布 U(a,b)',
+    q:R`写出均匀分布 \(U(a,b)\) 的概率密度、期望 \(E(X)\) 与方差 \(D(X)\)。`,
+    hint:R`区间上处处一样高，中点是期望，长度平方除以 12 是方差！`,
+    plain:R`落在 \([a,b]\) 里哪一段的概率，就等于那一段的长度占总长度 \((b-a)\) 的比例，纯几何长度比。`,
+    formula:R`<div>• \(f(x)=\begin{cases}\dfrac{1}{b-a}, & a<x<b \\ 0, & \text{其他}\end{cases}\)</div><div>• \(E(X)=\dfrac{a+b}{2},\qquad D(X)=\dfrac{(b-a)^2}{12}\)</div>`,
+    trap:R`记死分母是 <b>12</b> 不是 2 或 4！遇到求概率先看所求区间和 \((a,b)\) 的交集，超出 \((a,b)\) 的部分概率密度全为 0。`
+  },
+  {
+    id:'r09', cat:'prob_rv', hot:true,
+    title:'指数分布 E(θ)（浙大五版参数 θ 必防坑）',
+    q:R`写出<b>浙大五版</b>指数分布 \(E(\theta)\) 的密度、分布函数、生存概率、期望、方差与无记忆性！`,
+    hint:R`浙大五版写参数 \(\theta\) 就是平均寿命！密度前面有 \(1/\theta\)，生存概率没系数就是 \(e^{-x/\theta}\)！`,
+    plain:R`专门管电子元件寿命、排队等待时间。“已经用了 \(s\) 小时没坏，还能再撑 \(t\) 小时”的概率，跟全新的元件一模一样（无记忆）。`,
+    formula:R`<div>• <b>密度：</b>\(f(x)=\dfrac{1}{\theta}e^{-x/\theta}\ (x>0)\)，\(0\ (x\le 0)\)</div><div>• <b>分布函数与生存概率：</b>\(F(x)=1-e^{-x/\theta}\ (x>0)\)，\(P\{X>x\}=e^{-x/\theta}\)</div><div>• <b>数字特征：</b>\(E(X)=\theta,\quad D(X)=\theta^2\)；<b>无记忆：</b>\(P\{X>s+t\mid X>s\}=P\{X>t\}=e^{-t/\theta}\)</div>`,
+    trap:R`<b>Yuri 期中重点复盘坑！</b>① 别把生存概率 \(P\{X>x\}=e^{-x/\theta}\) 错写成密度 \(\frac{1}{\theta}e^{-x/\theta}\)；② 看清题目给的是浙大参数 \(\theta\)（均值=\(\theta\)）还是 \(\lambda\)（密度 \(\lambda e^{-\lambda x}\)，均值=\(1/\lambda\)）！`
+  },
+  {
+    id:'r10', cat:'prob_rv', hot:true,
+    title:'正态分布 N(μ,σ²) 与标准化',
+    q:R`如何把一般正态 \(X\sim N(\mu,\sigma^2)\) 标准化查表？线性组合服从什么分布？`,
+    hint:R`减均值、除标准差（不是方差！）；负号用 \(\Phi(-x)=1-\Phi(x)\) 翻正！`,
+    plain:R`所有正态钟形曲线拉平对齐都能变成标准正态 \(N(0,1)\)；独立正态不管怎么加减乘常数，结果还是正态！`,
+    formula:R`<div>• <b>标准化：</b>\(Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)\)，\(P\{a<X\le b\}=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)\)</div><div>• <b>对称查表：</b>\(\Phi(-x)=1-\Phi(x)\)，\(P\{|Z|\le c\}=2\Phi(c)-1\)</div><div>• <b>线性组合：</b>独立 \(X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)\implies aX+bY+c\sim N(a\mu_1+b\mu_2+c,\ a^2\sigma_1^2+b^2\sigma_2^2)\)</div>`,
+    trap:R`<b>头号大坑：</b>\(N(\mu,\sigma^2)\) 第二个参数是<b>方差 \(\sigma^2\)</b>，标准化分母一定要开根号除 \(\sigma\)！比如 \(N(2,9)\) 分母除的是 <b>3</b> 不是 9！`
+  },
+  {
+    id:'r11', cat:'prob_rv', hot:false,
+    title:'分布函数 F(x) 与概率密度 f(x) 的性质',
+    q:R`分布函数 \(F(x)\) 满足哪 3 条性质？概率密度 \(f(x)\) 满足哪 2 条充要条件？`,
+    hint:R`\(F(x)\) 左 0 右 1、不减、右连续；\(f(x)\) 非负、全轴积分为 1！`,
+    plain:R`\(F(x)\) 是“从负无穷一路累加到 \(x\) 的总概率”；\(f(x)\) 是这条累加曲线的斜率，曲线下面的总面积必须是 1。`,
+    formula:R`<div>• <b>\(F(x)=P\{X\le x\}\)：</b>① 单调不减；② \(F(-\infty)=0,F(+\infty)=1\)；③ 右连续。</div><div>• <b>区间概率：</b>\(P\{a<X\le b\}=F(b)-F(a)\)（连续型端点等号随便加减，单点概率为 0）。</div><div>• <b>密度 \(f(x)\)：</b>\(f(x)\ge 0\) 且 \(\int_{-\infty}^{+\infty} f(x)\,dx=1\)，在连续点处 \(F'(x)=f(x)\)。</div>`,
+    trap:R`题里出现“已知密度含未知常数 \(A\)，先求 \(A\)”——第一步无脑套规范性 \(\int_{-\infty}^{+\infty} f(x)\,dx=1\)！注意 \(f(x)\) 可以大于 1，它不是概率。`
+  },
+  {
+    id:'r12', cat:'prob_rv', hot:false,
+    title:'随机变量函数 Y=g(X) 的分布函数法',
+    q:R`已知 \(X\) 的密度 \(f_X(x)\)，求 \(Y=g(X)\) 的密度 \(f_Y(y)\) 通用 3 步怎么走？`,
+    hint:R`先定 \(y\) 的地盘，再把 \(P\{g(X)\le y\}\) 化成 \(F_X\)，最后对 \(y\) 求导！`,
+    plain:R`别硬背复杂公式，永远走“先写分布函数 \(F_Y(y)\)，反解出 \(X\) 的不等式，再求导得密度 \(f_Y(y)\)”这条万金油路线。`,
+    formula:R`<div>① <b>定值域：</b>由 \(X\) 范围算出 \(Y\) 的取值区间（区间外 \(f_Y(y)=0\)）；</div><div>② <b>写分布函数：</b>\(F_Y(y)=P\{g(X)\le y\}\) 化为 \(F_X(\cdot)\)；</div><div>③ <b>求导得密度：</b>\(f_Y(y)=F_Y'(y)\)（严格单调时可直接套 \(f_Y(y)=f_X(h(y))|h'(y)|\)）。</div>`,
+    trap:R`遇到 \(Y=X^2\) 或 \(Y=|X|\) 等非单调函数时，\(\{X^2\le y\}=\{-\sqrt{y}\le X\le\sqrt{y}\}\)，展开是 \(F_X(\sqrt{y})-F_X(-\sqrt{y})\)，求导时别忘负号变加号！`
+  },
+  {
+    id:'r13', cat:'prob_rv', hot:false,
+    title:'独立极值 max / min 的分布函数公式',
+    q:R`若 \(X,Y\) 相互独立，求 \(M=\max(X,Y)\) 和 \(N=\min(X,Y)\) 的分布函数与密度怎么做？`,
+    hint:R`max 小于等于 \(z\) = 两个都小（直接乘）；min 大于 \(z\) = 两个都大（用 1 减补集乘）！`,
+    plain:R`<b>串联看最小（min）</b>、<b>并联看最大（max）</b>：最大值不超过 \(z\) 说明所有人都 \(\le z\)；最小值超过 \(z\) 说明所有人都 \(>z\)。`,
+    formula:R`<div>• <b>最大值：</b>\(F_M(z)=P\{X\le z,Y\le z\}=F_X(z)F_Y(z)\)（\(n\) 个 i.i.d. 为 \([F(z)]^n\)）</div><div>• <b>最小值：</b>\(F_N(z)=1-P\{X>z,Y>z\}=1-[1-F_X(z)][1-F_Y(z)]\)（\(n\) 个 i.i.d. 为 \(1-[1-F(z)]^n\)）</div><div>• <b>求密度：</b>先写出 \(F_M(z)\) 或 \(F_N(z)\)，再对 \(z\) 求导！</div>`,
+    trap:R`<b>Yuri 期中重点复盘坑！</b>求 \(\min/\max\) 密度绝对不能直接拿密度相乘！必须先套分布函数公式再求导；指数分布 \(E(\theta)\) 的最小值仍服从指数分布 \(E(\theta/n)\)！`
+  },
+
+  /* ===== 2. 多维分布 & 数字特征 & CLT (multi_num, 11 张) ===== */
+  {
+    id:'r14', cat:'multi_num', hot:false,
+    title:'二维联合密度与边缘密度',
+    q:R`已知二维连续型联合密度 \(f(x,y)\)，如何求边缘密度 \(f_X(x)\) 与 \(f_Y(y)\)？`,
+    hint:R`求谁留谁、积掉另一个！先画区域再切条定上下限！`,
+    plain:R`把二维曲面沿着 \(y\) 方向压扁（对 \(y\) 积分）就得到 \(X\) 的边缘密度；沿 \(x\) 方向压扁（对 \(x\) 积分）就得到 \(Y\) 的边缘密度。`,
+    formula:R`<div>• <b>规范性：</b>\(\iint_{\mathbb{R}^2} f(x,y)\,dxdy=1\)；概率 \(P\{(X,Y)\in G\}=\iint_G f(x,y)\,dxdy\)</div><div>• <b>边缘密度：</b>\(f_X(x)=\int_{-\infty}^{+\infty} f(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{+\infty} f(x,y)\,dx\)</div>`,
+    trap:R`<b>头号防坑：</b>非矩形区域（三角形、平行四边形）<b>必须先画草图</b>！求 \(f_X(x)\) 画竖线看 \(y\) 的下限到上限；求 \(f_Y(y)\) 画横线看 \(x\) 的左限到右限，别漏写 \(x\) 或 \(y\) 的取值范围！`
+  },
+  {
+    id:'r15', cat:'multi_num', hot:false,
+    title:'二维条件分布与条件密度',
+    q:R`离散型与连续型二维随机变量的条件分布律、条件密度公式怎么写？`,
+    hint:R`联合除以边缘——谁在竖杠后面就除以谁的边缘！`,
+    plain:R`跟事件条件概率一模一样：“联合”当分子，“已知条件的那个边缘”当分母，注意把已知变量当常数看！`,
+    formula:R`<div>• <b>离散型：</b>\(P\{X=x_i\mid Y=y_j\}=\dfrac{p_{ij}}{p_{\cdot j}}\quad (p_{\cdot j}>0)\)</div><div>• <b>连续型：</b>\(f_{X\mid Y}(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}\ (f_Y(y)>0),\qquad f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\ (f_X(x)>0)\)</div>`,
+    trap:R`写出条件密度后，务必写明有效区间（由联合区域和固定好的 \(y\) 或 \(x\) 决定），自检技巧：对剩下的变量积分必须等于 1！`
+  },
+  {
+    id:'r16', cat:'multi_num', hot:false,
+    title:'二维随机变量独立的判定',
+    q:R`如何判断两个随机变量 \(X\) 与 \(Y\) 是否相互独立？有什么 1 秒秒杀的几何技巧？`,
+    hint:R`联合等于边缘相乘；非零区域不是正放的矩形，1 秒判不独立！`,
+    plain:R`如果 \(X\) 的取值范围会受到 \(Y\) 的限制（比如三角形区域 \(0<x<y<1\)），那俩人互相牵制，绝对不可能独立！`,
+    formula:R`<div>• <b>充要条件：</b>\(F(x,y)=F_X(x)F_Y(y)\)</div><div>• <b>离散型：</b>对所有 \((i,j)\) 都有 \(p_{ij}=p_{i\cdot}p_{\cdot j}\)；<b>连续型：</b>\(f(x,y)=f_X(x)f_Y(y)\)</div>`,
+    trap:R`大题问“\(X,Y\) 是否独立”：① 先看定义域是不是矩形，不是矩形直接举区域或算完边缘一乘不等即可；② 即使区域是矩形，也要看 \(f(x,y)\) 能否因式分解成 \(g(x)h(y)\)。`
+  },
+  {
+    id:'r17', cat:'multi_num', hot:false,
+    title:'和的分布 Z=X+Y 卷积公式与常见可加性',
+    q:R`\(X,Y\) 独立时，\(Z=X+Y\) 的卷积公式怎么写？哪四大常见分布满足独立可加性？`,
+    hint:R`把 \(y\) 换成 \(z-x\) 积分；二项（同 \(p\)）、泊松、正态、卡方直接加参数！`,
+    plain:R`两个独立变量相加，先记住四大“同族相加还是同族”的免算神器；普通密度再套卷积积分定上下限。`,
+    formula:R`<div>• <b>卷积公式（独立）：</b>\(f_Z(z)=\int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)\,dx=\int_{-\infty}^{+\infty} f_X(z-y)f_Y(y)\,dy\)</div><div>• <b>四大独立可加性：</b>\(B(n_1,p)+B(n_2,p)\sim B(n_1+n_2,p)\)；\(P(\lambda_1)+P(\lambda_2)\sim P(\lambda_1+\lambda_2)\)；\(N+N\sim N\)；\(\chi^2(n_1)+\chi^2(n_2)\sim\chi^2(n_1+n_2)\)。</div>`,
+    trap:R`算卷积积分上下限时，同时列两个不等式：\(x\) 落在 \(f_X\) 非零区间，且 \(z-x\) 落在 \(f_Y\) 非零区间，取交集并按 \(z\) 分段讨论！`
+  },
+  {
+    id:'r18', cat:'multi_num', hot:false,
+    title:'二维正态分布的边缘与独立性',
+    q:R`若 \((X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)\)，边缘分布是什么？独立和不相关什么关系？`,
+    hint:R`边缘仍是正态且跟 \(\rho\) 没关系；二维正态里“不相关 = 独立”！`,
+    plain:R`二维正态是全书最乖的分布：看边缘直接照抄前四个参数；判断独立不用算密度相乘，直接看相关系数 \(\rho\) 是不是 0！`,
+    formula:R`<div>• <b>边缘分布：</b>\(X\sim N(\mu_1,\sigma_1^2),\quad Y\sim N(\mu_2,\sigma_2^2)\)（与 \(\rho\) 无关）</div><div>• <b>核心等价：</b>二维正态下，\(X\) 与 \(Y\) 相互独立 \(\iff \rho=0\)（不相关）</div><div>• <b>线性组合：</b>任意非零线性组合 \(aX+bY\) 仍服从一维正态分布！</div>`,
+    trap:R`选择题常考“若 \(X,Y\) 各自服从正态且 \(\rho=0\)，则必独立”——<b>错！</b>必须前提是“\((X,Y)\) 服从<b>二维正态</b>”才等价！`
+  },
+  {
+    id:'r19', cat:'multi_num', hot:false,
+    title:'数学期望 E(X) 与线性性质',
+    q:R`求函数期望 \(E[g(X)]\) 要先求 \(g(X)\) 的分布吗？期望有哪些核心运算性质？`,
+    hint:R`不用先求新分布，直接把 \(g(x)\) 塞进求和或积分里；期望线性永远成立、无需独立！`,
+    plain:R`期望就是概率加权平均，它最爽的特点是“随便拆加法、随便提常数”，管你独不独立都能拆！只有乘法 \(E(XY)=E(X)E(Y)\) 才需要独立。`,
+    formula:R`<div>• <b>函数期望：</b>\(E[g(X)]=\sum g(x_k)p_k\) 或 \(\int_{-\infty}^{+\infty} g(x)f(x)\,dx\)</div><div>• <b>线性性（无需独立）：</b>\(E(aX+bY+c)=aE(X)+bE(Y)+c\)</div><div>• <b>独立乘法：</b>若 \(X,Y\) 独立（或不相关），则 \(E(XY)=E(X)E(Y)\)</div>`,
+    trap:R`求 \(E(X^2+2X-3)\) 别去求新变量分布，直接拆成 \(E(X^2)+2E(X)-3\)；遇到求“和的期望”哪怕不独立（如不放回抽样）也可以拆成单个期望之和！`
+  },
+  {
+    id:'r20', cat:'multi_num', hot:true,
+    title:'方差 D(X) 计算式与 5 条核心性质',
+    q:R`写出方差最常用的计算简式，以及 \(D(aX\pm bY+c)\) 含协方差的完整展开式！`,
+    hint:R`平方的期望减期望的平方；提系数必平方，常数为 0，两项和差别漏 \(\pm 2ab\,\mathrm{Cov}(X,Y)\)！`,
+    plain:R`方差衡量数据有多散：全体平移 \(+c\) 散度不变；拉长 \(a\) 倍方差放大 \(a^2\) 倍；两个不独立变量相加减，中间必须补上协方差交叉项！`,
+    formula:R`<div>① \(D(X)=E(X^2)-[E(X)]^2\quad\Longleftrightarrow\quad E(X^2)=D(X)+[E(X)]^2\)</div><div>② \(D(c)=0\)；③ \(D(aX+b)=a^2D(X)\)</div><div>④ <b>一般和差：</b>\(D(aX\pm bY)=a^2D(X)+b^2D(Y)\pm 2ab\,\mathrm{Cov}(X,Y)\)</div><div>⑤ <b>独立（或不相关）时：</b>\(D(aX\pm bY)=a^2D(X)+b^2D(Y)\)</div>`,
+    trap:R`<b>双重大坑：</b>① 独立时 \(D(X-Y)=D(X)+D(Y)\)（减号也是<b>加</b>方差，因为 \((-1)^2=+1\)！）；② 题目只要没说独立/不相关，算 \(D(2X-3Y)\) 绝对不能漏掉 \(-12\,\mathrm{Cov}(X,Y)\)！`
+  },
+  {
+    id:'r21', cat:'multi_num', hot:false,
+    title:'协方差 Cov(X,Y) 与相关系数 ρ',
+    q:R`写出协方差 \(\mathrm{Cov}(X,Y)\) 的计算简式、双线性性质，以及相关系数 \(\rho_{XY}\) 的定义。`,
+    hint:R`积的期望减期望的积；相关系数就是把协方差除以各自标准差做“去量纲”！`,
+    plain:R`协方差看两个变量是“同涨同跌（正）”还是“此消彼长（负）”；相关系数把单位消掉，永远夹在 \([-1,1]\) 之间衡量线性关系的紧密程度。`,
+    formula:R`<div>• \(\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)\)</div><div>• <b>性质：</b>\(\mathrm{Cov}(X,X)=D(X)\)，\(\mathrm{Cov}(aX+b,cY+d)=ac\,\mathrm{Cov}(X,Y)\)，\(\mathrm{Cov}(X+Y,Z)=\mathrm{Cov}(X,Z)+\mathrm{Cov}(Y,Z)\)</div><div>• <b>相关系数：</b>\(\rho_{XY}=\dfrac{\mathrm{Cov}(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}\)，满足 \(|\rho_{XY}|\le 1\)</div>`,
+    trap:R`计算 \(\mathrm{Cov}(2X-Y, X+3Y)\) 直接按多项式乘法展开成 \(\mathrm{Cov}(X,X)=D(X)\)、\(\mathrm{Cov}(Y,Y)=D(Y)\) 和 \(\mathrm{Cov}(X,Y)\)，又快又稳！`
+  },
+  {
+    id:'r22', cat:'multi_num', hot:false,
+    title:'ρ=0、|ρ|=1 与独立的逻辑关系',
+    q:R`「相互独立」与「不相关（\(\rho=0\)）」谁推谁？\(|\rho|=1\) 代表什么？`,
+    hint:R`独立一定不相关，不相关不一定独立（只代表没“直线”关系，可能有抛物线关系）！`,
+    plain:R`相关系数 \(\rho\) 只能测“直线关系”。独立说明啥关系都没有，当然没直线关系；反过来没直线关系，但可能有 \(Y=X^2\) 这种曲线关系！`,
+    formula:R`<div>• <b>单向箭头：</b>独立 \(\implies\) 不相关（\(\rho=0\iff\mathrm{Cov}=0\iff E(XY)=E(X)E(Y)\)）</div><div>• <b>经典反例：</b>\(X\sim N(0,1),\ Y=X^2\implies \mathrm{Cov}(X,Y)=E(X^3)=0\)，不相关但不独立！</div><div>• <b>特殊双向：</b>二维正态分布或 \((0\text{-}1)\) 分布下，独立 \(\iff \rho=0\)；\(|\rho|=1\iff P\{Y=aX+b\}=1\)。</div>`,
+    trap:R`概念选择题高频考点：只要看见“\(\rho_{XY}=0\) 必推出 \(X,Y\) 相互独立”，没加“二维正态”前提就直接判错！`
+  },
+  {
+    id:'r23', cat:'multi_num', hot:false,
+    title:'切比雪夫不等式',
+    q:R`不知道具体分布、只知道期望 \(E(X)\) 和方差 \(D(X)\) 时，如何用切比雪夫不等式估概率界？`,
+    hint:R`偏离均值超过 \(\varepsilon\) 的概率不超过 \(D(X)/\varepsilon^2\)；落在里面的概率至少是 \(1-D(X)/\varepsilon^2\)！`,
+    plain:R`哪怕完全不知道分布长啥样，只要知道方差，就能保证“离平均数越远概率越小”，专门用来做“至少/至多概率”的保底估计。`,
+    formula:R`<div>对任意 \(\varepsilon>0\)：</div><div>\[P\{|X-E(X)|\ge\varepsilon\}\le\frac{D(X)}{\varepsilon^2},\qquad P\{|X-E(X)|<\varepsilon\}\ge 1-\frac{D(X)}{\varepsilon^2}\]</div>`,
+    trap:R`触发信号：题目只给了 \(E(X),D(X)\)，没说服从正态也没说大样本，却让你“估计概率的下界/上界”——立刻套切比雪夫！别忘分母是 \(\varepsilon^2\) 要平方！`
+  },
+  {
+    id:'r24', cat:'multi_num', hot:true,
+    title:'中心极限定理 CLT（9.3.pdf p.48 期末重点）',
+    q:R`写出林德伯格-列维 CLT 与棣莫弗-拉普拉斯二项近似公式，以及考场 3 步套路！`,
+    hint:R`不管单件啥分布，只要独立同分布且 \(n\) 大，总和减 \(n\mu\) 除以 \(\sqrt{n}\sigma\) 就变标准正态！`,
+    plain:R`大量独立同分布小随机量加在一起，总和与均值都近似服从正态分布——考场里“凑人数、算总重、求最小样本量”全靠它！`,
+    formula:R`<div>• <b>林德伯格-列维（i.i.d.，\(E=\mu,D=\sigma^2\)）：</b>\(\dfrac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigma}\approx N(0,1)\)，\(\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\approx N(0,1)\)</div><div>• <b>棣莫弗-拉普拉斯（\(X\sim B(n,p)\)）：</b>\(\dfrac{X-np}{\sqrt{np(1-p)}}\approx N(0,1)\)</div><div>• <b>3 步法：</b>① 算总和均值 \(n\mu\)、总和标准差 \(\sqrt{n}\sigma\)；② 标准化查 \(\Phi(z)\)；③ 反求最小 \(n\) 必<b>向上取整</b>！</div>`,
+    trap:R`<b>三大高频坑：</b>① 总和标准差是 \(\sqrt{n}\sigma\) 不是 \(n\sigma\)；② 求“至少准备多少件/抽多少次”解出 \(n\ge 61.2\) 必须取 <b>62</b>；③ 若题目给了单个均匀/指数分布，先算出 \(\mu,\sigma^2\) 再代入！`
+  },
+
+  /* ===== 3. 三大抽样分布 & 正态总体定理 (sample, 9 张) ===== */
+  {
+    id:'r25', cat:'sample', hot:false,
+    title:'样本均值 X̄ 与样本方差 S²（分母 n-1！）',
+    q:R`写出样本均值 \(\bar{X}\)、样本方差 \(S^2\) 的定义式与计算简式，以及对任意总体的 \(E(\bar{X}), D(\bar{X}), E(S^2)\)。`,
+    hint:R`样本方差分母是 \(n-1\) 才无偏；手算用“平方和减 \(n\bar{x}^2\) 再除以 \(n-1\)”！`,
+    plain:R`因为用样本均值 \(\bar{X}\) 代替未知真均值 \(\mu\) 消耗了 1 个自由度，所以样本方差必须除以 \(n-1\)，期望才能正好等于总体真方差 \(\sigma^2\)。`,
+    formula:R`<div>• \(\bar{X}=\dfrac{1}{n}\sum_{i=1}^n X_i,\qquad S^2=\dfrac{1}{n-1}\sum_{i=1}^n (X_i-\bar{X})^2=\dfrac{1}{n-1}\!\left(\sum_{i=1}^n X_i^2-n\bar{X}^2\right)\)</div><div>• <b>对任意总体（\(E=\mu,D=\sigma^2\)）：</b>\(E(\bar{X})=\mu,\quad D(\bar{X})=\dfrac{\sigma^2}{n},\quad E(S^2)=\sigma^2\)</div>`,
+    trap:R`注意区分：样本方差 \(S^2\) 分母是 <b>\(n-1\)</b>（无偏）；而样本二阶中心矩 \(B_2=\frac{1}{n}\sum(X_i-\bar{X})^2\) 分母是 \(n\)（有偏，\(E(B_2)=\frac{n-1}{n}\sigma^2\)）！`
+  },
+  {
+    id:'r26', cat:'sample', hot:false,
+    title:'χ²(n) 分布：构造、数字特征与可加性',
+    q:R`\(\chi^2(n)\) 分布是怎么构造的？它的期望、方差、可加性是什么？`,
+    hint:R`\(n\) 个独立标准正态平方相加就是 \(\chi^2(n)\)；期望 \(n\)，方差 \(2n\)！`,
+    plain:R`标准正态平方和就是卡方分布，取值恒非负、右偏；几个独立的卡方加起来还是卡方，自由度直接相加。`,
+    formula:R`<div>• <b>构造：</b>\(Z_1,\dots,Z_n\stackrel{\text{i.i.d.}}{\sim} N(0,1)\implies \chi^2=\sum_{i=1}^n Z_i^2\sim\chi^2(n)\)</div><div>• <b>数字特征：</b>\(E(\chi^2)=n,\qquad D(\chi^2)=2n\)</div><div>• <b>可加性：</b>独立 \(\chi^2(n_1)+\chi^2(n_2)\sim\chi^2(n_1+n_2)\)</div>`,
+    trap:R`见到 \(X_i\sim N(\mu,\sigma^2)\) 凑卡方，必须先标准化再平方！\(\sum\left(\frac{X_i-\mu}{\sigma}\right)^2\sim\chi^2(n)\)，要是换成 \(\bar{X}\) 自由度立减 1 变成 \(\chi^2(n-1)\)！`
+  },
+  {
+    id:'r27', cat:'sample', hot:false,
+    title:'t(n) 分布：构造、对称性与平方关系',
+    q:R`写出 \(t(n)\) 分布的构造条件、对称分位点性质以及 \(t^2(n)\) 服从什么分布？`,
+    hint:R`分子 1 个标准正态，分母是独立卡方除以自由度再开根号！`,
+    plain:R`\(t\) 分布长得很像标准正态（关于 0 对称），只是两边尾巴稍微肥一点；分子分母必须<b>相互独立</b>，且分母卡方一定要先除自由度再开根号！`,
+    formula:R`<div>• <b>构造：</b>\(Z\sim N(0,1),\ Y\sim\chi^2(n)\) 且 \(Z,Y\) 独立 \(\implies T=\dfrac{Z}{\sqrt{Y/n}}\sim t(n)\)</div><div>• <b>对称性：</b>\(t_{1-\alpha}(n)=-t_\alpha(n)\)；\(n\to\infty\) 时 \(t(n)\to N(0,1)\)</div><div>• <b>与 \(F\) 的关系：</b>若 \(T\sim t(n)\)，则 \(T^2\sim F(1,n)\)</div>`,
+    trap:R`凑 \(t\) 分布填空题常把分母的 \(\sqrt{\cdot/n}\) 故意漏掉 \(n\) 或多乘系数，务必把分子凑成标准正态、分母凑成 \(\sqrt{\chi^2(n)/n}\) 再配常数！`
+  },
+  {
+    id:'r28', cat:'sample', hot:false,
+    title:'F(n₁,n₂) 分布：构造与倒数性质',
+    q:R`写出 \(F(n_1,n_2)\) 分布的构造公式，以及倒数查表公式 \(F_{1-\alpha}(n_1,n_2)\)！`,
+    hint:R`两个独立卡方各自除以自由度再相除；取倒数时，分位点和两个自由度同时翻转！`,
+    plain:R`\(F\) 分布就是“两个独立方差估计之比”，专门用于比较两组方差（或 ANOVA 组间/组内均方）。表里只印右尾，左尾必须靠倒数公式算！`,
+    formula:R`<div>• <b>构造：</b>独立 \(U\sim\chi^2(n_1),V\sim\chi^2(n_2)\implies F=\dfrac{U/n_1}{V/n_2}\sim F(n_1,n_2)\)</div><div>• <b>倒数性质：</b>\(\dfrac{1}{F}\sim F(n_2,n_1)\)</div><div>• <b>左尾查表必背：</b>\(F_{1-\alpha}(n_1,n_2)=\dfrac{1}{F_\alpha(n_2,n_1)}\)</div>`,
+    trap:R`<b>超易错：</b>用倒数公式求 \(F_{0.975}(10,8)\) 时，千万别忘了<b>把 \((10,8)\) 颠倒成 \((8,10)\)</b>，即 \(\dfrac{1}{F_{0.025}(8,10)}\)！`
+  },
+  {
+    id:'r29', cat:'sample', hot:false,
+    title:'上 α 分位点与查表转换口诀',
+    q:R`什么是“上 \(\alpha\) 分位点”？\(z, t, \chi^2, F\) 遇到 \(1-\alpha\) 怎么转换？`,
+    hint:R`上 \(\alpha\) = 右侧尾巴面积是 \(\alpha\)；对称加负号，\(F\) 取倒数换顺序！`,
+    plain:R`分位点下标写几，它右边的曲线面积就是几。对称分布（\(z, t\)）左右对称直接加负号；非对称的 \(F\) 靠倒数；\(\chi^2\) 表里直接查 \(1-\alpha\) 列。`,
+    formula:R`<div>• <b>定义：</b>\(P\{X>x_\alpha\}=\alpha\)（右尾面积为 \(\alpha\)）</div><div>• <b>标准正态：</b>\(\Phi(z_\alpha)=1-\alpha\)，\(z_{1-\alpha}=-z_\alpha\)（熟记 \(z_{0.025}=1.96,\ z_{0.05}=1.645\)）</div><div>• <b>\(t\) 与 \(F\)：</b>\(t_{1-\alpha}(n)=-t_\alpha(n)\)，\(F_{1-\alpha}(n_1,n_2)=\dfrac{1}{F_\alpha(n_2,n_1)}\)</div>`,
+    trap:R`别把标准正态的 \(z_{0.05}=1.645\) 和双侧 95% 用的 \(z_{0.025}=1.96\) 搞混！双侧置信度 \(1-\alpha=0.95\) 查的是 \(\alpha/2=0.025\)！`
+  },
+  {
+    id:'r30', cat:'sample', hot:true,
+    title:'单正态抽样定理 1 & 2（X̄ 与 S² 的分布）',
+    q:R`从正态总体 \(N(\mu,\sigma^2)\) 抽样本容量 \(n\)，\(\bar{X}\) 和 \((n-1)S^2/\sigma^2\) 各自服从什么分布？`,
+    hint:R`样本均值还是正态（方差除 \(n\)）；\((n-1)S^2/\sigma^2\) 服从 \(\chi^2(n-1)\)！`,
+    plain:R`正态总体的样本均值精确服从正态；样本方差乘 \((n-1)\) 除 \(\sigma^2\) 精确服从少 1 个自由度的卡方分布。`,
+    formula:R`<div>• <b>定理 1：</b>\(\bar{X}\sim N\!\left(\mu,\dfrac{\sigma^2}{n}\right)\implies \dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\sim N(0,1)\)</div><div>• <b>定理 2：</b>\(\dfrac{(n-1)S^2}{\sigma^2}=\dfrac{1}{\sigma^2}\sum_{i=1}^n (X_i-\bar{X})^2\sim\chi^2(n-1)\)</div><div>• <b>对比（\(\mu\) 已知）：</b>\(\dfrac{1}{\sigma^2}\sum_{i=1}^n (X_i-\mu)^2\sim\chi^2(n)\)</div>`,
+    trap:R`看清求和号里减的是 \(\bar{X}\) 还是 \(\mu\)！减 \(\bar{X}\) 自由度是 \(n-1\)，减已知常数 \(\mu\) 自由度才是 \(n\)！`
+  },
+  {
+    id:'r31', cat:'sample', hot:true,
+    title:'单正态抽样定理 3（X̄ 与 S² 独立）',
+    q:R`正态总体下 \(\bar{X}\) 与 \(S^2\) 有什么特殊关系？由此如何秒算 \(D(S^2)\)？`,
+    hint:R`正态总体独有神技：\(\bar{X}\) 与 \(S^2\) 相互独立！算 \(D(S^2)\) 靠 \(\chi^2(n-1)\) 方差为 \(2(n-1)\)！`,
+    plain:R`虽然 \(S^2\) 的式子里明晃晃写着 \(\bar{X}\)，但只要总体是正态，\(\bar{X}\) 和 \(S^2\) 居然完全独立！这也是后面能把它们拼成 \(t\) 分布的根本原因。`,
+    formula:R`<div>• <b>核心定理：</b>若 \(X_1,\dots,X_n\stackrel{\text{i.i.d.}}{\sim} N(\mu,\sigma^2)\)，则 \(\bar{X}\) 与 \(S^2\) <b>相互独立</b>！</div><div>• <b>高频推论：</b>由 \(\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\) 及 \(D(\chi^2(n-1))=2(n-1)\)，得：</div><div>\[E(S^2)=\sigma^2,\qquad D(S^2)=\frac{2\sigma^4}{n-1}\]</div>`,
+    trap:R`期末填空/选择题常考“求 \(D(S^2)\)”或“判断 \(\mathrm{Cov}(\bar{X},S^2)\)”——因为正态下独立，所以 \(\mathrm{Cov}(\bar{X},S^2)=0\)，\(D(S^2)=\frac{2\sigma^4}{n-1}\) 直接秒杀！`
+  },
+  {
+    id:'r32', cat:'sample', hot:true,
+    title:'单正态抽样定理 4（未知 σ 的 t 枢轴量）',
+    q:R`当正态总体方差 \(\sigma^2\) 未知时，用样本标准差 \(S\) 替换 \(\sigma\) 后得到什么分布？`,
+    hint:R`换掉 \(\sigma\) 立刻从 \(Z\) 退化成 \(t(n-1)\)！`,
+    plain:R`只要不知道总体标准差 \(\sigma\)、被迫拿样本标准差 \(S\) 顶替，分布就会从标准正态变成自由度为 \(n-1\) 的 \(t\) 分布。`,
+    formula:R`<div>\[T=\frac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1)\]</div>`,
+    trap:R`推导记忆：分子 \(\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\sim N(0,1)\)，分母 \(\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}=\frac{S}{\sigma}\)，且分子分母独立，一除正好把未知 \(\sigma\) 约掉！自由度永远是 \(n-1\)！`
+  },
+  {
+    id:'r33', cat:'sample', hot:true,
+    title:'双正态抽样分布：均值差与方差比',
+    q:R`两个独立正态总体抽样（样本量 \(n_1,n_2\)），写出均值差的 \(t\) 统计量（等方差）与方差比的 \(F\) 统计量！`,
+    hint:R`等方差均值差先算合并方差 \(S_w^2\)，自由度 \(n_1+n_2-2\)；方差比直接构造 \(F(n_1-1,n_2-1)\)！`,
+    plain:R`两组正态做对比：方差相等但未知时，把两组的样本方差按各自自由度加权合并成 \(S_w^2\)；比方差大小就直接拿两个样本方差除以真方差再相除。`,
+    formula:R`<div>• <b>等方差均值差：</b>\(T=\dfrac{(\bar{X}-\bar{Y})-(\mu_1-\mu_2)}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(n_1+n_2-2)\)，其中 \(S_w^2=\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\)</div><div>• <b>方差比：</b>\(F=\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,\ n_2-1)\)</div>`,
+    trap:R`<b>两个易错点：</b>① \(S_w^2\) 的分母是 \(n_1+n_2-2\)（不是 \(n_1+n_2\)），且套入 \(T\) 分母的是 <b>\(S_w\)（要开根号！）</b>；② \(F\) 分布自由度顺序必须和分子、分母的样本严格对应！`
+  },
+
+  /* ===== 4. 点估计 / 区间估计 / 假设检验 ★期末核心 (est_test, 13 张) ===== */
+  {
+    id:'r34', cat:'est_test', hot:true,
+    title:'矩估计（ME）3 步法',
+    q:R`求未知参数的矩估计量，固定不变的 3 步流程是什么？`,
+    hint:R`用总体矩等于样本矩：1 个参数列 \(E(X)=\bar{X}\)，2 个参数再补 \(E(X^2)=A_2\)（或 \(D(X)=B_2\)）！`,
+    plain:R`矩估计最直白：总体平均值拿样本平均值去顶，总体平方均值拿样本平方均值去顶，解方程把参数解出来就完事！`,
+    formula:R`<div>① <b>算总体矩：</b>算出 \(\mu_1(\theta)=E(X)\)，若有两个参数再算 \(\mu_2=E(X^2)\)（或 \(D(X)\)）；</div><div>② <b>令等于样本矩：</b>\(\mu_1=A_1=\bar{X}\)，\(\mu_2=A_2=\dfrac{1}{n}\sum_{i=1}^n X_i^2\)（或 \(D(X)=B_2=\dfrac{1}{n}\sum(X_i-\bar{X})^2\)）；</div><div>③ <b>解出参数：</b>写成大写样本 \(X_i\) 的表达式 \(\hat{\theta}\)。</div>`,
+    trap:R`注意双参数用中心矩时，\(B_2=\frac{1}{n}\sum(X_i-\bar{X})^2\) 分母是 <b>\(n\)</b> 不是 \(n-1\)！若 \(E(X)\) 不含未知参数（如对称区间 \(U(-\theta,\theta)\) 得 \(E(X)=0\)），立刻改用二阶矩 \(E(X^2)=A_2\)！`
+  },
+  {
+    id:'r35', cat:'est_test', hot:true,
+    title:'极大似然估计（MLE）4 步法',
+    q:R`常规可导情形下，求未知参数极大似然估计（MLE）的 4 步标准动作是什么？`,
+    hint:R`连乘写 \(L(\theta)\) → 取对数变连加 → 求导令 0 → 解出 \(\hat{\theta}\) 换大写！`,
+    plain:R`已经观测到这组样本了，反问“参数取多少时，出现当前这组样本的可能性最大？”——先连乘，再取 \(\ln\) 把乘法变加法求导找最大值。`,
+    formula:R`<div>① <b>写似然函数：</b>\(L(\theta)=\prod_{i=1}^n f(x_i;\theta)\)（离散用 \(\prod p(x_i;\theta)\)）；</div><div>② <b>取对数：</b>\(\ln L(\theta)=\sum_{i=1}^n \ln f(x_i;\theta)\)；</div><div>③ <b>求导令 0：</b>\(\dfrac{d\ln L}{d\theta}=0\)（双参数求偏导组）；</div><div>④ <b>写估计量：</b>解出 \(\hat{\theta}\) 并把小写 \(x_i\) 改为大写 \(X_i\)。</div>`,
+    trap:R`<b>期末必考细节：</b>① 算完别忘了把 \(x_i\) 改大写 \(X_i\)；② 若求未知参数的某个函数 \(g(\theta)\) 的 MLE，直接套<b>不变性</b>：\(\widehat{g(\theta)}=g(\hat{\theta})\)，不用重做！`
+  },
+  {
+    id:'r36', cat:'est_test', hot:true,
+    title:'MLE 边界单调情形（绝不求导）',
+    q:R`当未知参数 \(\theta\) 出现在随机变量定义域端点时（如 \(U(0,\theta)\) 或 \(x\ge\theta\)），MLE 怎么求？`,
+    hint:R`参数在定义域里，求导永远不为 0！看 \(L(\theta)\) 单增还是单减，紧贴样本最大/最小值取边界！`,
+    plain:R`每个样本都必须落在合法区间里，先把 \(\theta\) 合法的范围用 \(x_{(1)}\) 或 \(x_{(n)}\) 卡死，再看 \(L(\theta)\) 是越往左越大还是越往右越大，直接取端点！`,
+    formula:R`<div>• <b>例 1：\(U(0,\theta)\)</b>，\(L(\theta)=\theta^{-n}\ (\theta\ge x_{(n)})\)，关于 \(\theta\) 严格单减 \(\implies \hat{\theta}=X_{(n)}=\max(X_1,\dots,X_n)\)</div><div>• <b>例 2：\(f(x)=e^{-(x-\theta)}\ (x\ge\theta)\)</b>，\(L(\theta)=e^{-\sum x_i+n\theta}\ (\theta\le x_{(1)})\)，单增 \(\implies \hat{\theta}=X_{(1)}=\min(X_1,\dots,X_n)\)</div>`,
+    trap:R`<b>超高频送分/拉分题！</b>只要看到密度范围写着 \(0<x<\theta\)、\(\theta<x<\infty\)、\(-\theta<x<\theta\)，第一时间画下不等式约束，<b>绝对禁止傻傻求导令 0</b>！`
+  },
+  {
+    id:'r37', cat:'est_test', hot:true,
+    title:'估计量评选标准：无偏性 / 有效性 / 相合性',
+    q:R`点估计的三大评选标准——无偏性、有效性、相合性——分别怎么定义与验证？`,
+    hint:R`无偏看期望等于真值；有效比谁方差小；相合看 \(n\to\infty\) 依概率收敛到真值！`,
+    plain:R`打靶比喻：<b>无偏</b>是弹孔中心正对靶心；<b>有效</b>是同样瞄准靶心但弹孔更集中（方差更小）；<b>相合</b>是打得越多越稳准靠近靶心。`,
+    formula:R`<div>• <b>无偏性：</b>\(E(\hat{\theta})=\theta\)（只需算期望等于真参数）</div><div>• <b>有效性：</b>若 \(\hat{\theta}_1,\hat{\theta}_2\) 均为 \(\theta\) 的无偏估计，且 \(D(\hat{\theta}_1)\le D(\hat{\theta}_2)\)，则 \(\hat{\theta}_1\) 更有效</div><div>• <b>相合性（一致性）：</b>\(\hat{\theta}_n\xrightarrow{P}\theta\)（最常用充分条件：无偏且 \(\lim_{n\to\infty} D(\hat{\theta}_n)=0\)）</div>`,
+    trap:R`期末大题套路：给你两个线性组合估计量 \(\hat{\theta}_1,\hat{\theta}_2\)，先算 \(E\) 验证无偏（系数之和常为 1），再分别算 \(D\)（利用独立性提系数平方相加）比大小！`
+  },
+  {
+    id:'r38', cat:'est_test', hot:true,
+    title:'单正态均值 μ 的置信区间（Z vs t）',
+    q:R`写出单正态总体均值 \(\mu\) 的 \(1-\alpha\) 双侧置信区间（分 \(\sigma\) 已知与 \(\sigma\) 未知两种情形）！`,
+    hint:R`\(\sigma\) 已知用 \(z_{\alpha/2}\)，\(\sigma\) 未知换 \(S\) 用 \(t_{\alpha/2}(n-1)\)！`,
+    plain:R`永远是“点估计 \(\bar{X}\) ± 临界值 × 标准误”，唯一区别：知道真 \(\sigma\) 就查正态表 \(z\)，不知道真 \(\sigma\) 就用样本 \(S\) 查 \(t(n-1)\) 表！`,
+    formula:R`<div>• <b>\(\sigma\) 已知：</b>\(\bar{X}\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}\)</div><div>• <b>\(\sigma\) 未知：</b>\(\bar{X}\pm t_{\alpha/2}(n-1)\dfrac{S}{\sqrt{n}}\)</div><div>• <b>区间总长度：</b>\(L=2\cdot z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}\)（求样本量 \(n\) 时令 \(L\le L_0\)，解出后向上取整！）</div>`,
+    trap:R`<b>两个易错点：</b>① 算置信区间总长度时<b>千万别漏乘 2</b>（半宽才是 \(z_{\alpha/2}\sigma/\sqrt{n}\)）；② 95% 双侧置信度查的是 \(0.025\) 不是 \(0.05\)！`
+  },
+  {
+    id:'r39', cat:'est_test', hot:true,
+    title:'单正态方差 σ² 的置信区间（χ² 分母防反）',
+    q:R`写出单正态总体（\(\mu\) 未知）方差 \(\sigma^2\) 与标准差 \(\sigma\) 的 \(1-\alpha\) 双侧置信区间！`,
+    hint:R`分子都是 \((n-1)S^2\)；左下放大的 \(\chi^2_{\alpha/2}\)，右上放小的 \(\chi^2_{1-\alpha/2}\)！`,
+    plain:R`由 \(\chi^2_{1-\alpha/2}\le \frac{(n-1)S^2}{\sigma^2}\le\chi^2_{\alpha/2}\) 取倒数反解 \(\sigma^2\)，一取倒数不等号反转，所以大数去左下分母、小数去右上分母！`,
+    formula:R`<div>• <b>方差 \(\sigma^2\)：</b>\(\left(\dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)},\ \dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\right)\)</div><div>• <b>标准差 \(\sigma\)：</b>直接对上面两个端点同时开平方根！</div>`,
+    trap:R`<b>期末头号低级失误：</b>左右端点写反导致左端点比右端点大！写完务必花 1 秒自检：左端点数值必须 <b>严格小于</b> 右端点！`
+  },
+  {
+    id:'r40', cat:'est_test', hot:true,
+    title:'双正态均值差与方差比的置信区间',
+    q:R`写出双正态（等方差未知）均值差 \(\mu_1-\mu_2\) 与双正态方差比 \(\sigma_1^2/\sigma_2^2\) 的 \(1-\alpha\) 置信区间！`,
+    hint:R`均值差用合并方差 \(S_w\) 配 \(t_{\alpha/2}(n_1+n_2-2)\)；方差比用 \(S_1^2/S_2^2\) 除以 \(F\)（大分位仍放左下）！`,
+    plain:R`跟单总体完全对称：均值差还是“点估计 ± 临界值 × 标准误”；方差比还是“大临界值放左下分母、小临界值放右上分母”。`,
+    formula:R`<div>• <b>均值差（\(\sigma_1^2=\sigma_2^2\) 未知）：</b>\((\bar{X}-\bar{Y})\pm t_{\alpha/2}(n_1+n_2-2)\,S_w\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}\)</div><div>• <b>方差比 \(\dfrac{\sigma_1^2}{\sigma_2^2}\)：</b>\(\left(\dfrac{S_1^2}{S_2^2 F_{\alpha/2}(n_1-1,n_2-1)},\ \dfrac{S_1^2}{S_2^2 F_{1-\alpha/2}(n_1-1,n_2-1)}\right)\)</div>`,
+    trap:R`查方差比右端点的 \(F_{1-\alpha/2}(n_1-1,n_2-1)\) 时，记得用倒数公式换成 \(\dfrac{1}{F_{\alpha/2}(n_2-1,n_1-1)}\)（自由度互换），翻到分子上就是 \(\frac{S_1^2}{S_2^2}F_{\alpha/2}(n_2-1,n_1-1)\)！`
+  },
+  {
+    id:'r41', cat:'est_test', hot:true,
+    title:'单侧置信限与 (0-1) 分布大样本区间估计',
+    q:R`单侧置信下/上限跟双侧置信区间有什么区别？(0-1) 分布比例 \(p\) 的大样本置信区间怎么写？`,
+    hint:R`单侧全把 \(\alpha/2\) 改 \(\alpha\)；0-1 分布大样本直接拿 \(\bar{X}\) 代替 \(p\) 算标准误！`,
+    plain:R`只关心“平均寿命<b>至少</b>多长”或“方差<b>至多</b>多大”时，把全部风险 \(\alpha\) 押在一边，所以查 \(\alpha\) 不除以 2；0-1 分布大样本靠 CLT 近似正态。`,
+    formula:R`<div>• <b>单侧置信限（\(\alpha/2\to\alpha\)）：</b>\(\mu\) 下限 \(\bar{X}-t_\alpha(n-1)\dfrac{S}{\sqrt{n}}\)；\(\sigma^2\) 上限 \(\dfrac{(n-1)S^2}{\chi^2_{1-\alpha}(n-1)}\)</div><div>• <b>\((0\text{-}1)\) 分布 \(p\)（\(n>50\)）：</b>\(\bar{X}\pm z_{\alpha/2}\sqrt{\dfrac{\bar{X}(1-\bar{X})}{n}}\)（\(\bar{X}=\hat{p}\) 为样本比例）</div>`,
+    trap:R`看到题干问“求置信度 \(95\%\) 的单侧置信下限/上限”，一定查 <b>\(0.05\)</b> 而不是 \(0.025\)！且上限是 \((\text{下界}, \text{上限}]\)，下限是 \([\text{下限}, +\infty)\)。`
+  },
+  {
+    id:'r42', cat:'est_test', hot:true,
+    title:'假设检验两类错误 α vs β',
+    q:R`什么是假设检验的第 I 类错误（\(\alpha\)）和第 II 类错误（\(\beta\)）？两者怎么变化？`,
+    hint:R`\(\alpha\) = 弃真（冤枉好人），\(\beta\) = 取伪（放过坏人）；\(n\) 固定时此消彼长！`,
+    plain:R`把 \(H_0\) 想成“被告无罪”：第 I 类错误 \(\alpha\) 是“冤枉好人（弃真）”；第 II 类错误 \(\beta\) 是“放过坏人（取伪）”。检验原则是先把冤枉好人的概率控在 \(\alpha\) 以下。`,
+    formula:R`<div>• <b>第 I 类错误（弃真）：</b>\(\alpha=P\{\text{拒绝 }H_0\mid H_0\text{ 为真}\}\)（显著性水平）</div><div>• <b>第 II 类错误（取伪）：</b>\(\beta=P\{\text{接受 }H_0\mid H_0\text{ 为假}\}\)</div><div>• <b>变化规律：</b>样本量 \(n\) 固定时，\(\alpha\downarrow\implies\beta\uparrow\)；只有<b>增大样本量 \(n\)</b> 才能同时减小 \(\alpha\) 与 \(\beta\)！</div>`,
+    trap:R`概念选择题常问“拒绝 \(H_0\) 犯了哪类错误”——只能犯第 I 类错误（弃真）；“不拒绝 \(H_0\) 犯了哪类错误”——只能犯第 II 类错误（取伪）！`
+  },
+  {
+    id:'r43', cat:'est_test', hot:true,
+    title:'单正态均值 μ 假设检验拒绝域速查',
+    q:R`单正态总体均值检验 \(H_0:\mu=\mu_0\)，双侧 / 右侧 / 左侧的统计量与拒绝域怎么写？`,
+    hint:R`拒绝域方向跟备择假设 \(H_1\) 的箭头完全同向！双侧查 \(\alpha/2\)，单侧查 \(\alpha\)！`,
+    plain:R`先看 \(\sigma\) 知不知道决定用 \(Z\) 还是 \(T\)；再盯住备择假设 \(H_1\) 的符号：\(\ne\) 就两边切（\(\alpha/2\)），\(>\) 就右尾切（\(\alpha\)），\(<\) 就左尾切（加负号）！`,
+    formula:R`<div>• <b>统计量：</b>\(\sigma\) 知用 \(Z=\dfrac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}\)；\(\sigma\) 未知用 \(T=\dfrac{\bar{X}-\mu_0}{S/\sqrt{n}}\ (\text{df}=n-1)\)</div><div>• <b>双侧 \(H_1:\mu\ne\mu_0\)：</b>\(|Z|\ge z_{\alpha/2}\) 或 \(|T|\ge t_{\alpha/2}(n-1)\)</div><div>• <b>右侧 \(H_1:\mu>\mu_0\)：</b>\(Z\ge z_\alpha\) 或 \(T\ge t_\alpha(n-1)\)；<b>左侧 \(H_1:\mu<\mu_0\)：</b>\(Z\le -z_\alpha\) 或 \(T\le -t_\alpha(n-1)\)</div>`,
+    trap:R`写原假设 \(H_0\) 时，<b>等号必须放在 \(H_0\) 里</b>，把题目想要证明的“显著提高/降低/不同”放到 \(H_1\) 里！算出观察值后必须写明“落入/未落入拒绝域 \(\implies\) 拒绝/不拒绝 \(H_0\)”。`
+  },
+  {
+    id:'r44', cat:'est_test', hot:true,
+    title:'单正态方差与双正态参数检验速查',
+    q:R`单正态方差检验、双正态均值差检验、双正态方差比检验分别用什么统计量和拒绝域？`,
+    hint:R`单方差 \(\chi^2(n-1)\)，双均值 \(t(n_1+n_2-2)\)，双方差 \(F(n_1-1,n_2-1)\)！`,
+    plain:R`检验统计量就是把区间估计的枢轴量里，未知参数换成原假设 \(H_0\) 给的数值（如 \(\sigma_0^2\) 或 \(\mu_1-\mu_2=0\)）！`,
+    formula:R`<div>• <b>单方差 \(H_0:\sigma^2=\sigma_0^2\)：</b>\(\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}\)，双侧 \(\ge\chi^2_{\alpha/2}\) 或 \(\le\chi^2_{1-\alpha/2}\)；右侧 \(\ge\chi^2_\alpha\)；左侧 \(\le\chi^2_{1-\alpha}\)</div><div>• <b>双均值（同未知方差 \(H_0:\mu_1=\mu_2\)）：</b>\(T=\dfrac{\bar{X}-\bar{Y}}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(n_1+n_2-2)\)</div><div>• <b>双方差（\(H_0:\sigma_1^2=\sigma_2^2\)）：</b>\(F=\dfrac{S_1^2}{S_2^2}\sim F(n_1-1,n_2-1)\)，双侧 \(\ge F_{\alpha/2}\) 或 \(\le F_{1-\alpha/2}\)</div>`,
+    trap:R`双侧 \(F\) 检验算完如果 \(F=S_1^2/S_2^2>1\)，只需跟上临界值 \(F_{\alpha/2}(n_1-1,n_2-1)\) 比；如果 \(F<1\)，可以分子分母互换让大方差在上面，再跟 \(F_{\alpha/2}(n_2-1,n_1-1)\) 比，省去算倒数！`
+  },
+  {
+    id:'r45', cat:'est_test', hot:true,
+    title:'皮尔逊 χ² 分布拟合检验',
+    q:R`皮尔逊 \(\chi^2\) 分布拟合检验的统计量、合并分组规则、自由度与拒绝域是什么？`,
+    hint:R`(实际−理论)²/理论 全相加；每组 \(np_i\ge 5\)；自由度 \(k-r-1\)；永远右尾拒绝！`,
+    plain:R`测实际统计频数和理论分布到底贴不贴合：贴合得越差，平方差之和 \(\chi^2\) 就越大，所以只有 \(\chi^2\) 太大时才拒绝 \(H_0\)（永远单侧右尾）！`,
+    formula:R`<div>• <b>统计量：</b>\(\chi^2=\sum_{i=1}^k \dfrac{(f_i-np_i)^2}{np_i}\approx\chi^2(k-r-1)\)</div><div>• <b>自由度：</b>\(k\) 为<b>合并后</b>的组数，\(r\) 为用样本估计的未知参数个数（如正态估 \(\mu,\sigma\) 则 \(r=2\)，泊松估 \(\lambda\) 则 \(r=1\)，分布完全已知则 \(r=0\)）</div><div>• <b>拒绝域：</b><b>永远右侧单尾</b> \(\chi^2\ge\chi^2_\alpha(k-r-1)\)</div>`,
+    trap:R`<b>三大必查扣分点：</b>① 算完理论频数 \(np_i\) 先检查是否每组都 \(\ge 5\)，有不足 5 的必须先跟相邻组合并再数 \(k\)；② 别忘减掉 \(r\)；③ 千万别查 \(\alpha/2\)，永远查 \(\alpha\) 右尾！`
+  },
+  {
+    id:'r46', cat:'est_test', hot:true,
+    title:'p 值定义与判定口诀',
+    q:R`什么是假设检验的 \(p\) 值？已知 \(p\) 值和显著性水平 \(\alpha\)，怎么一秒下结论？`,
+    hint:R`口诀只有 6 个字：\(p\le\alpha\) 拒绝 \(H_0\)（\(p\) 越小越显著）！`,
+    plain:R`\(p\) 值是在假定 \(H_0\) 为真的前提下，碰巧抽出比眼前这组数据“还离谱”的概率——如果这个概率比底线 \(\alpha\) 还小，就说明不是巧合，直接推翻 \(H_0\)！`,
+    formula:R`<div>• <b>含义：</b>利用样本观察值能够做出“拒绝 \(H_0\)”结论的<b>最小显著性水平</b></div><div>• <b>判定法则：</b>\(p\le\alpha\implies\) <b>拒绝 \(H_0\)（显著）</b>；\(p>\alpha\implies\) <b>不拒绝 \(H_0\)</b></div>`,
+    trap:R`比如算得 \(p=0.032\)：在 \(\alpha=0.05\) 下拒绝 \(H_0\)，但在 \(\alpha=0.01\) 下不拒绝 \(H_0\)！注意双边检验的 \(p\) 值是单侧尾巴面积的 <b>2 倍</b>！`
+  },
+
+  /* ===== 5. 方差分析 & 一元线性回归 ★期末核心 (anova_reg, 8 张) ===== */
+  {
+    id:'r47', cat:'anova_reg', hot:true,
+    title:'单因素方差分析：模型与 S_T = S_A + S_E 分解',
+    q:R`写出单因素方差分析的总离差平方和分解恒等式 \(S_T=S_A+S_E\) 及其手算简式！`,
+    hint:R`总波动 = 组间差异 \(S_A\) + 组内误差 \(S_E\)；先算 \(S_T\) 和 \(S_A\)，相减得 \(S_E\)！`,
+    plain:R`单因素方差分析用来同时检验 \(r\) 个水平（厦大课件记作 \(s\) 个）的总体均值是否全相等，核心就是把所有数据的总波动拆成“不同水平引起的差异 \(S_A\)”和“纯随机误差 \(S_E\)”。`,
+    formula:R`<div>• <b>模型与假设：</b>\(X_{ij}=\mu+\delta_j+\varepsilon_{ij}\ (\sum n_j\delta_j=0,\ \varepsilon_{ij}\sim N(0,\sigma^2))\)，\(H_0:\mu_1=\cdots=\mu_r\)</div><div>• <b>分解式：</b>\(S_T = S_A + S_E\)（其中总和 \(T=\sum\sum X_{ij}\)，第 \(j\) 组和 \(T_{\cdot j}=\sum_i X_{ij}\)）</div><div>• <b>简式：</b>\(S_T=\sum_{j=1}^r\sum_{i=1}^{n_j} X_{ij}^2-\dfrac{T^2}{n},\quad S_A=\sum_{j=1}^r \dfrac{T_{\cdot j}^2}{n_j}-\dfrac{T^2}{n},\quad S_E=S_T-S_A\)</div>`,
+    trap:R`注意水平数在浙大教材记 \(r\)、厦大 9.1 课件记 \(s\)，是同一个数！算 \(S_A\) 时每组总和平方 \(T_{\cdot j}^2\) 除以的是<b>该组自己的样本量 \(n_j\)</b>，最后减的校正项是 \(T^2/n\)（总样本量 \(n\)）！`
+  },
+  {
+    id:'r48', cat:'anova_reg', hot:true,
+    title:'单因素 ANOVA：自由度 (r-1, n-r) 与均方 MS_A / MS_E',
+    q:R`补全单因素方差分析表的自由度列与均方列！（设 \(r\) 个水平、总样本量 \(n\)）`,
+    hint:R`组间自由度 \(r-1\)，误差自由度 \(n-r\)，相加正好等于总自由度 \(n-1\)；均方 = 平方和 ÷ 自由度！`,
+    plain:R`平方和跟样本量有关不能直接比，必须各自除以自己的自由度，摊平变成“均方（平均每一份自由度的波动）”，才能放进 \(F\) 比！`,
+    formula:R`<div>• <b>自由度：</b>\(df_A=r-1,\quad df_E=n-r,\quad df_T=n-1\)（满足 \((r-1)+(n-r)=n-1\)）</div><div>• <b>均方：</b>\(MS_A=\bar{S}_A=\dfrac{S_A}{r-1},\qquad MS_E=\bar{S}_E=\dfrac{S_E}{n-r}\)</div>`,
+    trap:R`期末超高频送分大题：给一个残缺的 ANOVA 表格让你补全！抓死两条相加恒等式 \(S_A+S_E=S_T\) 和 \(df_A+df_E=df_T\)，再横着除自由度得均方，5 秒补满全表！`
+  },
+  {
+    id:'r49', cat:'anova_reg', hot:true,
+    title:'单因素 ANOVA：F 检验拒绝域与方差估计',
+    q:R`写出单因素方差分析的 \(F\) 检验统计量、分布、拒绝域，以及 \(\sigma^2\) 的无偏估计！`,
+    hint:R`\(F=MS_A/MS_E\)，组间在上、误差在下；永远右侧单尾拒绝！`,
+    plain:R`如果不同水平真的有显著差异，组间均方 \(MS_A\) 就会比纯随机误差 \(MS_E\) 大得多，所以 \(F\) 值越大越说明有差异——永远只看右尾！`,
+    formula:R`<div>• <b>\(F\) 统计量（\(H_0\) 成立时）：</b>\(F=\dfrac{MS_A}{MS_E}=\dfrac{S_A/(r-1)}{S_E/(n-r)}\sim F(r-1,\ n-r)\)</div><div>• <b>拒绝域：</b><b>永远右侧单尾</b> \(F\ge F_\alpha(r-1,\ n-r)\)</div><div>• <b>误差方差无偏估计：</b>\(\hat{\sigma}^2=MS_E=\dfrac{S_E}{n-r}\)（且 \(H_0\) 下 \(\frac{S_A}{\sigma^2}\sim\chi^2(r-1),\ \frac{S_E}{\sigma^2}\sim\chi^2(n-r)\) 相互独立）</div>`,
+    trap:R`<b>三大禁区：</b>① 绝不能把 \(MS_E/MS_A\) 写颠倒；② 绝不能查双侧 \(F_{\alpha/2}\)；③ 查表时第一自由度是 \(r-1\)（水平数减 1），第二自由度是 \(n-r\)！`
+  },
+  {
+    id:'r50', cat:'anova_reg', hot:true,
+    title:'一元线性回归三大离差和 L_xx, L_xy, L_yy',
+    q:R`写出一元线性回归三个基础离差和 \(L_{xx}, L_{xy}, L_{yy}\)（厦大课件记 \(S_{xx}, S_{xy}, S_{yy}\)）的定义与计算简式！`,
+    hint:R`平方和减 \(n\bar{x}^2\)、乘积和减 \(n\bar{x}\bar{y}\)——厦大课件记 \(S_{xx},S_{xy},S_{yy}\) 完全等价！`,
+    plain:R`做回归大题的“备菜”第一步：把原始数据 \((x_i,y_i)\) 压成 5 个汇总数 \(\bar{x},\bar{y},L_{xx},L_{xy},L_{yy}\)，后面所有公式全靠这几个数直接代！`,
+    formula:R`<div>• \(L_{xx}\ (S_{xx})=\sum_{i=1}^n (x_i-\bar{x})^2=\sum_{i=1}^n x_i^2 - n\bar{x}^2\)</div><div>• \(L_{xy}\ (S_{xy})=\sum_{i=1}^n (x_i-\bar{x})(y_i-\bar{y})=\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}\)</div><div>• \(L_{yy}\ (S_{yy})=\sum_{i=1}^n (y_i-\bar{y})^2=\sum_{i=1}^n y_i^2 - n\bar{y}^2\)</div>`,
+    trap:R`如果题目已经给出 \(\sum x_i,\sum y_i,\sum x_i^2,\sum x_iy_i,\sum y_i^2\)，推荐用 \(\sum x_i^2 - \frac{1}{n}(\sum x_i)^2\) 避免提前四舍五入 \(\bar{x}\) 带来精度误差！`
+  },
+  {
+    id:'r51', cat:'anova_reg', hot:true,
+    title:'最小二乘估计 b̂ 与 â',
+    q:R`一元线性回归 \(y=a+bx+\varepsilon\) 的最小二乘估计 \(\hat{b}\) 与 \(\hat{a}\) 公式是什么？直线必过哪个点？`,
+    hint:R`斜率 \(\hat{b}=L_{xy}/L_{xx}\)，截距 \(\hat{a}=\bar{y}-\hat{b}\bar{x}\)，直线必过中心点 \((\bar{x},\bar{y})\)！`,
+    plain:R`先算斜率（协方差分子除以 \(x\) 的离差平方和），再把样本中心点 \((\bar{x},\bar{y})\) 塞回直线反解出截距，所以回归直线一定穿过样本重心！`,
+    formula:R`<div>\[\hat{b}=\frac{L_{xy}}{L_{xx}}=\frac{S_{xy}}{S_{xx}},\qquad \hat{a}=\bar{y}-\hat{b}\bar{x},\qquad \hat{y}=\hat{a}+\hat{b}x\]</div>`,
+    trap:R`① 分母永远是 <b>\(L_{xx}\)</b> 不是 \(L_{yy}\)；② 别把 \(\hat{a},\hat{b}\) 顺序写反（谁乘 \(x\) 谁是斜率 \(\hat{b}\)）；③ 样本相关系数 \(r=\frac{L_{xy}}{\sqrt{L_{xx}L_{yy}}}\) 与 \(\hat{b}\) 同号！`
+  },
+  {
+    id:'r52', cat:'anova_reg', hot:true,
+    title:'残差平方和 Q_e 与无偏方差估计 σ̂²',
+    q:R`写出一元线性回归的平方和分解、残差平方和 \(Q_e\) 简式，以及误差方差 \(\sigma^2\) 的无偏估计 \(\hat{\sigma}^2\)！`,
+    hint:R`\(L_{yy}=U+Q_e\)，\(Q_e=L_{yy}-\hat{b}L_{xy}\)，无偏方差估计分母永远是 \(n-2\)！`,
+    plain:R`\(y\) 的总波动 \(L_{yy}\) 分成“回归直线能解释的 \(U\)”和“直线解释不了的残差 \(Q_e\)”；因为估了 \(a,b\) 两个参数，残差自由度扣掉 2 变成 \(n-2\)！`,
+    formula:R`<div>• <b>分解恒等式：</b>\(L_{yy}=U+Q_e\)，其中回归平方和 \(U=\hat{b}L_{xy}=\hat{b}^2 L_{xx}\)</div><div>• <b>残差平方和：</b>\(Q_e=\sum_{i=1}^n (y_i-\hat{y}_i)^2=L_{yy}-\hat{b}L_{xy}=L_{yy}-\dfrac{L_{xy}^2}{L_{xx}}\)</div><div>• <b>无偏方差估计：</b>\(\hat{\sigma}^2=\dfrac{Q_e}{n-2}\quad\left(\text{且 }\dfrac{Q_e}{\sigma^2}\sim\chi^2(n-2)\right)\)</div>`,
+    trap:R`<b>期末必考易错点：</b>一元线性回归所有涉及 \(\hat{\sigma}^2\)、\(t\) 检验、置信/预测区间的自由度全是 <b>\(n-2\)</b>，千万别惯性写成 \(n-1\)！且算完 \(Q_e\) 必须 \(\ge 0\)。`
+  },
+  {
+    id:'r53', cat:'anova_reg', hot:true,
+    title:'一元线性回归显著性 F / t 检验',
+    q:R`如何检验一元线性回归方程是否显著（\(H_0:b=0\) vs \(H_1:b\ne 0\)）？\(F\) 检验与 \(t\) 检验什么关系？`,
+    hint:R`\(F=\frac{U}{Q_e/(n-2)}\) 右尾拒绝；\(T=\frac{\hat{b}}{\hat{\sigma}}\sqrt{L_{xx}}\) 双尾拒绝；且 \(F=T^2\) 完全等价！`,
+    plain:R`检验“\(x\) 和 \(y\) 到底有没有真线性关系”，本质就是看斜率 \(b\) 是不是 0。用 \(F\) 检验或 \(t\) 检验算出来的结论永远一模一样，因为 \(F\) 正好等于 \(T^2\)！`,
+    formula:R`<div>• <b>\(F\) 检验：</b>\(F=\dfrac{U/1}{Q_e/(n-2)}=\dfrac{\hat{b}L_{xy}}{\hat{\sigma}^2}\sim F(1,n-2)\)，<b>右侧单尾拒绝：</b>\(F\ge F_\alpha(1,n-2)\)</div><div>• <b>\(t\) 检验：</b>\(T=\dfrac{\hat{b}}{\hat{\sigma}}\sqrt{L_{xx}}\sim t(n-2)\)，<b>双侧拒绝：</b>\(|T|\ge t_{\alpha/2}(n-2)\)</div><div>• <b>等价关系：</b>\(F=T^2\)，\(F_\alpha(1,n-2)=[t_{\alpha/2}(n-2)]^2\)（斜率 \(b\) 的 CI：\(\hat{b}\pm t_{\alpha/2}(n-2)\frac{\hat{\sigma}}{\sqrt{L_{xx}}}\)）</div>`,
+    trap:R`看清试卷给的是 \(F_\alpha(1,n-2)\) 表值还是 \(t_{\alpha/2}(n-2)\) 表值——给哪个表就用哪个检验！注意 \(F\) 检验是右尾查 \(\alpha\)，\(t\) 检验是双尾查 \(\alpha/2\)！`
+  },
+  {
+    id:'r54', cat:'anova_reg', hot:true,
+    title:'均值置信区间 CI vs 新值预测区间 PI',
+    q:R`在给定 \(x_0\) 处，求均值 \(\mu(x_0)\) 的置信区间（CI）和单个新观测值 \(Y_0\) 的预测区间（PI）公式差在哪？何时最窄？`,
+    hint:R`预测单个新值 PI 的根号里比均值 CI 多一个「\(1+\)」！当 \(x_0=\bar{x}\) 时最窄！`,
+    plain:R`估“平均高度”（均值 CI）只需要承担回归直线本身的误差；但预测“下一次单独测出的值”（新值 PI）还要额外承担新观测自带的随机抖动 \(\sigma^2\)，所以根号里多出 \(1+\)，区间更宽！`,
+    formula:R`<div>• <b>均值 \(\mu(x_0)\) 置信区间（CI）：</b>\(\hat{y}_0\pm t_{\alpha/2}(n-2)\,\hat{\sigma}\sqrt{\dfrac{1}{n}+\dfrac{(x_0-\bar{x})^2}{L_{xx}}}\)</div><div>• <b>新观测 \(Y_0\) 预测区间（PI）：</b>\(\hat{y}_0\pm t_{\alpha/2}(n-2)\,\hat{\sigma}\sqrt{\mathbf{1}+\dfrac{1}{n}+\dfrac{(x_0-\bar{x})^2}{L_{xx}}}\)</div><div>• <b>最窄点：</b>当 \(x_0=\bar{x}\) 时 \((x_0-\bar{x})^2=0\)，两区间宽度均达到最小！</div>`,
+    trap:R`<b>9.3.pdf 压轴考点！</b>审题死盯关键词：“平均 / 均值 / 期望”用 CI（没 \(1+\)）；“某一次新观测 / 预测值 / 预报区间”用 PI（必须加 <b>\(1+\)</b>）！且 \(\hat{y}_0=\hat{a}+\hat{b}x_0\) 别算错。`
+  }
+];
+
+function loadReciteState(){
+  try{
+    const raw = localStorage.getItem(RECITE_KEY);
+    const s = raw ? JSON.parse(raw) : {};
+    const savedMode = s && s.mode === 'flash' ? 'flash' : 'outline';
+    return {
+      marks: (s && typeof s.marks === 'object' && s.marks) ? s.marks : {},
+      mode: savedMode,
+      cloze: s && typeof s.cloze === 'boolean' ? s.cloze : (s && s.mode === 'cloze'),
+      onlyCore: Boolean(s && s.onlyCore),
+      cat: (s && s.cat && (s.cat === 'all' || RECITE_CATS.some(c => c.id === s.cat))) ? s.cat : 'all',
+      onlyUnmastered: Boolean(s && s.onlyUnmastered)
+    };
+  }catch(_){
+    return { marks:{}, mode:'outline', cloze:false, onlyCore:false, cat:'all', onlyUnmastered:false };
+  }
+}
+const RECITE_STATE = loadReciteState();
+function saveReciteState(){
+  try{ localStorage.setItem(RECITE_KEY, JSON.stringify(RECITE_STATE)); }catch(_){}
+}
+
+const RECITE_RUNTIME = {
+  queue: [],
+  idx: 0,
+  flipped: false,
+  showHint: false,
+  toast: '',
+  resetArmed: false,
+  clozeRevealed: {}   // key: `${id}_f` or `${id}_t` => true if individually revealed while cloze=true
+};
+
+function getReciteStats(){
+  let known = 0, fuzzy = 0, again = 0, coreTotal = 0, coreKnown = 0;
+  RECITE_CARDS.forEach(c => {
+    const m = RECITE_STATE.marks[c.id];
+    if(c.hot){
+      coreTotal++;
+      if(m === 'known') coreKnown++;
+    }
+    if(m === 'known') known++;
+    else if(m === 'fuzzy') fuzzy++;
+    else if(m === 'again') again++;
+  });
+  const total = RECITE_CARDS.length;
+  return {
+    known, fuzzy, again,
+    todo: total - known - fuzzy - again,
+    total,
+    coreTotal, coreKnown,
+    pct: total ? Math.round((known / total) * 100) : 0
+  };
+}
+
+function getFilteredReciteCards(){
+  return RECITE_CARDS.filter(c => {
+    if(RECITE_STATE.cat !== 'all' && c.cat !== RECITE_STATE.cat) return false;
+    if(RECITE_STATE.onlyCore && !c.hot) return false;
+    if(RECITE_STATE.onlyUnmastered && RECITE_STATE.marks[c.id] === 'known') return false;
+    return true;
+  });
+}
+
+function buildReciteQueue(shuffle){
+  const list = getFilteredReciteCards().map(c => ({ id: c.id, requeued: false }));
+  if(shuffle){
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+  }
+  RECITE_RUNTIME.queue = list;
+  RECITE_RUNTIME.idx = 0;
+  RECITE_RUNTIME.flipped = false;
+  RECITE_RUNTIME.showHint = false;
+  RECITE_RUNTIME.toast = shuffle ? '已随机打乱当前自测队列。' : '';
+}
+
+function reciteSetMode(mode){
+  if(mode === 'cloze'){
+    RECITE_STATE.mode = 'outline';
+    RECITE_STATE.cloze = true;
+    RECITE_RUNTIME.clozeRevealed = {};
+  } else {
+    RECITE_STATE.mode = mode === 'flash' ? 'flash' : 'outline';
+  }
+  RECITE_RUNTIME.toast = '';
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  if(RECITE_STATE.mode === 'flash' && !RECITE_RUNTIME.queue.length){
+    buildReciteQueue(false);
+  }
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteSetCloze(enabled){
+  RECITE_STATE.cloze = Boolean(enabled);
+  RECITE_RUNTIME.clozeRevealed = {};
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteToggleCore(){
+  RECITE_STATE.onlyCore = !RECITE_STATE.onlyCore;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteSetCat(cat){
+  RECITE_STATE.cat = cat;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteToggleUnmastered(){
+  RECITE_STATE.onlyUnmastered = !RECITE_STATE.onlyUnmastered;
+  RECITE_RUNTIME.resetArmed = false;
+  saveReciteState();
+  buildReciteQueue(false);
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteShuffle(){
+  RECITE_RUNTIME.resetArmed = false;
+  buildReciteQueue(true);
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteFlip(forceState){
+  if(!RECITE_RUNTIME.queue.length || RECITE_RUNTIME.idx >= RECITE_RUNTIME.queue.length) return;
+  RECITE_RUNTIME.resetArmed = false;
+  RECITE_RUNTIME.flipped = typeof forceState === 'boolean' ? forceState : !RECITE_RUNTIME.flipped;
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteRate(rating){
+  if(!RECITE_RUNTIME.queue.length || RECITE_RUNTIME.idx >= RECITE_RUNTIME.queue.length) return;
+  const entry = RECITE_RUNTIME.queue[RECITE_RUNTIME.idx];
+  const card = RECITE_CARDS.find(c => c.id === entry.id);
+  if(!card) return;
+  RECITE_STATE.marks[card.id] = rating;
+  saveReciteState();
+  if(rating === 'again'){
+    const insertAt = Math.min(RECITE_RUNTIME.queue.length, RECITE_RUNTIME.idx + 4);
+    if(RECITE_RUNTIME.queue.length < 400){
+      RECITE_RUNTIME.queue.splice(insertAt, 0, { id: card.id, requeued: true });
+    }
+    const gap = Math.max(0, insertAt - RECITE_RUNTIME.idx - 1);
+    RECITE_RUNTIME.toast = gap > 0
+      ? `已标记「没记住」，该条已排入 ${gap} 张后重测。`
+      : '已标记「没记住」，下一轮立即重测。';
+  } else if(rating === 'fuzzy'){
+    RECITE_RUNTIME.toast = '已标记「模糊」，可稍后筛选未背项集中巩固。';
+  } else {
+    RECITE_RUNTIME.toast = '已标记「已背熟」，继续下一条。';
+  }
+  RECITE_RUNTIME.idx++;
+  RECITE_RUNTIME.flipped = false;
+  RECITE_RUNTIME.showHint = false;
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteClozeAll(reveal){
+  const list = getFilteredReciteCards();
+  RECITE_STATE.cloze = true;
+  list.forEach(c => {
+    RECITE_RUNTIME.clozeRevealed[c.id + '_f'] = Boolean(reveal);
+    RECITE_RUNTIME.clozeRevealed[c.id + '_t'] = Boolean(reveal);
+  });
+  saveReciteState();
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function reciteToggleItemDone(id){
+  if(RECITE_STATE.marks[id] === 'known') delete RECITE_STATE.marks[id];
+  else RECITE_STATE.marks[id] = 'known';
+  saveReciteState();
+  if(STATE.tab === 'recite') renderRecite();
+}
+
+function renderRecite(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  if(!RECITE_RUNTIME.queue.length && RECITE_RUNTIME.idx === 0){
+    buildReciteQueue(false);
+  }
+  const st = getReciteStats();
+  const catChips = [
+    { id:'all', label:`全部 (${RECITE_CARDS.length})`, hot:false },
+    ...RECITE_CATS.map(c => {
+      const cnt = RECITE_CARDS.filter(x => x.cat === c.id).length;
+      return { id: c.id, label:`${c.short} (${cnt})`, hot:c.hot };
+    })
+  ];
+
+  const isOutline = RECITE_STATE.mode !== 'flash';
+  const headerHtml = `
+    <section class="card ol-toolbar-card">
+      <div class="recite-top">
+        <h2>背诵提纲 <span class="tag">${RECITE_CARDS.length} 条核心概念与公式</span></h2>
+        <div class="recite-modes" role="tablist" aria-label="视图切换">
+          <button type="button" class="${isOutline?'on':''}" data-rmode="outline">分章提纲</button>
+          <button type="button" class="${!isOutline?'on':''}" data-rmode="flash">抽卡自测</button>
+        </div>
+      </div>
+      <p class="lede">依据厦大 2627-1 教学大纲与 9.3.pdf 期末重点按专题直列：覆盖常见分布（含浙大五版指数参数 \\(\\theta\\)）、多维与中心极限定理、三大抽样分布、参数估计与假设检验、方差分析与一元线性回归。进度本地保存。</p>
+      <div>
+        <div class="dbar">
+          <span><b>背诵进度：</b>已背 <b>${st.known} / ${st.total}</b> 条（${st.pct}%） · 期末核心已背 ${st.coreKnown}/${st.coreTotal}</span>
+          <span class="dim">模糊 ${st.fuzzy} · 待巩固 ${st.again} · 未背 ${st.todo}</span>
+        </div>
+        <div class="meter"><i style="width:${st.pct}%"></i></div>
+      </div>
+      <div class="ol-toolbar-row">
+        ${isOutline ? `
+          <div class="ol-seg-inline" role="group" aria-label="提纲阅读模式">
+            <button type="button" class="${!RECITE_STATE.cloze?'on':''}" data-rcloze="0">显示全文</button>
+            <button type="button" class="${RECITE_STATE.cloze?'on':''}" data-rcloze="1">挖空背诵</button>
+          </div>
+          <div class="recite-tools">
+            ${RECITE_STATE.cloze ? `<button type="button" data-ract="hideAll">全部遮住</button><button type="button" data-ract="showAll">全部展开</button>` : ''}
+            <button type="button" class="${RECITE_STATE.onlyCore?'on':''}" data-ract="onlyCore">${RECITE_STATE.onlyCore?'仅看期末核心：开':'仅看期末核心'}</button>
+            <button type="button" class="${RECITE_STATE.onlyUnmastered?'on':''}" data-ract="unmastered">${RECITE_STATE.onlyUnmastered?'只看未背：开':'只看未背'}</button>
+            <button type="button" data-ract="print">打印 / 存PDF</button>
+            <button type="button" class="${RECITE_RUNTIME.resetArmed?'danger-confirm':''}" data-ract="resetProgress">${RECITE_RUNTIME.resetArmed?'确认清空进度？再点一次':'重置进度'}</button>
+          </div>
+        ` : `
+          <div class="recite-tools">
+            <button type="button" class="${RECITE_STATE.onlyCore?'on':''}" data-ract="onlyCore">${RECITE_STATE.onlyCore?'仅看期末核心：开':'仅看期末核心'}</button>
+            <button type="button" class="${RECITE_STATE.onlyUnmastered?'on':''}" data-ract="unmastered">${RECITE_STATE.onlyUnmastered?'只背未背熟：开':'只背未背熟'}</button>
+            <button type="button" data-ract="shuffle">随机打乱</button>
+            <button type="button" data-ract="restart">重开本轮</button>
+            <button type="button" class="${RECITE_RUNTIME.resetArmed?'danger-confirm':''}" data-ract="resetProgress">${RECITE_RUNTIME.resetArmed?'确认清空进度？再点一次':'重置进度'}</button>
+          </div>
+        `}
+      </div>
+      <div class="ol-toc" role="group" aria-label="专题快速跳转">
+        ${catChips.map(c => `<button type="button" class="${c.hot?'core':''} ${RECITE_STATE.cat===c.id?'on':''}" data-rcat="${c.id}">${c.label}</button>`).join('')}
+      </div>
+    </section>`;
+
+  let bodyHtml = '';
+  if(isOutline){
+    const filtered = getFilteredReciteCards();
+    if(!filtered.length){
+      bodyHtml = `<section class="card fc-done">
+        <h3>当前筛选条件下暂无条目</h3>
+        <p class="dim">可取消「仅看期末核心」或「只看未背」，或切换回「全部」专题查看完整提纲。</p>
+        <div class="recite-tools">
+          ${RECITE_STATE.onlyUnmastered ? `<button type="button" class="on" data-ract="unmastered">显示全部已背与未背</button>` : ''}
+          ${RECITE_STATE.onlyCore ? `<button type="button" data-ract="onlyCore">显示全部考点</button>` : ''}
+          ${RECITE_STATE.cat !== 'all' ? `<button type="button" data-rcat="all">切回全部专题</button>` : ''}
+        </div>
+      </section>`;
+    } else {
+      const visibleCats = RECITE_STATE.cat === 'all'
+        ? RECITE_CATS
+        : RECITE_CATS.filter(c => c.id === RECITE_STATE.cat);
+      bodyHtml = visibleCats.map(cat => {
+        const items = filtered.filter(c => c.cat === cat.id);
+        if(!items.length) return '';
+        const catAll = RECITE_CARDS.filter(c => c.cat === cat.id);
+        const catDone = catAll.filter(c => RECITE_STATE.marks[c.id] === 'known').length;
+        const rowsHtml = items.map((card, idx) => {
+          const mk = RECITE_STATE.marks[card.id] || '';
+          const isDone = mk === 'known';
+          const btnCls = isDone ? 'done' : mk === 'fuzzy' ? 'fuzzy' : mk === 'again' ? 'again' : '';
+          const btnTxt = isDone ? '已背' : mk === 'fuzzy' ? '模糊' : mk === 'again' ? '待巩固' : '未背';
+          const isCloze = RECITE_STATE.cloze;
+          const fOpen = !isCloze || Boolean(RECITE_RUNTIME.clozeRevealed[card.id + '_f']);
+          const tOpen = !isCloze || Boolean(RECITE_RUNTIME.clozeRevealed[card.id + '_t']);
+          const fAttr = isCloze
+            ? `role="button" tabindex="0" data-cloze="${card.id}_f" data-placeholder="点击核对核心公式与定义" aria-label="点击切换显示核心公式"`
+            : '';
+          const tAttr = isCloze
+            ? `role="button" tabindex="0" data-cloze="${card.id}_t" data-placeholder="点击核对考场触发与防坑" aria-label="点击切换显示考场防坑"`
+            : '';
+          const fCls = isCloze ? (fOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+          const tCls = isCloze ? (tOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+          return `
+            <article class="ol-row ${isDone?'done':''}" data-cid="${card.id}">
+              <div class="ol-row-main">
+                <div class="ol-row-title">
+                  <span class="ol-row-num">${idx + 1}.</span>
+                  <span>${card.title}</span>
+                  ${card.hot ? '<span class="ol-tag core">期末核心</span>' : '<span class="ol-tag">高频必背</span>'}
+                </div>
+                <div class="ol-intuition"><span class="ol-lbl">直觉：</span>${card.plain}</div>
+                <div class="ol-fbox ${fCls}" ${fAttr}>
+                  <div class="ol-mask-inner">${card.formula}</div>
+                </div>
+                <div class="ol-pit ${tCls}" ${tAttr}>
+                  <div class="ol-mask-inner"><span class="ol-lbl">考场防坑：</span>${card.trap}</div>
+                </div>
+              </div>
+              <button type="button" class="ol-chk ${btnCls}" data-olchk="${card.id}" aria-pressed="${isDone?'true':'false'}">${btnTxt}</button>
+            </article>`;
+        }).join('');
+
+        return `
+          <section class="ol-chap ${cat.hot?'':'base'}" id="ol-sec-${cat.id}">
+            <div class="ol-chhead">
+              <h2>${cat.label} <span class="ol-tag ${cat.hot?'core':''}">${cat.hot?'期末核心':'基础必背'}</span></h2>
+              <span class="ol-chmeta">已背 ${catDone} / ${catAll.length} 条</span>
+            </div>
+            <div class="ol-list">${rowsHtml}</div>
+          </section>`;
+      }).join('');
+    }
+  } else {
+    const qLen = RECITE_RUNTIME.queue.length;
+    if(qLen === 0){
+      bodyHtml = `<section class="card fc-done">
+        <h3>当前筛选下已无待测卡片</h3>
+        <p class="dim">可关闭「只背未背熟」整轮复习，或切回「分章提纲」通读。</p>
+        <div class="recite-tools">
+          ${RECITE_STATE.onlyUnmastered ? `<button type="button" class="on" data-ract="unmastered">查看本组全部卡片</button>` : ''}
+          <button type="button" data-rcat="all">切回全部 ${RECITE_CARDS.length} 条</button>
+          <button type="button" data-rmode="outline">返回分章提纲</button>
+        </div>
+      </section>`;
+    } else if(RECITE_RUNTIME.idx >= qLen){
+      bodyHtml = `<section class="card fc-done">
+        <h3>本轮抽卡自测已完成（共 ${qLen} 次出题）</h3>
+        <p class="dim">全书累计已背 ${st.known} / ${st.total} 条（${st.pct}%），模糊 ${st.fuzzy} 条，待巩固 ${st.again} 条。</p>
+        <div class="recite-tools">
+          <button type="button" class="on" data-ract="drillUnmastered">只测未背熟条目</button>
+          <button type="button" data-ract="shuffle">随机再来一轮</button>
+          <button type="button" data-rmode="outline">返回分章提纲</button>
+        </div>
+      </section>`;
+    } else {
+      const entry = RECITE_RUNTIME.queue[RECITE_RUNTIME.idx];
+      const card = RECITE_CARDS.find(c => c.id === entry.id);
+      const catObj = RECITE_CATS.find(c => c.id === card.cat);
+      const mk = RECITE_STATE.marks[card.id] || '';
+      const mkPill = mk==='known' ? '<span class="pill ok">已背熟</span>'
+        : mk==='fuzzy' ? '<span class="pill rv">模糊</span>'
+        : mk==='again' ? '<span class="pill no">待巩固</span>'
+        : '<span class="pill">未背</span>';
+      const pctQ = Math.round(((RECITE_RUNTIME.idx + 1) / qLen) * 100);
+      bodyHtml = `
+        <div class="fc-wrap" id="reciteCard">
+          ${RECITE_RUNTIME.toast ? `<div class="fc-toast">${RECITE_RUNTIME.toast}</div>` : ''}
+          <div class="fbar"><i style="width:${pctQ}%"></i></div>
+          <div class="fc-meta">
+            <div class="fc-tags">
+              <span class="pill src">${catObj ? catObj.short : card.cat}</span>
+              ${card.hot ? '<span class="ol-tag core">期末核心</span>' : ''}
+              ${entry.requeued ? '<span class="ol-tag pit">重测</span>' : ''}
+              ${mkPill}
+            </div>
+            <span class="dim" style="font-family:var(--font-num)">第 ${RECITE_RUNTIME.idx + 1} / ${qLen} 张</span>
+          </div>
+          <div class="fc-front" data-ract="flip" role="button" tabindex="0" aria-label="点击翻面">
+            <div class="fc-title">${card.title}</div>
+            <div class="fc-q">${card.q}</div>
+          </div>
+          ${!RECITE_RUNTIME.flipped ? `
+            <div class="fc-hint-bar">
+              <button type="button" class="fc-hint-btn" data-ract="hint">${RECITE_RUNTIME.showHint?'收起提示 (H)':'查看口诀提示 (H)'}</button>
+            </div>
+            ${RECITE_RUNTIME.showHint ? `<div class="fc-hint-box"><b>口诀提示：</b>${card.hint}</div>` : ''}
+            <button type="button" class="fc-flip-btn" data-ract="flip">翻面核对答案（Space）</button>
+          ` : `
+            <div class="fc-back">
+              <div class="fc-sec fc-plain">
+                <span class="fc-lbl">通俗直觉</span>
+                <div>${card.plain}</div>
+              </div>
+              <div class="fc-sec fc-formula">
+                <span class="fc-lbl">核心公式与定义</span>
+                <div>${card.formula}</div>
+              </div>
+              <div class="fc-sec fc-trap">
+                <span class="fc-lbl">考场触发与防坑</span>
+                <div>${card.trap}</div>
+              </div>
+              <div class="fc-actions">
+                <button type="button" class="fc-act-again" data-rate="again">没记住（3张后重测） [1]</button>
+                <button type="button" class="fc-act-fuzzy" data-rate="fuzzy">模糊 [2]</button>
+                <button type="button" class="fc-act-known" data-rate="known">已背熟 [3]</button>
+              </div>
+            </div>
+          `}
+          <div class="fc-nav">
+            <button type="button" data-ract="prev" ${RECITE_RUNTIME.idx===0?'disabled':''}>上一张</button>
+            <span class="fc-keys">快捷键：Space 翻面 · H 提示 · 1 没记住 · 2 模糊 · 3 已背熟 · 左/右切卡</span>
+            <button type="button" data-ract="next" ${RECITE_RUNTIME.idx>=qLen-1?'disabled':''}>跳过 / 下一张</button>
+          </div>
+        </div>`;
+    }
+  }
+
+  view.innerHTML = headerHtml + bodyHtml;
+  bindRecite();
+  typeset(view);
+}
+
+function bindRecite(){
+  const view = document.getElementById('view');
+  if(!view) return;
+  view.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => reciteSetMode(b.dataset.rmode)));
+  view.querySelectorAll('[data-rcloze]').forEach(b => b.addEventListener('click', () => reciteSetCloze(b.dataset.rcloze === '1')));
+  view.querySelectorAll('[data-rcat]').forEach(b => b.addEventListener('click', () => reciteSetCat(b.dataset.rcat)));
+  view.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => reciteRate(b.dataset.rate)));
+  view.querySelectorAll('[data-olchk]').forEach(b => b.addEventListener('click', () => reciteToggleItemDone(b.dataset.olchk)));
+  view.querySelectorAll('[data-ract]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.ract;
+    if(act === 'flip'){ reciteFlip(); }
+    else if(act === 'hint'){ RECITE_RUNTIME.showHint = !RECITE_RUNTIME.showHint; renderRecite(); }
+    else if(act === 'prev'){ if(RECITE_RUNTIME.idx > 0){ RECITE_RUNTIME.idx--; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+    else if(act === 'next'){ if(RECITE_RUNTIME.idx < RECITE_RUNTIME.queue.length - 1){ RECITE_RUNTIME.idx++; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); } }
+    else if(act === 'onlyCore'){ reciteToggleCore(); }
+    else if(act === 'unmastered'){ reciteToggleUnmastered(); }
+    else if(act === 'shuffle'){ reciteShuffle(); }
+    else if(act === 'restart'){ buildReciteQueue(false); RECITE_RUNTIME.toast = '已重置本组队列，从第 1 张重新开始。'; renderRecite(); }
+    else if(act === 'drillUnmastered'){ RECITE_STATE.onlyUnmastered = true; saveReciteState(); buildReciteQueue(false); renderRecite(); }
+    else if(act === 'hideAll'){ reciteClozeAll(false); }
+    else if(act === 'showAll'){ reciteClozeAll(true); }
+    else if(act === 'print'){ if(window.print) window.print(); }
+    else if(act === 'resetProgress'){
+      if(!RECITE_RUNTIME.resetArmed){
+        RECITE_RUNTIME.resetArmed = true;
+        renderRecite();
+      } else {
+        RECITE_STATE.marks = {};
+        RECITE_STATE.onlyUnmastered = false;
+        RECITE_RUNTIME.resetArmed = false;
+        RECITE_RUNTIME.clozeRevealed = {};
+        saveReciteState();
+        buildReciteQueue(false);
+        RECITE_RUNTIME.toast = '已清空全部背诵进度记录。';
+        renderRecite();
+      }
+    }
+  }));
+  view.querySelectorAll('[data-cloze]').forEach(box => {
+    const toggle = () => {
+      const key = box.dataset.cloze;
+      const isHidden = box.classList.contains('is-hidden');
+      RECITE_RUNTIME.clozeRevealed[key] = isHidden;
+      if(isHidden){
+        box.classList.remove('is-hidden');
+        box.classList.add('is-open');
+      } else {
+        box.classList.remove('is-open');
+        box.classList.add('is-hidden');
+      }
+      typeset(box);
+    };
+    box.addEventListener('click', toggle);
+    box.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+function initReciteKeys(){
+  if(window.__reciteKeysBound) return;
+  window.__reciteKeysBound = true;
+  if(!window.addEventListener) return;
+  window.addEventListener('keydown', e => {
+    if(STATE.tab !== 'recite' || RECITE_STATE.mode !== 'flash') return;
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if(e.code === 'Space' || e.key === ' '){
+      e.preventDefault();
+      reciteFlip();
+    } else if((e.key === 'h' || e.key === 'H') && !RECITE_RUNTIME.flipped){
+      RECITE_RUNTIME.showHint = !RECITE_RUNTIME.showHint;
+      renderRecite();
+    } else if(e.key === '1' && RECITE_RUNTIME.flipped){
+      reciteRate('again');
+    } else if(e.key === '2' && RECITE_RUNTIME.flipped){
+      reciteRate('fuzzy');
+    } else if(e.key === '3' && RECITE_RUNTIME.flipped){
+      reciteRate('known');
+    } else if(e.key === 'ArrowLeft'){
+      if(RECITE_RUNTIME.idx > 0){ RECITE_RUNTIME.idx--; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); }
+    } else if(e.key === 'ArrowRight'){
+      if(RECITE_RUNTIME.idx < RECITE_RUNTIME.queue.length - 1){ RECITE_RUNTIME.idx++; RECITE_RUNTIME.flipped = false; RECITE_RUNTIME.showHint = false; RECITE_RUNTIME.toast = ''; renderRecite(); }
+    }
+  });
+}
+
 /* ---------- 7. 导航配置与进度统计 ---------- */
 const NAV_ITEMS = [
   {id:'home', label:'考点地图'},
+  {id:'recite', label:'背诵提纲'},
   ...CHAPTERS.map(c => ({id:c.id, label:c.short})),
   {id:'drill', label:'⚡ 刷题库'},
   {id:'cheat', label:'考前总卡'}
@@ -1779,6 +2936,7 @@ function getMasteryStats(){
 /* ---------- 8. 考点地图（Home） ---------- */
 function renderHome(){
   const st = getMasteryStats();
+  const rst = getReciteStats();
   const pct = Math.round((st.ok / st.totalDrill) * 100);
   const cards = CHAPTERS.map(c => {
     const chDrills = DRILL.filter(d => d.ch === c.id);
@@ -1793,6 +2951,13 @@ function renderHome(){
   return `
     <section class="card">
       <h2>期末复习总览 <span class="tag hot">按 2627-1 教学大纲与末讲划重点</span></h2>
+      <div class="recite-cta">
+        <div class="rc-txt">
+          <b>背诵提纲 · 概率统计分章知识与公式手册（${rst.total} 条）</b>
+          <span>按五大专题直列核心定义、必背公式与考场防坑，支持全文通读、挖空背诵、抽卡自测与 A4 打印 · 已背 <b>${rst.known} / ${rst.total}</b> 条（${rst.pct}%）</span>
+        </div>
+        <button type="button" data-go="recite">进入背诵提纲</button>
+      </div>
       ${focus('<b>老师最后一次课件（9.3.pdf 第 48 页）原话划定的期末重点：</b><br>中心极限定理 · 点估计的矩估计与最大似然估计 · 估计量的无偏性与有效性 · 区间估计 · 正态总体参数的假设检验 · 分布拟合检验 · 单因素方差分析 · 一元线性回归分析。')}
       ${warn('<b>期中错题复盘清单（考前务必再扫一眼，别在老地方丢分！）：</b><br>1. <b>独立 ≠ 互斥</b>：独立事件加法公式必须减 \\(P(A)P(B)\\)；<br>2. <b>浙大五版指数分布参数 \\(\\theta\\)</b>：\\(E(X)=\\theta,\\ P(X>x)=e^{-x/\\theta}\\)（注意不是密度 \\(\\frac{1}{\\theta}e^{-x/\\theta}\\)！）；<br>3. <b>独立极值 \\(\\min/\\max\\)</b>：一律先写分布函数 \\(F_N(z)=1-[1-F(z)]^2\\) 再求导；<br>4. <b>边缘密度</b>：一定先画图再切竖条/横条定积分上下限！')}
       <div>
@@ -1806,6 +2971,11 @@ function renderHome(){
     <section class="card">
       <h2>分章直达地图 <span class="tag">点击任意章进入精讲 + 动画例题 + 自测</span></h2>
       <div class="map">
+        <button type="button" class="recite-hero" data-go="recite">
+          <b><span>背诵提纲</span><span class="pill src">${rst.total} 条</span></b>
+          <span>分章提纲（全文 / 挖空 / 打印）+ 抽卡自测，覆盖公式与考场防坑</span>
+          <span class="dim">已背 ${rst.known} / ${rst.total}（${rst.pct}%）</span>
+        </button>
         ${cards}
         <button type="button" class="hot" data-go="drill">
           <b><span>⚡ 考前刷题库</span><span class="pill src">${DRILL.length} 题</span></b>
@@ -2014,8 +3184,25 @@ function bindDrill(){
 function renderCheat(){
   return `
     <section class="card">
-      <h2>考前总卡 · 一页速背 <span class="tag">适配手机与打印</span></h2>
-      <h3>1. 六大常见分布速查表（牢记浙大五版指数分布参数 \\(\\theta\\)！）</h3>
+      <h2>考前总卡 · 一页速背与实战代入 <span class="tag">公式 + 选型决策 + 数值小例</span></h2>
+
+      <h3>0. 看到题干关键词 → 3 秒选对公式（考场决策表）</h3>
+      ${tb(
+        ['题干出现什么关键词','立刻选用公式 / 统计量','考场防错提醒'],
+        [
+          ['<b>100 个 / 200 袋 / 1000 次</b>独立试验，求总和或频数近似概率','<b>中心极限定理（CLT）</b>：\\(Z=\\frac{\\sum X_i-n\\mu}{\\sqrt{n}\\sigma}\\) 或 \\(\\frac{X-np}{\\sqrt{np(1-p)}}\\)','总和标准差是 \\(\\sqrt{n}\\sigma\\)，不是 \\(n\\sigma\\)；求最小 \\(n\\) 向上取整'],
+          ['正态总体，<b>方差 / 标准差 \\(\\sigma\\) 已知</b>，求均值区间或检验均值','<b>\\(Z\\) 统计量</b>：\\(Z=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)\\)','双侧查 \\(z_{\\alpha/2}\\)（95% 用 \\(1.96\\)），单侧查 \\(z_\\alpha\\)'],
+          ['正态总体，<b>只给样本均值 \\(\\bar{x}\\) 和样本标准差 \\(s\\)</b>（\\(\\sigma\\) 未知）','<b>\\(t(n-1)\\) 统计量</b>：\\(T=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)\\)','自由度是 \\(n-1\\)，比 \\(Z\\) 区间更宽'],
+          ['两组正态样本比均值差，且假定<b>方差相等但未知</b>','<b>合并方差 \\(t\\)</b>：\\(S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\\)','自由度 \\(n_1+n_2-2\\)，标准误含 \\(\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}\\)'],
+          ['问<b>方差 / 波动幅度</b>的区间估计或检验（单个总体）','<b>\\(\\chi^2(n-1)\\)</b>：\\(\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)\\)','置信区间<b>大分位点放左分母、小分位点放右分母</b>'],
+          ['比较<b>两种工艺 / 两批产品方差是否相同</b>（谁更稳定）','<b>\\(F(n_1-1,n_2-1)\\)</b>：\\(F=\\frac{S_1^2}{S_2^2}\\)','下分位点必取倒数并<b>交换两个自由度</b>'],
+          ['<b>3 组及以上</b>均值是否全相等（多台机器 / 多种肥料）','<b>单因素 ANOVA</b>：\\(F=\\frac{S_A/(s-1)}{S_E/(n-s)}\\sim F(s-1,n-s)\\)','<b>永远右侧单尾</b>拒绝（\\(F\\ge F_\\alpha\\)）'],
+          ['判断<b>观测频数</b>是否符合某分布（均匀 / 泊松 / 正态）','<b>皮尔逊 \\(\\chi^2\\) 拟合检验</b>：\\(\\sum\\frac{(f_i-np_i)^2}{np_i}\\)','理论频数 \\(np_i<5\\) 必合并；自由度 <b>\\(k-r-1\\)</b>；永远右尾'],
+          ['一元线性回归，预测给定 \\(x_0\\) 处<b>下一个具体值</b>的区间','<b>个值预测区间 PI</b>：根号里带 \\(\\mathbf{1}+\\frac{1}{n}+\\frac{(x_0-\\bar{x})^2}{S_{xx}}\\)','问平均水平 CI 不加 1，问个体值 PI 必加 1；自由度 \\(n-2\\)']
+        ], {wrap:true, cls:'cheat-tbl'}
+      )}
+
+      <h3>1. 六大常见分布速查表（牢记浙大五版指数分布参数 \\(\\theta\\)）</h3>
       ${tb(
         ['分布','分布律 / 密度','\\(E(X)\\)','\\(D(X)\\)','关键性质'],
         [
@@ -2025,28 +3212,95 @@ function renderCheat(){
           ['\\(U(a,b)\\)','\\(\\frac{1}{b-a}\\)','\\(\\frac{a+b}{2}\\)','\\(\\frac{(b-a)^2}{12}\\)','长度比'],
           ['\\(E(\\theta)\\)','\\(\\frac{1}{\\theta}e^{-x/\\theta}\\ (x>0)\\)','\\(\\theta\\)','\\(\\theta^2\\)','无记忆性 \\(P(X>x)=e^{-x/\\theta}\\)'],
           ['\\(N(\\mu,\\sigma^2)\\)','钟形对称','\\(\\mu\\)','\\(\\sigma^2\\)','标准化 \\(Z=\\frac{X-\\mu}{\\sigma}\\)']
-        ], {wrap:true}
+        ], {wrap:true, cls:'cheat-tbl'}
       )}
+      <div class="exhead">一秒代入实战小例 · 常见分布与中心极限定理</div>
+      <div class="exgrid">
+        ${excard(
+          '指数分布生存概率（浙大五版参数 θ）', '代入秒算',
+          `<p>某电子元件寿命服从指数分布，<b>平均寿命 \\(\\theta=500\\text{ h}\\)</b>，求工作超过 \\(500\\text{ h}\\) 的概率。</p>
+          <div class="exstep">\\(P(X>500) = e^{-500/500} = e^{-1} \\approx 0.3679\\)</div>`,
+          '要点：浙大教材参数 θ 就是均值，分母直接写 θ；由无记忆性，已用 300h 再多用 500h 的概率仍是 0.3679。'
+        )}
+        ${excard(
+          'CLT 中心极限定理总和近似', '期末高频',
+          `<p>\\(100\\) 个独立零件均重 \\(\\mu=50\\text{ g}\\)、标准差 \\(\\sigma=4\\text{ g}\\)，求总重 \\(S\\) 超过 \\(5080\\text{ g}\\) 的概率。</p>
+          <div class="exstep">
+            <p>总均值 \\(n\\mu=5000\\)，总标准差 \\(\\sqrt{n}\\sigma=10\\times 4=40\\)</p>
+            <p>\\(Z = \\frac{5080-5000}{40} = 2 \\implies P(S>5080)\\approx 1-\\Phi(2)=1-0.9772=0.0228\\)</p>
+          </div>`,
+          '要点：总和标准差一定乘 √n（此处 √100 = 10），绝不要直接乘 n。'
+        )}
+      </div>
 
       <h3>2. 三大抽样分布与分位点换算</h3>
       ${M(R`
         &\chi^2(n)=\sum_{i=1}^n Z_i^2\ (E=n,D=2n),\qquad t(n)=\frac{Z}{\sqrt{\chi^2(n)/n}},\qquad F(n_1,n_2)=\frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2} \\
         &t_{1-\alpha}(n)=-t_\alpha(n),\qquad F_{1-\alpha}(n_1,n_2)=\frac{1}{F_\alpha(n_2,n_1)},\qquad t^2(n)\sim F(1,n)
       `)}
+      <div class="exhead">一秒代入实战小例 · 分位点查表换算</div>
+      <div class="exgrid">
+        ${excard(
+          't 分布下侧分位点：直接加负号', '对称性',
+          `<p>已知上侧分位点 \\(t_{0.025}(15) = 2.131\\)，求下侧分位点 \\(t_{0.975}(15)\\)。</p>
+          <div class="exstep">\\(t_{0.975}(15) = -t_{0.025}(15) = -2.131\\)</div>`,
+          '要点：t 分布和标准正态一样关于 0 对称，下侧（0.975）就是上侧（0.025）取相反数。'
+        )}
+        ${excard(
+          'F 分布下侧分位点：取倒数并互换自由度', '极易写反',
+          `<p>已知 \\(F_{0.05}(4,9) = 3.633\\)，求 \\(F_{0.95}(9,4)\\)。</p>
+          <div class="exstep">\\(F_{0.95}(9,4) = \\frac{1}{F_{0.05}(4,9)} = \\frac{1}{3.633} \\approx 0.275\\)</div>`,
+          '要点：不但要取倒数，括号里的两个自由度 (9,4) 必须互换成 (4,9)。'
+        )}
+      </div>
 
       <h3>3. 区间估计与假设检验核心枢轴量总对照</h3>
       ${tb(
-        ['情形','统计量 / 枢轴量','\\(1-\\alpha\\) 置信区间（双侧）','双边检验拒绝域'],
+        ['情形','统计量 / 枢轴量','\\(1-\\alpha\\) 双侧置信区间','双边检验拒绝域'],
         [
           ['单 \\(\\mu\\)（\\(\\sigma\\) 知）','\\(Z=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\)','\\(\\bar{X}\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\)','\\(|Z|\\ge z_{\\alpha/2}\\)'],
           ['单 \\(\\mu\\)（\\(\\sigma\\) 未知）','\\(T=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\)','\\(\\bar{X}\\pm t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\)','\\(|T|\\ge t_{\\alpha/2}(n-1)\\)'],
           ['双 \\(\\mu_1-\\mu_2\\)（同方差）','\\(T=\\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\)','\\((\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(n_1+n_2-2)S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}\\)','\\(|T|\\ge t_{\\alpha/2}(n_1+n_2-2)\\)'],
-          ['单 \\(\\sigma^2\\)（\\(\\mu\\) 未知）','\\(\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}\\)','\\(\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)\\)','\\(\\chi^2\\ge\\chi^2_{\\alpha/2}\\) 或 \\(\\le\\chi^2_{1-\\alpha/2}\\)'],
-          ['双 \\(\\sigma_1^2/\\sigma_2^2\\)','\\(F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\)','\\(\\left(\\frac{S_1^2}{S_2^2 F_{\\alpha/2}},\\frac{S_1^2}{S_2^2 F_{1-\\alpha/2}}\\right)\\)','\\(F\\ge F_{\\alpha/2}\\) 或 \\(\\le F_{1-\\alpha/2}\\)'],
+          ['单 \\(\\sigma^2\\)（\\(\\mu\\) 未知）','\\(\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}\\)','\\(\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)\\)','\\(\\chi^2\\ge\\chi^2_{\\alpha/2}\\) 或 \\(\\le\\chi^2_{1-\\alpha/2}\\)'],
+          ['双 \\(\\sigma_1^2/\\sigma_2^2\\)','\\(F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\)','\\(\\left(\\frac{S_1^2}{S_2^2 F_{\\alpha/2}},\\ \\frac{S_1^2}{S_2^2 F_{1-\\alpha/2}}\\right)\\)','\\(F\\ge F_{\\alpha/2}\\) 或 \\(\\le F_{1-\\alpha/2}\\)'],
           ['\\((0\\text{-}1)\\) 分布 \\(p\\)','大样本 \\(n>50\\)','\\(\\bar{X}\\pm z_{\\alpha/2}\\sqrt{\\frac{\\bar{X}(1-\\bar{X})}{n}}\\)','—'],
-          ['分布拟合 (§8.6)','\\(\\chi^2=\\sum_{i=1}^k \\frac{(f_i-np_i)^2}{np_i}\\)','合并至每组 \\(np_i\\ge 5\\)，自由度 \\(k-r-1\\)','<b>永远右尾：</b>\\(\\chi^2\\ge\\chi^2_\\alpha(k-r-1)\\)']
-        ], {wrap:true}
+          ['分布拟合 (§8.6)','\\(\\chi^2=\\sum_{i=1}^k \\frac{(f_i-np_i)^2}{np_i}\\)','每组 \\(np_i\\ge 5\\)，自由度 \\(k-r-1\\)','<b>永远右尾：</b>\\(\\chi^2\\ge\\chi^2_\\alpha(k-r-1)\\)']
+        ], {wrap:true, cls:'cheat-tbl'}
       )}
+      <div class="exhead">一秒代入实战小例 · 置信区间与假设检验</div>
+      <div class="exgrid cols1">
+        ${excard(
+          '单正态均值 95% 置信区间：σ 已知 vs σ 未知同题对比', '一眼看懂 t 为何更宽',
+          `<p>抽检 \\(n=16\\)，测得样本均值 \\(\\bar{x}=100\\)，标准误基数 \\(8/\\sqrt{16}=2\\)（查表 \\(z_{0.025}=1.96,\\ t_{0.025}(15)=2.131\\)）：</p>
+          <div class="exstep">
+            <p><b>① 已知总体 \\(\\sigma=8\\)（用 \\(Z\\)）：</b>\\(100 \\pm 1.96\\times 2 = 100 \\pm 3.92 = [96.08,\\ 103.92]\\)</p>
+            <p><b>② 总体 \\(\\sigma\\) 未知、改用样本 \\(s=8\\)（用 \\(t\\)）：</b>\\(100 \\pm 2.131\\times 2 = 100 \\pm 4.26 = [95.74,\\ 104.26]\\)</p>
+          </div>`,
+          '要点：用样本 s 替代未知 σ 多了一层估计误差，因此分位点从 1.96 增大到 2.131，t 区间必然比 Z 区间更宽。'
+        )}
+      </div>
+      <div class="exgrid">
+        ${excard(
+          '单正态方差 95% 置信区间代入', '防写反分母',
+          `<p>\\(n=10,\\ s^2=4\\)，自由度 \\(n-1=9\\)，查表 \\(\\chi^2_{0.025}(9)=19.023,\\ \\chi^2_{0.975}(9)=2.700\\)。</p>
+          <div class="exstep">
+            <p>分子 \\((n-1)s^2 = 9\\times 4 = 36\\)</p>
+            <p>\\(\\left[\\frac{36}{19.023},\\ \\frac{36}{2.700}\\right] = [1.89,\\ 13.33]\\)</p>
+          </div>`,
+          '要点：大数 19.023 放左分母得下限，小数 2.700 放右分母得上限，绝不会算成下限大于上限。'
+        )}
+        ${excard(
+          '假设检验 4 步套话代入（双边 t 检验）', '大题模板',
+          `<p>检验 \\(H_0:\\mu=100\\) vs \\(H_1:\\mu\\ne 100\\)（\\(\\alpha=0.05\\)），\\(n=16,\\ \\bar{x}=105,\\ s=8\\)，\\(t_{0.025}(15)=2.131\\)。</p>
+          <div class="exstep">
+            <p>① 设假设：\\(H_0:\\mu=100,\\ H_1:\\mu\\ne 100\\)</p>
+            <p>② 算统计量：\\(t = \\frac{105-100}{8/\\sqrt{16}} = \\frac{5}{2} = 2.50\\)</p>
+            <p>③ 找拒绝域：\\(|t| \\ge t_{0.025}(15) = 2.131\\)</p>
+            <p>④ 下结论：\\(2.50 > 2.131\\)，落入拒绝域 → <b>拒绝 \\(H_0\\)</b>（双侧 \\(p\\approx 0.0245 \\le 0.05\\)）</p>
+          </div>`,
+          '要点：只要样本统计量越过临界值（或 p ≤ α），就果断拒绝 H₀；没越过则写“不拒绝 H₀”。'
+        )}
+      </div>
 
       <h3>4. 单因素方差分析（§9.1）与一元线性回归（§9.3）</h3>
       ${M(R`
@@ -2054,6 +3308,29 @@ function renderCheat(){
         &\text{回归：} \hat{b}=\frac{S_{xy}}{S_{xx}},\quad \hat{a}=\bar{y}-\hat{b}\bar{x},\quad Q_e=S_{yy}-\hat{b}S_{xy},\quad \hat{\sigma}^2=\frac{Q_e}{n-2},\quad T=\frac{\hat{b}}{\hat{\sigma}}\sqrt{S_{xx}}\sim t(n-2) \\
         &\text{区间区别：均值 CI } \hat{y}_0\pm t_{\alpha/2}(n-2)\hat{\sigma}\sqrt{\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}} \quad\text{vs}\quad \text{预测 PI 多一个 } \mathbf{1+}
       `)}
+      <div class="exhead">一秒代入实战小例 · ANOVA 均方比 & 回归 CI vs PI</div>
+      <div class="exgrid">
+        ${excard(
+          '单因素 ANOVA 信噪比 F 速算', '永远右侧单尾',
+          `<p>\\(s=3\\) 种肥料、每种 \\(5\\) 块田（总 \\(n=15\\)），算得组间 \\(S_A=40\\)、组内 \\(S_E=24\\)，查 \\(F_{0.05}(2,12)=3.885\\)。</p>
+          <div class="exstep">
+            <p>自由度：组间 \\(s-1=2\\)，组内 \\(n-s=12\\)</p>
+            <p>均方：\\(MS_A=\\frac{40}{2}=20,\\quad MS_E=\\frac{24}{12}=2\\)</p>
+            <p>\\(F = \\frac{20}{2} = 10.00 > 3.885 \\implies \\text{拒绝 }H_0\\text{，肥料差异显著}\\)</p>
+          </div>`,
+          '要点：分子永远是组间均方（信号），分母永远是组内均方（噪声），不要颠倒。'
+        )}
+        ${excard(
+          '回归均值 CI vs 个值 PI 数值对比', '差一个 +1',
+          `<p>已知 \\(n=10,\\ \\bar{x}=5,\\ S_{xx}=40,\\ \\hat{\\sigma}=2,\\ t_{0.025}(8)=2.306\\)，在 \\(x_0=7\\) 处点预测 \\(\\hat{y}_0=20\\)。</p>
+          <div class="exstep">
+            <p>公共项：\\(\\frac{1}{10}+\\frac{(7-5)^2}{40}=0.1+0.1=0.2\\)</p>
+            <p><b>均值 95% CI：</b>\\(20\\pm 2.306\\times 2\\sqrt{0.2} = 20\\pm 2.06 = [17.94,\\ 22.06]\\)</p>
+            <p><b>个值 95% PI：</b>\\(20\\pm 2.306\\times 2\\sqrt{\\mathbf{1}+0.2} = 20\\pm 5.05 = [14.95,\\ 25.05]\\)</p>
+          </div>`,
+          '要点：预测单个新观测值时根号里多出 1+，半宽从 2.06 拉宽到 5.05（约宽 2.45 倍）。'
+        )}
+      </div>
 
       <h3>5. 全书十条保命口诀</h3>
       <div class="verse">
@@ -2099,6 +3376,9 @@ function renderView(){
       renderView();
       if(window.scrollTo) window.scrollTo({top:0, behavior:'smooth'});
     }));
+  } else if(tab === 'recite'){
+    renderRecite();
+    return;
   } else if(tab === 'drill'){
     view.innerHTML = renderDrill();
     bindDrill();
@@ -2115,11 +3395,12 @@ function renderView(){
 
 /* ---------- 13. 启动 ---------- */
 initTheme();
+initReciteKeys();
 renderNav();
 renderView();
 
 /* 仅供离线自动化 QA 验证使用 */
-window.__GAITONG_QA__ = { CHAPTERS, DRILL, NAV_ITEMS, STATE, renderNav, renderView, renderHome, renderChapter, renderDrill, renderCheat, svgNormal, svgSkew, svgBayesBulbs, svgParallelogram, svgTriangle, svgRegAlloy };
+window.__GAITONG_QA__ = { CHAPTERS, DRILL, NAV_ITEMS, STATE, RECITE_KEY, RECITE_CATS, RECITE_CARDS, RECITE_STATE, RECITE_RUNTIME, renderNav, renderView, renderHome, renderRecite, renderChapter, renderDrill, renderCheat, reciteFlip, reciteRate, reciteShuffle, reciteSetMode, reciteSetCloze, reciteToggleCore, reciteSetCat, reciteToggleUnmastered, reciteClozeAll, reciteToggleItemDone, svgNormal, svgSkew, svgBayesBulbs, svgParallelogram, svgTriangle, svgRegAlloy };
 })();
 </script>
 </body>

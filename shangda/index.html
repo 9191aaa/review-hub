@@ -204,17 +204,191 @@ details.sol .sbody{margin-top:8px;display:flex;flex-direction:column;gap:8px;fon
 .markrow button.on-no{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
 .markrow button.on-rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
 
+/* Ch.5 Pandas Before -> After Effect Lab */
+.pd-lab{
+  border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;
+  background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;
+}
+.pd-lab-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pd-lab-title{font-family:var(--font-display);font-size:1.04rem;font-weight:700;color:var(--ink)}
+.pd-lab-sub{font-size:.78rem;color:var(--accent);border:1px solid var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;font-weight:600}
+.pd-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.pd-tabs button{min-height:33px;padding:4px 11px;font-size:.83rem;border-radius:999px;background:var(--paper);color:var(--muted)}
+.pd-tabs button:hover{color:var(--accent);border-color:var(--accent)}
+.pd-tabs button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.pd-stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pd-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pd-box.out{border-color:var(--accent);background:var(--paper)}
+.pd-step-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pd-lbl{font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:4px;background:var(--basic);color:var(--muted)}
+.pd-lbl.in{background:var(--basic);color:var(--ink)}
+.pd-lbl.code{background:var(--accent-soft);color:var(--accent)}
+.pd-lbl.out{background:var(--plus-soft);color:var(--plus)}
+.pd-cap{font-size:.82rem;color:var(--muted)}
+.pd-arrow{text-align:center;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.04em;margin:-4px 0}
+.pd-tbl{font-size:.86rem}
+.pd-tbl th,.pd-tbl td{padding:5px 9px}
+td.pd-warn,th.pd-warn{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.pd-subhead{font-size:.83rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pd-subhead code{font-weight:600}
+
+/* Recite Study Manual (背诵提纲) & Flashcard Self-Test (抽卡自测) */
+.recite-cta{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:13px 16px;border-radius:10px;border:1.5px solid var(--accent);
+  background:var(--accent-soft);
+}
+.recite-cta-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recite-cta-text b{font-family:var(--font-display);font-size:1.03rem;color:var(--ink)}
+.recite-cta-text span{font-size:.86rem;color:var(--muted)}
+.recite-cta .go-recite-btn{
+  background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:700;padding:8px 16px;
+}
+.recite-cta .go-recite-btn:hover{opacity:.92}
+.recite-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.recite-seg{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.recite-seg button{border:1px solid transparent;background:transparent;min-height:34px;padding:5px 14px;font-size:.89rem;border-radius:6px}
+.recite-seg button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.ol-toolbar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:2px}
+.ol-seg-inline{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.ol-seg-inline button{border:1px solid transparent;background:transparent;padding:4px 11px;min-height:32px;font-size:.84rem;border-radius:6px}
+.ol-seg-inline button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.recite-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recite-tools button{min-height:34px;padding:4px 11px;font-size:.84rem}
+.recite-tools button.danger-confirm{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.recite-stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.86rem;color:var(--muted)}
+.ol-toc{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.ol-toc button{font-size:.83rem;padding:4px 10px;min-height:32px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ol-toc button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ol-toc button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+/* High-school-politics chapter outline */
+.ol-chap{
+  background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);
+  border-radius:10px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;
+}
+.ol-chhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.ol-chhead h2{font-family:var(--font-display);font-size:1.18rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ol-chmeta{font-size:.82rem;color:var(--muted);font-family:var(--font-mono)}
+.ol-tag{font-family:var(--font-body);font-size:.73rem;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap;letter-spacing:.02em}
+.ol-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.pit{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.ol-list{display:flex;flex-direction:column}
+.ol-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--grid)}
+.ol-row:last-child{border-bottom:none;padding-bottom:2px}
+.ol-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ol-row-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;font-family:var(--font-display);font-size:1.01rem;font-weight:700;color:var(--ink);line-height:1.48}
+.ol-row-num{font-family:var(--font-mono);font-size:.9rem;color:var(--accent);font-weight:600}
+.ol-row.done .ol-row-title{color:var(--muted)}
+.ol-intuition{font-size:.92rem;color:var(--ink);line-height:1.68}
+.ol-intuition .ol-lbl{font-weight:700;color:var(--plus);margin-right:4px}
+.ol-fbox{background:var(--basic);border:1px solid var(--line);border-radius:7px;padding:9px 13px;overflow-x:auto;line-height:1.7;font-size:.92rem;min-width:0}
+.ol-fbox pre.codebox{margin-top:4px;background:var(--code-bg)}
+.ol-pit{border-left:2.5px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:7px 12px;font-size:.89rem;line-height:1.65;color:var(--ink)}
+.ol-pit .ol-lbl{font-weight:700;color:var(--minus);margin-right:4px}
+.ol-cloze-box{background:var(--basic);border:1px solid var(--line);border-radius:7px;padding:10px 13px;font-size:.93rem;line-height:1.92;color:var(--ink)}
+.ol-cloze-hint{font-size:.84rem;color:var(--muted)}
+.ol-chk{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:.8rem;border-radius:6px;color:var(--muted);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ol-chk:hover{border-color:var(--accent);color:var(--accent)}
+.ol-chk.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.ol-chk.vague{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.ol-chk.again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+/* Safe inline cloze blanks */
+.cloze-blank{
+  display:inline-flex;align-items:center;position:relative;vertical-align:baseline;
+  padding:0 7px;margin:0 2px;border-radius:5px;cursor:pointer;
+  border:1px dashed var(--accent);border-bottom:2px solid var(--accent);
+  background:var(--paper);color:transparent;
+  user-select:none;transition:background .15s,border-color .15s,color .15s;
+}
+.cloze-blank:hover{background:var(--accent-soft)}
+.cloze-blank .cloze-inner{visibility:hidden}
+.cloze-blank::after{
+  content:"点击核对";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.74rem;font-weight:600;color:var(--accent);letter-spacing:.03em;white-space:nowrap;
+}
+.cloze-blank.open{
+  background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);user-select:text;
+}
+.cloze-blank.open .cloze-inner{visibility:visible}
+.cloze-blank.open::after{content:none}
+.cloze-blank.open code{background:var(--paper)}
+/* Flashcard self-test (抽卡自测) */
+.fc-wrap{display:flex;flex-direction:column;gap:12px}
+.fc-card{
+  background:var(--paper);border:1.5px solid var(--line);border-radius:10px;
+  padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-height:220px;
+  cursor:pointer;transition:border-color .15s;
+}
+.fc-card:hover{border-color:var(--accent)}
+.fc-card.flipped{border-color:var(--accent);cursor:default}
+.fc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:.8rem;border-bottom:1px dashed var(--line);padding-bottom:9px}
+.fc-meta-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fc-q{font-family:var(--font-display);font-size:1.12rem;font-weight:700;line-height:1.55;color:var(--ink)}
+.fc-front-cue{
+  margin-top:auto;padding:11px 14px;border-radius:8px;border:1px solid var(--accent);
+  background:var(--accent-soft);color:var(--accent);text-align:center;font-weight:700;font-size:.92rem;
+}
+.fc-hint-wrap{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fc-hint-btn{min-height:32px;padding:3px 10px;font-size:.82rem;border-style:dashed}
+.fc-hint-box{
+  width:100%;padding:9px 12px;border-radius:8px;border-left:3px solid var(--warn);
+  background:var(--warn-soft);font-size:.9rem;color:var(--ink);
+}
+.fc-back{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.fc-part{border-radius:8px;padding:10px 14px;font-size:.92rem;display:flex;flex-direction:column;gap:5px;min-width:0}
+.fc-part-hd{font-size:.81rem;font-weight:700;letter-spacing:.02em}
+.fc-part.p-plain{background:var(--plus-soft);border-left:3px solid var(--plus);border-radius:0 8px 8px 0}
+.fc-part.p-plain .fc-part-hd{color:var(--plus)}
+.fc-part.p-formula{background:var(--basic);border:1px solid var(--accent);overflow-x:auto}
+.fc-part.p-formula .fc-part-hd{color:var(--accent)}
+.fc-part.p-trap{background:var(--minus-soft);border-left:3px solid var(--minus);border-radius:0 8px 8px 0}
+.fc-part.p-trap .fc-part-hd{color:var(--minus)}
+.fc-part pre.codebox{margin-top:4px;background:var(--code-bg)}
+.fc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fc-actions button{font-weight:700;padding:10px 10px;font-size:.9rem}
+.fc-actions .act-again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus)}
+.fc-actions .act-vague{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.fc-actions .act-known{background:var(--plus-soft);border-color:var(--plus);color:var(--plus)}
+.fc-actions .act-again:hover,.fc-actions .act-vague:hover,.fc-actions .act-known:hover{filter:brightness(.96)}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fc-kbd{font-size:.8rem;color:var(--muted)}
+.fc-kbd kbd{
+  font-family:var(--font-mono);font-size:.76rem;padding:1px 5px;border-radius:4px;
+  border:1px solid var(--line);background:var(--basic);color:var(--ink);
+}
+.fc-toast{
+  padding:8px 12px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);
+  color:var(--accent);font-size:.86rem;font-weight:600;
+}
+.fc-done{
+  text-align:center;padding:24px 18px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper);display:flex;flex-direction:column;gap:10px;align-items:center;
+}
+.fc-done h3{color:var(--ink);font-size:1.1rem;margin:0}
+
 mjx-container{max-width:100%}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0}
 @media (max-width:660px){
   .grid2{grid-template-columns:minmax(0,1fr)}
-  section.card{padding:16px 14px}
+  section.card,.ol-chap{padding:16px 14px}
   h1{font-size:1.48rem}
-  .stepper{padding:11px}
+  .stepper,.pd-lab{padding:11px}
+  .fc-actions{grid-template-columns:minmax(0,1fr)}
+  .fc-card{padding:16px 14px}
+  .ol-row{flex-direction:column;gap:8px}
+  .ol-chk{align-self:flex-end}
 }
 @media print{
-  nav.lessons,.topbar,.ctrl,.vars,.markrow,.filters,.copy-btn{display:none!important}
-  section.card{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+  nav.lessons,.topbar,.ctrl,.vars,.markrow,.filters,.copy-btn,.recite-seg,.ol-toolbar-row,.ol-toc,.ol-chk,.recite-tools,.fc-actions,.fc-nav,.recite-cta,.pd-tabs,header .lede{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:13px;line-height:1.6}
+  main{max-width:none;gap:12px}
+  section.card{break-inside:avoid;border:1px solid #bbb;box-shadow:none}
+  .ol-chap{border:1px solid #bbb;border-top:2px solid #222;break-inside:auto;padding:12px 14px;gap:8px}
+  .ol-row,.ol-fbox,.ol-pit,.ol-cloze-box{break-inside:avoid}
+  .cloze-blank{background:transparent!important;border:1px dashed #666!important;border-bottom:1.5px solid #222!important;color:#000!important}
+  .cloze-blank.open .cloze-inner{visibility:visible!important}
+  .cloze-blank::after{color:#666!important}
 }
 </style>
 <script>
@@ -274,13 +448,14 @@ function loadState(){
         quizDone: obj.quizDone || {},
         stepIdx: obj.stepIdx || {},
         stepVar: obj.stepVar || {},
+        pdDemo: typeof obj.pdDemo === 'number' && obj.pdDemo >= 0 ? obj.pdDemo : 0,
         fCh: obj.fCh || 'all',
         fType: obj.fType || 'all',
         fStat: obj.fStat || 'all'
       };
     }
   }catch(e){}
-  return { tab:'home', drill:{}, quizDone:{}, stepIdx:{}, stepVar:{}, fCh:'all', fType:'all', fStat:'all' };
+  return { tab:'home', drill:{}, quizDone:{}, stepIdx:{}, stepVar:{}, pdDemo:0, fCh:'all', fType:'all', fStat:'all' };
 }
 const STATE = loadState();
 function saveState(){
@@ -325,16 +500,17 @@ document.addEventListener('mj-ready', typesetView);
 
 /* ---------- 导航定义 ---------- */
 const TABS = [
-  { id:'home',  label:'考点地图' },
-  { id:'ch1',   label:'一、Python容器' },
-  { id:'ch2',   label:'二、HTML与爬虫' },
-  { id:'ch3',   label:'三、函数与蒙特卡罗' },
-  { id:'ch4',   label:'四、数据可视化' },
-  { id:'ch5',   label:'五、Pandas清洗' },
-  { id:'ch6',   label:'六、机器学习' },
-  { id:'ch7',   label:'七、分析大题与AI' },
-  { id:'drill', label:'⚡ 刷题库(40)' },
-  { id:'cheat', label:'📋 语法总卡' }
+  { id:'home',   label:'考点地图' },
+  { id:'recite', label:'背诵提纲' },
+  { id:'ch1',    label:'一、Python容器' },
+  { id:'ch2',    label:'二、HTML与爬虫' },
+  { id:'ch3',    label:'三、函数与蒙特卡罗' },
+  { id:'ch4',    label:'四、数据可视化' },
+  { id:'ch5',    label:'五、Pandas清洗' },
+  { id:'ch6',    label:'六、机器学习' },
+  { id:'ch7',    label:'七、分析大题与AI' },
+  { id:'drill',  label:'⚡ 刷题库(40)' },
+  { id:'cheat',  label:'📋 语法总卡' }
 ];
 
 /* ---------- 章节核心数据（第 1–4 章） ---------- */
@@ -1043,6 +1219,7 @@ CHAPTERS.ch5 = {
         <b>Z-score 标准化</b>：\\(z = \\frac{x - \\mu}{\\sigma}\\)（均值 0、标准差 1），抗极端值能力强，适合 KNN/SVM/K-Means/PCA。</li>
       <li><b>附：本学期《课程口径.md》高频经管数据红线（拓展加分点）</b>：证券代码保留 6 位字符串前导 0（<code>"000001"</code> 非 <code>1</code>）；默认合并报表（<code>Typrep='A'</code>）非母公司报表（<code>B</code>）；季报利润表为<b>年初累计值</b>，单季值须相邻两期相减；<b>空值不是 0</b>；缩尾（Winsorize）按年取 1% 与 99% 分位数替换极端值。</li>
     </ul>
+    <!--PD_LAB-->
   `,
   stepper: {
     id: 'st_ch5',
@@ -1895,6 +2072,917 @@ print(df.groupby("Cluster")[features].mean().round(2))`
   }
 ];
 
+/* ---------- 背诵提纲与抽卡自测（48 条核心考点 · 5 大模块） ---------- */
+const RECITE_STORE_KEY = 'review_hub_shangda_recite_v1';
+const RECITE_CATS = [
+  { id:'py_core', label:'一、Python基础与函数' },
+  { id:'crawl',   label:'二、HTML与爬虫' },
+  { id:'viz_pd',  label:'三、可视化与Pandas清洗' },
+  { id:'ml',      label:'四、机器学习与评价指标' },
+  { id:'ai_exam', label:'五、2025五大分析题骨架' }
+];
+
+const RECITE_CARDS = [
+  // === 1. Python 基础 & 容器 & 函数 (12张) ===
+  {
+    id:'r01', cat:'py_core', tag:'必背概念', core:true,
+    q:'大数据的 4V 特征和《大数据时代》三大思维转变分别是什么？',
+    hint:'4V 记“量、速、样、值”；思维记“全量、混杂、相关”。',
+    plain:'数据又大又快又杂、含金量稀（要提纯）；思维上别只抽样、别死磕单条绝对精确、先看相关再问因果。',
+    formula:'<b>4V：</b><code>Volume</code>（大量）、<code>Velocity</code>（高速）、<code>Variety</code>（多样）、<code>Value</code>（低价值密度）。<br><b>3 大转变：</b>① <b>全量</b>代替抽样；② <b>混杂</b>代替精确；③ <b>相关</b>代替因果。',
+    trap:'选择题爱把 <b>Value（低价值密度）</b> 偷换成“高价值密度”，或把“相关代替因果”说反成“因果代替相关”！',
+    cloze:'大数据 4V 是 <cloze>Volume（大量）</cloze>、<cloze>Velocity（高速）</cloze>、<cloze>Variety（多样）</cloze>、<cloze>Value（低价值密度）</cloze>；三大思维转变是 <cloze>全量代替抽样</cloze>、<cloze>混杂代替精确</cloze>、<cloze>相关代替因果</cloze>。'
+  },
+  {
+    id:'r02', cat:'py_core', tag:'2025分析题1', core:true,
+    q:'元组 <code>()</code>、列表 <code>[]</code>、字典 <code>{}</code> 有哪些核心区别？各适用什么场景？',
+    hint:'从“语法结构、可变性、查找方式、业务场景”四刀切。',
+    plain:'元组是“上锁的排排坐”，列表是“随便改的排排坐”，字典是“贴标签秒查的储物柜”。',
+    formula:'• <b>元组 <code>(0,1,2)</code></b>：有序、<b>不可变</b>、下标访问 → 固定配置、坐标、函数多返回值、作字典键。<br>• <b>列表 <code>[1,2]</code></b>：有序、<b>可变</b>、下标访问 → 动态增删排序的交易流水、爬虫结果。<br>• <b>字典 <code>{1:2022, 2:2023}</code></b>：键值对、<b>可变</b>、键名哈希 \\(O(1)\\) 查找 → 词频统计、JSON 字段、按代码查公司。',
+    trap:'2025 范例题面打印成 <code>{1:2022;2:2023}</code>，考场顺手点出：Python 键值对之间必须用<b>英文逗号 <code>,</code></b>，不是分号 <code>;</code>！',
+    cloze:'元组 <code>()</code> <cloze>有序且不可变</cloze>，适合 <cloze>固定配置/坐标/函数多返回值</cloze>；列表 <code>[]</code> <cloze>有序且可变</cloze>，适合 <cloze>动态增删的流水/爬虫数据</cloze>；字典 <code>{}</code> 是 <cloze>键值对映射，按键哈希查找</cloze>，项间用 <cloze>英文逗号 ,</cloze> 分隔。'
+  },
+  {
+    id:'r03', cat:'py_core', tag:'高频语法坑', core:true,
+    q:'单元素元组和空集合分别怎么写？直接写 <code>(10.8)</code> 和 <code>{}</code> 会变成什么？',
+    hint:'元组靠逗号撑腰，空集合不能抢字典的花括号。',
+    plain:'圆括号里只有 1 个数时，没逗号只是小学算术括号；空花括号默认归字典，空集合必须喊 <code>set()</code>。',
+    formula:`<pre class="codebox">type((10.8))   # float（不是元组！）
+type((10.8,))  # tuple（加逗号才是单元素元组）
+type({})       # dict（空字典！）
+type(set())    # set（空集合）</pre>`,
+    trap:'读代码题看到 <code>a = ("厦门")</code> 千万别选 <code>tuple</code>，它是 <code>str</code>！另外元组内嵌套列表时，内部列表元素仍可改。',
+    cloze:'单元素元组必须加逗号：<cloze><code>(10.8,)</code></cloze>，不加逗号的 <code>(10.8)</code> 类型是 <cloze><code>float</code></cloze>；空 <code>{}</code> 是 <cloze>空字典 <code>dict</code></cloze>，空集合必须写 <cloze><code>set()</code></cloze>。'
+  },
+  {
+    id:'r04', cat:'py_core', tag:'高频读代码',
+    q:'Python 切片 <code>s[start:stop:step]</code> 的边界规则与负数索引怎么算？',
+    hint:'永远“包头不包尾”；步长为负就从右往左数。',
+    plain:'左闭右开不含尾，正向从 0 反向从 -1；步长写 <code>-1</code> 就是一键倒序翻转。',
+    formula:`<pre class="codebox">s = "fintech"
+s[0:3]     # 'fin'（取下标 0,1,2，不含 3）
+s[-1]      # 'h'（最后一个字符）
+s[::-1]    # 'hcetnif'（整体反转）
+s[1:7:2]   # 'itc'（步长 2：下标 1,3,5）</pre>`,
+    trap:'负步长切片（如 <code>s[-2:7:-2]</code>）起点必须在终点右侧，且同样<b>不包含终点下标</b>，考场先在草稿纸标出 0,1,2… 下标再挑！',
+    cloze:'切片 <code>s[a:b:c]</code> 永远 <cloze>左闭右开（含 a 不含 b）</cloze>；正向索引从 <cloze><code>0</code></cloze> 起，反向从 <cloze><code>-1</code></cloze> 起；整体反转写 <cloze><code>s[::-1]</code></cloze>。'
+  },
+  {
+    id:'r05', cat:'py_core', tag:'2025选择题', core:true,
+    q:'字符串 <code>split()</code>、<code>join()</code>、<code>strip()</code> 的作用与输出分别是什么？',
+    hint:'split 切碎成列表，join 粘回字符串，strip 削两端空白。',
+    plain:'<code>split</code> 拿刀切串变列表（绝不帮你去单位或转数字），<code>join</code> 用胶水把列表粘成串，<code>strip</code> 剃掉头尾空格换行。',
+    formula:`<pre class="codebox">"17/8℃".split("/")          # ['17', '8℃']（2025原题！）
+" ".join(["商业", "大数据"])  # '商业 大数据'
+"  hi\\n".strip()             # 'hi'</pre>`,
+    trap:'<b>2025 选择题原坑</b>：<code>"17/8℃".split("/")</code> 输出是 <code>[\'17\', \'8℃\']</code>，既<b>不会去掉 ℃</b>，也<b>不会自动变成整数</b>！',
+    cloze:'<code>"17/8℃".split("/")</code> 输出 <cloze><code>[\'17\', \'8℃\']</code></cloze>（不删单位、不转整数）；<code>" ".join(words)</code> 把字符串列表 <cloze>用空格拼成单个字符串</cloze>；<code>strip()</code> 用于 <cloze>去除首尾空白/换行符</cloze>。'
+  },
+  {
+    id:'r06', cat:'py_core', tag:'高频读代码',
+    q:'列表 <code>append()</code> vs <code>extend()</code> 有什么区别？<code>sort()</code> 返回什么？',
+    hint:'一个整箱塞，一个拆箱倒；原地改的方法都返 None。',
+    plain:'<code>append</code> 把东西整个当 1 件塞尾巴（长度 +1），<code>extend</code> 拆开逐个倒进尾巴（长度 +k）；原地改列表的函数返回值全是 <code>None</code>。',
+    formula:`<pre class="codebox">a = [1, 2]; a.append([3, 4])  # [1, 2, [3, 4]]，len=3
+b = [1, 2]; b.extend([3, 4])  # [1, 2, 3, 4]，  len=4
+res = b.sort()                # res 是 None！想得新列表用 sorted(b)</pre>`,
+    trap:'千万别写 <code>a = a.append(3)</code> 或 <code>a = a.sort()</code>，这会把 <code>a</code> 直接覆写成 <code>None</code>！',
+    cloze:'<code>append([3,4])</code> 把列表当 <cloze>1 个整体元素</cloze> 加入（长度 +1）；<code>extend([3,4])</code> 把元素 <cloze>拆开逐个追加</cloze>（长度 +k）；<code>append/extend/sort</code> 均为原地修改，返回 <cloze><code>None</code></cloze>，不改原表排序用 <cloze><code>sorted(ls)</code></cloze>。'
+  },
+  {
+    id:'r07', cat:'py_core', tag:'高频代码坑', core:true,
+    q:'为什么列表写 <code>b = a</code> 后改 <code>b</code> 会污染 <code>a</code>？怎么正确复制？',
+    hint:'直接赋值只是给同一个对象贴两张便利贴。',
+    plain:'列表是可变对象，<code>b = a</code> 没新建列表只是起别名；要互不干扰必须用 <code>.copy()</code> 或切片 <code>[:]</code>。',
+    formula:`<pre class="codebox">a = [1, 2]
+b = a          # 错误（别名）：改 b 会同步改 a
+c = a.copy()   # 正确（独立副本，或 c = a[:]）</pre>`,
+    trap:'课件例 3-3（浦发银行两天股价）正是考这个坑！嵌套列表若要彻底隔离，需用 <code>copy.deepcopy(a)</code>。',
+    cloze:'对可变列表执行 <code>b = a</code> 只是 <cloze>绑定别名（指向同一内存对象）</cloze>，修改 <code>b</code> 会 <cloze>同步修改 a</cloze>；独立复制须用 <cloze><code>a.copy()</code></cloze> 或 <cloze><code>a[:]</code></cloze>。'
+  },
+  {
+    id:'r08', cat:'py_core', tag:'高频读代码',
+    q:'函数 <code>def</code> 的返回值、默认参数位置、<code>*args/**kwargs</code> 与 <code>global</code> 规则是什么？',
+    hint:'默认参数靠右站；函数内想改外部变量必须喊 global。',
+    plain:'不写 <code>return</code> 返回 <code>None</code>，多值返回打包成元组；函数里直接赋值同名变量只改局部，不动外部全局，除非开头声明 <code>global</code>。',
+    formula:`<pre class="codebox">rate = 0.03
+def f(x, y=2):       # 默认参数放位置参数右边
+    global rate      # 不写这句则 rate=0.1 只改局部！
+    rate = 0.1
+    return x+y, x-y  # 返回二元 tuple</pre>`,
+    trap:'读代码题常给一个没写 <code>global</code> 的函数，考完后问外部全局变量的值——答案是<b>原值不变</b>！另记 <code>*args</code> 收元组、<code>**kwargs</code> 收字典。',
+    cloze:'函数无 <code>return</code> 返回 <cloze><code>None</code></cloze>，返回多值自动打包成 <cloze>元组 <code>tuple</code></cloze>；默认参数必须写在位置参数 <cloze>右边</cloze>；函数内修改全局变量须先声明 <cloze><code>global 变量名</code></cloze>。'
+  },
+  {
+    id:'r09', cat:'py_core', tag:'2025选择题', core:true,
+    q:'Python 用哪个关键字定义匿名函数？语法怎么写？',
+    hint:'不是 function，不是 func，也不是 def！',
+    plain:'一次性用的短小单行函数就叫匿名函数，关键字 <code>lambda</code>，冒号左边是参数、右边是直接返回的表达式。',
+    formula:`<pre class="codebox">lambda 参数1, 参数2: 单个表达式   # 自带 return
+# 常用在排序 key 中：按股票第 2 列涨跌幅排序
+stocks.sort(key=lambda x: x[1])</pre>`,
+    trap:'<b>2025 选择题原题</b>：选项混入 <code>function / func / def / lambda</code>，牢记 <code>def</code> 定义普通命名函数，<code>lambda</code> 才定义匿名函数！',
+    cloze:'Python 使用 <cloze><code>lambda</code></cloze> 关键字定义匿名函数，语法为 <cloze><code>lambda 参数: 表达式</code></cloze>，常作为 <code>sort/sorted</code> 的 <cloze><code>key=</code></cloze> 参数。'
+  },
+  {
+    id:'r10', cat:'py_core', tag:'必背高阶函数',
+    q:'<code>map()</code>、<code>filter()</code>、<code>reduce()</code> 三个高阶函数各干什么？有什么坑？',
+    hint:'map 挨个变身，filter 挑真留下，reduce 滚雪球合成 1 个。',
+    plain:'<code>map</code> 逐个改造、<code>filter</code> 按条件筛留、<code>reduce</code> 两两累计成一个总结果。',
+    formula:`<pre class="codebox">from functools import reduce       # Python 3 必须导入！
+list(map(lambda x: x*2, [1,2,3]))      # [2, 4, 6]
+list(filter(lambda x: x&gt;1, [1,2,3]))   # [2, 3]
+reduce(lambda x,y: x+y, [1,2,3,4])     # 10</pre>`,
+    trap:'两大必考点：① Python 3 中 <code>map</code>/<code>filter</code> 返回<b>惰性迭代器</b>，外面必须套 <code>list()</code> 才能打印出列表；② <code>reduce</code> 不在全局内置，必须 <code>from functools import reduce</code>！',
+    cloze:'<code>map</code> 做 <cloze>逐元素映射变换</cloze>，<code>filter</code> 做 <cloze>条件过滤（保留 True）</cloze>，两者在 Python 3 需套 <cloze><code>list()</code></cloze> 查看；<code>reduce</code> 做 <cloze>两两累积归约</cloze>，须从 <cloze><code>functools</code></cloze> 导入。'
+  },
+  {
+    id:'r11', cat:'py_core', tag:'必背概念',
+    q:'写递归函数必须满足哪两个要素？少写出口会报什么错？',
+    hint:'有刹车（基例）+ 往刹车开（规模缩小）。',
+    plain:'自己调自己不能死循环：第一必须有明确的停止出口（基例），第二每次调用都要把问题变小、一步步逼近出口。',
+    formula:`<pre class="codebox">def factorial(n):
+    if n == 0: return 1        # ① 基例（终止条件）
+    return n * factorial(n-1)  # ② 向基例收敛的递推</pre>`,
+    trap:'漏写基例或方向写反（如 <code>n+1</code>）会无限套娃，触发最大递归深度报错 <b><code>RecursionError</code></b>；斐波那契重复计算可用字典记忆化提速。',
+    cloze:'递归两要素：① 明确终止的 <cloze>基例（Base Case）</cloze>；② 每次调用问题规模 <cloze>向基例收敛</cloze>。缺少基例会触发 <cloze><code>RecursionError</code></cloze>。'
+  },
+  {
+    id:'r12', cat:'py_core', tag:'2025分析题4', core:true,
+    q:'蒙特卡罗模拟估算 \\(\\pi\\) 的核心原理和 4 步代码逻辑是什么？',
+    hint:'正方形撒豆子，落进 1/4 圆的比例乘以 4！',
+    plain:'在 \\([0,1]\\times[0,1]\\) 正方形里随机撒 \\(N\\) 颗豆子，数落进 \\(x^2+y^2\\le 1\\) 扇形里的颗数 \\(M\\)，频率 \\(M/N \\approx \\pi/4\\)，最后乘 4 就得到 \\(\\pi\\)。',
+    formula:`\\[\\frac{M}{N}\\approx\\frac{\\pi}{4}\\implies \\pi\\approx 4\\times\\frac{M}{N}\\]
+<pre class="codebox">import random
+inside = 0
+for _ in range(N):
+    x, y = random.random(), random.random()
+    if x**2 + y**2 &lt;= 1: inside += 1
+pi_est = 4 * inside / N</pre>`,
+    trap:'考场默写三大防丢分：① 别忘 <code>import random</code>；② <code>random.random()</code> 生成 \\([0,1)\\) 均匀随机数；③ 1/4 圆最后<b>一定要乘以 4</b>！',
+    cloze:'蒙特卡罗依据 <cloze>大数定律（频率近似概率）</cloze>，在 \\([0,1]\\times[0,1]\\) 随机投点 \\(N\\) 次，判断条件 <cloze><code>x**2 + y**2 &lt;= 1</code></cloze> 统计落入次数 \\(M\\)，估算公式为 <cloze>\\(\\pi \\approx 4 \\times M / N\\)</cloze>。'
+  },
+
+  // === 2. HTML / 爬虫 / BS4 vs XPath (9张) ===
+  {
+    id:'r13', cat:'crawl', tag:'2025选择题', core:true,
+    q:'必考 HTML 标签：<code>&lt;table&gt;</code>、<code>&lt;tr&gt;</code>、<code>&lt;td&gt;</code>、<code>&lt;a&gt;</code>、<code>&lt;img&gt;</code>、<code>&lt;div&gt;</code> 各指什么？',
+    hint:'tr = table row（行），td = table data（单元格，不是列！）。',
+    plain:'<code>table</code> 是大表格，<code>tr</code> 是一行，<code>td</code> 是里面的标准格子，<code>a</code> 是跳转超链接，<code>img</code> 放图，<code>div</code> 是分块大盒子。',
+    formula:'• <code>&lt;table&gt;</code> 表格容器 · <code>&lt;tr&gt;</code> <b>表格中的行</b> · <code>&lt;td&gt;</code> <b>标准单元格</b>（<code>&lt;th&gt;</code> 表头格）<br>• <code>&lt;a href="..."&gt;</code> <b>超链接</b> · <code>&lt;img src="..." /&gt;</code> 图片 · <code>&lt;div&gt;</code> 块级容器 · <code>&lt;ul&gt;&lt;li&gt;</code> 无序列表',
+    trap:'<b>2025 选择题原坑</b>：选项专门挖坑说 <code>&lt;td&gt;</code> 是“表格中的列”——<b>大错特错！</b><code>&lt;td&gt;</code> 是<b>表格中的标准单元格</b>！',
+    cloze:'HTML 中 <code>&lt;tr&gt;</code> 是 <cloze>表格中的行</cloze>，<code>&lt;td&gt;</code> 是 <cloze>表格中的标准单元格</cloze>（绝不是列！），<code>&lt;a&gt;</code> 是 <cloze>超链接（地址在 <code>href</code>）</cloze>，<code>&lt;img&gt;</code> 用 <cloze><code>src</code></cloze> 指定图片路径，<code>&lt;div&gt;</code> 是 <cloze>块级容器</cloze>。'
+  },
+  {
+    id:'r14', cat:'crawl', tag:'高频概念',
+    q:'HTML 和 XML 有什么异同？为什么 XPath 能用来解析 HTML？',
+    hint:'HTML 管长相且随性，XML 管传数据且严苛；lxml 会自动帮 HTML 补标签。',
+    plain:'两者都是树状标记语言：HTML 负责网页展示、标签固定、少闭合也能忍；XML 负责存/传数据、标签自定义、少个斜杠就报错。',
+    formula:'• <b>HTML</b>：预定义标签、专注<b>网页展示</b>、容错性强。<br>• <b>XML</b>：自定义标签、专注<b>数据传输与存储</b>、语法严格闭合且区分大小写。<br>• <b>桥接</b>：<code>lxml.etree.HTML(html_str)</code> 会<b>自动补全缺失的闭合标签</b>，把 HTML 转成规范 DOM 树供 XPath 查询。',
+    trap:'分析题 3 问“为什么 XPath 适合处理 HTML”时，写出 <code>etree.HTML()</code> 自动容错补全标签，直接拿关键采分点！',
+    cloze:'HTML 专注 <cloze>网页展示</cloze>、标签预定义且 <cloze>容错性强</cloze>；XML 专注 <cloze>数据传输与存储</cloze>、标签自定义且语法严格；借助 <cloze><code>lxml.etree.HTML()</code></cloze> 自动补全闭合标签后，XPath 可高效解析 HTML。'
+  },
+  {
+    id:'r15', cat:'crawl', tag:'爬虫三步曲', core:true,
+    q:'用 <code>requests.get()</code> 抓网页时，状态码、<code>headers</code>、<code>r.encoding</code>、<code>r.text</code> vs <code>r.content</code> 怎么记？',
+    hint:'200 成功、UA 伪装人、text 文字、content 图片二进制。',
+    plain:'发请求先穿浏览器马甲（User-Agent），状态码 200 代表拿到了；看网页文字用 <code>.text</code>（乱码改 <code>.encoding</code>），存图片用二进制 <code>.content</code>。',
+    formula:`<pre class="codebox">r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 ..."})
+r.status_code          # 200 表示请求成功（403/404 失败）
+r.encoding = "utf-8"   # 防中文乱码（或 r.apparent_encoding）
+html = r.text          # 字符串文本；下载图片用 r.content + "wb"</pre>`,
+    trap:'批量翻页爬虫别忘加 <code>time.sleep(1)</code> 控频防封 IP；下载图片若错用 <code>r.text</code> 写入会直接损坏文件！',
+    cloze:'<code>requests.get()</code> 常传 <cloze><code>headers={"User-Agent": ...}</code></cloze> 伪装浏览器；状态码 <cloze><code>200</code></cloze> 表示成功；中文乱码需设置 <cloze><code>r.encoding</code></cloze>；网页源码用 <cloze><code>r.text</code></cloze>，图片二进制用 <cloze><code>r.content</code></cloze>。'
+  },
+  {
+    id:'r16', cat:'crawl', tag:'BS4核心API',
+    q:'BeautifulSoup 的 <code>find()</code>、<code>find_all()</code>、<code>select()</code> 返回值有什么区别？怎么取文本和链接？',
+    hint:'find 找第一个，find_all 和 select 都吐列表。',
+    plain:'<code>find</code> 只抓第 1 个匹配标签（找不到返回 <code>None</code>）；<code>find_all</code> 和 <code>select</code> 打包吐回列表，要取属性得先拿下标 <code>[0]</code>。',
+    formula:`<pre class="codebox">soup = BeautifulSoup(html, "html.parser")
+tag = soup.find("a")          # 单个 Tag 或 None
+tags = soup.find_all("a")     # 列表 [Tag, ...]
+tag.text                      # 取标签内文本（或 .get_text()）
+tag.get("href")               # 安全取 href 属性（也可用 tag["href"]）</pre>`,
+    trap:'对 <code>soup.find_all("a")</code> 直接写 <code>.text</code> 会报 <code>AttributeError</code>！必须先遍历或取 <code>[0]</code> 拿到单个 Tag 对象！',
+    cloze:'<code>soup.find()</code> 返回 <cloze>第一个匹配的 Tag（找不到为 None）</cloze>；<code>soup.find_all()</code> 与 <code>soup.select()</code> 永远返回 <cloze>列表</cloze>；取文本用 <cloze><code>.text</code></cloze>，安全取链接属性用 <cloze><code>.get("href")</code></cloze>。'
+  },
+  {
+    id:'r17', cat:'crawl', tag:'BS4选择器',
+    q:'BeautifulSoup <code>select()</code> 的 CSS 选择器符号（点、井号、空格、大于号）与索引起点是什么？',
+    hint:'点 class，井 id，空格管孙子，大于号只管亲儿子。',
+    plain:'点号找类名、井号找唯一 id、空格找内部任意后代、<code>&gt;</code> 只找直接子标签；返回的是 Python 列表，下标从 <b>0</b> 开始。',
+    formula:`<pre class="codebox">soup.select(".item")       # class="item"
+soup.select("#link1")      # id="link1"
+soup.select("p a")         # p 下任意后代 a
+soup.select("p &gt; a")[0]    # p 的直接子标签 a，第 1 个下标是 0！</pre>`,
+    trap:'BS4 <code>select()</code> 的结果是标准 Python 列表，第 1 个元素下标是 <b><code>[0]</code></b>，千万别和 XPath 的 <code>[1]</code> 搞混！',
+    cloze:'CSS 选择器中 <code>.</code> 按 <cloze><code>class</code> 属性</cloze> 找，<code>#</code> 按 <cloze><code>id</code> 属性</cloze> 找，空格匹配 <cloze>任意后代</cloze>，<code>&gt;</code> 匹配 <cloze>直接子标签</cloze>；<code>select()</code> 返回列表索引从 <cloze><code>0</code></cloze> 起。'
+  },
+  {
+    id:'r18', cat:'crawl', tag:'XPath必背语法',
+    q:'XPath 路径符号 <code>/</code>、<code>//</code>、<code>@attr</code>、<code>text()</code>、<code>..</code> 分别表示什么？',
+    hint:'单斜直接儿子，双斜全家搜，@ 抓属性，两点退找爸。',
+    plain:'像找电脑文件夹一样找网页标签：单斜杠往下走 1 层，双斜杠跨任意层搜，<code>@</code> 既能过滤属性也能拿属性值，<code>..</code> 倒退找父节点。',
+    formula:`<pre class="codebox">//li[@class="item"]/a/text()   # 跨层找指定 class 的 li → 子 a → 文字
+//li/a/@href                   # 提取 a 标签的 href 属性值
+//a[@href="..."]/../@class     # 用 .. 退回父节点 li 再取 class</pre>`,
+    trap:'<code>//li/text()</code> 只拿 <code>&lt;li&gt;</code> 直接文本（常是换行空格），文字若包在 <code>&lt;a&gt;</code> 里必须写 <code>//li/a/text()</code> 或 <code>//li//text()</code>！',
+    cloze:'XPath 中 <code>/</code> 选 <cloze>直接子节点</cloze>，<code>//</code> 选 <cloze>任意层级后代</cloze>，<code>@attr</code> 用于 <cloze>筛选或提取属性</cloze>，<code>text()</code> 用于 <cloze>提取标签文本</cloze>，<code>..</code> 用于 <cloze>向上查找父节点</cloze>。'
+  },
+  {
+    id:'r19', cat:'crawl', tag:'高频丢分铁律', core:true,
+    q:'XPath 索引从几开始？<code>last()</code>、<code>position()</code> 和返回值类型有什么铁律？',
+    hint:'Python 从 0 走，XPath 从 1 起，返回值永远套个中括号列表！',
+    plain:'XPath 是“人类计数法”——第 1 个就是 <code>[1]</code> 不是 <code>[0]</code>；而且 <code>tree.xpath()</code> 哪怕只找到 1 个词，吐出来的也永远是列表！',
+    formula:`<pre class="codebox">tree.xpath("//li[1]/a/text()")            # 第 1 个 → ['xmu']
+tree.xpath("//li[2]/a/text()")            # 第 2 个 → ['fudan']
+tree.xpath("//li[last()]/a/text()")       # 最后一个
+tree.xpath("//li[position()&lt;=3]/a/text()")# 前 3 个</pre>`,
+    trap:'读代码选择题最爱挖双坑：① 看到 <code>//li[2]</code> 误选第 3 个；② 看到只剩 1 项误选字符串 <code>\'fudan\'</code> 而漏掉列表外框 <code>[\'fudan\']</code>！',
+    cloze:'XPath 位置索引从 <cloze><code>1</code></cloze> 开始（不是 0！）；最后一个用 <cloze><code>last()</code></cloze>，前 3 个用 <cloze><code>position()&lt;=3</code></cloze>；<code>tree.xpath()</code> 返回值永远是 <cloze>列表（找不到返回空列表 <code>[]</code>）</cloze>。'
+  },
+  {
+    id:'r20', cat:'crawl', tag:'2025分析题3', core:true,
+    q:'XPath 适合处理 HTML 的特点是什么？BeautifulSoup 与 XPath 有哪些核心差异？',
+    hint:'特点答“容错、精准、快、F12直抄”；差异答“速度、语法、索引、父节点”。',
+    plain:'XPath 像 C 语言跑车（快、路径精准、能找父节点、下标 1 起）；BS4 像 Python 越野车（纯 Python 慢一点但语法直观、支持 CSS、下标 0 起）。',
+    formula:'<b>XPath 适合 HTML：</b>① <code>etree.HTML()</code> 自动补全残缺标签；② 路径/谓词精准定位且 <code>..</code> 找父节点；③ C 库 libxml2 解析极快；④ Chrome F12 可 Copy XPath。<br><b>差异四维：</b>① <b>速度</b>（XPath C 引擎快 vs BS4 纯 Python 慢）；② <b>语法</b>（路径表达式 vs 对象方法/CSS）；③ <b>索引</b>（XPath 从 1 起 vs BS4 从 0 起）；④ <b>适用</b>（大规模批量抓 vs 小规模易读灵活遍历）。',
+    trap:'分析题 3 是<b>两问</b>，一定要先答“XPath 特点”，再分点对比“BS4 与 XPath 差异”，只答一半会丢一半分数！',
+    cloze:'XPath 底层为 <cloze>C 语言库 libxml2</cloze>，解析速度 <cloze>快于</cloze> BS4；XPath 用 <cloze>路径表达式</cloze> 且索引从 <cloze>1</cloze> 起、支持 <cloze><code>..</code> 找父节点</cloze>；BS4 用 <cloze>Python 对象方法与 CSS 选择器</cloze> 且索引从 <cloze>0</cloze> 起。'
+  },
+  {
+    id:'r21', cat:'crawl', tag:'文本清洗必背',
+    q:'正则表达式中 <code>\\d+</code>、<code>[0-9]+</code> 与 <code>.*</code>（贪婪）vs <code>.*?</code>（非贪婪）有什么区别？',
+    hint:'加号至少 1 个数字；问号刹车，能少吃绝不多吃。',
+    plain:'<code>\\d+</code> 抓连续数字串；<code>.*</code> 是贪吃蛇一口吞到最后一个匹配点，加个 <code>?</code> 变成 <code>.*?</code> 就见好就收、只抓最短一段。',
+    formula:`<pre class="codebox">import re
+re.findall(r"\\d+", "33/26℃")         # ['33', '26']
+re.findall(r"&lt;a&gt;(.*)&lt;/a&gt;", "&lt;a&gt;1&lt;/a&gt;&lt;a&gt;2&lt;/a&gt;")   # ['1&lt;/a&gt;&lt;a&gt;2'] 贪婪!
+re.findall(r"&lt;a&gt;(.*?)&lt;/a&gt;", "&lt;a&gt;1&lt;/a&gt;&lt;a&gt;2&lt;/a&gt;")  # ['1', '2'] 非贪婪!</pre>`,
+    trap:'写正则字符串前习惯加原始字符串前缀 <b><code>r"..."</code></b>，否则 <code>"\\d+"</code> 容易受转义干扰；若要抓负数温度写成 <code>r"-?\\d+"</code>。',
+    cloze:'<code>re.findall(r"\\d+", "33/26℃")</code> 返回 <cloze><code>[\'33\', \'26\']</code></cloze>；<code>.*</code> 默认是 <cloze>贪婪匹配（匹配最长）</cloze>，加上 <code>?</code> 变为 <cloze><code>.*?</code>（非贪婪/最短匹配）</cloze>。'
+  },
+
+  // === 3. 可视化 & Pandas 清洗 (11张) ===
+  {
+    id:'r22', cat:'viz_pd', tag:'图表选型必背',
+    q:'折线图、柱状图、散点图、直方图、箱线图分别在什么业务场景下选？',
+    hint:'折线时间、柱状类别、散点相关、直方分布、箱线异常。',
+    plain:'看时间走势画折线，比类别高低画柱状，看两数相不相关画散点，看单数频数分布画直方，抓离群异常值画箱线。',
+    formula:'• <b>折线 <code>plot</code></b>：随时间变化趋势（股价/气温）<br>• <b>柱状 <code>bar</code></b>：离散类别对比（柱间有间隙）<br>• <b>散点 <code>scatter</code></b>：两连续变量相关性/聚类<br>• <b>直方 <code>hist</code></b>：单连续变量频数分布（柱子紧挨）<br>• <b>箱线 <code>boxplot</code></b>：中位数、IQR 与<b>离群异常值</b><br>• 补充：相关矩阵用<b>热力图</b>、转化流失用<b>漏斗图</b>、多维对比用<b>雷达图</b>。',
+    trap:'最爱考<b>直方图 vs 柱状图</b>的区别：直方图横轴是连续区间、柱子紧挨无空隙；柱状图横轴是离散类别、柱子有空隙！',
+    cloze:'看时间趋势选 <cloze>折线图</cloze>，比离散类别选 <cloze>柱状图</cloze>，看两变量相关性选 <cloze>散点图</cloze>，看单连续变量频数分布选 <cloze>直方图（柱子紧挨）</cloze>，识别离群异常值选 <cloze>箱线图</cloze>，看相关矩阵选 <cloze>热力图</cloze>。'
+  },
+  {
+    id:'r23', cat:'viz_pd', tag:'极高频代码', core:true,
+    q:'Matplotlib 中文变方框、负号乱码怎么解决？<code>savefig()</code> 和 <code>show()</code> 谁先谁后？',
+    hint:'两行 rcParams 保平安；先存图再展示，不然存出大白纸。',
+    plain:'Matplotlib 默认英文字体不认汉字，设黑体 <code>SimHei</code> 救中文，关掉 <code>unicode_minus</code> 救负号；并且必须先保存再 <code>show</code>。',
+    formula:`<pre class="codebox">plt.rcParams["font.sans-serif"] = ["SimHei"]   # 修复中文乱码
+plt.rcParams["axes.unicode_minus"] = False     # 修复负号变方块
+plt.savefig("out.png", bbox_inches="tight")    # 必须在 show() 之前！
+plt.show()</pre>`,
+    trap:'先 <code>plt.show()</code> 会清空当前画布，紧接着调 <code>plt.savefig()</code> 存出来的就是一张<b>全白图片</b>！',
+    cloze:'Matplotlib 修复中文乱码设 <cloze><code>plt.rcParams["font.sans-serif"] = ["SimHei"]</code></cloze>，修复负号方块设 <cloze><code>plt.rcParams["axes.unicode_minus"] = False</code></cloze>；<cloze><code>plt.savefig()</code></cloze> 必须在 <cloze><code>plt.show()</code></cloze> 之前调用。'
+  },
+  {
+    id:'r24', cat:'viz_pd', tag:'绘图语法',
+    q:'<code>plt.subplot(2, 3, 4)</code> 选中哪一格？<code>plt.annotate()</code> 和 <code>plt.text()</code> 有什么区别？',
+    hint:'行优先从左往右数；annotate 带箭头，text 纯文字。',
+    plain:'子图按“几行、几列、第几格”按行从左到右编号；标注想画箭头指着点就用 <code>annotate</code>，只想贴文字用 <code>text</code>。',
+    formula:'• <code>plt.subplot(nrows, ncols, index)</code>：如 <code>subplot(2, 3, 4)</code> 是 2 行 3 列，第 1 行占 1/2/3，第 4 格是<b>第 2 行第 1 列</b>。<br>• <code>plt.annotate("峰值", xy=(x,y), xytext=(...), arrowprops=...)</code> 带箭头；<code>plt.text(x, y, "字")</code> 无箭头。',
+    trap:'同一画布里可以混用网格，如上半用 <code>subplot(221)</code>/<code>subplot(222)</code>，下半用 <code>subplot(212)</code> 占满整行！',
+    cloze:'<code>plt.subplot(2, 3, 4)</code> 按 <cloze>行优先</cloze> 编号，选中 <cloze>第 2 行第 1 列</cloze>；<cloze><code>plt.annotate()</code></cloze> 支持带箭头指向性注释，<cloze><code>plt.text()</code></cloze> 仅添加无箭头纯文本。'
+  },
+  {
+    id:'r25', cat:'viz_pd', tag:'Pyecharts必背',
+    q:'Pyecharts 的链式调用流程、双图叠加和输出方法是什么？',
+    hint:'一路点点点链下去，overlap 叠图层，render 吐网页。',
+    plain:'Pyecharts 用来画可鼠标悬停交互的网页图表：建图对象 → 连着调加轴/加数据/配全局选项 → <code>.render()</code> 生成 HTML。',
+    formula:`<pre class="codebox">bar = Bar().add_xaxis(x).add_yaxis("商家A", [5, 20, 36])
+line = Line().add_xaxis(x).add_yaxis("店铺B", [15, 6, 45])
+bar.overlap(line)               # 柱状图上叠加折线图
+bar.render("chart.html")        # 输出交互式 HTML 文件</pre>`,
+    trap:'非坐标系图（Pie/Funnel/WordCloud）没有 <code>add_xaxis</code>，必须用 <code>.add("", list(zip(names, vals)))</code> 传二元元组列表！',
+    cloze:'Pyecharts 坐标系图用 <cloze><code>.add_xaxis()</code></cloze> 与 <cloze><code>.add_yaxis()</code></cloze> 链式添加数据，柱折叠加调用 <cloze><code>bar.overlap(line)</code></cloze>，最终调用 <cloze><code>.render("xxx.html")</code></cloze> 输出交互式网页。'
+  },
+  {
+    id:'r26', cat:'viz_pd', tag:'词云5步铁律',
+    q:'中文词云图的 5 步标准管线是什么？最容易出“全屏小方框”的坑在哪？',
+    hint:'读文本 → jieba 分词 → 踢停用词 → 设 font_path 画词云 → 关坐标轴。',
+    plain:'中文没空格要先用 <code>jieba</code> 拆词，扔掉“的/了/是”停用词，画图时必须给中文字体 <code>font_path</code>，不然汉字全变方块。',
+    formula:`<pre class="codebox">words = [w for w in jieba.lcut(raw) if w not in stop]
+wc = WordCloud(font_path="msyh.ttc", mask=pic, background_color="white")
+wc.generate(" ".join(words))    # 已有词频字典则用 wc.fit_words(d)
+plt.imshow(wc); plt.axis("off"); plt.show()</pre>`,
+    trap:'三连坑：① 漏传 <code>font_path</code> → 中文变“□□”；② 文本串用 <code>.generate(text)</code>，词频字典用 <code>.fit_words(dict)</code>；③ <code>jieba.cut</code> 返生成器，<code>jieba.lcut</code> 返列表。',
+    cloze:'中文词云 5 步：读文本 → <cloze><code>jieba</code> 分词</cloze> → 过滤 <cloze>停用词（如 HITstopwords）</cloze> → 创建 <code>WordCloud</code> 必设 <cloze><code>font_path</code></cloze>（字符串用 <cloze><code>.generate()</code></cloze>，词频字典用 <cloze><code>.fit_words()</code></cloze>） → <cloze><code>plt.axis("off")</code></cloze> 隐藏坐标轴。'
+  },
+  {
+    id:'r27', cat:'viz_pd', tag:'全章最高频坑', core:true,
+    q:'Pandas 中 <code>df.loc[0:2]</code> 和 <code>df.iloc[0:2]</code> 各自取几行？核心区别是什么？',
+    hint:'loc 看标签“含头又含尾”，iloc 看位置“左闭右开”。',
+    plain:'<code>loc</code> 按行/列名字查，切片两边都包进去；<code>iloc</code> 按第 0、1、2 个位置查，跟 Python 列表一样不含右边界。',
+    formula:`<pre class="codebox"># 设 index = [0, 1, 2, 3]
+len(df.loc[0:2])    # 3 行（标签 0, 1, 2 —— 左右全闭！）
+len(df.iloc[0:2])   # 2 行（位置 0, 1    —— 左闭右开！）</pre>`,
+    trap:'考场读代码看到 <code>loc[0:2]</code> 千万别惯性选 2 行！记死口诀：<b>i = integer（同 Python 列表左闭右开），无 i 的 loc 左右全闭</b>！',
+    cloze:'<code>df.loc</code> 按 <cloze>行列标签名</cloze> 索引，切片为 <cloze>左右全闭（含头含尾）</cloze>；<code>df.iloc</code> 按 <cloze>整数位置</cloze> 索引，切片为 <cloze>左闭右开（同 Python 列表）</cloze>。'
+  },
+  {
+    id:'r28', cat:'viz_pd', tag:'高频语法坑', core:true,
+    q:'Pandas 多条件布尔筛选怎么写？为什么不能用 <code>and</code> / <code>or</code>？',
+    hint:'用 & | ~，每个条件必须各自戴一对圆括号！',
+    plain:'Pandas 是逐行批量算真假，只能用位运算符 <code>&amp;</code>（且）、<code>|</code>（或）、<code>~</code>（非），而且优先级高，每个条件必须包圆括号。',
+    formula:`<pre class="codebox"># 正确：&amp; 连接 + 每个条件加括号
+df[(df["price"] &gt;= 10000) &amp; (df["foreign"] == "Foreign")]
+# 错误：and / &amp;&amp; / 漏括号都会直接 ValueError 或 TypeError</pre>`,
+    trap:'选择题 4 个选项常只差一对括号或把 <code>&amp;</code> 写成 <code>and</code> / <code>&amp;&amp;</code>，火眼金睛只选“<b>括号包住每个条件 + 单个 &amp; 或 |</b>”那一项！',
+    cloze:'Pandas 多条件筛选禁用 <code>and/or</code>，必须用 <cloze><code>&amp;</code>、<code>|</code>、<code>~</code></cloze>，且因为优先级原因每个条件必须 <cloze>用圆括号 <code>()</code> 括起来</cloze>。'
+  },
+  {
+    id:'r29', cat:'viz_pd', tag:'2025分析题2', core:true,
+    q:'缺失值有哪 5 种常见处理方法？各自优缺点与适用条件是什么？',
+    hint:'口诀“删、统填、插值、预测、单编码”，每条优缺点成对写！',
+    plain:'缺得极少或关键列删掉、普通数值/类别用统计量填、时间序列用插值、要高精度用模型预测、缺失本身有含义就单设“未知”标签。',
+    formula:'① <b>删除法</b>（删行/高缺失列）：简单无估计误差；缺点：样本大减、易引入选择偏差。<br>② <b>统计量填充</b>（对称用均值、偏态用中位数、类别用众数）：保留样本快；缺点：压缩方差、弱化相关性。<br>③ <b>插值/前后向填充</b>（<code>ffill/bfill/interpolate</code>）：贴合时序趋势；缺点：不适合无序横截面。<br>④ <b>模型预测填充</b>（回归/KNN）：利用特征相关精度高；缺点：复杂且须防数据泄露。<br>⑤ <b>单独编码</b>（填 <code>"Unknown"</code> / 加缺失指示列）：保留缺失信号；缺点：增加维度、线性模型仍需转数值。',
+    trap:'结尾务必补一句点睛句：<b>严禁把空值盲目填 0</b>（会严重拉低均值和比率），应按缺失比例、分布偏态与业务逻辑选择！',
+    cloze:'缺失值 5 类处理：① <cloze>删除法</cloze>（简单但丢样本）；② <cloze>统计量填充</cloze>（偏态数值用 <cloze>中位数</cloze>、类别用 <cloze>众数</cloze>，但会压缩方差）；③ <cloze>插值/前后向填充</cloze>（适用时间序列）；④ <cloze>模型预测填充</cloze>（精度高但复杂）；⑤ <cloze>单独编码/标记 Unknown</cloze>（保留缺失信息）。绝不能盲目 <cloze>填 0</cloze>。'
+  },
+  {
+    id:'r30', cat:'viz_pd', tag:'清洗三剑客',
+    q:'Pandas <code>dropna()</code>、<code>fillna()</code>、<code>drop_duplicates()</code> 怎么用？忘记赋值会怎样？',
+    hint:'默认全都“只返回新表、不改原表”！',
+    plain:'体检用 <code>df.isnull().sum()</code>，删空用 <code>dropna</code>，填选用 <code>fillna</code>，去重用 <code>drop_duplicates</code>——切记都要把结果重新赋给 <code>df</code>！',
+    formula:`<pre class="codebox">df["销量"] = df["销量"].fillna(df["销量"].median())
+df = df.dropna(subset=["日期"])   # 仅按关键列删行
+df = df.drop_duplicates()         # 默认保留第 1 次出现</pre>`,
+    trap:'只写一行 <code>df.dropna()</code> 而不写 <code>df = ...</code>（或 <code>inplace=True</code>），原 <code>df</code> 纹丝不动，缺失值一个都没删！',
+    cloze:'统计各列缺失数用 <cloze><code>df.isnull().sum()</code></cloze>；按指定列删空行用 <cloze><code>df.dropna(subset=[...])</code></cloze>；填补空值用 <cloze><code>fillna()</code></cloze>；去重用 <cloze><code>drop_duplicates()</code></cloze>。它们默认不改原表，必须 <cloze>重新赋值（或 <code>inplace=True</code>）</cloze>。'
+  },
+  {
+    id:'r31', cat:'viz_pd', tag:'汇总分析核心', core:true,
+    q:'<code>groupby() + agg()</code> 和 <code>pivot_table()</code> 怎么用？透视表四要素是什么？',
+    hint:'groupby 分堆算指标；透视表记“值、行、列、怎么算”。',
+    plain:'<code>groupby</code> 按某列分堆再算均值/总和，<code>agg</code> 一次算多个统计量；<code>pivot_table</code> 就是 Python 版 Excel 数据透视表。',
+    formula:`<pre class="codebox"># 分组多指标聚合
+df.groupby("地区")["销售额"].agg(["sum", "mean", "count"])
+# 透视表四要素：values, index, columns, aggfunc（默认 mean）
+df.pivot_table(values="PassengerId", index="Pclass",
+               columns="Sex", aggfunc="count", margins=True)</pre>`,
+    trap:'透视表里 <code>aggfunc</code> 不写时默认是 <b><code>"mean"</code>（均值）</b>而不是计数；加 <code>margins=True</code> 可自动多出一行一列总计 All！',
+    cloze:'<code>groupby().agg()</code> 支持按分组同时计算 <cloze>多个聚合指标</cloze>；<code>pivot_table</code> 四要素为 <cloze><code>values</code></cloze>（汇总值）、<cloze><code>index</code></cloze>（行分组）、<cloze><code>columns</code></cloze>（列分组）、<cloze><code>aggfunc</code></cloze>（默认 <cloze><code>mean</code></cloze>）。'
+  },
+  {
+    id:'r32', cat:'viz_pd', tag:'表合并易混对', core:true,
+    q:'<code>pd.merge()</code> 和 <code>pd.concat()</code> 的核心区别是什么？',
+    hint:'merge 像 SQL JOIN 按键对接，concat 像拿胶带直接拼板子。',
+    plain:'两张表靠共同主键（如股票代码/用户 ID）横向对齐拼字段用 <code>merge</code>；结构相同的表直接上下摞起来或左右并排贴用 <code>concat</code>。',
+    formula:`<pre class="codebox"># 按共同键合并（类似 SQL JOIN，how='inner'/'left'/'outer'）
+pd.merge(orders, users, on="user_id", how="left")
+# 按轴堆叠（axis=0 上下拼行，axis=1 左右拼列）
+pd.concat([df_jan, df_feb], axis=0, ignore_index=True)</pre>`,
+    trap:'<code>concat</code> 上下拼行后索引可能重复（0,1,2,0,1,2），记得加 <code>ignore_index=True</code> 重建连续行号！',
+    cloze:'<cloze><code>pd.merge()</code></cloze> 按公共键列横向连接（类似 SQL JOIN，通过 <code>on</code> 和 <code>how</code> 控制）；<cloze><code>pd.concat()</code></cloze> 按轴直接拼接（<code>axis=0</code> <cloze>上下拼行</cloze>，<code>axis=1</code> <cloze>左右拼列</cloze>）。'
+  },
+
+  // === 4. 机器学习 & 评价指标 (10张) ===
+  {
+    id:'r33', cat:'ml', tag:'模型全景速查', core:true,
+    q:'监督学习 vs 无监督学习有什么区别？回归、分类、聚类、降维各对应哪些经典模型？',
+    hint:'有答案 y 叫监督（离散分类、连续回归），无答案 y 叫无监督（分群聚类、压缩降维）。',
+    plain:'有标准答案标签 \\(y\\) 带着学就是监督（猜类别=分类，猜具体数值=回归）；没答案让机器自己找规律就是无监督（物以类聚=聚类，压缩列数=降维）。',
+    formula:'• <b>监督·分类</b>（离散 \\(y\\)）：KNN、逻辑回归、SVM、决策树/随机森林<br>• <b>监督·回归</b>（连续 \\(y\\)）：线性回归、Lasso、Ridge、梯度提升回归<br>• <b>无监督·聚类</b>（无 \\(y\\)）：K-Means<br>• <b>无监督·降维</b>（无 \\(y\\)）：PCA、t-SNE',
+    trap:'<b>超级易错</b>：名字叫“逻辑<b>回归</b>（Logistic Regression）”，干的却是<b>分类</b>（输出类别概率）的活！',
+    cloze:'有标签 \\(y\\) 是 <cloze>监督学习</cloze>（离散 \\(y\\) 为 <cloze>分类</cloze>：KNN/逻辑回归/SVM；连续 \\(y\\) 为 <cloze>回归</cloze>：线性回归/Lasso）；无标签 \\(y\\) 是 <cloze>无监督学习</cloze>（聚类用 <cloze>K-Means</cloze>，降维用 <cloze>PCA/t-SNE</cloze>）。'
+  },
+  {
+    id:'r34', cat:'ml', tag:'防数据泄露铁律', core:true,
+    q:'什么是数据泄露（Data Leakage）？<code>train_test_split</code> 与 <code>StandardScaler</code> 的正确顺序是什么？',
+    hint:'先切分，再只在训练集 fit，测试集绝不能 fit！',
+    plain:'数据泄露就是“考前偷看了考卷”：如果切分前对全集标准化/填缺失，测试集的均值方差会偷偷混进训练规则，让考试成绩虚高。',
+    formula:`<pre class="codebox">X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler().fit(X_tr)   # ① 仅在训练集学习均值和标准差！
+X_tr_s = scaler.transform(X_tr)       # ② 转换训练集
+X_te_s = scaler.transform(X_te)       # ③ 用同一规则转换测试集（严禁 fit！）</pre>`,
+    trap:'用训练集 <code>MinMaxScaler</code> 转换测试集后，测试集出现略小于 0 或大于 1 的值<b>完全正常</b>，恰恰说明没泄露！',
+    cloze:'防数据泄露黄金法则：必须先 <cloze><code>train_test_split</code> 划分数据集</cloze>，再仅在 <cloze>训练集 <code>X_tr</code></cloze> 上调用 <cloze><code>fit()</code></cloze> 学习缩放/填补参数，测试集只能调用 <cloze><code>transform()</code></cloze>。'
+  },
+  {
+    id:'r35', cat:'ml', tag:'必考手算基础', core:true,
+    q:'二分类混淆矩阵的行列方向是什么？TP、FP、FN、TN 各自怎么秒读？',
+    hint:'行=真实，列=预测；第 2 字母看预测，第 1 字母看猜对没！',
+    plain:'Sklearn 混淆矩阵“横看真实，竖看预测”；记口诀：P/N 表示<b>预测</b>为正/负，T/F 表示<b>猜对/猜错</b>——所以 FP 就是“预测为正但猜错了（假正/误报）”。',
+    formula:'• <b>TP（真正）</b>：真实正、预测正（抓对了）<br>• <b>TN（真负）</b>：真实负、预测负（放对了）<br>• <b>FP（假正 / 误报）</b>：真实负、预测正（冤枉好人）<br>• <b>FN（假负 / 漏报）</b>：真实正、预测负（放跑坏人）<br><code>confusion_matrix(y_true, y_pred)</code>：<code>[[TN, FP], [FN, TP]]</code>',
+    trap:'<code>confusion_matrix(y_true, y_pred)</code> 参数顺序写反会把行和列转置，导致 Precision 和 Recall 直接互换！',
+    cloze:'Sklearn 混淆矩阵中行表示 <cloze>真实类别</cloze>、列表示 <cloze>预测类别</cloze>，布局为 <code>[[TN, FP], [FN, TP]]</code>；<cloze>FP（假正）</cloze> 表示误报，<cloze>FN（假负）</cloze> 表示漏报。'
+  },
+  {
+    id:'r36', cat:'ml', tag:'必考四大公式', core:true,
+    q:'Accuracy、Precision、Recall、F1 四个公式怎么背？什么业务看 Precision，什么看 Recall？',
+    hint:'查准看预测正（FP），查全看真实正（FN），F1 是调和平均。',
+    plain:'准确率=猜对占比；查准率=“我说正的里真对几成”；查全率=“真正类里我捞出几成”；F1 惩罚偏科。怕漏报看 Recall，怕误杀看 Precision。',
+    formula:'\\[\\text{Acc}=\\frac{TP+TN}{N},\\quad P=\\frac{TP}{TP+FP},\\quad R=\\frac{TP}{TP+FN},\\quad F_1=\\frac{2PR}{P+R}\\]<b>业务权衡：</b>疾病筛查/金融反欺诈怕漏掉真坏人 → 重 <b>Recall</b>；垃圾邮件过滤/精准推荐怕误杀正常项 → 重 <b>Precision</b>。',
+    trap:'样本极度不平衡时（如 99% 正常、1% 欺诈），全猜正常 Accuracy 也高达 99% 却毫无用处，此时必须看 <b>Precision / Recall / F1</b>！',
+    cloze:'\\(\\text{Acc}=\\) <cloze>\\(\\frac{TP+TN}{N}\\)</cloze>；查准率 \\(P=\\) <cloze>\\(\\frac{TP}{TP+FP}\\)</cloze>（怕误杀如垃圾邮件重点看）；查全率 \\(R=\\) <cloze>\\(\\frac{TP}{TP+FN}\\)</cloze>（怕漏报如欺诈/疾病重点看）；\\(F_1=\\) <cloze>\\(\\frac{2PR}{P+R}\\)</cloze>。'
+  },
+  {
+    id:'r37', cat:'ml', tag:'回归核心指标',
+    q:'回归评估指标 MAE、MSE、RMSE、\\(R^2\\) 分别代表什么含义？',
+    hint:'MAE 绝对误差，MSE 平方放大离群点，RMSE 拉回原单位，R² 越近 1 越好。',
+    plain:'MAE 看平均偏了多少（抗异常值），MSE/RMSE 对大错误加倍惩罚（RMSE 跟原单位一致更好懂），\\(R^2\\) 看模型比“瞎猜均值”强了多少。',
+    formula:'\\(\\text{MAE}=\\frac{1}{n}\\sum|y_i-\\hat{y}_i|\\)，\\(\\text{MSE}=\\frac{1}{n}\\sum(y_i-\\hat{y}_i)^2\\)，\\(\\text{RMSE}=\\sqrt{\\text{MSE}}\\)<br>\\[R^2 = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}\\]',
+    trap:'MAE/MSE/RMSE 都是<b>越小越好</b>；\\(R^2\\) <b>越接近 1 越好</b>（若测试集拟合极差比直接猜均值还烂，\\(R^2\\) 甚至可能为负！）。',
+    cloze:'回归指标中 <cloze>MAE</cloze> 是平均绝对误差，<cloze>MSE</cloze> 是均方误差（放大极端误差），<cloze>RMSE</cloze> 开根号恢复原量纲（三者越小越好）；决定系数 <cloze>\\(R^2 = 1 - \\frac{\\sum(y_i-\\hat{y}_i)^2}{\\sum(y_i-\\bar{y})^2}\\)</cloze> 越接近 <cloze>1</cloze> 拟合越好。'
+  },
+  {
+    id:'r38', cat:'ml', tag:'高频原理',
+    q:'KNN 算法的原理是什么？\\(K\\) 值太大或太小会怎样？为什么必须做特征标准化？',
+    hint:'近朱者赤看邻居投票；算欧氏距离最怕“大数吞小数”。',
+    plain:'找离你最近的 \\(K\\) 个邻居少数服从多数；\\(K\\) 太小容易被 1 个噪点带偏（过拟合），\\(K\\) 太大全班投票太粗糙（欠拟合）；不标准化的话“年收入 10 万”会彻底碾压“年龄 30”。',
+    formula:'• <code>KNeighborsClassifier(n_neighbors=K)</code><br>• \\(K\\) 过小 → 模型复杂、易<b>过拟合</b>；\\(K\\) 过大 → 边界过平滑、易<b>欠拟合</b>。<br>• <b>必做标准化</b>：Z-score \\(z=\\frac{x-\\mu}{\\sigma}\\) 或 MinMax \\(x\'=\\frac{x-x_{\\min}}{x_{\\max}-x_{\\min}}\\)。',
+    trap:'凡是依赖<b>距离计算</b>的模型（<b>KNN、K-Means、SVM</b>），建模前都必须先对特征做标准化！',
+    cloze:'KNN 按距离找最近的 \\(K\\) 个样本投票：\\(K\\) 过小易 <cloze>过拟合</cloze>，\\(K\\) 过大易 <cloze>欠拟合</cloze>；因依赖距离度量，建模前必须先做 <cloze>特征标准化（如 StandardScaler）</cloze>。'
+  },
+  {
+    id:'r39', cat:'ml', tag:'实验4必考', core:true,
+    q:'逻辑回归的 Sigmoid 函数、优势比 \\(e^{\\beta_j}\\) 和正则化参数 <code>C</code> 的方向分别怎么记？',
+    hint:'Sigmoid 压到 (0,1)，e 的 β 次方是发生比倍数，C 是惩罚强度的倒数！',
+    plain:'逻辑回归先把特征线性加权得到 \\(z\\)，再过 Sigmoid 挤成 0~1 的概率；系数每加 1 让发生比乘 \\(e^{\\beta_j}\\)；参数 <code>C</code> 越小管得越严、越防过拟合。',
+    formula:'\\[P = \\frac{1}{1+e^{-z}},\\quad \\ln\\frac{P}{1-P} = \\beta_0 + \\beta_1 x_1 + \\cdots\\]• \\(\\beta_j &gt; 0\\) 正向影响（\\(e^{\\beta_j}&gt;1\\)），\\(\\beta_j &lt; 0\\) 负向影响（\\(e^{\\beta_j}&lt;1\\)）。<br>• <code>LogisticRegression(C=1.0)</code>：<b><code>C</code> 越小 → 正则化越强 → 越防过拟合</b>！',
+    trap:'最容易记反的就是参数 <code>C</code>！它和 Lasso 的 <code>alpha</code> 方向正好<b>相反</b>：<code>C = 1/λ</code>，所以 <b>C 越小惩罚越强</b>！',
+    cloze:'逻辑回归经 Sigmoid <cloze>\\(P=\\frac{1}{1+e^{-z}}\\)</cloze> 输出概率，\\(x_j\\) 每增 1 单位发生比（Odds）乘以 <cloze>\\(e^{\\beta_j}\\)</cloze>；Sklearn 中正则化参数 <code>C</code> <cloze>越小</cloze>，惩罚越强、越防过拟合。'
+  },
+  {
+    id:'r40', cat:'ml', tag:'正则化必背',
+    q:'L1 正则化（Lasso）和 L2 正则化（Ridge）有什么核心区别？',
+    hint:'L1 绝对值砍成 0 选特征，L2 平方和按比例缩小防共线性。',
+    plain:'两个都用来给回归系数“套缰绳”防过拟合：Lasso（L1）心狠，能把没用特征的系数<b>直接砍成 0</b> 顺便挑特征；Ridge（L2）温和，只把系数压小但不归零。',
+    formula:'• <b>L1（Lasso）</b>：惩罚项 \\(\\alpha\\sum|\\beta_j|\\) → 产生<b>稀疏解</b>（不重要特征系数精确变为 <b>0</b>），实现<b>自动特征选择</b>。<br>• <b>L2（Ridge）</b>：惩罚项 \\(\\alpha\\sum\\beta_j^2\\) → 平滑缩小所有系数，缓解多重共线性，保留全部特征。',
+    trap:'在 <code>Lasso(alpha=0.3)</code> 和 <code>Ridge(alpha=1.0)</code> 中，<code>alpha</code> <b>越大</b>惩罚越强（与逻辑回归的 <code>C</code> 方向相反）！',
+    cloze:'L1 正则化即 <cloze>Lasso</cloze>（惩罚 <cloze>\\(\\alpha\\sum|\\beta_j|\\)</cloze>），可将无用特征系数精确压为 <cloze><code>0</code></cloze> 实现 <cloze>自动特征选择</cloze>；L2 正则化即 <cloze>Ridge</cloze>（惩罚 <cloze>\\(\\alpha\\sum\\beta_j^2\\)</cloze>），平滑缩小系数缓解多重共线性。'
+  },
+  {
+    id:'r41', cat:'ml', tag:'无监督核心',
+    q:'K-Means 聚类怎么选最佳簇数 \\(K\\)？建模前和业务画像时数据尺度有什么讲究？',
+    hint:'肘部法则看 inertia_ 拐点，轮廓系数看越近 1 越好；先标准化聚类，画像用原值。',
+    plain:'K-Means 像把客户按相似度分成 \\(K\\) 堆：画不同 \\(K\\) 的簇内平方和折线图找“手肘拐点”，或算轮廓系数挑大的；算距离用标准化数据，讲故事用原始均值。',
+    formula:'• <b>肘部法则</b>：画 <code>km.inertia_</code>（簇内误差平方和 SSE）随 \\(K\\) 变化曲线，取下降骤缓的<b>拐点</b>。<br>• <b>轮廓系数</b>：<code>silhouette_score(X_s, labels)</code> 取值 \\([-1,1]\\)，<b>越接近 1 聚类越好</b>。<br>• <b>尺度铁律</b>：建模用 <code>StandardScaler</code>，业务画像用原始 <code>df.groupby("Cluster").mean()</code>。',
+    trap:'K-Means 对初始质心敏感，代码里记得固定 <code>random_state=42</code> 保证结果可复现；且聚类前务必标准化！',
+    cloze:'K-Means 选 \\(K\\) 常用 <cloze>肘部法则（<code>inertia_</code> 拐点）</cloze> 与 <cloze>轮廓系数（越接近 1 越好）</cloze>；建模前须先做 <cloze>特征标准化</cloze>，输出客户画像时应汇总 <cloze>原始尺度</cloze> 均值。'
+  },
+  {
+    id:'r42', cat:'ml', tag:'降维必背',
+    q:'PCA 主成分分析的核心原理与作用是什么？属于监督还是无监督学习？',
+    hint:'把多维高相关特征旋转投影成少数互不相关、方差最大的主成分。',
+    plain:'PCA 就像给三维茶杯挑一个“拍得最清楚、轮廓最舒展”的角度拍二维照片：用尽量少的综合新特征，保留原始数据里尽可能多的信息（方差）。',
+    formula:'• <b>性质</b>：<b>无监督</b>线性降维（不需要标签 \\(y\\)）。<br>• <b>原理</b>：寻找正交投影方向，使投影后<b>方差最大化</b>（信息保留最多），生成互不相关的主成分。<br>• <b>API</b>：<code>PCA(n_components=k)</code>（降维前通常需先标准化）；作用：去冗余、降维提速、可视化。',
+    trap:'PCA 产生的“主成分”是原特征的线性组合，<b>可解释性变弱</b>（不像 Lasso 直接保留原始列名）；非线性 2D 展示则常用 t-SNE。',
+    cloze:'PCA 是 <cloze>无监督</cloze> 线性降维方法，核心是通过正交投影保留 <cloze>最大方差（最多信息）</cloze>，生成彼此 <cloze>线性无关</cloze> 的主成分，Sklearn 类为 <cloze><code>PCA(n_components=k)</code></cloze>。'
+  },
+
+  // === 5. 2025 五大分析题采分骨架 + 腾讯云 AI 实践 (6张) ===
+  {
+    id:'r43', cat:'ai_exam', tag:'2025分析题1口诀', core:true,
+    q:'【10 秒采分口诀】分析题 1：元组 <code>()</code> / 列表 <code>[]</code> / 字典 <code>{}</code> 区别与场景怎么拿满分？',
+    hint:'四维对比（结构、可变、查找、场景）+ 顺手纠错分号改逗号！',
+    plain:'背 4 个词就能写满半页纸：<b>语法结构 → 可变性 → 访问效率 → 经管场景</b>，最后顺手纠错题面分号，老师直接给满分！',
+    formula:'1. <b>结构</b>：元组/列表为有序序列，字典为键值对映射（点出项间应为<b>英文逗号 <code>,</code></b> 而非 <code>;</code>）。<br>2. <b>可变性</b>：元组不可变，列表和字典可变（字典键须不可变）。<br>3. <b>访问</b>：元组/列表下标索引，字典按键名哈希 \\(O(1)\\) 查找快。<br>4. <b>场景</b>：元组（固定配置/坐标/多返回值）、列表（动态流水/爬虫序列）、字典（词频/股票代码映射）。',
+    trap:'千万别只写“圆括号、方括号、花括号”，缺少<b>可变性、查找方式、各自业务场景</b>任何一项都会扣分！',
+    cloze:'分析题 1 四采分点：① <cloze>结构语法（点出字典项间用逗号 ,）</cloze>；② <cloze>可变性（元组不可变，列表/字典可变）</cloze>；③ <cloze>访问方式（下标 vs 键名哈希查找）</cloze>；④ <cloze>各自经管业务场景</cloze>。'
+  },
+  {
+    id:'r44', cat:'ai_exam', tag:'2025分析题2口诀', core:true,
+    q:'【10 秒采分口诀】分析题 2：缺失值处理方法及优缺点怎么拿满分？',
+    hint:'5 招排排坐，每招“方法 + 优点 + 缺点”三段式，结尾补“严禁盲目填 0”！',
+    plain:'记住五个字头：<b>删、统、插、模、标</b>——每条必须同时写优点和缺点，最后加一句“严禁把空值当 0 填”。',
+    formula:'1. <b>删除法</b>（删行/高缺失列）：简单无估计误差 / 丢样本易偏差。<br>2. <b>统计量填充</b>（均值/偏态中位数/类别众数）：保样本快 / 压缩方差弱相关。<br>3. <b>插值与前后向</b>（时序）：贴合趋势 / 不适横截面。<br>4. <b>模型预测</b>（回归/KNN）：精度高 / 复杂需防泄露。<br>5. <b>单独编码</b>（Unknown/缺失标志）：保留缺失信号 / 增维需转数值。<br><b>总结：</b>绝不盲目填 0，按缺失率与业务逻辑综合选择。',
+    trap:'只列方法名字、不写“缺点/适用条件”最多拿一半分数！务必每条都写“优点 + 缺点”。',
+    cloze:'分析题 2 口诀“删统插模标”：① <cloze>删除法</cloze>；② <cloze>统计量填充（偏态用中位数）</cloze>；③ <cloze>插值/前后向填充（时序）</cloze>；④ <cloze>模型预测填充</cloze>；⑤ <cloze>单独编码保留缺失</cloze>。每条须成对写 <cloze>优点与缺点</cloze>，结尾强调 <cloze>绝不盲目填 0</cloze>。'
+  },
+  {
+    id:'r45', cat:'ai_exam', tag:'2025分析题3口诀', core:true,
+    q:'【10 秒采分口诀】分析题 3：XPath 特点 + BS4 与 XPath 差异怎么拿满分？',
+    hint:'两小问分开写！上问 4 特点，下问 4 差异！',
+    plain:'先夸 XPath 为什么适合抓 HTML（容错补全、路径准、C 引擎快、F12 直接复制），再拿 BS4 做四维 PK（速度、语法、索引 0 vs 1、父节点/适用规模）。',
+    formula:'<b>（一）XPath 特点：</b>① <code>etree.HTML()</code> 自动补全残缺标签容错强；② 路径/谓词精准且 <code>..</code> 可查父节点；③ C 库 libxml2 解析极快；④ Chrome F12 可直接 Copy XPath。<br><b>（二）BS4 vs XPath 差异：</b>① <b>速度</b>（XPath C 引擎快 vs BS4 纯 Python 慢）；② <b>语法</b>（路径表达式 vs Python 方法/CSS）；③ <b>索引</b>（XPath <b>1 起</b> vs BS4 <b>0 起</b>）；④ <b>场景</b>（大批量抓 vs 小规模易读遍历）。',
+    trap:'《考试范例2025》第 3 题题干里有复合提问，考场一定<b>先标 (1)(2) 分问作答</b>，绝不漏问！',
+    cloze:'分析题 3 分两问：(1) XPath 特点：<cloze>自动补全残缺 HTML</cloze>、<cloze>路径精准且支持 .. 找父节点</cloze>、<cloze>C 引擎快</cloze>、<cloze>F12 可 Copy XPath</cloze>；(2) BS4 vs XPath 对比 <cloze>速度</cloze>、<cloze>语法风格</cloze>、<cloze>索引 0 起 vs 1 起</cloze> 与 <cloze>适用规模</cloze>。'
+  },
+  {
+    id:'r46', cat:'ai_exam', tag:'2025分析题4口诀', core:true,
+    q:'【10 秒采分口诀】分析题 4：蒙特卡罗模拟写代码/伪码怎么拿满分？',
+    hint:'1 句原理 + 4 步结构（导库、初始化、循环投点判定、乘4返回）+ 规范缩进！',
+    plain:'考场选“投点估 \\(\\pi\\)”最稳（零第三方依赖、总共不到 10 行）：先写 1 句大数定律原理，再写出干净缩进的 Python 代码加简短注释！',
+    formula:`<b>1 句原理：</b>在 \\([0,1]^2\\) 随机投 \\(N\\) 点，落入 1/4 单位圆频率 \\(M/N \\approx \\pi/4\\)。
+<pre class="codebox">import random
+def estimate_pi(N=100000):
+    inside = 0
+    for _ in range(N):
+        x, y = random.random(), random.random()
+        if x*x + y*y &lt;= 1: inside += 1
+    return 4 * inside / N
+print(estimate_pi(100000))</pre>`,
+    trap:'三大易丢分细节：① 忘写 <code>import random</code>；② 循环里写成 <code>=</code> 而不是 <code>+= 1</code>；③ 返回时<b>忘乘以 4</b>！',
+    cloze:'分析题 4 满分骨架：先写 1 句 <cloze>大数定律频率近似概率</cloze> 原理，再写 4 步代码：① <cloze><code>import random</code></cloze>；② 初始化计数 <code>inside=0</code>；③ 循环生成 <cloze><code>random.random()</code></cloze> 并判 <cloze><code>x**2 + y**2 &lt;= 1</code></cloze>；④ 返回 <cloze><code>4 * inside / N</code></cloze>。'
+  },
+  {
+    id:'r47', cat:'ai_exam', tag:'2025分析题5', core:true,
+    q:'【分析题 5 核心】腾讯云环境 + 混元大模型辅助写数据分析代码的四步流程是什么？',
+    hint:'搭云端 → 写四要素 Prompt → 生成运行排错 → 人工复核交付！',
+    plain:'在腾讯云 Cloud Studio 打开云端 Python，先给 AI 写清字段和规则的 Prompt，生成代码后放进 Notebook 跑、报错就反馈修，最后人工核查数字防瞎编。',
+    formula:'1. <b>云端环境</b>：使用<b>腾讯云 Cloud Studio</b>（云端 Jupyter/Python + <code>mirrors.tencent.com</code> 镜像），集成<b>腾讯云 AI 代码助手 / 腾讯混元大模型</b>，免本地配环境。<br>2. <b>结构化 Prompt（四要素）</b>：写清①数据字段名、②清洗统计口径、③指定 Python 库/算法、④输出格式。<br>3. <b>生成 → 分步运行 → 报错闭环</b>：逐格执行代码，报错时把 Traceback + <code>df.info()</code> 反馈给 AI 定向修复。<br>4. <b>人工口径复核与洞察</b>：核验样本量/缺失/防泄露后再解读商业结论。',
+    trap:'千万别只写“AI 效率高、能帮我写代码”这种空洞套话！必须亮出具体平台（<b>Cloud Studio / 混元</b>）和<b>四步人机协同闭环</b>！',
+    cloze:'腾讯云 AI 写分析代码四步：① 打开 <cloze>腾讯云 Cloud Studio</cloze> 集成 <cloze>混元大模型 / AI 代码助手</cloze>；② 编写含 <cloze>字段名、清洗口径、指定库、输出格式</cloze> 的结构化 Prompt；③ 云端分步运行并用 <cloze>Traceback + <code>df.info()</code></cloze> 迭代排错；④ <cloze>人工复核统计口径</cloze> 并输出业务洞察。'
+  },
+  {
+    id:'r48', cat:'ai_exam', tag:'2025分析题5加分', core:true,
+    q:'【分析题 5 必写案例】AI 写数据分析代码如何防幻觉验算？考场怎么举一个完整业务例子？',
+    hint:'防幻觉靠“不盲信、看体检、查泄露”；例子写“销售清洗画图”或“客户 K-Means 分群”！',
+    plain:'大模型最容易编造不存在的列名、把空值填 0 或搞出数据泄露；所以跑完一定要人工查 <code>df.isnull().sum()</code>、样本总数和逻辑合理性，并把完整 Prompt+纠错写进考卷案例！',
+    formula:'<b>防幻觉验算 3 关：</b>① <b>代码必运行</b>（查列名与异常）；② <b>口径必核对</b>（<code>df.info()</code>/缺失归零/总行数守恒/空值未填 0）；③ <b>建模查防泄露</b>（是否先切分再缩放）。<br><b>考场万能案例（门店销售清洗+出图）：</b>给 AI 传 <code>sales.csv</code> 4 个字段，要求“销量中位数填充、日期缺失删行、去重并剔除负销售额、按地区画柱状图并配 SimHei”；云端运行若遇缺中文字体警告，则反馈报错让 AI 替换 Linux 字体并复核总行数与均值。',
+    trap:'分析题 5 明确要求<b>“举例说明”</b>！光讲流程不写具体 Prompt 示例和运行排错细节，至少丢 30%–40% 的案例分！',
+    cloze:'AI 防幻觉验算三关：① <cloze>云端实际运行代码</cloze>；② 用 <cloze><code>df.info()</code> / <code>df.isnull().sum()</code></cloze> 复核总行数与口径（空值未填 0）；③ 检查机器学习是否 <cloze>先切分再标准化（防数据泄露）</cloze>。考场必须写清 <cloze>具体业务 Prompt 示例 + 报错迭代修正</cloze>。'
+  }
+];
+
+function loadReciteState(){
+  const def = {
+    mode: 'outline',
+    clozeMode: false,
+    onlyCore: false,
+    cat: 'all',
+    onlyUnmastered: false,
+    status: {},
+    clozeAllOpen: false,
+    queue: [],
+    qIdx: 0
+  };
+  try{
+    const raw = localStorage.getItem(RECITE_STORE_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      const isLegacyCloze = obj.mode === 'cloze';
+      const validCat = obj.cat === 'all' || RECITE_CATS.some(c => c.id === obj.cat);
+      return {
+        mode: obj.mode === 'flash' ? 'flash' : 'outline',
+        clozeMode: typeof obj.clozeMode === 'boolean' ? obj.clozeMode : isLegacyCloze,
+        onlyCore: !!obj.onlyCore,
+        cat: validCat ? obj.cat : 'all',
+        onlyUnmastered: !!obj.onlyUnmastered,
+        status: (obj.status && typeof obj.status === 'object') ? obj.status : {},
+        clozeAllOpen: !!obj.clozeAllOpen,
+        queue: Array.isArray(obj.queue) ? obj.queue : [],
+        qIdx: typeof obj.qIdx === 'number' && obj.qIdx >= 0 ? obj.qIdx : 0
+      };
+    }
+  }catch(e){}
+  return def;
+}
+const RECITE_STATE = loadReciteState();
+let reciteFlipped = false;
+let reciteHintOpen = false;
+let reciteToast = '';
+let reciteResetArmed = false;
+let reciteResetTimer = null;
+const reciteClozeOpen = {};
+const RECITE_MAP = {};
+for(const c of RECITE_CARDS) RECITE_MAP[c.id] = c;
+
+function saveReciteState(){
+  try{ localStorage.setItem(RECITE_STORE_KEY, JSON.stringify(RECITE_STATE)); }catch(e){}
+}
+function getReciteStats(catId){
+  const list = (!catId || catId === 'all') ? RECITE_CARDS : RECITE_CARDS.filter(c => c.cat === catId);
+  let known = 0, vague = 0, again = 0, coreTotal = 0, coreKnown = 0;
+  for(const c of list){
+    const st = RECITE_STATE.status[c.id];
+    if(st === 'known') known++;
+    else if(st === 'vague') vague++;
+    else if(st === 'again') again++;
+    if(c.core){
+      coreTotal++;
+      if(st === 'known') coreKnown++;
+    }
+  }
+  const total = list.length;
+  return {
+    total, known, vague, again,
+    todo: total - known - vague - again,
+    coreTotal, coreKnown,
+    pct: total ? Math.round(known / total * 100) : 0
+  };
+}
+function getFilteredReciteCards(){
+  return RECITE_CARDS.filter(c => {
+    if(RECITE_STATE.cat !== 'all' && c.cat !== RECITE_STATE.cat) return false;
+    if(RECITE_STATE.onlyCore && !c.core) return false;
+    if(RECITE_STATE.onlyUnmastered && RECITE_STATE.status[c.id] === 'known') return false;
+    return true;
+  });
+}
+function rebuildReciteQueue(doShuffle){
+  const ids = getFilteredReciteCards().map(c => c.id);
+  if(doShuffle){
+    for(let i = ids.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    }
+  }
+  RECITE_STATE.queue = ids;
+  RECITE_STATE.qIdx = 0;
+  reciteFlipped = false;
+  reciteHintOpen = false;
+  saveReciteState();
+}
+function ensureReciteQueue(){
+  const validSet = new Set(getFilteredReciteCards().map(c => c.id));
+  if(validSet.size === 0){
+    RECITE_STATE.queue = [];
+    RECITE_STATE.qIdx = 0;
+    return;
+  }
+  const hasInvalid = RECITE_STATE.queue.some(id => !validSet.has(id));
+  const presentSet = new Set(RECITE_STATE.queue);
+  let missingAny = false;
+  for(const id of validSet){ if(!presentSet.has(id)){ missingAny = true; break; } }
+  if(!RECITE_STATE.queue.length || hasInvalid || (RECITE_STATE.qIdx === 0 && missingAny)){
+    rebuildReciteQueue(false);
+  }
+}
+function renderClozeContent(cardId, tmpl){
+  let bi = 0;
+  return tmpl.replace(/<cloze>([\s\S]+?)<\/cloze>/g, function(_, inner){
+    const key = cardId + '_' + (bi++);
+    const isOpen = RECITE_STATE.clozeAllOpen || !!reciteClozeOpen[key];
+    return `<span class="cloze-blank${isOpen ? ' open' : ''}" role="button" tabindex="0" data-cloze="${key}" aria-expanded="${isOpen ? 'true' : 'false'}"><span class="cloze-inner">${inner}</span></span>`;
+  });
+}
+function rateCurrentFlashcard(rating){
+  ensureReciteQueue();
+  const q = RECITE_STATE.queue;
+  const idx = RECITE_STATE.qIdx;
+  if(idx < 0 || idx >= q.length) return;
+  const curId = q[idx];
+  RECITE_STATE.status[curId] = rating;
+  if(rating === 'again'){
+    // 移除当前位置之后已排队的同卡，再插入到 3 张之后（或队尾）
+    const head = q.slice(0, idx + 1);
+    const tail = q.slice(idx + 1).filter(id => id !== curId);
+    const offset = Math.min(3, tail.length);
+    tail.splice(offset, 0, curId);
+    RECITE_STATE.queue = head.concat(tail);
+    RECITE_STATE.qIdx = idx + 1;
+    reciteToast = offset === 3 ? '已标记没记住：这张卡已排在 3 张后重考。' : `已标记没记住：这张卡将在 ${offset ? offset + ' 张后' : '下一张立即'}重考。`;
+  }else if(rating === 'known'){
+    if(RECITE_STATE.onlyUnmastered){
+      const head = q.slice(0, idx + 1);
+      const tail = q.slice(idx + 1).filter(id => id !== curId);
+      RECITE_STATE.queue = head.concat(tail);
+    }
+    RECITE_STATE.qIdx = idx + 1;
+    reciteToast = '';
+  }else{
+    RECITE_STATE.qIdx = idx + 1;
+    reciteToast = '';
+  }
+  reciteFlipped = false;
+  reciteHintOpen = false;
+  saveReciteState();
+  render();
+}
+function renderRecite(){
+  const allStats = getReciteStats('all');
+  const catStats = getReciteStats(RECITE_STATE.cat);
+  const catLabelMap = {};
+  for(const c of RECITE_CATS) catLabelMap[c.id] = c.label;
+  const isOutline = RECITE_STATE.mode !== 'flash';
+
+  const catChips = [
+    { id:'all', label:`全部 (${RECITE_CARDS.length})` },
+    ...RECITE_CATS.map(c => {
+      const cnt = RECITE_CARDS.filter(x => x.cat === c.id).length;
+      return { id:c.id, label:`${c.label} (${cnt})` };
+    })
+  ];
+  const catsHtml = catChips.map(c => {
+    const active = RECITE_STATE.cat === c.id ? 'on' : '';
+    return `<button type="button" class="${active}" data-rcat="${c.id}">${c.label}</button>`;
+  }).join('');
+
+  let bodyHtml = '';
+  if(isOutline){
+    const filtered = getFilteredReciteCards();
+    if(!filtered.length){
+      bodyHtml = `
+        <section class="card fc-done">
+          <h3>当前筛选条件下暂无条目</h3>
+          <p class="dim">可取消「仅看核心必背」或「只看未背」，或切换回「全部」查看完整提纲。</p>
+          <div class="recite-tools" style="justify-content:center">
+            ${RECITE_STATE.onlyUnmastered ? '<button type="button" class="on" id="rShowAllBtn">显示已背与未背</button>' : ''}
+            ${RECITE_STATE.onlyCore ? '<button type="button" id="rShowNonCoreBtn">显示全部考点</button>' : ''}
+            ${RECITE_STATE.cat !== 'all' ? '<button type="button" data-rcat="all">切回全部专题</button>' : ''}
+          </div>
+        </section>
+      `;
+    }else{
+      const visibleCats = RECITE_STATE.cat === 'all'
+        ? RECITE_CATS
+        : RECITE_CATS.filter(c => c.id === RECITE_STATE.cat);
+
+      bodyHtml = visibleCats.map(cat => {
+        const items = filtered.filter(c => c.cat === cat.id);
+        if(!items.length) return '';
+        const catAll = RECITE_CARDS.filter(c => c.cat === cat.id);
+        const catDone = catAll.filter(c => RECITE_STATE.status[c.id] === 'known').length;
+
+        const rowsHtml = items.map((card, idx) => {
+          const mk = RECITE_STATE.status[card.id] || '';
+          const isDone = mk === 'known';
+          const btnCls = isDone ? 'done' : mk === 'vague' ? 'vague' : mk === 'again' ? 'again' : '';
+          const btnTxt = isDone ? '已背' : mk === 'vague' ? '模糊' : mk === 'again' ? '待巩固' : '未背';
+          const detailHtml = RECITE_STATE.clozeMode ? `
+            <div class="ol-cloze-box">${renderClozeContent(card.id, card.cloze)}</div>
+            <div class="ol-cloze-hint">口诀提示：${card.hint}</div>
+          ` : `
+            <div class="ol-intuition"><span class="ol-lbl">直觉：</span>${card.plain}</div>
+            <div class="ol-fbox">${card.formula}</div>
+            <div class="ol-pit"><span class="ol-lbl">防坑：</span>${card.trap}</div>
+          `;
+          return `
+            <article class="ol-row ${isDone ? 'done' : ''}" data-cid="${card.id}">
+              <div class="ol-row-main">
+                <div class="ol-row-title">
+                  <span class="ol-row-num">${idx + 1}.</span>
+                  <span>${card.q}</span>
+                  ${card.core ? '<span class="ol-tag core">核心必背</span>' : ''}
+                  <span class="ol-tag">${card.tag}</span>
+                </div>
+                ${detailHtml}
+              </div>
+              <button type="button" class="ol-chk ${btnCls}" data-ctoggle="${card.id}" aria-pressed="${isDone ? 'true' : 'false'}">${btnTxt}</button>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="ol-chap" id="ol-sec-${cat.id}">
+            <div class="ol-chhead">
+              <h2>${cat.label}</h2>
+              <span class="ol-chmeta">已背 ${catDone} / ${catAll.length} 条</span>
+            </div>
+            <div class="ol-list">${rowsHtml}</div>
+          </section>
+        `;
+      }).join('');
+    }
+  }else{
+    ensureReciteQueue();
+    const q = RECITE_STATE.queue;
+    const idx = RECITE_STATE.qIdx;
+    const filteredCount = getFilteredReciteCards().length;
+
+    if(filteredCount === 0){
+      bodyHtml = `
+        <div class="fc-done">
+          <h3>当前筛选下已无待测卡片</h3>
+          <p class="dim">可关闭「只背未背熟」或「仅看核心必背」，或切回「分章提纲」通读。</p>
+          <div class="recite-tools" style="justify-content:center">
+            <button type="button" id="rShowAllBtn">查看本组全部卡片</button>
+            <button type="button" class="on" id="rSwitchOutlineBtn">返回分章提纲</button>
+          </div>
+        </div>
+      `;
+    }else if(idx >= q.length){
+      const remUnmastered = RECITE_CARDS.filter(c =>
+        (RECITE_STATE.cat === 'all' || c.cat === RECITE_STATE.cat) &&
+        (!RECITE_STATE.onlyCore || c.core) &&
+        RECITE_STATE.status[c.id] !== 'known'
+      ).length;
+      bodyHtml = `
+        <div class="fc-done">
+          <h3>本轮抽卡自测已完成（共 ${q.length} 次出题）</h3>
+          <p>当前范围已背熟 <b class="ok">${catStats.known}/${catStats.total}</b> 条 · 模糊 <b class="warn-t">${catStats.vague}</b> 条 · 待巩固 <b class="neg">${catStats.again}</b> 条。</p>
+          <div class="recite-tools" style="justify-content:center">
+            ${remUnmastered > 0 ? `<button type="button" class="on" id="rReviewUnmasteredBtn">只测未背熟 (${remUnmastered}条)</button>` : ''}
+            <button type="button" id="rRestartBtn">再来一轮</button>
+            <button type="button" id="rShuffleRestartBtn">打乱重测</button>
+            <button type="button" id="rSwitchOutlineBtn">返回分章提纲</button>
+          </div>
+        </div>
+      `;
+    }else{
+      const card = RECITE_MAP[q[idx]];
+      const st = RECITE_STATE.status[card.id] || '';
+      const stPill = st === 'known' ? '<span class="pill ok">已背熟</span>'
+        : st === 'vague' ? '<span class="pill rev">模糊</span>'
+        : st === 'again' ? '<span class="pill no">待巩固</span>'
+        : '<span class="pill">未背</span>';
+      const roundPct = q.length ? Math.round(((idx + 1) / q.length) * 100) : 0;
+
+      bodyHtml = `
+        <div class="fc-wrap">
+          ${reciteToast ? `<div class="fc-toast">${reciteToast}</div>` : ''}
+          <div class="pbar"><i style="width:${roundPct}%"></i></div>
+          <div class="fc-card ${reciteFlipped ? 'flipped' : ''}" id="fcCard" role="region" aria-label="抽卡自测卡片">
+            <div class="fc-meta">
+              <div class="fc-meta-l">
+                <span class="pill src">${catLabelMap[card.cat]}</span>
+                ${card.core ? '<span class="ol-tag core">核心必背</span>' : ''}
+                <span class="pill type">${card.tag}</span>
+                ${stPill}
+              </div>
+              <span class="dim" style="font-family:var(--font-mono)">第 ${idx + 1} / ${q.length} 张</span>
+            </div>
+            <div class="fc-q">${card.q}</div>
+            ${!reciteFlipped ? `
+              <div class="fc-hint-wrap">
+                <button type="button" class="fc-hint-btn" id="fcHintBtn">${reciteHintOpen ? '收起口诀提示 (H)' : '查看口诀提示 (H)'}</button>
+                ${reciteHintOpen ? `<div class="fc-hint-box"><b>口诀提示：</b>${card.hint}</div>` : ''}
+              </div>
+              <div class="fc-front-cue">点击卡片或按 Space 翻面核对答案</div>
+            ` : `
+              <div class="fc-back">
+                <div class="fc-part p-plain">
+                  <div class="fc-part-hd">通俗直觉</div>
+                  <div>${card.plain}</div>
+                </div>
+                <div class="fc-part p-formula">
+                  <div class="fc-part-hd">必背语法与公式</div>
+                  <div>${card.formula}</div>
+                </div>
+                <div class="fc-part p-trap">
+                  <div class="fc-part-hd">考场防坑</div>
+                  <div>${card.trap}</div>
+                </div>
+              </div>
+            `}
+          </div>
+          ${reciteFlipped ? `
+            <div class="fc-actions">
+              <button type="button" class="act-again" data-rate="again">没记住（3张后重考） [1]</button>
+              <button type="button" class="act-vague" data-rate="vague">模糊 [2]</button>
+              <button type="button" class="act-known" data-rate="known">已背熟 [3]</button>
+            </div>
+          ` : ''}
+          <div class="fc-nav">
+            <button type="button" id="fcPrevBtn" ${idx === 0 ? 'disabled' : ''}>上一张</button>
+            <button type="button" id="fcFlipBtn" class="on">${reciteFlipped ? '翻回题目 (Space)' : '翻面核对答案 (Space)'}</button>
+            <button type="button" id="fcNextBtn" ${idx >= q.length - 1 ? 'disabled' : ''}>下一张</button>
+          </div>
+          <div class="fc-kbd">快捷键：<kbd>Space</kbd> 翻面 · <kbd>H</kbd> 提示 · 翻面后 <kbd>1</kbd> 没记住 / <kbd>2</kbd> 模糊 / <kbd>3</kbd> 已背熟 · <kbd>←</kbd><kbd>→</kbd> 切卡</div>
+        </div>
+      `;
+    }
+  }
+
+  return `
+    <section class="card">
+      <div class="recite-top">
+        <h2>背诵提纲 <span class="tag">${RECITE_CARDS.length} 条核心考点</span></h2>
+        <div class="recite-seg" role="tablist" aria-label="视图切换">
+          <button type="button" class="${isOutline ? 'on' : ''}" data-rmode="outline">分章提纲</button>
+          <button type="button" class="${!isOutline ? 'on' : ''}" data-rmode="flash">抽卡自测</button>
+        </div>
+      </div>
+      <p class="lede">按五大模块直列 Python 基础与函数、HTML 与爬虫、可视化与 Pandas 清洗、机器学习与评价指标及 2025 五大分析题骨架，支持全文通读、挖空背诵、抽卡自测与 A4 打印，背诵进度本地保存。</p>
+      <div>
+        <div class="recite-stats">
+          <span><b>背诵进度：</b>已背 <b class="ok">${allStats.known} / ${allStats.total}</b> 条（${allStats.pct}%） · 核心必背已背 <b>${allStats.coreKnown}/${allStats.coreTotal}</b></span>
+          <span class="dim">模糊 ${allStats.vague} · 待巩固 ${allStats.again} · 未背 ${allStats.todo}</span>
+        </div>
+        <div class="meter" style="margin-top:5px"><i style="width:${allStats.pct}%"></i></div>
+      </div>
+      <div class="ol-toolbar-row">
+        ${isOutline ? `
+          <div class="ol-seg-inline" role="group" aria-label="提纲阅读模式">
+            <button type="button" class="${!RECITE_STATE.clozeMode ? 'on' : ''}" data-rcloze="0">显示全文</button>
+            <button type="button" class="${RECITE_STATE.clozeMode ? 'on' : ''}" data-rcloze="1">挖空背诵</button>
+          </div>
+          <div class="recite-tools">
+            ${RECITE_STATE.clozeMode ? `<button type="button" id="clozeHideAllBtn" class="${!RECITE_STATE.clozeAllOpen ? 'on' : ''}">全部遮住</button><button type="button" id="clozeShowAllBtn" class="${RECITE_STATE.clozeAllOpen ? 'on' : ''}">全部展开</button>` : ''}
+            <button type="button" id="rOnlyCoreBtn" class="${RECITE_STATE.onlyCore ? 'on' : ''}">${RECITE_STATE.onlyCore ? '仅看核心必背：开' : '仅看核心必背'}</button>
+            <button type="button" id="rUnmasteredBtn" class="${RECITE_STATE.onlyUnmastered ? 'on' : ''}">${RECITE_STATE.onlyUnmastered ? '只看未背：开' : '只看未背'}</button>
+            <button type="button" id="rPrintBtn">打印 / 存PDF</button>
+            <button type="button" id="rResetBtn" class="${reciteResetArmed ? 'danger-confirm' : ''}">${reciteResetArmed ? '确认清空进度？再点一次' : '重置进度'}</button>
+          </div>
+        ` : `
+          <div class="recite-tools">
+            <button type="button" id="rOnlyCoreBtn" class="${RECITE_STATE.onlyCore ? 'on' : ''}">${RECITE_STATE.onlyCore ? '仅看核心必背：开' : '仅看核心必背'}</button>
+            <button type="button" id="rUnmasteredBtn" class="${RECITE_STATE.onlyUnmastered ? 'on' : ''}">${RECITE_STATE.onlyUnmastered ? '只背未背熟：开' : '只背未背熟'}</button>
+            <button type="button" id="rShuffleBtn">随机打乱</button>
+            <button type="button" id="rRestartTopBtn">重开本轮</button>
+            <button type="button" id="rResetBtn" class="${reciteResetArmed ? 'danger-confirm' : ''}">${reciteResetArmed ? '确认清空进度？再点一次' : '重置进度'}</button>
+          </div>
+        `}
+      </div>
+      <div class="ol-toc" role="group" aria-label="专题筛选">${catsHtml}</div>
+    </section>
+    ${bodyHtml}
+  `;
+}
+
 /* ---------- 工具函数 ---------- */
 function escHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1938,7 +3026,9 @@ function renderNav(){
 /* ---------- 视图 1：考点地图（Home） ---------- */
 function renderHome(){
   const s = getProgressStats();
+  const rs = getReciteStats('all');
   const cards = [
+    { id:'recite', title:`背诵提纲（${RECITE_CARDS.length} 条）`, desc:'分章提纲（显示全文 / 挖空背诵 / 打印）+ 抽卡自测，覆盖 5 大模块语法、公式与 2025 五大分析题', hot:true },
     { id:'ch1', title:'一、大数据与 Python 容器', desc:'4V 特征、3 大思维转变、切片/split、元组/列表/字典/集合对比与浅拷贝', hot:true },
     { id:'ch2', title:'二、HTML 与网络爬虫', desc:'<tr>/<td>/<a> 标签、HTML vs XML、requests、XPath vs BeautifulSoup', hot:true },
     { id:'ch3', title:'三、函数、高阶与蒙特卡罗', desc:'def/return/global、lambda、map/filter/reduce、递归与蒙特卡罗代码', hot:true },
@@ -1955,6 +3045,13 @@ function renderHome(){
       <div class="focus">
         <b>考试时间与地点：</b>2026-12-30（周三）16:30–18:30 · <b>庄汉水楼（南强二）105</b>。<br>
         <b>试卷结构（依据《考试范例2025.docx》）：</b>前半部分为<b>选择题</b>（HTML 标签、Python 读代码写输出、核心关键字概念）；后半部分为<b>分析题</b>（数据结构对比与场景、缺失值处理优缺点、XPath 与 BS4 对比、蒙特卡罗代码/伪码、腾讯云环境结合 AI 大模型写数据分析代码举例）。
+      </div>
+      <div class="recite-cta">
+        <div class="recite-cta-text">
+          <b>背诵提纲 · 商业大数据分析分章速记手册（${rs.total} 条）</b>
+          <span>按五大模块直列 Python、爬虫、Pandas、机器学习指标与 2025 五大分析题骨架，支持全文通读、挖空背诵、抽卡自测与 A4 打印 · 已背 <b>${rs.known} / ${rs.total}</b> 条（${rs.pct}%）</span>
+        </div>
+        <button type="button" class="go-recite-btn" data-go="recite">进入背诵提纲</button>
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px;flex-wrap:wrap;gap:6px">
@@ -2048,14 +3145,308 @@ function buildQuizHtml(chId, quizList){
   }).join('');
 }
 
+/* ---------- 第五章：Pandas 操作前后效果对照实验室（Python 实算核验） ---------- */
+const PANDAS_DEMOS = [
+  {
+    id: 'groupby',
+    tab: '1. groupby 分组',
+    title: 'groupby 分组聚合：多行折叠成每组 1 行汇总',
+    html: `
+      <div class="pd-box">
+        <div class="pd-step-row"><span class="pd-lbl in">操作前 Input（4 行明细表 df）</span><span class="pd-cap">同类 Pclass 散落分布在不同行中</span></div>
+        <div class="scroll"><table class="num pd-tbl">
+          <thead><tr><th>index</th><th>Pclass（船舱）</th><th>Survived（0/1）</th></tr></thead>
+          <tbody>
+            <tr class="hr"><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>3</td><td>0</td></tr>
+            <tr class="hr"><td>2</td><td>1</td><td>1</td></tr>
+            <tr><td>3</td><td>3</td><td>1</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="pd-arrow">执行 1 行核心代码 ↓</div>
+      <pre class="codebox">df.groupby('Pclass')['Survived'].mean()</pre>
+      <div class="pd-box out">
+        <div class="pd-step-row"><span class="pd-lbl out">操作后 Output（2 行分组汇总）</span><span class="pd-cap">同组行自动归拢并求均值</span></div>
+        <div class="scroll"><table class="num pd-tbl">
+          <thead><tr><th>Pclass（新索引）</th><th>Survived 均值</th><th>计算过程</th></tr></thead>
+          <tbody>
+            <tr><td class="hc">1</td><td class="good">1.00</td><td class="l">行 0、2 合并：(1 + 1) / 2 = 1.00（100%）</td></tr>
+            <tr><td class="hc">3</td><td class="hc">0.50</td><td class="l">行 1、3 合并：(0 + 1) / 2 = 0.50（50%）</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b><code>groupby</code> 按分组键把多行明细“折叠压缩”成每组 1 行；对 <code>0/1</code> 指示列求 <code>mean()</code>，结果恰好就是该组的幸存比例。</div>
+    `
+  },
+  {
+    id: 'pivot',
+    tab: '2. pivot / crosstab 透视',
+    title: 'pivot_table 透视表 & crosstab 交叉表：长表变二维矩阵',
+    html: `
+      <div class="pd-box">
+        <div class="pd-step-row"><span class="pd-lbl in">操作前 Input（6 行泰坦尼克明细表 df）</span><span class="pd-cap">每行是 1 位乘客记录</span></div>
+        <div class="scroll"><table class="num pd-tbl">
+          <thead><tr><th>PassengerId</th><th>Pclass</th><th>Sex</th></tr></thead>
+          <tbody>
+            <tr class="hr"><td>101</td><td>1</td><td>female</td></tr>
+            <tr class="hr"><td>102</td><td>1</td><td>female</td></tr>
+            <tr class="hr"><td>103</td><td>1</td><td>male</td></tr>
+            <tr><td>104</td><td>3</td><td>female</td></tr>
+            <tr><td>105</td><td>3</td><td>male</td></tr>
+            <tr><td>106</td><td>3</td><td>male</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="pd-arrow">执行 1 行核心代码 ↓</div>
+      <pre class="codebox">df.pivot_table('PassengerId', index='Pclass', columns='Sex', aggfunc=len, margins=True)
+# 若只需中间 2×2 频数矩阵（不含 All）：pd.crosstab(df['Pclass'], df['Sex'])</pre>
+      <div class="pd-box out">
+        <div class="pd-step-row"><span class="pd-lbl out">操作后 Output（3×3 二维透视矩阵）</span><span class="pd-cap">margins=True 自动追加 All 行列总计</span></div>
+        <div class="scroll"><table class="num pd-tbl">
+          <thead><tr><th>Pclass \\ Sex</th><th>female</th><th>male</th><th class="pd-warn">All（行合计）</th></tr></thead>
+          <tbody>
+            <tr><td class="hc">1</td><td class="good">2</td><td>1</td><td class="pd-warn">3</td></tr>
+            <tr><td class="hc">3</td><td>1</td><td class="good">2</td><td class="pd-warn">3</td></tr>
+            <tr><td class="pd-warn">All（列合计）</td><td class="pd-warn">3</td><td class="pd-warn">3</td><td class="pd-warn">6</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b><code>pivot_table</code> 把明细表按 <code>index</code>（行）与 <code>columns</code>（列）摊平为二维矩阵，<code>margins=True</code> 补出行列总计 <code>All</code>；<code>crosstab</code> 专做频数交叉统计，等价于不含 <code>All</code> 的核心 2×2 格。</div>
+    `
+  },
+  {
+    id: 'merge',
+    tab: '3. merge 横向拼接',
+    title: 'pd.merge（inner vs left）：按证券代码 stkcd 横向对齐字段',
+    html: `
+      <div class="pd-box">
+        <div class="pd-step-row"><span class="pd-lbl in">操作前 Input（两张含公共键 stkcd 的表）</span><span class="pd-cap">000003 仅在左表，000004 仅在右表</span></div>
+        <div class="grid2">
+          <div>
+            <div class="pd-subhead">左表 <code>df1</code>（ROE）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>stkcd</th><th>ROE</th></tr></thead>
+              <tbody>
+                <tr class="hr"><td>000001</td><td>11.2</td></tr>
+                <tr class="hr"><td>000002</td><td>6.8</td></tr>
+                <tr><td class="pd-warn">000003</td><td>4.5</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div>
+            <div class="pd-subhead">右表 <code>df2</code>（PE）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>stkcd</th><th>PE</th></tr></thead>
+              <tbody>
+                <tr class="hr"><td>000001</td><td>5.4</td></tr>
+                <tr class="hr"><td>000002</td><td>12.1</td></tr>
+                <tr><td class="bad">000004</td><td>28.6</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+      <div class="pd-arrow">对比两种连接方式 ↓</div>
+      <pre class="codebox">pd.merge(df1, df2, on='stkcd', how='inner')   # 交集：只留两边都有的 2 只股票
+pd.merge(df1, df2, on='stkcd', how='left')    # 左连接：保左表全部 3 行，右表缺的填 NaN</pre>
+      <div class="pd-box out">
+        <div class="pd-step-row"><span class="pd-lbl out">操作后 Output（inner vs left 并排对照）</span><span class="pd-cap">看清 000003 与 000004 的去留</span></div>
+        <div class="grid2">
+          <div>
+            <div class="pd-subhead"><code>how='inner'</code>（仅留 2 行匹配）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>stkcd</th><th>ROE</th><th>PE</th></tr></thead>
+              <tbody>
+                <tr><td class="good">000001</td><td>11.2</td><td>5.4</td></tr>
+                <tr><td class="good">000002</td><td>6.8</td><td>12.1</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div>
+            <div class="pd-subhead"><code>how='left'</code>（保左表 3 行，000003 补空）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>stkcd</th><th>ROE</th><th>PE</th></tr></thead>
+              <tbody>
+                <tr><td class="good">000001</td><td>11.2</td><td>5.4</td></tr>
+                <tr><td class="good">000002</td><td>6.8</td><td>12.1</td></tr>
+                <tr><td class="pd-warn">000003</td><td>4.5</td><td class="bad">NaN</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b><code>inner</code> 只留两表共有的交集主键（2 行）；<code>left</code> 死保左表全部 3 行，右表匹配不到的 <code>000003</code> 填 <code>NaN</code>，右表多余的 <code>000004</code> 被丢弃；证券代码务必保持 6 位字符串前导 0。</div>
+    `
+  },
+  {
+    id: 'concat',
+    tab: '4. concat 轴向堆叠',
+    title: 'pd.concat（axis=0 上下堆 vs axis=1 左右拼）：按轴直接硬拼',
+    html: `
+      <div class="pd-box">
+        <div class="pd-step-row"><span class="pd-lbl in">操作前 Input（两张 2×2 小表）</span><span class="pd-cap">结构相同，索引均为 0、1</span></div>
+        <div class="grid2">
+          <div>
+            <div class="pd-subhead"><code>df1</code>（2×2）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>idx</th><th>A</th><th>B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>1</td><td>2</td></tr>
+                <tr><td>1</td><td>3</td><td>4</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div>
+            <div class="pd-subhead"><code>df2</code>（2×2）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>idx</th><th>A</th><th>B</th></tr></thead>
+              <tbody>
+                <tr class="hr"><td>0</td><td>5</td><td>6</td></tr>
+                <tr class="hr"><td>1</td><td>7</td><td>8</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+      <div class="pd-arrow">对比 axis=0 与 axis=1 ↓</div>
+      <pre class="codebox">pd.concat([df1, df2], axis=0, ignore_index=True)   # 沿行轴上下堆叠 → 4×2
+pd.concat([df1, df2], axis=1)                      # 沿列轴左右并排 → 2×4</pre>
+      <div class="pd-box out">
+        <div class="pd-step-row"><span class="pd-lbl out">操作后 Output（4×2 vs 2×4 并排对照）</span><span class="pd-cap">高亮部分为拼接进来的 df2</span></div>
+        <div class="grid2">
+          <div>
+            <div class="pd-subhead"><code>axis=0</code>（上下堆成 4×2，重排行号）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>idx</th><th>A</th><th>B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>1</td><td>2</td></tr>
+                <tr><td>1</td><td>3</td><td>4</td></tr>
+                <tr><td class="hc">2</td><td class="hc">5</td><td class="hc">6</td></tr>
+                <tr><td class="hc">3</td><td class="hc">7</td><td class="hc">8</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div>
+            <div class="pd-subhead"><code>axis=1</code>（左右拼成 2×4，按行号对齐）</div>
+            <div class="scroll"><table class="num pd-tbl">
+              <thead><tr><th>idx</th><th>A</th><th>B</th><th class="hc">A</th><th class="hc">B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>1</td><td>2</td><td class="good">5</td><td class="good">6</td></tr>
+                <tr><td>1</td><td>3</td><td>4</td><td class="good">7</td><td class="good">8</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b><code>concat</code> 不看业务主键、直接按方向贴板子：<code>axis=0</code> 上下摞行（配 <code>ignore_index=True</code> 重排连续行号 0~3），<code>axis=1</code> 按行索引左右并排加列。</div>
+    `
+  },
+  {
+    id: 'cut_dummies',
+    tab: '5. cut 分箱 / get_dummies',
+    title: 'pd.cut 连续分箱 & pd.get_dummies 独热编码：特征离散化与数值化',
+    html: `
+      <div class="grid2">
+        <div class="pd-box">
+          <div class="pd-step-row"><span class="pd-lbl in">A. pd.cut 连续变量分箱</span><span class="pd-cap">数字 → 有序分段标签</span></div>
+          <pre class="codebox">pd.cut(df['Age'],
+  bins=[0, 12, 35, 60],
+  labels=['儿童', '青年', '中年'])</pre>
+          <div class="scroll"><table class="num pd-tbl">
+            <thead><tr><th>输入 Age</th><th>落入区间</th><th>输出分组</th></tr></thead>
+            <tbody>
+              <tr><td>8</td><td>(0, 12]</td><td class="hc">儿童</td></tr>
+              <tr><td>22</td><td>(12, 35]</td><td class="good">青年</td></tr>
+              <tr><td>45</td><td>(35, 60]</td><td class="pd-warn">中年</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="pd-box out">
+          <div class="pd-step-row"><span class="pd-lbl out">B. get_dummies 独热编码</span><span class="pd-cap">文字类别 → 0/1 哑变量列</span></div>
+          <pre class="codebox">pd.get_dummies(df[['Embarked']],
+  columns=['Embarked'],
+  dtype=int)</pre>
+          <div class="scroll"><table class="num pd-tbl">
+            <thead><tr><th>输入</th><th>Embarked_C</th><th>Embarked_Q</th><th>Embarked_S</th></tr></thead>
+            <tbody>
+              <tr><td>S</td><td>0</td><td>0</td><td class="good">1</td></tr>
+              <tr><td>C</td><td class="good">1</td><td>0</td><td>0</td></tr>
+              <tr><td>Q</td><td>0</td><td class="good">1</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b><code>pd.cut</code> 把连续数值按区间（默认左开右闭）切分为有序等级；<code>get_dummies</code> 把无序文字类别拆成 <code>0/1</code> 哑变量列（加 <code>dtype=int</code> 避免新版 Pandas 输出 <code>True/False</code>），方便线性与距离模型直接运算。</div>
+    `
+  },
+  {
+    id: 'scale_winsor',
+    tab: '6. 归一化 / 标准化 / 缩尾',
+    title: 'Min-Max vs Z-score vs Winsorize：面对极端值 100 时的真实表现',
+    html: `
+      <div class="pd-box">
+        <div class="pd-step-row"><span class="pd-lbl in">操作前 Input（含极端异常值 100）</span><span class="pd-cap">均值 = 40.00，总体标准差 ddof=0 为 35.36，样本标准差 ddof=1 为 40.82</span></div>
+        <pre class="codebox">s = pd.Series([10, 20, 30, 100])
+mm = (s - s.min()) / (s.max() - s.min())     # Min-Max 归一化
+z0 = (s - s.mean()) / s.std(ddof=0)          # Z-score（Sklearn StandardScaler 默认 ddof=0）
+z1 = (s - s.mean()) / s.std(ddof=1)          # Z-score（Pandas .std() 默认 ddof=1）
+w  = s.clip(upper=35)                        # Winsorize 缩尾（示意 99% 上限截断至 35）</pre>
+      </div>
+      <div class="pd-box out">
+        <div class="pd-step-row"><span class="pd-lbl out">操作后 Output（4 种处理逐行数值对照）</span><span class="pd-cap">全部经 Python pandas 3.1.1 精确核验</span></div>
+        <div class="scroll"><table class="num pd-tbl">
+          <thead>
+            <tr>
+              <th>原值 x</th>
+              <th>Min-Max<br>[0, 1]</th>
+              <th>Z-score (ddof=0)<br>StandardScaler</th>
+              <th>Z-score (ddof=1)<br>Pandas .std()</th>
+              <th>Winsorize<br>上界截断 35</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10</td><td>0.00</td><td>-0.85</td><td>-0.73</td><td>10</td></tr>
+            <tr><td>20</td><td>0.11</td><td>-0.57</td><td>-0.49</td><td>20</td></tr>
+            <tr><td>30</td><td>0.22</td><td>-0.28</td><td>-0.24</td><td>30</td></tr>
+            <tr><td class="bad">100（异常值）</td><td class="pd-warn">1.00</td><td class="hc">+1.70</td><td class="hc">+1.47</td><td class="good">35（已驯服）</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="plain"><b>一眼看懂：</b>异常值 <code>100</code> 会把 <code>Min-Max</code> 的正常样本（10/20/30）死死挤在 <code>0.00~0.22</code> 狭窄角落里；<code>Z-score</code> 化为均值 0、标准差 1（注意 <code>StandardScaler</code> 用总体标准差 <code>ddof=0</code>，Pandas <code>.std()</code> 默认样本标准差 <code>ddof=1</code>）；<code>Winsorize</code> 缩尾把超界极值拉回分位数上限（如 99% 处的 <code>35</code>），既压住异常值又不删样本行数。</div>
+    `
+  }
+];
+
+function buildPdLabHtml(){
+  const idx = (typeof STATE.pdDemo === 'number' && STATE.pdDemo >= 0 && STATE.pdDemo < PANDAS_DEMOS.length) ? STATE.pdDemo : 0;
+  const cur = PANDAS_DEMOS[idx];
+  return `
+    <div class="pd-lab" id="pdLabWrap">
+      <div class="pd-lab-hd">
+        <span class="pd-lab-title">操作前后效果对照实验室</span>
+        <span class="pd-lab-sub">6 大高频操作 · 点击切换对照</span>
+      </div>
+      <div class="pd-tabs" role="tablist" aria-label="Pandas 操作效果切换">
+        ${PANDAS_DEMOS.map((d, i) => `<button type="button" role="tab" aria-selected="${i === idx ? 'true' : 'false'}" class="${i === idx ? 'on' : ''}" data-pddemo="${i}">${d.tab}</button>`).join('')}
+      </div>
+      <div class="pd-stage">
+        <div class="pd-subhead" style="color:var(--accent);font-size:.93rem">${cur.title}</div>
+        ${cur.html}
+      </div>
+    </div>
+  `;
+}
+
 /* ---------- 视图 2：分章精讲 ---------- */
 function renderChapter(chId){
   const ch = CHAPTERS[chId];
+  const introHtml = chId === 'ch5' ? ch.intro.replace('<!--PD_LAB-->', buildPdLabHtml()) : ch.intro;
   return `
     <section class="card">
       <h2>${ch.title} <span class="tag">${ch.tag}</span></h2>
       <div class="focus">${ch.examFocus}</div>
-      ${ch.intro}
+      ${introHtml}
     </section>
 
     <section class="card">
@@ -2290,7 +3681,277 @@ function bindViewEvents(){
       }
     });
   });
+
+  // 第五章 Pandas 操作前后效果对照实验室切换
+  function bindPdLab(){
+    const wrap = document.getElementById('pdLabWrap');
+    if(!wrap) return;
+    wrap.querySelectorAll('[data-pddemo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-pddemo'), 10);
+        if(isNaN(idx) || idx < 0 || idx >= PANDAS_DEMOS.length) return;
+        STATE.pdDemo = idx;
+        saveState();
+        const curWrap = document.getElementById('pdLabWrap');
+        if(curWrap && curWrap.parentNode){
+          const tmp = document.createElement('div');
+          tmp.innerHTML = buildPdLabHtml();
+          const fresh = tmp.firstElementChild;
+          if(fresh){
+            curWrap.parentNode.replaceChild(fresh, curWrap);
+            bindPdLab();
+            typesetView();
+            return;
+          }
+        }
+        render();
+      });
+    });
+  }
+  bindPdLab();
+
+  // 背诵提纲与抽卡自测事件绑定
+  if(STATE.tab === 'recite'){
+    view.querySelectorAll('[data-rmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        RECITE_STATE.mode = btn.getAttribute('data-rmode') === 'flash' ? 'flash' : 'outline';
+        reciteToast = '';
+        saveReciteState();
+        render();
+      });
+    });
+    view.querySelectorAll('[data-rcloze]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        RECITE_STATE.clozeMode = btn.getAttribute('data-rcloze') === '1';
+        saveReciteState();
+        render();
+      });
+    });
+    view.querySelectorAll('[data-rcat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        RECITE_STATE.cat = btn.getAttribute('data-rcat');
+        reciteToast = '';
+        rebuildReciteQueue(false);
+        render();
+      });
+    });
+    const coreBtn = document.getElementById('rOnlyCoreBtn');
+    if(coreBtn) coreBtn.addEventListener('click', () => {
+      RECITE_STATE.onlyCore = !RECITE_STATE.onlyCore;
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const showNonCoreBtn = document.getElementById('rShowNonCoreBtn');
+    if(showNonCoreBtn) showNonCoreBtn.addEventListener('click', () => {
+      RECITE_STATE.onlyCore = false;
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const unmBtn = document.getElementById('rUnmasteredBtn');
+    if(unmBtn) unmBtn.addEventListener('click', () => {
+      RECITE_STATE.onlyUnmastered = !RECITE_STATE.onlyUnmastered;
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const printBtn = document.getElementById('rPrintBtn');
+    if(printBtn) printBtn.addEventListener('click', () => {
+      if(typeof window.print === 'function') window.print();
+    });
+    const shufBtn = document.getElementById('rShuffleBtn');
+    if(shufBtn) shufBtn.addEventListener('click', () => {
+      rebuildReciteQueue(true);
+      reciteToast = '已随机打乱本轮自测卡片顺序。';
+      render();
+    });
+    const restartTopBtn = document.getElementById('rRestartTopBtn');
+    if(restartTopBtn) restartTopBtn.addEventListener('click', () => {
+      rebuildReciteQueue(false);
+      reciteToast = '已重置本组队列，从第 1 张重新开始。';
+      render();
+    });
+    const rstBtn = document.getElementById('rResetBtn');
+    if(rstBtn) rstBtn.addEventListener('click', () => {
+      if(!reciteResetArmed){
+        reciteResetArmed = true;
+        if(reciteResetTimer) clearTimeout(reciteResetTimer);
+        reciteResetTimer = setTimeout(() => { reciteResetArmed = false; if(STATE.tab === 'recite') render(); }, 4000);
+        render();
+        return;
+      }
+      reciteResetArmed = false;
+      if(reciteResetTimer){ clearTimeout(reciteResetTimer); reciteResetTimer = null; }
+      RECITE_STATE.status = {};
+      RECITE_STATE.clozeAllOpen = false;
+      for(const k of Object.keys(reciteClozeOpen)) delete reciteClozeOpen[k];
+      reciteToast = '已清空全部背诵进度，重新开始。';
+      rebuildReciteQueue(false);
+      render();
+    });
+
+    const fcCard = document.getElementById('fcCard');
+    if(fcCard) fcCard.addEventListener('click', (e) => {
+      if(reciteFlipped) return;
+      if(e && e.target && e.target.closest && e.target.closest('button')) return;
+      reciteFlipped = true;
+      render();
+    });
+    const fcHintBtn = document.getElementById('fcHintBtn');
+    if(fcHintBtn) fcHintBtn.addEventListener('click', (e) => {
+      if(e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      reciteHintOpen = !reciteHintOpen;
+      render();
+    });
+    const fcFlipBtn = document.getElementById('fcFlipBtn');
+    if(fcFlipBtn) fcFlipBtn.addEventListener('click', () => {
+      reciteFlipped = !reciteFlipped;
+      render();
+    });
+    const fcPrevBtn = document.getElementById('fcPrevBtn');
+    if(fcPrevBtn) fcPrevBtn.addEventListener('click', () => {
+      if(RECITE_STATE.qIdx > 0){
+        RECITE_STATE.qIdx--;
+        reciteFlipped = false;
+        reciteHintOpen = false;
+        reciteToast = '';
+        saveReciteState();
+        render();
+      }
+    });
+    const fcNextBtn = document.getElementById('fcNextBtn');
+    if(fcNextBtn) fcNextBtn.addEventListener('click', () => {
+      if(RECITE_STATE.qIdx < RECITE_STATE.queue.length - 1){
+        RECITE_STATE.qIdx++;
+        reciteFlipped = false;
+        reciteHintOpen = false;
+        reciteToast = '';
+        saveReciteState();
+        render();
+      }
+    });
+    view.querySelectorAll('[data-rate]').forEach(btn => {
+      btn.addEventListener('click', () => rateCurrentFlashcard(btn.getAttribute('data-rate')));
+    });
+
+    const showAllBtn = document.getElementById('rShowAllBtn');
+    if(showAllBtn) showAllBtn.addEventListener('click', () => {
+      RECITE_STATE.onlyUnmastered = false;
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const revUnmBtn = document.getElementById('rReviewUnmasteredBtn');
+    if(revUnmBtn) revUnmBtn.addEventListener('click', () => {
+      RECITE_STATE.onlyUnmastered = true;
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const restartBtn = document.getElementById('rRestartBtn');
+    if(restartBtn) restartBtn.addEventListener('click', () => {
+      reciteToast = '';
+      rebuildReciteQueue(false);
+      render();
+    });
+    const shufRestartBtn = document.getElementById('rShuffleRestartBtn');
+    if(shufRestartBtn) shufRestartBtn.addEventListener('click', () => {
+      reciteToast = '已随机打乱开启新一轮。';
+      rebuildReciteQueue(true);
+      render();
+    });
+    const switchOutlineBtn = document.getElementById('rSwitchOutlineBtn');
+    if(switchOutlineBtn) switchOutlineBtn.addEventListener('click', () => {
+      RECITE_STATE.mode = 'outline';
+      reciteToast = '';
+      saveReciteState();
+      render();
+    });
+
+    const clozeHideAllBtn = document.getElementById('clozeHideAllBtn');
+    if(clozeHideAllBtn) clozeHideAllBtn.addEventListener('click', () => {
+      RECITE_STATE.clozeAllOpen = false;
+      for(const k of Object.keys(reciteClozeOpen)) delete reciteClozeOpen[k];
+      saveReciteState();
+      render();
+    });
+    const clozeShowAllBtn = document.getElementById('clozeShowAllBtn');
+    if(clozeShowAllBtn) clozeShowAllBtn.addEventListener('click', () => {
+      RECITE_STATE.clozeAllOpen = true;
+      saveReciteState();
+      render();
+    });
+    view.querySelectorAll('[data-cloze]').forEach(el => {
+      const toggleBlank = () => {
+        const key = el.getAttribute('data-cloze');
+        if(el.classList.contains('open')){
+          el.classList.remove('open');
+          el.setAttribute('aria-expanded', 'false');
+          delete reciteClozeOpen[key];
+          if(RECITE_STATE.clozeAllOpen){ RECITE_STATE.clozeAllOpen = false; saveReciteState(); }
+        }else{
+          el.classList.add('open');
+          el.setAttribute('aria-expanded', 'true');
+          reciteClozeOpen[key] = true;
+        }
+      };
+      el.addEventListener('click', toggleBlank);
+      el.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' '){
+          if(typeof e.preventDefault === 'function') e.preventDefault();
+          toggleBlank();
+        }
+      });
+    });
+    view.querySelectorAll('[data-ctoggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.getAttribute('data-ctoggle');
+        if(RECITE_STATE.status[cid] === 'known') delete RECITE_STATE.status[cid];
+        else RECITE_STATE.status[cid] = 'known';
+        saveReciteState();
+        render();
+      });
+    });
+  }
 }
+
+/* ---------- 抽卡自测键盘快捷键 ---------- */
+document.addEventListener('keydown', (e) => {
+  if(STATE.tab !== 'recite' || RECITE_STATE.mode !== 'flash') return;
+  const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+  if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const q = RECITE_STATE.queue;
+  if(!q.length || RECITE_STATE.qIdx >= q.length) return;
+  if(e.code === 'Space' || e.key === ' '){
+    if(typeof e.preventDefault === 'function') e.preventDefault();
+    reciteFlipped = !reciteFlipped;
+    render();
+  }else if((e.key === 'h' || e.key === 'H') && !reciteFlipped){
+    reciteHintOpen = !reciteHintOpen;
+    render();
+  }else if(reciteFlipped && e.key === '1'){
+    rateCurrentFlashcard('again');
+  }else if(reciteFlipped && e.key === '2'){
+    rateCurrentFlashcard('vague');
+  }else if(reciteFlipped && e.key === '3'){
+    rateCurrentFlashcard('known');
+  }else if(e.key === 'ArrowLeft' && RECITE_STATE.qIdx > 0){
+    RECITE_STATE.qIdx--;
+    reciteFlipped = false;
+    reciteHintOpen = false;
+    reciteToast = '';
+    saveReciteState();
+    render();
+  }else if(e.key === 'ArrowRight' && RECITE_STATE.qIdx < q.length - 1){
+    RECITE_STATE.qIdx++;
+    reciteFlipped = false;
+    reciteHintOpen = false;
+    reciteToast = '';
+    saveReciteState();
+    render();
+  }
+});
 
 /* ---------- 主渲染入口 ---------- */
 function render(){
@@ -2299,6 +3960,7 @@ function render(){
   const view = document.getElementById('view');
   if(!view) return;
   if(STATE.tab === 'home') view.innerHTML = renderHome();
+  else if(STATE.tab === 'recite') view.innerHTML = renderRecite();
   else if(CHAPTERS[STATE.tab]) view.innerHTML = renderChapter(STATE.tab);
   else if(STATE.tab === 'drill') view.innerHTML = renderDrill();
   else if(STATE.tab === 'cheat') view.innerHTML = renderCheat();
@@ -2308,7 +3970,11 @@ function render(){
 }
 
 /* QA 只读导出（方便自动化检测） */
-window.__SHANGDA_QA = { TABS, CHAPTERS, DRILL, CHEAT_TEMPLATES, STATE, render };
+window.__SHANGDA_QA = {
+  TABS, CHAPTERS, PANDAS_DEMOS, DRILL, CHEAT_TEMPLATES, STATE,
+  RECITE_CATS, RECITE_CARDS, RECITE_STATE, RECITE_STORE_KEY,
+  render
+};
 
 render();
 })();

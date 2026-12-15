@@ -109,10 +109,112 @@ details[open]>summary{margin-bottom:6px}
 .tbl thead th{background:var(--accent-soft);color:var(--accent)}
 .tbl tbody th{background:var(--bg);font-weight:600;white-space:nowrap}
 .opt:disabled{cursor:default;color:var(--ink)}
+/* 背诵提纲（高中政治风分章提纲 + 挖空背诵 + 抽卡自测） */
+.rc-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.rc-banner h3{margin:0 0 3px;font:700 16.5px/1.35 var(--display);color:var(--ink)}
+.rc-banner .sub{color:var(--muted)}
+.ol-toolbar{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.ol-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ol-top h2{font:700 19px/1.3 var(--display);margin:0}
+.ol-modes{display:inline-flex;gap:3px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.ol-modes .btn{border-color:transparent;background:transparent;padding:4px 12px;font-size:13.5px}
+.ol-modes .btn.on{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .ol-modes .btn.on{color:#0e1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ol-modes .btn.on{color:#0e1420}}
+.ol-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ol-controls label{display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:var(--ink);padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.ol-controls input{accent-color:var(--accent)}
+.ol-controls .btn.danger{background:var(--no-soft);border-color:var(--no);color:var(--no);font-weight:600}
+.ol-jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ol-jump .pill{font-size:13px;padding:4px 11px}
+.ol-chapter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+.ol-ch-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--accent);margin-bottom:12px}
+.ol-ch-head h2{font:700 20px/1.3 var(--display);margin:0;color:var(--ink)}
+.ol-ch-lead{width:100%;font-size:13px;color:var(--muted);margin-top:2px}
+.ol-ch-stat{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ol-sec{margin-top:16px}
+.ol-sec:first-of-type{margin-top:6px}
+.ol-sec-title{font:700 15.5px/1.4 var(--display);color:var(--accent);border-left:3px solid var(--accent);padding-left:10px;margin:0 0 8px}
+.ol-item{padding:11px 0 11px 10px;border-top:1px solid var(--line);border-left:2px solid transparent;transition:border-color .15s}
+.ol-item:first-of-type{border-top:0}
+.ol-item.is-done{border-left-color:var(--ok)}
+.ol-item-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.ol-item-title{font-weight:700;font-size:15px;color:var(--ink)}
+.ol-tag{display:inline-block;font-size:11.5px;line-height:1.3;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--bg);font-weight:500}
+.ol-tag.kira{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.core{border-color:var(--ink);color:var(--ink);background:transparent}
+.ol-tag.pit{border-color:var(--hot);color:var(--hot);background:var(--hot-soft)}
+.ol-done-btn{margin-left:auto;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:6px;padding:2px 9px;font:inherit;font-size:12px;cursor:pointer}
+.ol-done-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ol-done-btn.is-done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.ol-body{font-size:14.5px;line-height:1.85;overflow-x:auto}
+.ol-body ul{margin:4px 0;padding-left:20px}
+.ol-body li{margin:3px 0}
+.ol-formula{background:var(--bg);border-left:2.5px solid var(--accent);padding:7px 12px;margin:6px 0;border-radius:0 6px 6px 0;overflow-x:auto;font-size:14.5px;line-height:1.85}
+.ol-kira{background:var(--accent-soft);border-left:2.5px solid var(--accent);padding:6px 12px;margin:6px 0 0;border-radius:0 6px 6px 0;font-size:13.8px;line-height:1.7}
+.ol-kira b{color:var(--accent)}
+.ol-pit{background:var(--hot-soft);border-left:2.5px solid var(--hot);padding:6px 12px;margin:6px 0 0;border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.7}
+.ol-pit b{color:var(--hot)}
+.ol-key{border-bottom:1.5px solid var(--accent);padding:0 2px;font-weight:500}
+button.ol-blank{display:inline-flex;align-items:center;justify-content:center;position:relative;min-width:3.2em;padding:1px 7px;margin:0 2px;border:0;border-bottom:1.8px solid var(--accent);border-radius:3px 3px 0 0;background:var(--accent-soft);color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;vertical-align:baseline;transition:background .15s,border-color .15s}
+button.ol-blank .ol-blank-in{visibility:hidden;opacity:0;transition:opacity .15s}
+button.ol-blank::after{content:"点此核对";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:11.5px;letter-spacing:.03em;opacity:.82;pointer-events:none}
+button.ol-blank:hover{border-bottom-color:var(--hot);background:var(--hot-soft)}
+button.ol-blank:hover::after{color:var(--hot)}
+button.ol-blank.open{background:var(--ok-soft);border-bottom-color:var(--ok)}
+button.ol-blank.open .ol-blank-in{visibility:visible;opacity:1}
+button.ol-blank.open::after{display:none}
+.ol-mask-blk{position:relative;cursor:pointer;min-height:2.4em}
+.ol-mask-blk .ol-mask-in{visibility:hidden;opacity:0;transition:opacity .15s}
+.ol-mask-blk::after{content:attr(data-mask-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;font-weight:500;letter-spacing:.03em;background:var(--accent-soft);border-radius:0 6px 6px 0;opacity:.94}
+.ol-mask-blk.ol-pit::after{color:var(--hot);background:var(--hot-soft)}
+.ol-mask-blk:hover::after{opacity:1}
+.ol-mask-blk.open{cursor:default}
+.ol-mask-blk.open .ol-mask-in{visibility:visible;opacity:1}
+.ol-mask-blk.open::after{display:none}
+/* 抽卡自测（零表情学术卡片） */
+.rc-flash{background:var(--paper);border:1.5px solid var(--accent);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.rc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.rc-front{font:600 17.5px/1.55 var(--display);padding:14px 16px;background:var(--bg);border-radius:8px;border-left:3.5px solid var(--accent);cursor:pointer;overflow-x:auto}
+.rc-hint-box{margin-top:10px;padding:8px 12px;border-radius:6px;background:var(--rev-soft);color:var(--ink);border-left:3px solid var(--rev);font-size:14px}
+.rc-flip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.rc-back{margin-top:14px;display:grid;gap:10px}
+.rc-sec{padding:10px 14px;border-radius:8px;border:1px solid var(--line);overflow-x:auto}
+.rc-sec .rc-lbl{font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:4px;display:block}
+.rc-sec.plain{background:var(--accent-soft);border-color:transparent}
+.rc-sec.plain .rc-lbl{color:var(--accent)}
+.rc-sec.formula{background:var(--bg);border-left:3px solid var(--accent)}
+.rc-sec.formula .rc-lbl{color:var(--accent)}
+.rc-sec.pit{background:var(--hot-soft);border-color:transparent;border-left:3px solid var(--hot)}
+.rc-sec.pit .rc-lbl{color:var(--hot)}
+.rc-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rc-rate .btn{padding:8px 10px;font-weight:600;text-align:center}
+.rc-rate .rc-again{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.rc-rate .rc-fuzzy{background:var(--rev-soft);border-color:var(--rev);color:var(--rev)}
+.rc-rate .rc-known{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.rc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rc-kbd{font-size:12px;color:var(--muted);margin-left:auto}
 mjx-container{max-width:100%}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){h1{font-size:22px}.card{padding:12px}}
+@media (max-width:520px){h1{font-size:22px}.card,.ol-chapter,.rc-flash{padding:12px}.rc-rate{grid-template-columns:1fr}.rc-kbd{margin-left:0;width:100%}}
+@media print{
+  body{background:#fff!important;color:#111!important;font-size:12pt;line-height:1.6}
+  body::before,header.top,#notice,nav.tabs,#sync,.ol-toolbar,.ol-done-btn,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .ol-chapter{border:0;border-radius:0;padding:0;margin:0 0 18pt;box-shadow:none;page-break-after:auto}
+  .ol-ch-head{border-bottom:1.5pt solid #111;padding-bottom:4pt;margin-bottom:8pt}
+  .ol-sec-title{color:#111;border-left-color:#111}
+  .ol-item{border-left:0!important;padding:7pt 0;break-inside:avoid}
+  .ol-formula,.ol-kira,.ol-pit{background:#f7f7f7!important;border-left-color:#333!important;color:#111!important}
+  .ol-tag{border-color:#666!important;color:#222!important;background:#fff!important}
+  button.ol-blank{background:transparent!important;border-bottom:1pt solid #111!important;border-radius:0}
+  button.ol-blank::after{content:""!important}
+  button.ol-blank.open .ol-blank-in{visibility:visible!important;opacity:1!important}
+  .ol-mask-blk:not(.open){border:1pt dashed #888!important;background:#fff!important}
+  .ol-mask-blk:not(.open)::after{background:transparent!important;color:#666!important}
+  .ol-mask-blk.open .ol-mask-in{visibility:visible!important;opacity:1!important}
+}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],
@@ -147,6 +249,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\
 <script src="bank-book.js"></script>
 <script src="bank-mid.js"></script>
 <script src="overview.js"></script>
+<script src="recite.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

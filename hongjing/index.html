@@ -16,6 +16,7 @@
   --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
   --accent:#2C4F9E; --accent-soft:#E1E7F6; --basic:#EEF0F5;
   --plus:#1B7652; --plus-soft:#E1F1E8; --minus:#B5432D; --minus-soft:#F8E6E1;
+  --warn:#9E6A12; --warn-soft:#FBF0D9; --mask:#263042;
   --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
   --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -26,6 +27,7 @@
     --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
     --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734;
     --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+    --warn:#E5B75C; --warn-soft:#382C14; --mask:#3A465C;
     color-scheme:dark;
   }
 }
@@ -33,6 +35,7 @@
   --bg:#10141C; --paper:#181E29; --ink:#E4E8EF; --muted:#97A0B0; --line:#344052; --grid:#263040;
   --accent:#8FAAEB; --accent-soft:#22304D; --basic:#1F2734;
   --plus:#5FC79A; --plus-soft:#173628; --minus:#F08B71; --minus-soft:#3D2019;
+  --warn:#E5B75C; --warn-soft:#382C14; --mask:#3A465C;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -217,8 +220,119 @@ mjx-container.wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidde
 mjx-container[jax="SVG"][display="true"]{margin:.3em 0 !important;overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media (max-width:760px){.kgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){svg.fig text,svg.fig text.lab{font-size:15px}.prow{flex-direction:column;align-items:flex-start}.grid2{grid-template-columns:minmax(0,1fr)}section.card{padding:18px 14px}h1{font-size:1.5rem}th,td{padding:5px 8px}.stepper{padding:10px}}
-@media (prefers-reduced-motion:no-preference){.stage,.note{animation:fade .25s ease}}
+@media (prefers-reduced-motion:no-preference){.stage,.note,.rc-card{animation:fade .22s ease}}
 @keyframes fade{from{opacity:.55}to{opacity:1}}
+/* recite outline & flashcard */
+.rc-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--accent);border-left:4px solid var(--accent);background:var(--paper);border-radius:8px;padding:12px 16px}
+.rc-cta-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-cta-txt b{font-family:var(--font-display);font-size:1.05rem;color:var(--ink)}
+.rc-cta-txt span{font-size:.86rem;color:var(--muted)}
+.rc-cta-btn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;min-height:40px;padding:6px 16px}
+.rc-cta-btn:hover{opacity:.92;border-color:var(--accent)}
+:root[data-theme="dark"] .rc-cta-btn{color:#10141C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rc-cta-btn{color:#10141C}}
+.rc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rc-seg{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.rc-seg button{border:none;background:transparent;min-height:36px;padding:5px 13px;border-radius:6px;font-size:.9rem}
+.rc-seg button.on{background:var(--paper);color:var(--accent);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.rc-pwrap{display:flex;flex-direction:column;gap:5px}
+.rc-pmeta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}
+.rc-pbar{height:7px;border-radius:999px;background:var(--basic);border:1px solid var(--line);overflow:hidden;display:flex}
+.rc-pbar .seg-ok{background:var(--plus);height:100%;transition:width .25s}
+.rc-pbar .seg-hd{background:var(--warn);height:100%;transition:width .25s}
+.rc-pbar .seg-ag{background:var(--minus);height:100%;transition:width .25s}
+/* study-manual chapter outline */
+.ol-toc{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;border-top:1px dashed var(--line)}
+.ol-toc a{font-size:.83rem;text-decoration:none;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.ol-toc a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ol-toc a.core{color:var(--accent);border-color:var(--accent)}
+.ol-chap{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ol-chap.base{border-top-color:var(--muted)}
+.ol-chhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.ol-chhead h2{font-size:1.22rem;gap:8px}
+.ol-chmeta{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.ol-tag{font-size:.74rem;font-weight:500;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.ol-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.exam{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.ol-brief{font-size:.9rem;color:var(--muted);margin:-4px 0 0;max-width:none}
+.ol-sec{display:flex;flex-direction:column;gap:8px}
+.ol-sec-h{font-size:.96rem;font-weight:700;color:var(--ink);border-left:3px solid var(--accent);padding-left:9px;line-height:1.35;margin-top:2px}
+.ol-list{display:flex;flex-direction:column}
+.ol-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--grid)}
+.ol-row:last-child{border-bottom:none;padding-bottom:2px}
+.ol-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ol-row-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-weight:700;color:var(--ink)}
+.ol-row-body{font-size:.94rem;line-height:1.75;color:var(--ink);display:flex;flex-direction:column;gap:5px}
+.ol-row-body p{max-width:none}
+.ol-row.done .ol-row-title{color:var(--muted)}
+.ol-chk{flex:0 0 auto;min-height:30px;padding:2px 10px;font-size:.8rem;border-radius:6px;color:var(--muted);background:var(--bg);border:1px solid var(--line)}
+.ol-chk:hover{border-color:var(--accent);color:var(--accent)}
+.ol-chk.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.ol-fbox{background:var(--basic);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ol-fbox p{max-width:none}
+.ol-pit{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:8px 12px;font-size:.9rem}
+.ol-pit b{color:var(--minus)}
+.ol-more{border:1px dashed var(--line);border-radius:8px;padding:6px 12px;background:var(--bg);margin-top:2px}
+.ol-more summary{cursor:pointer;font-size:.86rem;color:var(--muted);font-weight:500}
+.ol-more[open] summary{margin-bottom:6px;color:var(--accent)}
+/* flashcard sprint */
+.rc-card{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:20px 18px;display:flex;flex-direction:column;gap:14px;min-height:220px;position:relative}
+.rc-card.flipped{border-color:var(--accent)}
+.rc-chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem}
+.rc-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rc-pill-hd{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.rc-front{cursor:pointer;padding:10px 4px;display:flex;flex-direction:column;gap:8px}
+.rc-q{font-family:var(--font-display);font-size:1.22rem;font-weight:700;line-height:1.45;color:var(--ink)}
+.rc-subq{font-size:.9rem;color:var(--muted)}
+.rc-hint-wrap{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.rc-hint-btn{font-size:.86rem;min-height:36px;padding:4px 12px;border-style:dashed;color:var(--accent)}
+.rc-hint-box{width:100%;border:1px dashed var(--accent);background:var(--accent-soft);border-radius:8px;padding:9px 12px;font-size:.92rem}
+.rc-flip-tip{display:flex;justify-content:center;padding-top:4px}
+.rc-flip-btn{width:100%;min-height:44px;font-weight:700;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.rc-back{border-top:1.5px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.rc-ans{display:flex;flex-direction:column;gap:8px;line-height:1.75}
+.rc-ans p{max-width:none}
+.rc-tip{border-left:3px solid var(--plus);background:var(--plus-soft);border-radius:0 6px 6px 0;padding:8px 12px;font-size:.9rem}
+.rc-pit{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:8px 12px;font-size:.9rem}
+.rc-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rc-act{min-height:46px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 10px;line-height:1.3}
+.rc-act small{font-weight:400;font-size:.76rem;opacity:.88}
+.rc-act.ag{border-color:var(--minus);background:var(--minus-soft);color:var(--minus)}
+.rc-act.hd{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.rc-act.ok{border-color:var(--plus);background:var(--plus-soft);color:var(--plus)}
+.rc-act:hover{filter:brightness(.97)}
+.rc-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.rc-toast{font-size:.86rem;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 10px;text-align:center}
+.rc-kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.rc-kbd kbd{font-family:var(--font-num);font-size:.76rem;border:1px solid var(--line);background:var(--basic);border-radius:4px;padding:1px 5px}
+.rc-done{text-align:center;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rc-done h3{font-size:1.15rem;color:var(--plus)}
+/* workbook cloze blanks */
+.rc-blank{display:inline;background:var(--basic);color:transparent;border-bottom:1.5px solid var(--accent);border-radius:3px 3px 0 0;padding:0 5px;margin:0 1px;cursor:pointer;user-select:none;transition:background .15s,color .15s,border-color .15s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rc-blank *{opacity:0;pointer-events:none;transition:opacity .15s}
+.rc-blank:hover{background:var(--accent-soft)}
+.rc-blank.open{background:var(--accent-soft);color:var(--ink);border-bottom-color:transparent;border-radius:3px;user-select:auto}
+.rc-blank.open *{opacity:1;pointer-events:auto}
+.rc-blank-blk{display:block;padding:8px 10px;margin:4px 0}
+@media (max-width:640px){.rc-acts{grid-template-columns:1fr}.rc-q{font-size:1.12rem}.rc-card,.ol-chap{padding:16px 14px}.ol-row{flex-direction:column;gap:6px}.ol-chk{align-self:flex-end}}
+@media print{body{background:#fff;padding:0;font-size:13.5px}header .backlink,header .lede,nav.lessons,.ol-toolbar,.ol-chk,.rc-cta{display:none!important}main{max-width:none;gap:14px}.ol-chap{border:1px solid #bbb;border-top:2px solid #222;break-inside:auto;padding:12px 14px}.ol-row,.ol-fbox,.ol-pit{break-inside:avoid}.rc-blank{background:transparent;border-bottom:1px solid #444}}
+/* zero-foundation plain-language intuition box */
+.intuition-box{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.intuition-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.intuition-hd b{font-family:var(--font-display);font-size:1.05rem;color:var(--accent)}
+.intuition-hd span{font-size:.82rem;color:var(--muted)}
+.intuition-blk{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;line-height:1.8;min-width:0}
+.intuition-blk p{max-width:none}
+.intuition-sub{font-size:.94rem;font-weight:700;color:var(--ink);border-left:3px solid var(--accent);padding-left:8px;line-height:1.4}
+.intuition-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.intuition-mini{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:.93rem;line-height:1.75}
+.intuition-mini b.tag-ok{color:var(--plus)}
+.intuition-mini b.tag-bad{color:var(--minus)}
+.intuition-mini b.tag-acc{color:var(--accent)}
+.intuition-box table{width:100%;font-size:.9rem}
+.intuition-box table.wrap th,.intuition-box table.wrap td{padding:7px 10px;line-height:1.65}
+@media (max-width:640px){.intuition-box{padding:13px 12px}.intuition-blk{padding:10px 11px}.intuition-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.intuition-box{break-inside:avoid;background:#f8f9fc;border:1px solid #bbb;border-left:3px solid #222}}
 </style>
 </head><body>
 <main>
@@ -977,6 +1091,33 @@ L.push({
 L.push({
   id: 'c8', topic: 'c8', tab: '⑧ 经济波动 AD-AS', title: '第 8 章：经济波动——总需求、总供给和冲击',
   lede: R`前面几章讲长期：产出由工人、机器、技术决定。但现实中经济一会儿繁荣一会儿衰退，这叫<b>经济波动</b>（经济周期）。原因是<b>短期里价格是黏的</b>：大家突然少买东西时，价格来不及降，企业只好少生产、裁员。这一章用一张 <b>AD-AS 图</b>把"短期"和"长期"放在一起，再配上<b>奥肯定律</b>把产出和失业联系起来。`,
+  intuition: R`
+    <div class="intuition-blk">
+      <div class="intuition-sub">1. 一个生活类比秒懂「短期 vs 长期」：把整个经济想成一家大餐厅</div>
+      <p><b>短期（菜单印死了 = 价格黏性）</b>：客人突然变多（总需求 AD 右移），老板来不及重印菜单涨价，只能让后厨加班多炒菜。结果是<b>炒菜量变多（产出 \(Y\uparrow\)）、菜价暂时不变（物价 \(P\) 不动）</b>。</p>
+      <p><b>长期（重新印菜单 = 价格弹性）</b>：时间够长，老板终于涨价了；但厨房的灶台和厨师就那么多（常态最大产能 = 自然产出 \(\bar Y\)）。涨价后客流回落，最后炒菜量退回原样 \(\bar Y\)，只剩下菜价变贵——<b>长期只动物价 \(P\)，不动产出 \(Y\)</b>。</p>
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">2. 一张 3 行白话表：AD、LRAS、SRAS 为什么长这样？</div>`
+    + tb(['曲线', '长什么样', '大白话原因'], [
+      ['总需求 AD', '向右下方倾斜', R`钱数固定时，物价 \(P\) 越贵，同样的钱买到的东西越少（\(Y=MV/P\)）。央行印钱（\(M\uparrow\)）或大家花钱变快（\(V\uparrow\)）时，AD 整条右移。`],
+      ['长期总供给 LRAS', R`垂直竖线（立在 \(\bar Y\)）`, R`长期能生产多少，只取决于机器、工人和技术，和印多少钱、标价多高无关。`],
+      ['短期总供给 SRAS', '水平横线（极端黏性）', R`短期内菜单价格锁死在旧物价 \(P_1\)，来多少单就按原价做多少，短期产出全由需求决定。`]
+    ], { cls: 'wrap' }) + R`
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">3. 需求冲击 vs 供给冲击：为什么石油涨价时央行左右为难？</div>
+      <div class="intuition-grid">
+        <div class="intuition-mini">
+          <b class="tag-ok">需求冲击（央行好办：双赢）</b>
+          <span>大家突然不敢花钱（AD 左移，经济变冷）→ 央行放水增加货币，把 AD 推回原位。结果是<b>同时救回产出、又稳住物价</b>，两个目标不打架。</span>
+        </div>
+        <div class="intuition-mini">
+          <b class="tag-bad">供给冲击（央行两难：滞胀）</b>
+          <span>石油暴涨推高全社会成本（SRAS 上移）→ 出现<b>物价涨 + 产出跌（滞胀）</b>。此时央行被迫二选一：<b>放水救经济</b>（AD 右移）→ 产出回来了，但物价永久飞上天；<b>不动或紧缩稳物价</b>→ 等衰退把物价压回去，失业飙升。</span>
+        </div>
+      </div>
+    </div>`,
   stepsTitle: '从零讲清楚',
   steps: [
     R`<b>经济周期的事实</b>：衰退时 GDP 下降、失业上升，消费和投资都下降（投资降得最猛）。<b>奥肯定律</b>：失业率和 GDP 反向变动，经验式 \[\%\Delta\text{实际 GDP}=3\%-2\times\Delta u\] 失业率每上升 1 个百分点，GDP 增长率比正常（约 3%）低约 2 个百分点。等价说法：产出每高于潜在水平 1%，失业率约低 0.5 个百分点。<b>领先指标</b>：能提前预示经济走向的数据（股价、新订单、建筑许可、消费者预期、首次申领失业金人数……）；<b>同步指标</b>与经济同时变动；<b>滞后指标</b>落后于经济。`,
@@ -1022,6 +1163,32 @@ const KCr = () => eg({ xl: '收入 Y', yl: '计划支出 PE', curves: [{ f: x =>
 L.push({
   id: 'c9', topic: 'c9', tab: '⑨ IS-LM', title: '第 9 章（上）：凯恩斯交叉、IS-LM 和总需求',
   lede: R`第 8 章说短期产出由需求决定，这一章把"需求"拆开：<b>IS 曲线</b>是产品市场（大家买东西），<b>LM 曲线</b>是货币市场（大家持有钱）。两条线一交就同时定出<b>收入 Y</b>和<b>利率 r</b>。这是期末计算题的重灾区：凯恩斯交叉求均衡和乘数、写 IS 和 LM 方程、解均衡、算财政政策的挤出效应。好消息是步骤非常固定。`,
+  intuition: R`
+    <div class="intuition-blk">
+      <div class="intuition-sub">1. 先拆心理恐惧：IS 和 LM 不是天书，就是两张市场价目表</div>
+      <div class="intuition-grid">
+        <div class="intuition-mini">
+          <b class="tag-acc">IS 线 = 实体商品市场（卖货 + 借钱建厂）</b>
+          <span>利率 \(r\) 越低 → 企业借钱越便宜 → 建厂投资 \(I\) 越多 → 社会总产出 \(Y\) 越高。所以 <b>IS 向右下斜</b>。</span>
+          <span>凡是「政府多花钱 \(G\uparrow\) / 减税 \(T\downarrow\) / 大家更爱消费投资」，同一利率下买得更多 → <b>IS 右移</b>。</span>
+        </div>
+        <div class="intuition-mini">
+          <b class="tag-acc">LM 线 = 金融货币市场（留现金 vs 存银行）</b>
+          <span>大家收入 \(Y\) 越高 → 买东西需要多留现金在手里 → 银行里的钱变紧 → 利率 \(r\) 被推高。所以 <b>LM 向右上斜</b>。</span>
+          <span>凡是「央行印钱 \(M\uparrow\)」或「物价跌 \(P\downarrow\) 使手里的钱更值钱（\(M/P\uparrow\)）」，钱变宽松 → <b>LM 右移</b>。</span>
+        </div>
+      </div>
+      <p>两条线相交的那一点，就是实体商品市场和金融货币市场同时平衡时的<b>均衡收入 \(Y\) 和均衡利率 \(r\)</b>。</p>
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">2. 一句大白话讲透「挤出效应」</div>
+      <p>政府大兴土木（\(G\uparrow \to\) IS 右移），按凯恩斯交叉乘数 \(\frac{1}{1-b}\) 本来能拉动很大一截产出；但大家收入涨了就要多留现金、市场上的资金变紧 → <b>利率 \(r\) 被抬高</b> → 私人企业嫌借钱太贵，砍掉了一部分建厂投资（\(I\downarrow\)）。这就是<b>政府花钱把私人投资「挤出去了一块」</b>，所以 IS-LM 下收入涨得比凯恩斯交叉算出来的少。</p>
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">3. 两句大白话讲透「IS-LM 推 AD」和「流动性陷阱」</div>
+      <p><b>IS-LM 怎么推出 AD</b>：物价 \(P\) 涨了 = 手里钞票实际缩水（\(M/P\downarrow\)）→ 市场钱变紧，<b>LM 左移</b> → 利率 \(r\uparrow\)、投资 \(I\downarrow\)、总产出 \(Y\downarrow\)。把不同物价 \(P\) 对应的产出 \(Y\) 连起来，就是向右下斜的 <b>AD 曲线</b>。</p>
+      <p><b>什么是流动性陷阱</b>：名义利率已经跌到 \(i=0\) 的地板上（存银行和揣现金都是 0 利息，不可能降成负利率）。央行再怎么印钱，大家也全揣兜里不买债、不借钱，LM 只在 \(i=0\) 水平段继续右移，<b>完全推不动产出</b>（画图时纵轴一定要改写为名义利率 \(i\)）。</p>
+    </div>`,
   stepsTitle: '从零讲清楚（按这个顺序学）',
   steps: [
     R`<b>凯恩斯交叉</b>：计划支出 \(PE=C(Y-T)+I+G\)，均衡时实际产出 = 计划支出：\(Y=PE\)。图上是 \(PE\) 线和 45° 线的交点。为什么会回到均衡？产出多于需求 → 企业存货堆积 → 减产，反之增产。`,
@@ -1100,6 +1267,28 @@ L.push({
 L.push({
   id: 'c9b', topic: 'c9b', tab: '⑨ 菲利普斯曲线', title: '第 9 章（下）：总供给、菲利普斯曲线和反通胀的代价',
   lede: R`第 8 章把短期总供给画成水平线是"极端版"。这一节说明短期总供给其实<b>向右上倾斜</b>，并把它改写成<b>菲利普斯曲线</b>：短期里通胀和失业此消彼长。考试常考：菲利普斯曲线方程的计算（自然失业率、周期性失业、牺牲率）、适应性预期和理性预期的区别、需求拉动和成本推动型通胀。`,
+  intuition: R`
+    <div class="intuition-blk">
+      <div class="intuition-sub">1. 核心直觉：「短期跷跷板，长期换不来」</div>
+      <p><b>短期（向左下斜）</b>：物价涨得比大家猜的快一点（通胀 \(\pi\uparrow\)），老板卖货卖出高价，但工人的工资合同还没来得及涨 → 老板觉得划算就多招人 → <b>失业率 \(u\) 暂时下降</b>。</p>
+      <p><b>长期（垂直竖线）</b>：工人很快看穿物价涨了（预期通胀 \(E\pi\uparrow\)），要求同步涨工资 → 老板额外利润消失，又把人裁回原样 → <b>长期失业率一定退回自然失业率 \(u^n\)</b>。长期多印钱只换来更高通胀，换不来低失业。</p>
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">2. 把核心公式拆成 3 块人话翻译</div>
+      <div class="calc">\[\pi = E\pi - \beta(u - u^n) + v\]</div>`
+    + tb(['公式里的这一块', '大白话含义', '怎么判断方向'], [
+      [R`① \(E\pi\)（预期通胀）`, '大家心里猜的「惯性通胀」：觉得今年大概涨 5%，定价和谈工资就按 5% 起步。', '预期越高，今年通胀底子越高。'],
+      [R`② \(-\beta(u - u^n)\)（经济冷热）`, R`实际失业 \(u\) 与自然率 \(u^n\) 的差距（周期性失业）带来的拉扯。`, R`经济冷（\(u\gt u^n\)）→ 压低通胀；经济过热（\(u\lt u^n\)）→ 推高通胀（需求拉动）。`],
+      [R`③ \(+v\)（突发倒霉事）`, '石油涨价、天灾等不利供给冲击。', R`成本硬把物价顶上去（\(v\gt 0\)，成本推动）。`]
+    ], { cls: 'wrap' }) + R`
+    </div>
+    <div class="intuition-blk">
+      <div class="intuition-sub">3. 牺牲率怎么算？一步不跳的直白例子</div>
+      <p>假设方程系数 \(\beta = 0.5\)，央行想把通胀硬压低 <b>2 个百分点</b>（比如从 5% 降到 3%）：</p>
+      <p><b>第 1 步（算额外失业）</b>：通胀要压低 2 个百分点，需要忍受 \(2 \div 0.5 = 4\) 个百分点的周期性失业；</p>
+      <p><b>第 2 步（用奥肯定律换算 GDP 损失）</b>：失业每多 1 个百分点，一年 GDP 损失约 2%，所以 4 个百分点失业相当于牺牲 \(4 \times 2\% = 8\%\) 的一年 GDP；</p>
+      <p><b>第 3 步（求牺牲率）</b>：\(\text{牺牲率} = \dfrac{8\%}{2} = 4\)——意思就是每压低 1 个百分点通胀，要牺牲 4% 的年度 GDP。</p>
+    </div>`,
   stepsTitle: '从零讲清楚',
   steps: [
     R`<b>短期总供给方程</b>：\(Y=\bar Y+\alpha(P-EP)\)。物价比大家预期的高，产出就高于自然水平。两个解释：<br>· <b>黏性价格模型</b>：一部分企业不能马上改价格，按预期定价；物价意外上涨时它们的价格相对便宜，卖得多、产得多；<br>· <b>不完全信息模型</b>：生产者只看得见自己产品的价格，分不清"整体涨价"和"我的产品变贵了"，误以为是后者就多生产。`,
@@ -1142,6 +1331,31 @@ L.push({
 L.push({
   id: 'c10', topic: 'c10', tab: '⑩ 宏观政策', title: '第 10 章：宏观政策——该不该管、怎么管、债务和金融',
   lede: R`前面学会了政策"怎么起作用"，这一章讨论"该不该用、怎么用"。几乎全是<b>名词解释和简答/论述</b>：时滞、自动稳定器、卢卡斯批判、时间不一致、规则 vs 相机抉择、李嘉图等价、周期调整的预算赤字、债券和股权融资、金融危机、宏观审慎监管。背熟每个概念的"定义 + 一个例子 + 结论"三件套就能拿分。`,
+  intuition: R`
+    <div class="intuition-blk">
+      <div class="intuition-sub">4 大必考争论：每个用 10 秒生活类比记死</div>
+      <div class="intuition-grid">
+        <div class="intuition-mini">
+          <b class="tag-acc">① 内在时滞 vs 外在时滞</b>
+          <span><b>财政政策（修路/减税）</b>像「开大会批预算」：讨论立法吵架慢（<b>内在时滞长</b>），但钱一发下去消费立竿见影（<b>外在时滞短</b>）。</span>
+          <span><b>货币政策（央行降息）</b>像「行长开个短会就能定」：拍板快（<b>内在时滞短</b>），但企业看到降息再规划建厂要半年一年（<b>外在时滞长</b>）。</span>
+        </div>
+        <div class="intuition-mini">
+          <b class="tag-ok">② 自动稳定器（汽车减震器）</b>
+          <span>不用政府开会拍板，经济一变差、收入一降，累进所得税自动少收、失业救济自动多发，就像汽车减震器遇坑自动缓冲，<b>没有内在时滞</b>。</span>
+        </div>
+        <div class="intuition-mini">
+          <b class="tag-bad">③ 时间不一致性 & 按规则行事</b>
+          <span>像老师开学喊「迟到一律扣分」，真有人迟到又心软放过（相机抉择）→ 全班看穿后都开始迟到。</span>
+          <span>央行喊「绝不通胀」却为短期就业偷偷放水 → 公众看穿后提前涨价，结果<b>通胀更高、就业没好</b>。所以不如立死规矩（如通胀目标制、泰勒规则）绑住手。</span>
+        </div>
+        <div class="intuition-mini">
+          <b class="tag-acc">④ 李嘉图等价 vs 传统观点</b>
+          <span>国家不砍开支、靠借国债今天给你减税 100 元：</span>
+          <span><b>传统观点</b>：你会花掉 \(MPC\times 100\)，刺激消费、减少国民储蓄；<b>李嘉图等价</b>：理性消费者看穿「国债迟早靠以后加税还」，把这 100 元原封不动存起来等交税，消费和国民储蓄<b>都不变</b>。</span>
+        </div>
+      </div>
+    </div>`,
   stepsTitle: '五个问题',
   steps: [
     R`<b>政策应该积极还是消极？</b>支持消极的理由：① <b>时滞</b>。<b>内在时滞</b>：从冲击发生到政策出台（认识问题 + 决策）；<b>外在时滞</b>：从政策出台到影响经济。财政政策内在时滞长（要立法、讨论），外在时滞短；货币政策内在时滞短（央行开会就能定），外在时滞长（利率影响投资要半年以上）。② <b>经济预测很难</b>（领先指标常常报错）。③ <b>卢卡斯批判</b>：政策一变，人们的预期和行为也会变，用旧数据估计的模型预测不准。支持积极的理由：衰退的代价太大，不能什么都不做。<b>自动稳定器</b>（累进所得税、失业保险）不需要决策就能自动起作用，没有内在时滞。`,
@@ -2202,11 +2416,12 @@ function render(id) {
   if (window.MathJax && MathJax.typesetClear) { try { MathJax.typesetClear([view]); } catch (e) {} }
   view.innerHTML = '';
   if (les.home) return renderHome(view);
+  if (les.recite) return renderRecite(view);
   if (les.cards) return renderCards(view);
   if (les.drill) return renderDrill(view);
   if (les.express) return renderExpress(view);
   if (les.terms) return renderTermsPage(view);
-  view.appendChild(card('从零讲', les.title, `<p>${les.lede}</p>${glossary(les)}<h3>${les.stepsTitle || '解题步骤'}</h3><ol class="rules">${les.steps.map(s => `<li>${s}${legend(s, les.topic)}</li>`).join('')}</ol>${les.extra || ''}`));
+  view.appendChild(card('从零讲', les.title, `<p>${les.lede}</p>${les.intuition ? `<div class="intuition-box"><div class="intuition-hd"><b>先听懂人话：这一章到底在讲什么？</b><span>零基础直觉版 · 先看懂再看公式</span></div>${les.intuition}</div>` : ''}${glossary(les)}<h3>${les.stepsTitle || '解题步骤'}</h3><ol class="rules">${les.steps.map(s => `<li>${s}${legend(s, les.topic)}</li>`).join('')}</ol>${les.extra || ''}`));
   les.steppers.forEach(sp => { const c = card('例题', sp.title, ''); c.querySelector('h2').remove(); c.appendChild(stepper({ ...sp, topic: les.topic })); view.appendChild(c); });
   view.appendChild(card('记住', '口诀与易错点', `<div class="grid2"><div><h3>口诀</h3><div class="verse">${les.verse.map(v => `<p>${v}</p>`).join('')}</div></div><div><h3>易错点</h3><ul class="pit">${les.pits.map(p => `<li>${p}</li>`).join('')}</ul></div></div>`));
   view.appendChild(card('自测', '出题考我', quiz(les.quiz)));
@@ -2225,22 +2440,26 @@ function render(id) {
 }
 
 /* ======================= 首页 / 速刷 / 口诀卡数据 ======================= */
-L.unshift({ id: 'map', tab: '考点地图', home: true });
+L.unshift({ id: 'map', tab: '考点地图', home: true }, { id: 'recite', tab: '背诵提纲', recite: true });
 L.push({ id: 'express', tab: '⚡ 考前速刷', express: true }, { id: 'drill', tab: '✎ 刷题', drill: true }, { id: 'terms', tab: '📖 名词解释', terms: true }, { id: 'cards', tab: '口诀总卡', cards: true });
 
 const HOT = { c6: 1, c7: 1, c8: 1, c9: 1, c9b: 1, c10: 1 };
 const DESC = { c0: '零基础先看：图怎么读、全书地图', c1: 'GDP、CPI、失业率怎么算', c2: '储蓄 = 投资，挤出效应', c3: '货币乘数、资产负债表', c4: '数量方程 + 费雪方程', c5: 'S − I = NX，汇率', c6: '自然失业率 s/(s+f)、最低工资', c7: '索洛：稳态、黄金律（计算重点）', c8: 'AD-AS、奥肯定律、冲击', c9: '凯恩斯交叉、IS-LM（计算重点）', c9b: '菲利普斯曲线、牺牲率', c10: '时滞、规则、李嘉图等价（简答重点）' };
 function renderHome(view) {
+  const coreIds = getOutlineCoreIds();
+  const rcDone = coreIds.filter(id => RC_ST[id] === 'mastered').length;
   view.appendChild(card('考什么', '期末范围和题型', `<div class="focus">范围：《宏观经济学学习指导教程》<b>第 1–10 章</b>。题型和期中差不多：<b>名词解释</b>（解释题）、<b>计算题</b>、<b>分析/画图题</b>、<b>简答/论述题</b>。期中已经考过第 1–5 章，期末新增的第 6–10 章（蓝框）大概率是重点，尤其是<b>索洛模型和 IS-LM 的计算</b>、<b>AD-AS 和菲利普斯曲线的分析</b>、<b>第 10 章的简答</b>。</div>
+    <div class="rc-cta"><div class="rc-cta-txt"><b>背诵提纲 · 分章知识点手册</b><span>按第 1–10 章整理核心名词、必背公式传导链与 A 卷简答画图要点，支持全文阅读、挖空背诵、抽卡自测与打印 PDF · 已背 ${rcDone} / ${coreIds.length}</span></div><button type="button" class="rc-cta-btn">进入背诵提纲</button></div>
     <p>每一课都是"零基础版"：先用大白话讲这个东西是什么、为什么，再把公式一个个拆开，最后一步一步点例题动画（图会跟着变：灰色虚线是旧的，红色是新的）。</p>
     <div class="map">${L.filter(l => l.topic).map(l => `<button type="button" class="${HOT[l.id] ? 'hot' : ''}" data-id="${l.id}"><b>${l.tab}</b><span>${DESC[l.id] || ''}</span><span class="dim">${PB.filter(p => p.topic === l.topic).length} 道大题 · ${TERMS.filter(t => t.topic === l.topic).length} 个名词</span></button>`).join('')}</div>`));
+  view.querySelector('.rc-cta-btn').onclick = () => { location.hash = 'recite'; };
   view.querySelectorAll('.map button').forEach(b => b.onclick = () => { location.hash = b.dataset.id; });
   const AQ = ALLQ(), all = AQ.length, done = AQ.filter(x => DST[x.id] === 'ok').length;
   view.appendChild(card('怎么用', '建议的复习顺序（零基础）', `<ol class="rules">
     <li>先看 <a href="#c0">⓪ 零基础入门</a>（10 分钟）：学会看图，知道全书在讲什么。</li>
     <li>按顺序过每一课：读"从零讲" → 点例题动画（▷ 自动播放也行）→ 做"出题考我"。第 1–5 章期中学过，可以快一点；第 6–10 章慢慢看。</li>
+    <li>集中背诵用 <a href="#recite">背诵提纲</a>：分章直列核心名词、公式传导链与 A 卷简答画图要点，可一键挖空背诵、抽卡自测或打印成 PDF。</li>
     <li>去 <a href="#express">⚡ 考前速刷</a>：每个题型一道代表题，做完标「会了 / 还不会」。</li>
-    <li>每天背一组 <a href="#terms">📖 名词解释</a>，不会的会进错题本。</li>
     <li>不会的去 <a href="#drill">✎ 刷题</a> 里按章节多做几道；考前一晚只看 <a href="#cards">口诀总卡</a> 和公式速查。</li></ol>
     <p class="syncnote dim" data-st="${SYNC.state}">${SYNC_TXT[SYNC.state]}</p><p class="dim">题库进度：已掌握 ${done} / ${all}（大题 ${PB.length}、名词解释 ${TERMS.length}、判断 ${TF.length}）。</p>`));
 }
@@ -2274,7 +2493,7 @@ const KCARDS = [
   { k: '第 10 章 政策', v: '内在时滞财政长，外在时滞货币长；时间不一致 → 规则；李嘉图：减税全存起来，国民储蓄不变。', ex: R`发债减税 100：传统观点国民储蓄 \(-MPC\times100\)；李嘉图 0`, bad: R`时滞长短搞反；李嘉图等价说成刺激消费。` }
 ];
 
-const FSHEET = tb(['章', '公式', '用途'], [
+const FSHEET_ROWS = [
   ['1', R`\(Y=C+I+G+NX\)；平减指数 \(=\frac{\text{名义}}{\text{实际}}\times100\)；失业率 \(=\frac{U}{E+U}\)`, 'GDP、物价、失业'],
   ['2', R`私人储蓄 \(Y-T-C\)，公共储蓄 \(T-G\)，\(S=Y-C-G=I(r)\)；\(MPL=W/P\)`, '可贷资金'],
   ['3', R`\(M=C+D\)，\(B=C+R\)，\(m=\frac{cr+1}{cr+rr}\)，\(M=mB\)；杠杆率 \(=\frac{\text{资产}}{\text{资本}}\)`, '货币供给'],
@@ -2285,7 +2504,980 @@ const FSHEET = tb(['章', '公式', '用途'], [
   ['8', R`\(Y=MV/P\)（AD）；\(\%\Delta Y=3\%-2\Delta u\)（奥肯）`, '波动'],
   ['9', R`\(\frac{\Delta Y}{\Delta G}=\frac1{1-b}\)，\(\frac{\Delta Y}{\Delta T}=\frac{-b}{1-b}\)；IS：\(Y=C(Y-T)+I(r)+G\)；LM：\(\frac MP=L(r,Y)\)`, 'IS-LM'],
   ['9', R`\(Y=\bar Y+\alpha(P-EP)\)；\(\pi=E\pi-\beta(u-u^n)+v\)；牺牲率 \(=\frac{\text{产出损失 \%}}{\text{通胀下降}}\)`, '总供给、菲利普斯']
-], { cls: 'wrap' });
+];
+const FSHEET = tb(['章', '公式', '用途'], FSHEET_ROWS, { cls: 'wrap' });
+
+/* ======================= 背诵提纲与抽卡自测模块 ======================= */
+const RKEY = 'review_hub_hongjing_recite_v1';
+let RC_ST = {};
+const RS = {
+  viewMode: 'outline',
+  cloze: false,
+  clozeAllOpen: false,
+  coreOnly: false,
+  scope: 'all',
+  cat: 'all',
+  termScope: 'hot',
+  onlyUnmastered: false,
+  queue: [],
+  idx: 0,
+  flipped: false,
+  hintOpen: false,
+  toast: '',
+  sig: ''
+};
+try {
+  const ro = JSON.parse(localStorage.getItem(RKEY) || '{}') || {};
+  RC_ST = (ro.st && typeof ro.st === 'object') ? ro.st : {};
+  if (['outline', 'flash'].includes(ro.viewMode)) RS.viewMode = ro.viewMode;
+  RS.cloze = !!ro.cloze;
+  RS.coreOnly = !!ro.coreOnly;
+  if (['all', 'p1', 'p2', 'special'].includes(ro.scope)) RS.scope = ro.scope;
+  if (['all', 'hot_terms', 'a_short', 'formulas', 'chains'].includes(ro.cat)) RS.cat = ro.cat;
+  if (['hot', 'all'].includes(ro.termScope)) RS.termScope = ro.termScope;
+  RS.onlyUnmastered = !!ro.onlyUnmastered;
+} catch (e) { RC_ST = {}; }
+function saveRC() {
+  try {
+    localStorage.setItem(RKEY, JSON.stringify({
+      st: RC_ST,
+      viewMode: RS.viewMode,
+      cloze: RS.cloze,
+      coreOnly: RS.coreOnly,
+      scope: RS.scope,
+      cat: RS.cat,
+      termScope: RS.termScope,
+      onlyUnmastered: RS.onlyUnmastered
+    }));
+  } catch (e) {}
+}
+function reMJ(el) {
+  if (window.MathJax && MathJax.typesetClear && el) {
+    try { MathJax.typesetClear([el]); } catch (e) {}
+  }
+  if (MJ && typeof MJ.schedule === 'function') MJ.schedule();
+}
+
+const RC_CATS = [
+  { id: 'all', label: '全部高频' },
+  { id: 'hot_terms', label: '高频名词' },
+  { id: 'a_short', label: 'A卷简答画图' },
+  { id: 'formulas', label: '公式口诀' },
+  { id: 'chains', label: '传导链' }
+];
+
+const RC_ASHORT = [
+  {
+    id: 'as-trap', cat: 'a_short', topic: 'c9', badge: 'A卷简答画图 · 第9章',
+    q: '流动性陷阱：定义、原因、画图要点及预期通缩影响',
+    hint: R`纵轴必须写<b>名义利率 \(i\)</b>；零下限原因 + LM 水平段 + \(r=i-E\pi\) 推 IS 左移。`,
+    ans: R`<p>1. <b>定义</b>：当<b>名义利率 \(i\) 降至 0（零下限）</b>没有降息空间时，央行继续增加货币供给对产出已无影响，<b>扩张性货币政策失效</b>。</p>
+      <p>2. <b>原因</b>：名义利率不能降到 0 以下，因为负名义利率意味着存钱倒贴利息，公众宁愿<b>持有现金</b>也不存银行。</p>
+      <p>3. <b>画图要点</b>：IS-LM 图<b>纵轴改写为名义利率 \(i\)</b>、横轴产出 \(Y\)；LM 右移至 \(i=0\) 后，继续印钱只在<b>水平段右移</b>，均衡产出停在 \(Y'\) 不再增加。</p>
+      <p>4. <b>预期通缩危害</b>：若 \(i=0\) 时出现<b>预期通缩 \(E\pi\lt0\)</b>，则<b>实际利率 \(r=i-E\pi\) 上升</b> → 抑制投资 → <b>IS 曲线左移</b> → 产出进一步收缩，货币政策仍无效。</p>`,
+    tip: R`利息降到 0 没法再降，印再多钱公众都持有现金不动；若再出现预期通缩，实际借贷成本反而抬高。`,
+    pit: R`画图纵轴易错写成实际利率 \(r\)，本题必须写<b>名义利率 \(i\)</b>。`
+  },
+  {
+    id: 'as-islm-ad', cat: 'a_short', topic: 'c9', badge: 'A卷简答画图 · 第9章',
+    q: '画图简述如何由 IS-LM 模型推导出总需求曲线 AD',
+    hint: R`放松价格固定假设：\(P\uparrow\to M/P\downarrow\to\text{LM 左移}\to r\uparrow\to I\downarrow\to Y\downarrow\)；三图上下对齐。`,
+    ans: R`<p>1. <b>推导逻辑链</b>：物价水平 <b>\(P\uparrow\)</b> → 实际货币余额 <b>\(M/P\downarrow\)</b> → <b>LM 曲线左移</b>（IS 不动）→ 均衡利率 <b>\(r\uparrow\)</b> → 投资 <b>\(I\downarrow\)</b> → 均衡产出 <b>\(Y\downarrow\)</b>。</p>
+      <p>2. <b>三图联动要点</b>：先画<b>实际货币余额市场</b>（\(M/P\) 竖线左移、利率升），向右对齐画 <b>IS-LM 图</b>（LM 左移、产出从 \(Y_1\) 降至 \(Y_2\)），正下方对齐画 <b>AD 图</b>（连接 \((Y_1,P_1)\) 与 \((Y_2,P_2)\) 得<b>向右下方倾斜的 AD 曲线</b>）。</p>
+      <p>3. <b>与数量方程推法对比</b>：数量方程 \(MV=PY\) 假设流通速度 \(V\) 固定；IS-LM 推法揭示了通过<b>利率和投资</b>传导的机制。</p>`,
+    tip: R`物价涨、钱缩水、LM 左移利率升、投资降、产出落，上下对齐连 AD。`,
+    pit: R`物价变化动的是 <b>LM 曲线</b>（不是 IS 曲线），且 \(P\) 与 \(Y\) 反向变动对应同一条 AD 上的点移动。`
+  },
+  {
+    id: 'as-mult', cat: 'a_short', topic: 'c3', badge: 'A卷简答 · 第3章',
+    q: '货币乘数公式、决定因素（含超额准备金）及央行工具',
+    hint: R`\(M=mB\)，\(m=\frac{cr+1}{cr+rr}\)；重点写出 \(rr\) 的两大构成。`,
+    ans: R`<p>1. <b>核心公式</b>：\(M=mB\)，其中基础货币 <b>\(B=C+R\)</b>，货币乘数 <b>\(m=\dfrac{cr+1}{cr+rr}\)</b>（\(cr=C/D\) 通货存款比，\(rr=R/D\) 准备金存款比）。</p>
+      <p>2. <b>准备金率 \(rr\) 的两项构成（独立给分点）</b>：由央行规定的<b>法定准备金率</b> + 银行自愿持有的<b>超额准备金率</b>组成。</p>
+      <p>3. <b>变动规律</b>：\(cr\uparrow\)（公众多持现）或 \(rr\uparrow\)（提高法定准备金率或银行惜贷增加<b>超额准备金</b>）→ <b>\(m\downarrow\to M\downarrow\)</b>；央行<b>公开市场买入债券</b> → \(B\uparrow\to M\uparrow\)。</p>`,
+    tip: R`钱留在银行体系反复放贷才能派生存款，取现（\(cr\uparrow\)）或囤积超额准备金（\(rr\uparrow\)）都会拉低乘数。`,
+    pit: R`"通货占货币供给 \(1/3\)" 时 \(C/(C+D)=1/3\Rightarrow cr=C/D=1/2\)，不是 \(1/3\)；简答切勿漏写<b>超额准备金</b>。`
+  },
+  {
+    id: 'as-lasp', cat: 'a_short', topic: 'c1', badge: 'A卷简答 · 第1章',
+    q: '举例简述拉氏指数（CPI）与帕氏指数（GDP 平减指数）的区别',
+    hint: R`固定基年篮子 vs 可变当年篮子；替代效应导致高估 vs 低估；牛肉与鸡肉举例。`,
+    ans: R`<p>1. <b>定义与代表</b>：<b>拉氏指数</b>采用<b>固定的基年商品篮子</b>（典型代表：<b>CPI</b>）；<b>帕氏指数</b>采用<b>可变的当年商品篮子</b>（典型代表：<b>GDP 平减指数</b>）。</p>
+      <p>2. <b>偏误方向与举例</b>：价格相对变动时，假设<b>牛肉大涨价</b>，消费者减少牛肉、改买便宜的鸡肉（<b>替代效应</b>）。拉氏指数仍按原多牛肉篮子计算，<b>高估</b>生活成本上升；帕氏指数按改吃鸡肉后的当年篮子计算，忽略放弃牛肉的福利损失，<b>低估</b>生活成本上升。</p>
+      <p>3. <b>统计范围补充</b>：CPI 仅含消费品但<b>包含进口消费品</b>；GDP 平减指数含所有国内最终产品（含投资品、政府购买）但<b>不含进口品</b>。</p>`,
+    tip: R`拉氏固定（CPI）高估；帕氏可变（平减指数）低估；进口消费品只进 CPI。`
+  },
+  {
+    id: 'as-solow', cat: 'a_short', topic: 'c7', badge: 'A卷必背 · 第7章',
+    q: '索洛模型 6 行稳态增长率表、核心方程与黄金律判别',
+    hint: R`稳态方程 \(sf(k^*)=(\delta+n+g)k^*\)；有效人均 = 0，人均 = \(g\)，总量 = \(n+g\)；黄金律 \(MPK=\delta+n+g\)。`,
+    ans: tb(['稳态变量', '符号', '稳态增长率'], [
+      ['有效工人人均资本', R`\(k=K/(LE)\)`, '<b>0</b>'],
+      ['有效工人人均产出', R`\(y=Y/(LE)\)`, '<b>0</b>'],
+      ['人均资本', R`\(K/L\)`, R`<b>\(g\)</b>`],
+      ['人均产出', R`\(Y/L\)`, R`<b>\(g\)</b>`],
+      ['总资本', R`\(K\)`, R`<b>\(n+g\)</b>`],
+      ['总产出', R`\(Y\)`, R`<b>\(n+g\)</b>`]
+    ], { l: true }) + R`
+      <p>1. <b>核心稳态方程</b>：<b>\(sf(k^*)=(\delta+n+g)k^*\)</b>；储蓄率 \(s\uparrow\) 只有<b>水平效应</b>，长期人均产出持续增长只能靠<b>技术进步率 \(g\)</b>。</p>
+      <p>2. <b>黄金律稳态</b>：使稳态人均消费最大化的条件为 <b>\(MPK=\delta+n+g\)</b>（柯布-道格拉斯生产函数下 <b>\(s_{gold}=\alpha\)</b>）。若当前 \(MPK\gt\delta+n+g\)，说明资本偏少，应<b>提高储蓄率</b>；反之降低。</p>`,
+    tip: R`有效归零、人均看 \(g\)、总量 \(n+g\)；储蓄只改高度、技术决定长期斜率。`
+  },
+  {
+    id: 'as-unemp', cat: 'a_short', topic: 'c6', badge: 'A卷简答 · 第6章',
+    q: '自然失业率公式推导与三种失业类型（含成因）',
+    hint: R`稳态流入 = 流出 \(sE=fU\)；摩擦性、结构性（工资刚性三因）、周期性。`,
+    ans: R`<p>1. <b>稳态自然失业率推导</b>：稳态时每月失业人数 = 就职人数，即 <b>\(sE=fU\)</b>，代入 \(E=L-U\) 得 \(s(L-U)=fU\Rightarrow\) <b>\(u^*=\dfrac{U}{L}=\dfrac{s}{s+f}\)</b>（\(s\) 离职率，\(f\) 就职率）。</p>
+      <p>2. <b>摩擦性失业</b>：工人与岗位匹配需要<b>搜寻时间</b>（信息不完全、<b>部门转移</b>）；<b>失业保险</b>降低找工作积极性（\(f\downarrow\)）会推高它。</p>
+      <p>3. <b>结构性失业</b>：<b>实际工资刚性</b>使工资高于均衡水平、供大于求。三大原因：<b>最低工资法</b>、<b>工会与集体谈判</b>、<b>效率工资</b>（企业自愿付高薪以改善健康、降离职、防逆向选择、防偷懒）。</p>
+      <p>4. <b>周期性失业</b>：短期总需求不足导致实际失业率偏离自然失业率的部分。</p>`,
+    tip: R`摩擦性 = 找工作耗时间；结构性 = 工资降不下来（最低工资、工会、效率工资）。`
+  },
+  {
+    id: 'as-infl', cat: 'a_short', topic: 'c4', badge: 'A卷简答 · 第4章',
+    q: '通货膨胀的 6 种社会成本（可预期 5 种 + 未预期 1 种）',
+    hint: R`鞋底、菜单、相对价格、税收扭曲、计价单位 + 财富再分配；附一个可能好处。`,
+    ans: R`<p>1. <b>可预期通胀的 5 种成本</b>：</p>
+      <p>· <b>鞋底成本</b>：名义利率上升使人们少持现金、频繁跑银行的时间精力成本；</p>
+      <p>· <b>菜单成本</b>：企业频繁调整报价、重印价目表的成本；</p>
+      <p>· <b>相对价格变动导致资源错配</b>：企业不同步调价扭曲微观资源配置；</p>
+      <p>· <b>税收扭曲</b>：税法对名义收益（而非实际收益）征税，加重实际税负；</p>
+      <p>· <b>计价单位不稳定的不便</b>：货币尺度变化增加长期合约与财务规划困难。</p>
+      <p>2. <b>未预期通胀的成本</b>：<b>财富在债权人与债务人之间任意再分配</b>（实际通胀高于预期时，<b>债务人获益、债权人受损</b>；损害固定养老金领取者）。</p>
+      <p>3. <b>温和通胀的一个好处</b>：在名义工资有向下刚性时，允许实际工资下调，<b>润滑劳动市场</b>。</p>`,
+    tip: R`可预期五项：鞋底、菜单、相对价格、税收、计价单位；未预期一项：债主受损、债务人获益。`
+  },
+  {
+    id: 'as-pc', cat: 'a_short', topic: 'c9b', badge: 'A卷简答计算 · 第9章下',
+    q: '菲利普斯曲线（短期 vs 长期）、牺牲率与两种预期',
+    hint: R`\(\pi=E\pi-\beta(u-u^n)+v\)；牺牲率需结合奥肯定律；适应性预期 vs 理性预期。`,
+    ans: R`<p>1. <b>方程</b>：<b>\(\pi=E\pi-\beta(u-u^n)+v\)</b>，通胀由<b>预期通胀 \(E\pi\)</b>、<b>周期性失业 \((u-u^n)\)</b> 和<b>供给冲击 \(v\)</b> 决定。</p>
+      <p>2. <b>短期 vs 长期</b>：短期 \(E\pi\) 固定，通胀与失业存在<b>反向权衡</b>（向右下方倾斜）；长期中预期调整至 \(E\pi=\pi\)，失业回到自然率 \(u^n\)，<b>长期菲利普斯曲线垂直</b>（无权衡）。</p>
+      <p>3. <b>牺牲率</b>：为使通胀下降 1 个百分点必须放弃的<b>一年实际 GDP 百分比</b>。算法：先由 PC 得降 1% 通胀需 \(1/\beta\) 点周期性失业，再按奥肯定律（系数 2）换算为产出损失 <b>\(2/\beta\%\)</b>。</p>
+      <p>4. <b>预期差异</b>：<b>适应性预期</b>（\(E\pi=\pi_{-1}\)）导致通胀惯性、反通胀代价高；<b>理性预期</b>下若政策<b>可信</b>，\(E\pi\) 迅速下降，牺牲率可很小。</p>`,
+    tip: R`计算牺牲率切勿停在失业率百分点，务必乘奥肯系数 2 换算成 GDP 损失百分比。`
+  },
+  {
+    id: 'as-lag', cat: 'a_short', topic: 'c10', badge: 'A卷简答 · 第10章',
+    q: '财政政策 vs 货币政策时滞比较、自动稳定器与卢卡斯批判',
+    hint: R`内在时滞谁长、外在时滞谁长；自动稳定器为何无内在时滞；卢卡斯批判的核心。`,
+    ans: R`<p>1. <b>内在时滞（认识 + 决策）</b>：<b>财政政策更长</b>（增减税与预算须经提案、讨论、立法程序）；货币政策很短（央行会议即可决定）。</p>
+      <p>2. <b>外在时滞（出台 → 生效）</b>：<b>货币政策更长</b>（利率传导至企业投资与产出往往需半年以上）；财政政策较短（政府购买直接进入总需求）。</p>
+      <p>3. <b>政策含义</b>：长且不确定的时滞可能使积极稳定化政策变成顺周期放大波动。</p>
+      <p>4. <b>自动稳定器</b>：如<b>累进所得税、失业保险</b>，经济下行时自动减税增支，<b>没有内在时滞</b>。</p>
+      <p>5. <b>卢卡斯批判</b>：政策改变会同时改变公众<b>预期与行为</b>，故不能用历史数据估计的旧模型直接预测新政策效果。</p>`,
+    tip: R`内财外货（内在财政长，外在货币长）；自动稳定器无内在时滞。`
+  },
+  {
+    id: 'as-ti', cat: 'a_short', topic: 'c10', badge: 'A卷简答 · 第10章',
+    q: '什么是时间不一致性？为什么主张按规则而非相机抉择？',
+    hint: R`事前承诺最优 → 公众行动后事后反悔 → 公众看穿失效；务必举央行低通胀例子。`,
+    ans: R`<p>1. <b>定义</b>：政策制定者<b>事前宣布的最优政策</b>，在公众据此形成预期并采取行动后，<b>事后不再是最优的</b>，因而有动机违背承诺。</p>
+      <p>2. <b>经典例子（必写）</b>：央行事前承诺保持<b>低通胀</b>；若公众相信并签下低工资合约，央行事后就有动机<b>增发货币制造意外通胀</b>以暂时压低失业率。但理性公众会预见这一点而直接要求高工资，最终结果是<b>失业没降、通胀却更高</b>。</p>
+      <p>3. <b>为何主张规则</b>：按<b>规则</b>行事（如固定货币增长率、<b>通货膨胀目标制</b>、泰勒规则）并保障央行独立性，可约束事后反悔动机、建立<b>可信度</b>，同时防止政治性经济周期与决策失误。</p>`,
+    tip: R`事前承诺与事后激励冲突，公众看穿后承诺失效，故需要规则来锁定承诺。`
+  },
+  {
+    id: 'as-ric', cat: 'a_short', topic: 'c10', badge: 'A卷简答 · 第10章',
+    q: '债务融资减税：传统观点 vs 李嘉图等价（含三大反驳）',
+    hint: R`比较公共储蓄、私人储蓄、国民储蓄、利率与投资的变化，再写三条反驳理由。`,
+    ans: tb(['影响变量（减税 ΔT）', '传统观点', '李嘉图等价'], [
+      ['公共储蓄 T−G', '<b>下降 ΔT</b>', '<b>下降 ΔT</b>'],
+      ['私人储蓄 Y−T−C', R`<b>上升 \((1-MPC)\Delta T\)</b>`, '<b>上升 ΔT（全存起来）</b>'],
+      ['国民储蓄 S', R`<b>下降 \(MPC\cdot\Delta T\)</b>`, '<b>不变</b>'],
+      ['利率 r 与投资 I', '<b>短期 AD↑；长期 r↑、I 被挤出</b>', '<b>r、I、C 均不变</b>']
+    ], { l: true }) + R`
+      <p>1. <b>李嘉图等价逻辑</b>：理性有远见的消费者知道<b>今天借债减税 = 未来加税还债</b>，终身税负未减，于是把减税全部存起来准备交未来税，<b>私人储蓄增加恰好抵消公共储蓄减少</b>。</p>
+      <p>2. <b>三大反驳（现实中为何常不成立）</b>：<b>消费者短视</b>（未意识到未来增税）、<b>借贷约束</b>（缺钱者拿到减税会立刻消费）、<b>代际问题</b>（未来税由下一代承担，未必留足遗产）。</p>`,
+    tip: R`传统观点认为减税刺激消费、挤出投资；李嘉图等价认为减税全存起来，储蓄与利率均不变。`
+  },
+  {
+    id: 'as-trade', cat: 'a_short', topic: 'c5', badge: 'A卷简答分析 · 第5章',
+    q: '小型开放经济中，贸易保护（关税/配额）为何不能改善净出口 NX？',
+    hint: R`从恒等式 \(NX=S-I(r^*)\) 切入：\(S\) 与 \(I\) 不变 → \(NX(\varepsilon)\) 右移 → 实际汇率 \(\varepsilon\uparrow\) 抵消。`,
+    ans: R`<p>1. <b>均衡决定</b>：小型开放经济长期中 <b>\(NX=S-I(r^*)\)</b>，净出口完全由国内国民储蓄 \(S\) 与世界利率下的投资 \(I(r^*)\) 之差决定。</p>
+      <p>2. <b>冲击分析</b>：提高关税或实行进口配额<b>既不改变国民储蓄 \(S\)，也不改变投资 \(I(r^*)\)</b>，因此竖直的 <b>\(S-I\) 线不动</b>。</p>
+      <p>3. <b>汇率抵消机制</b>：贸易保护减少进口需求，使 <b>\(NX(\varepsilon)\) 曲线向右移动</b> → 均衡<b>实际汇率 \(\varepsilon\) 上升（本币实际升值）</b> → 本国产品相对变贵、国际竞争力下降 → <b>出口减少、进口回升</b>，<b>完全抵消</b>了贸易保护的初始效应。</p>
+      <p>4. <b>最终结果</b>：<b>净出口 \(NX\) 不变</b>，但出口和进口<b>同时萎缩</b>，贸易总规模下降。</p>`,
+    tip: R`关税不动 \(S\) 和 \(I\)，\(NX\) 曲线右移只推高实际汇率，出口受抑完全抵消保护效果。`
+  },
+  {
+    id: 'as-case', cat: 'a_short', topic: 'c10', badge: '期末案例模板 · 第10章',
+    q: '期末案例分析模板：中国宏观经济高质量发展的 5 大原理映射',
+    hint: R`短期稳需求（政策工具箱 + 稳楼市股市）+ 长期促增长（城镇化 + 城乡融合 + 科技创新）。`,
+    ans: R`<p>1. <b>用好宏观政策工具箱</b>：<b>积极财政政策</b>（减税、专项债，IS 右移）+ <b>适度宽松货币政策</b>（降准降息、公开市场操作，LM 右移）协同发力，稳短期总需求与就业，同时注意政策时滞与挤出效应。</p>
+      <p>2. <b>稳住楼市股市</b>：通过<b>财富效应</b>稳消费 \(C\)、改善融资条件稳投资 \(I\)，防范金融危机与信贷紧缩（第 10 章）。</p>
+      <p>3. <b>新型城镇化与乡村振兴</b>：畅通劳动力和资本跨区域流动，扩大内需、降低部门转移带来的<b>摩擦性与结构性失业</b>（第 6 章）。</p>
+      <p>4. <b>促进城乡融合发展</b>：缩小收入差距，提高中低收入群体<b>边际消费倾向 \(MPC\)</b>，释放消费潜力。</p>
+      <p>5. <b>科技创新推动资源充分利用</b>：由<b>索洛模型</b>知资本积累受边际报酬递减限制只能改水平，长期人均持续增长只能靠<b>技术进步 \(g\) 与全要素生产率（TFP）</b>（第 7 章）。</p>`,
+    tip: R`作答四原则：分条标号、宁详不简、先写宏观原理后扣材料、字母交代中文含义。`
+  }
+];
+
+const RC_CHAINS = [
+  {
+    id: 'ch-g-closed', cat: 'chains', topic: 'c2', badge: '传导链 · 第2章（封闭古典）',
+    q: '封闭古典长期：扩张性财政政策（G↑ 或 T↓）的完整传导与图形',
+    hint: R`可贷资金市场：\(S=Y-C-G\) 竖线左移，\(I(r)\) 下斜；注意完全挤出。`,
+    ans: R`<div class="chain"><span class="hi">G↑（或 T↓）</span><i>→</i><span>国民储蓄 S↓</span><i>→</i><span class="rd">可贷资金供给 S 左移</span><i>→</i><span>实际利率 r↑</span><i>→</i><span class="rd">投资 I↓（完全挤出）</span></div>
+      <p><b>定量要点</b>：\(Y\) 固定在 \(\bar Y\)。若 \(\Delta G\gt0\)，\(\Delta S=-\Delta G\Rightarrow\Delta I=-\Delta G\)（<b>100% 挤出</b>）；若减税 \(\Delta T\lt0\)，消费增加 \(-MPC\cdot\Delta T\)，故 <b>\(\Delta S=MPC\cdot\Delta T\)</b>（下降 \(MPC\times|\Delta T|\)）。</p>`,
+    tip: R`图形：横轴 \(S,I\)、纵轴 \(r\)；竖线 \(S\) 左移，沿下斜的 \(I(r)\) 线向左上方滑行。`
+  },
+  {
+    id: 'ch-g-soe', cat: 'chains', topic: 'c5', badge: '传导链 · 第5章（小型开放）',
+    q: '小型开放经济：国内财政扩张（G↑ 或 T↓）对储蓄、汇率与净出口的传导',
+    hint: R`利率锁死在 \(r=r^*\)，投资不变；挤压的是净出口 \(NX\)。`,
+    ans: R`<div class="chain"><span class="hi">G↑（或 T↓）</span><i>→</i><span>国民储蓄 S↓</span><i>→</i><span class="rd">S−I 竖线左移</span><i>→</i><span>外汇市场本币供给↓</span><i>→</i><span class="rd">实际汇率 ε↑（本币升值）</span><i>→</i><span class="rd">净出口 NX↓</span></div>
+      <p><b>核心结论</b>：\(r=r^*\) 不变，国内投资 \(I(r^*)\) <b>不变</b>；财政扩张在小型开放经济中不挤出投资，而是<b>挤出净出口（引发贸易赤字）</b>。</p>`,
+    tip: R`对比外国财政扩张：外国 \(S^*\downarrow\to\) 世界利率 <b>\(r^*\uparrow\)</b> → 本国 \(I(r^*)\downarrow\to S-I\) <b>右移</b> → \(\varepsilon\downarrow\to NX\uparrow\)。`
+  },
+  {
+    id: 'ch-g-loe', cat: 'chains', topic: 'c5', badge: '传导链 · 第5章（大型开放）',
+    q: '大型开放经济：扩张性财政政策的两联图传导机制',
+    hint: R`同时影响世界利率：可贷资金图 \(S=I(r)+NCO(r)\) + 外汇市场图 \(NCO=NX(\varepsilon)\)。`,
+    ans: R`<div class="chain"><span class="hi">G↑ 或 T↓</span><i>→</i><span>S↓（可贷资金供给左移）</span><i>→</i><span class="rd">国内利率 r↑</span><i>→</i><span>I↓ 且 NCO↓</span><i>→</i><span class="rd">外汇市场 NCO 左移</span><i>→</i><span>实际汇率 ε↑</span><i>→</i><span class="rd">NX↓</span></div>
+      <p><b>结论</b>：大型开放经济介于封闭与小型开放之间，财政扩张<b>同时挤出国内投资 \(I\) 和净出口 \(NX\)</b>（但每一项的挤出幅度都小于极端情形）。</p>`,
+    tip: R`两联图联动：左图（可贷资金）定 \(r\)，中间 \(NCO(r)\) 传给右图（外汇市场）定 \(\varepsilon\) 与 \(NX\)。`
+  },
+  {
+    id: 'ch-g-islm', cat: 'chains', topic: 'c9', badge: '传导链 · 第9章（IS-LM）',
+    q: '短期 IS-LM 模型：扩张性财政政策（G↑ 或 T↓）的传导与部分挤出',
+    hint: R`IS 右移 → \(Y\uparrow\) 拉高货币需求 → \(r\uparrow\) 反噬部分投资。`,
+    ans: R`<div class="chain"><span class="hi">G↑ 或 T↓</span><i>→</i><span>计划支出 PE↑</span><i>→</i><span class="hi">IS 曲线右移</span><i>→</i><span>收入 Y↑</span><i>→</i><span>货币需求 L(r,Y)↑</span><i>→</i><span class="rd">利率 r↑</span><i>→</i><span class="rd">投资 I↓（部分挤出）</span></div>
+      <p><b>最终结果</b>：均衡收入 <b>\(Y\uparrow\)</b>，均衡利率 <b>\(r\uparrow\)</b>；但由于利率上升挤出部分投资，产出增幅<b>小于</b>利率不变时的凯恩斯交叉乘数 \(\frac{\Delta G}{1-MPC}\)。</p>`,
+    tip: R`若央行同时扩张货币（LM 右移）维持利率不变，则无挤出、实现完全乘数效应。`
+  },
+  {
+    id: 'ch-m-islm', cat: 'chains', topic: 'c9', badge: '传导链 · 第9章（IS-LM）',
+    q: '短期 IS-LM 模型：扩张性货币政策（M↑）的货币传导机制',
+    hint: R`LM 右移 → 利率降 → 投资升 → 产出升；注意与流动性陷阱的边界。`,
+    ans: R`<div class="chain"><span class="hi">央行 M↑</span><i>→</i><span>实际货币余额 M/P↑</span><i>→</i><span class="hi">LM 曲线右移</span><i>→</i><span>均衡利率 r↓</span><i>→</i><span>投资 I↑</span><i>→</i><span>计划支出 PE↑</span><i>→</i><span class="hi">均衡产出 Y↑</span></div>
+      <p><b>结论与边界</b>：货币政策通过<b>利率—投资渠道</b>刺激总需求（\(r\downarrow, Y\uparrow\)）。例外：处于<b>流动性陷阱（\(i=0\)）</b>时 LM 水平段右移，利率降不动、传导中断。</p>`,
+    tip: R`印钱 LM 右移，利率降、投资升、产出升；零下限时失效。`
+  },
+  {
+    id: 'ch-adas-m', cat: 'chains', topic: 'c8', badge: '传导链 · 第8章（AD-AS）',
+    q: 'AD-AS 模型：扩张性货币/总需求冲击的短期与长期动态传导',
+    hint: R`短期沿 SRAS 向右（Y 升、u 降），长期物价工资上涨推 SRAS 上移，回到 \(\bar Y\)。`,
+    ans: R`<div class="chain"><span class="hi">M↑（或正向需求冲击）</span><i>→</i><span class="hi">AD 曲线右移</span><i>→</i><span>短期：Y↑ &gt; Ȳ，u↓，P 基本不变</span><i>→</i><span>长期：高需求推高工资与物价</span><i>→</i><span class="rd">SRAS 上移</span><i>→</i><span>最终：Y 回到 Ȳ，P↑</span></div>
+      <p><b>核心结论</b>：短期价格黏性下，货币/需求冲击改变<b>产出与失业</b>；长期价格灵活，产出回归自然水平 <b>\(\bar Y\)</b>，全部表现为<b>物价上涨（长期货币中性）</b>。</p>`,
+    tip: R`作图必标三点：A（原长期均衡）→ B（短期新交点）→ C（最终 LRAS 上方的新长期均衡）。`
+  },
+  {
+    id: 'ch-adas-s', cat: 'chains', topic: 'c8', badge: '传导链 · 第8章（AD-AS）',
+    q: 'AD-AS 模型：不利供给冲击（油价暴涨）的传导与央行两难选择',
+    hint: R`SRAS 上移引发滞胀；比较"不干预"与"扩张 AD"两条路径。`,
+    ans: R`<div class="chain"><span class="rd">油价暴涨（不利供给冲击）</span><i>→</i><span>生产成本↑</span><i>→</i><span class="rd">SRAS 上移</span><i>→</i><span class="rd">短期滞胀：P↑ 且 Y↓、u↑</span></div>
+      <p><b>央行两难选择</b>：</p>
+      <p>· <b>路径 A（保持 AD 不变）</b>：忍受长期衰退和高失业，待工资物价缓慢回落，SRAS 移回原位，回到原 \(P\) 和 \(\bar Y\)；</p>
+      <p>· <b>路径 B（扩张货币使 AD 右移）</b>：迅速把产出拉回 <b>\(\bar Y\)</b> 稳定就业，但代价是<b>物价永久停在更高水平</b>。</p>`,
+    tip: R`需求冲击时稳产稳价不冲突；供给冲击时必须二选一。`
+  },
+  {
+    id: 'ch-epi', cat: 'chains', topic: 'c4', badge: '传导链 · 第4章（通胀与预期）',
+    q: '预期通胀上升（Eπ↑）如何让物价在今天就立刻上涨？',
+    hint: R`费雪效应 \(i=r+E\pi\) + 货币需求 \(L(i,Y)\) + 数量方程 \(P=MV/Y\)。`,
+    ans: R`<div class="chain"><span class="hi">预期通胀 Eπ↑</span><i>→</i><span>费雪效应：名义利率 i=r+Eπ↑</span><i>→</i><span>持币机会成本↑</span><i>→</i><span class="rd">实际货币需求 L(i,Y)↓（V↑）</span><i>→</i><span class="rd">M、Y 不变时今日物价 P↑</span></div>
+      <p><b>要点</b>：即便央行一分钱还没多印（\(M\) 不变），只要公众预期未来高通胀，就会立刻减少持有现金、加快花钱（货币流通速度 \(V\uparrow\)），从而把<b>今天的物价直接推高</b>。</p>`,
+    tip: R`对应第 4 章习题 3：预期通胀上升 → \(i\) 升 → \(V\) 升 → \(P\) 当期跳涨。`
+  },
+  {
+    id: 'ch-solow-s', cat: 'chains', topic: 'c7', badge: '传导链 · 第7章（索洛增长）',
+    q: '索洛模型：储蓄率 s↑ 与人口增长率 n↑ 对稳态与增速的传导',
+    hint: R`比较 \(sf(k)\) 上移 vs 持平投资线 \((\delta+n+g)k\) 变陡；区分过渡期增速与稳态增速。`,
+    ans: R`<div class="chain"><span class="hi">储蓄率 s↑</span><i>→</i><span>sf(k) 曲线上移</span><i>→</i><span>投资 &gt; 持平投资（Δk&gt;0）</span><i>→</i><span>过渡期增长加快</span><i>→</i><span class="hi">收敛至更高稳态 k*、y*</span><i>→</i><span>新稳态人均增速回到 g</span></div>
+      <div class="chain" style="margin-top:6px"><span class="rd">人口增长率 n↑</span><i>→</i><span>持平投资线 (δ+n+g)k 变陡</span><i>→</i><span>Δk&lt;0</span><i>→</i><span class="rd">新稳态 k*↓、y*↓</span><i>→</i><span>总产出增速 n+g 提高，但人均更穷</span></div>`,
+    tip: R`储蓄率只有<b>水平效应</b>，没有永久增长效应；人口增长越快，人均资本越少。`
+  },
+  {
+    id: 'ch-crisis', cat: 'chains', topic: 'c10', badge: '传导链 · 第10章（金融危机）',
+    q: '金融危机如何传导至实体经济并放大衰退？',
+    hint: R`资产价格暴跌 → 金融机构受损/挤兑 → 信贷紧缩 + 财富缩水 → IS 与 LM 双左移。`,
+    ans: R`<div class="chain"><span class="rd">资产价格暴跌</span><i>→</i><span>金融机构资本受损/资不抵债</span><i>→</i><span>信心崩溃与挤兑</span><i>→</i><span class="rd">信贷紧缩（I↓）+ 财富缩水（C↓）</span><i>→</i><span class="rd">IS 左移（叠加惜贷 LM 左移）</span><i>→</i><span class="rd">AD↓ 与深度衰退</span></div>
+      <p><b>恶性循环</b>：产出下降、失业上升 → 更多借款人违约 → 资产价格进一步下跌、银行资本再受损，危机自我强化。</p>`,
+    tip: R`双渠道传导：企业借贷受阻（\(I\downarrow\)）+ 居民财富缩水与恐慌（\(C\downarrow\)）；银行囤积超额准备金同时压低货币乘数。`
+  }
+];
+
+const RC_FORMULA_MAP = [
+  FSHEET_ROWS[0][1], FSHEET_ROWS[1][1], FSHEET_ROWS[2][1], FSHEET_ROWS[3][1], FSHEET_ROWS[4][1],
+  FSHEET_ROWS[5][1], FSHEET_ROWS[6][1], FSHEET_ROWS[7][1], FSHEET_ROWS[8][1], FSHEET_ROWS[9][1],
+  R`公共储蓄 \(T-G\)；传统观点 \(\Delta S=-MPC\cdot\Delta T\)；李嘉图等价 \(\Delta S=0\)；内在时滞：财政 &gt; 货币；外在时滞：货币 &gt; 财政`
+];
+
+// 分章复习手册结构（第1–10章，第9章拆为上/下两节，详略得当）
+const RC_CHAPTERS = [
+  { id: 'c1', num: '第 1 章', shortLabel: '第1章', name: '宏观经济学的数据', part: 'p1', tag: '期中基础 · 含A卷高频', coreExam: true,
+    brief: '掌握 GDP、CPI、平减指数与失业率的口径，重点背熟拉氏指数与帕氏指数的区别及举例。',
+    coreTerms: ['t-gdp', 't-cpi', 't-lasp'], kIdx: 0, chainIds: [], shortIds: ['as-lasp'] },
+  { id: 'c2', num: '第 2 章', shortLabel: '第2章', name: '国民收入（古典长期模型）', part: 'p1', tag: '期中基础', coreExam: false,
+    brief: '长期产出由要素与技术给定，重点掌握国民储蓄定义与可贷资金市场的完全挤出效应。',
+    coreTerms: ['t-save', 't-crowd', 't-mpc'], kIdx: 1, chainIds: ['ch-g-closed'], shortIds: [] },
+  { id: 'c3', num: '第 3 章', shortLabel: '第3章', name: '货币系统与货币供给', part: 'p1', tag: '期中基础 · 含A卷高频', coreExam: true,
+    brief: '掌握基础货币、货币乘数与三大货币政策工具，简答题务必写清超额准备金这一独立给分点。',
+    coreTerms: ['t-mult', 't-exres', 't-omo'], kIdx: 2, chainIds: [], shortIds: ['as-mult'] },
+  { id: 'c4', num: '第 4 章', shortLabel: '第4章', name: '通货膨胀', part: 'p1', tag: '期中基础 · 含A卷高频', coreExam: true,
+    brief: '数量方程与费雪方程贯穿计算，预期通胀即时推高物价的传导链与 6 种通胀成本是常考简答。',
+    coreTerms: ['t-fisher', 't-dich', 't-qe'], kIdx: 3, chainIds: ['ch-epi'], shortIds: ['as-infl'] },
+  { id: 'c5', num: '第 5 章', shortLabel: '第5章', name: '开放经济长期模型', part: 'p1', tag: '期中基础 · 含A卷高频', coreExam: true,
+    brief: '核心恒等式 S − I = NX，重点掌握财政政策对汇率/净出口的影响以及贸易保护为何不改 NX。',
+    coreTerms: ['t-ppp', 't-er', 't-soe'], kIdx: 4, chainIds: ['ch-g-soe', 'ch-g-loe'], shortIds: ['as-trade'] },
+  { id: 'c6', num: '第 6 章', shortLabel: '第6章', name: '失业', part: 'p2', tag: '期末核心', coreExam: true,
+    brief: '期末新增重点章：熟练推导自然失业率 s/(s+f)，分清摩擦性失业与结构性失业（工资刚性三因）。',
+    coreTerms: ['t-nru', 't-eff', 't-fric', 't-struct'], kIdx: 5, chainIds: [], shortIds: ['as-unemp'] },
+  { id: 'c7', num: '第 7 章', shortLabel: '第7章', name: '经济增长（索洛模型）', part: 'p2', tag: '期末核心 · 计算重点', coreExam: true,
+    brief: '期末大题重中之重：牢记稳态方程、6 行稳态增长率表、黄金律条件 MPK = δ+n+g 及 TFP 增长核算。',
+    coreTerms: ['t-gold', 't-tfp', 't-solow', 't-ss'], kIdx: 6, chainIds: ['ch-solow-s'], shortIds: ['as-solow'] },
+  { id: 'c8', num: '第 8 章', shortLabel: '第8章', name: '经济波动（AD-AS 模型）', part: 'p2', tag: '期末核心', coreExam: true,
+    brief: '区分短期黏性价格与长期灵活价格，掌握奥肯定律以及需求冲击与供给冲击的动态调整和央行两难。',
+    coreTerms: ['t-okun', 't-shock', 't-stab'], kIdx: 7, chainIds: ['ch-adas-m', 'ch-adas-s'], shortIds: [] },
+  { id: 'c9', num: '第 9 章（上）', shortLabel: '第9章上', name: '凯恩斯交叉与 IS-LM 模型', part: 'p2', tag: '期末核心 · A卷必考', coreExam: true,
+    brief: '计算与画图双重点：掌握财政/货币政策传导、IS-LM 推导 AD 三图联动，以及流动性陷阱（纵轴名义利率 i）。',
+    coreTerms: ['t-is', 't-lm', 't-lt', 't-gmult'], kIdx: 8, chainIds: ['ch-g-islm', 'ch-m-islm'], shortIds: ['as-islm-ad', 'as-trap'] },
+  { id: 'c9b', num: '第 9 章（下）', shortLabel: '第9章下', name: '总供给与菲利普斯曲线', part: 'p2', tag: '期末核心 · A卷必考', coreExam: true,
+    brief: '掌握短期/长期菲利普斯曲线形态、结合奥肯定律计算牺牲率，以及适应性预期与理性预期的反通胀差异。',
+    coreTerms: ['t-pc', 't-sac', 't-adapt', 't-nrh'], kIdx: 9, chainIds: [], shortIds: ['as-pc'] },
+  { id: 'c10', num: '第 10 章', shortLabel: '第10章', name: '宏观经济政策与金融危机', part: 'p2', tag: '期末核心 · 简答案例重点', coreExam: true,
+    brief: '简答与案例分析集中章节：背熟时滞、自动稳定器、卢卡斯批判、时间不一致性、李嘉图等价与高质量发展模板。',
+    coreTerms: ['t-lag', 't-auto', 't-ti', 't-ric', 't-lucas'], kIdx: 10, chainIds: ['ch-crisis'], shortIds: ['as-lag', 'as-ti', 'as-ric', 'as-case'] }
+];
+
+function getOutlineCoreIds() {
+  const s = new Set();
+  RC_CHAPTERS.forEach(ch => {
+    ch.coreTerms.forEach(tid => s.add('term:' + tid));
+    s.add('fm-k' + (ch.kIdx + 1));
+    ch.chainIds.forEach(cid => s.add(cid));
+    ch.shortIds.forEach(sid => s.add(sid));
+  });
+  return [...s];
+}
+
+function buildFormulaCards() {
+  const c0 = L.find(l => l.id === 'c0');
+  const cards = [{
+    id: 'fm-c0', cat: 'formulas', badge: '公式口诀 · 第0章 零基础框架',
+    q: '第 0 章（零基础入门）：全书核心读图规则与长期/短期分界',
+    hint: R`线上移动 vs 线整体移动；古典长期 vs 凯恩斯短期。`,
+    ans: R`<p><b>核心口诀</b>：${(c0 && c0.verse ? c0.verse : ['坐标轴变量变化 → 沿线移动；其他变量变化 → 整条线移动']).map(v => `<b>${v}</b>`).join('；')}。</p>
+      <p><b>全书地图</b>：<b>长期古典</b>（第 2–7 章）价格灵活、产出由要素和技术固定在 \(\bar Y\)；<b>短期波动</b>（第 8–9 章）价格黏性、产出由总需求 \(AD\) 决定；<b>第 10 章</b>讨论宏观政策争论。</p>`,
+    tip: R`作图规范：旧线灰虚线，新线红实线，标清箭头方向和坐标变化（\(r_1\to r_2, Y_1\to Y_2\)）。`,
+    pit: (c0 && c0.pits && c0.pits[0]) || '把沿线移动和整条线移动搞混。'
+  }];
+  KCARDS.forEach((k, i) => {
+    cards.push({
+      id: 'fm-k' + (i + 1),
+      cat: 'formulas',
+      badge: `公式口诀 · ${k.k}`,
+      q: `${k.k}：必背核心公式、口诀与高频扣分点`,
+      hint: R`先在心里默写本章核心公式，再说出 1 个典型易错点。`,
+      ans: `<div class="calc"><b>核心公式</b>：${RC_FORMULA_MAP[i] || ''}</div><p><b>一句口诀</b>：<b>${k.v}</b></p><p><b>速算小例</b>：${k.ex}</p>`,
+      tip: R`考前速览核心公式与口诀即可覆盖本章主干。`,
+      pit: k.bad
+    });
+  });
+  return cards;
+}
+
+function buildReciteDeck(cat, termScope) {
+  const scope = termScope || RS.termScope;
+  const termIds = scope === 'all' ? TERMS.map(t => t.id) : XTM;
+  const termCards = termIds.map(id => TERMS.find(t => t.id === id)).filter(Boolean).map(t => ({
+    id: 'term:' + t.id,
+    cat: 'hot_terms',
+    badge: `名词解释 · ${TOPICS[t.topic] || ''}`,
+    q: t.k,
+    subq: '先自己口述一遍考试定义（定义 + 公式/原因 + 结论），再翻面核对',
+    hint: t.tip ? `记忆锚点：${t.tip}` : `所属章节：${TOPICS[t.topic] || '核心概念'}，按「是什么 + 公式/机制 + 结论」三句组织答案。`,
+    ans: `<p>${t.a}</p>`,
+    tip: t.tip || `所属章节：${TOPICS[t.topic] || ''} · 写出核心定义与关键公式即可拿基础分。`
+  }));
+  const formulaCards = buildFormulaCards();
+  if (cat === 'hot_terms') return termCards;
+  if (cat === 'a_short') return RC_ASHORT.slice();
+  if (cat === 'formulas') return formulaCards;
+  if (cat === 'chains') return RC_CHAINS.slice();
+  return [...termCards, ...RC_ASHORT, ...formulaCards, ...RC_CHAINS];
+}
+
+function makeClozeHTML(html, openAll) {
+  const oCls = openAll ? ' open' : '';
+  const hasBold = /<b>[\s\S]*?<\/b>/i.test(html);
+  const wrap = inner => `<span class="rc-blank${oCls}" role="button" tabindex="0">${inner}</span>`;
+  let blankCount = 0;
+  const pass1 = html.replace(/(<th\b[^>]*>[\s\S]*?<\/th>|<b>[\s\S]*?<\/b>|<[^>]+>|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/gi, tok => {
+    if (/^<th\b/i.test(tok)) return tok;
+    if (/^<b>/i.test(tok)) { blankCount++; return wrap(tok); }
+    if (tok[0] === '<') return tok;
+    if (tok.startsWith('\\[')) { blankCount++; return `<div class="rc-blank rc-blank-blk${oCls}" role="button" tabindex="0">${tok}</div>`; }
+    if (tok.startsWith('\\(')) {
+      const inner = tok.slice(2, -2);
+      if (/[=]|\\frac|\\to|\\uparrow|\\downarrow|\\Delta/.test(inner) || inner.length >= 7) {
+        blankCount++;
+        return wrap(tok);
+      }
+      return tok;
+    }
+    return tok;
+  });
+  if (hasBold || blankCount >= 2) return pass1;
+  const parts = pass1.split(/(<span class="rc-blank[\s\S]*?<\/span>|<[^>]+>|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g);
+  let textBlanks = 0;
+  return parts.map(seg => {
+    if (!seg || seg[0] === '<' || seg.startsWith('\\(') || seg.startsWith('\\[')) return seg;
+    const chunks = seg.split(/([，。；：、（）→])/);
+    return chunks.map((ch, idx) => {
+      if (!ch || /^[，。；：、（）→]$/.test(ch)) return ch;
+      const trimmed = ch.trim();
+      if (trimmed.length < 4) return ch;
+      if (idx > 0 || trimmed.length >= 10) {
+        if (textBlanks % 2 === 0 || trimmed.length >= 8) {
+          textBlanks++;
+          const m = ch.match(/^(.{2,6}?(?:是指|指的是|等于|定义为|分为|包括|表现为|是|指|为))(.{4,})$/);
+          if (m) return m[1] + wrap(m[2]);
+          return wrap(ch);
+        }
+        textBlanks++;
+      }
+      return ch;
+    }).join('');
+  }).join('');
+}
+
+function getRecitePool() {
+  const full = buildReciteDeck(RS.cat, RS.termScope);
+  const filtered = RS.onlyUnmastered ? full.filter(c => RC_ST[c.id] !== 'mastered') : full;
+  return { full, filtered };
+}
+
+function syncReciteQueue(forceRebuild) {
+  const { filtered } = getRecitePool();
+  const sig = `${RS.cat}|${RS.termScope}|${RS.onlyUnmastered}|${filtered.map(c => c.id).join(',')}`;
+  if (forceRebuild || RS.sig !== sig) {
+    RS.queue = filtered.map(c => c.id);
+    RS.idx = 0;
+    RS.flipped = false;
+    RS.hintOpen = false;
+    RS.toast = '';
+    RS.sig = sig;
+  }
+}
+
+function rcStatusPill(st) {
+  if (st === 'mastered') return '<span class="pill ok">已背熟</span>';
+  if (st === 'hard') return '<span class="pill rc-pill-hd">模糊</span>';
+  if (st === 'again') return '<span class="pill no">没记住</span>';
+  return '<span class="pill">未背</span>';
+}
+
+function renderOutlineMode(view) {
+  const termById = Object.fromEntries(TERMS.map(t => [t.id, t]));
+  const shortById = Object.fromEntries(RC_ASHORT.map(x => [x.id, x]));
+  const chainById = Object.fromEntries(RC_CHAINS.map(x => [x.id, x]));
+  const allCoreIds = getOutlineCoreIds();
+  const doneCount = () => allCoreIds.filter(id => RC_ST[id] === 'mastered').length;
+  const pct = () => allCoreIds.length ? Math.round((doneCount() / allCoreIds.length) * 100) : 0;
+
+  const visibleChapters = RC_CHAPTERS.filter(ch => {
+    if (RS.scope === 'p1') return ch.part === 'p1';
+    if (RS.scope === 'p2') return ch.part === 'p2';
+    if (RS.scope === 'special') return false;
+    return !RS.coreOnly || ch.coreExam;
+  });
+
+  const toolbar = document.createElement('section');
+  toolbar.className = 'card ol-toolbar';
+  toolbar.innerHTML = `
+    <div class="rc-bar">
+      <div class="rc-seg" role="tablist" aria-label="视图切换">
+        <button type="button" class="on" data-vm="outline">分章提纲</button>
+        <button type="button" data-vm="flash">抽卡自测</button>
+      </div>
+      <div class="rc-bar" style="gap:6px">
+        <div class="rc-seg" aria-label="背诵方式">
+          <button type="button" class="${!RS.cloze ? 'on' : ''}" data-cz="0">显示全文</button>
+          <button type="button" class="${RS.cloze ? 'on' : ''}" data-cz="1">挖空背诵</button>
+        </div>
+        ${RS.cloze ? `<button type="button" class="chip ol-hide-all">全部遮住</button><button type="button" class="chip ol-show-all">全部显出</button>` : ''}
+        <button type="button" class="chip ol-print">打印 / 存PDF</button>
+      </div>
+    </div>
+    <div class="rc-bar">
+      <div class="chips">
+        <button type="button" class="chip ${RS.scope === 'all' ? 'on' : ''}" data-sc="all">全部章节</button>
+        <button type="button" class="chip ${RS.scope === 'p1' ? 'on' : ''}" data-sc="p1">第1–5章（期中基础）</button>
+        <button type="button" class="chip ${RS.scope === 'p2' ? 'on' : ''}" data-sc="p2">第6–10章（期末核心）</button>
+        <button type="button" class="chip ${RS.scope === 'special' ? 'on' : ''}" data-sc="special">专题：传导链与A卷简答</button>
+      </div>
+      ${RS.scope !== 'special' ? `<button type="button" class="chip ol-core ${RS.coreOnly ? 'on' : ''}">仅看期末核心（6–10章+A卷高频）</button>` : ''}
+    </div>
+    <div class="rc-pwrap">
+      <div class="rc-pmeta">
+        <span class="ol-prog">提纲核心考点已背 <b>${doneCount()} / ${allCoreIds.length}</b>（${pct()}%）</span>
+        <span class="dim">${RS.cloze ? '挖空模式：点击任意下划线空白处可局部核对答案' : '阅读模式：每章按核心名词、公式传导、简答画图分块排列'}</span>
+      </div>
+      <div class="rc-pbar" aria-label="提纲背诵进度"><span class="seg-ok" style="width:${pct()}%"></span></div>
+    </div>
+    ${visibleChapters.length ? `<div class="ol-toc" aria-label="章节跳转">${visibleChapters.map(ch => `<a href="#ol-${ch.id}" class="${ch.part === 'p2' ? 'core' : ''}" data-jump="ol-${ch.id}">${ch.shortLabel}</a>`).join('')}</div>` : ''}`;
+  view.appendChild(toolbar);
+
+  const refreshTopProgress = () => {
+    const d = doneCount(), p = pct();
+    const el = toolbar.querySelector('.ol-prog');
+    if (el) el.innerHTML = `提纲核心考点已背 <b>${d} / ${allCoreIds.length}</b>（${p}%）`;
+    const bar = toolbar.querySelector('.seg-ok');
+    if (bar) bar.style.width = `${p}%`;
+  };
+
+  toolbar.querySelectorAll('[data-vm]').forEach(b => b.onclick = () => {
+    RS.viewMode = b.dataset.vm;
+    saveRC();
+    render('recite');
+  });
+  toolbar.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => {
+    RS.cloze = b.dataset.cz === '1';
+    RS.clozeAllOpen = false;
+    saveRC();
+    render('recite');
+  });
+  toolbar.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => {
+    RS.scope = b.dataset.sc;
+    saveRC();
+    render('recite');
+  });
+  const coreBtn = toolbar.querySelector('.ol-core');
+  if (coreBtn) coreBtn.onclick = () => {
+    RS.coreOnly = !RS.coreOnly;
+    saveRC();
+    render('recite');
+  };
+  const printBtn = toolbar.querySelector('.ol-print');
+  if (printBtn) printBtn.onclick = () => { if (typeof window.print === 'function') window.print(); };
+  toolbar.querySelectorAll('[data-jump]').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const target = document.querySelector('#' + a.dataset.jump);
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const bodyWrap = document.createElement('div');
+  bodyWrap.className = 'ol-body';
+  bodyWrap.style.display = 'flex';
+  bodyWrap.style.flexDirection = 'column';
+  bodyWrap.style.gap = '20px';
+  view.appendChild(bodyWrap);
+
+  const hideAllBtn = toolbar.querySelector('.ol-hide-all');
+  const showAllBtn = toolbar.querySelector('.ol-show-all');
+  if (hideAllBtn) hideAllBtn.onclick = () => {
+    RS.clozeAllOpen = false;
+    bodyWrap.querySelectorAll('.rc-blank').forEach(el => el.classList.remove('open'));
+  };
+  if (showAllBtn) showAllBtn.onclick = () => {
+    RS.clozeAllOpen = true;
+    bodyWrap.querySelectorAll('.rc-blank').forEach(el => el.classList.add('open'));
+  };
+
+  const fmt = h => RS.cloze ? makeClozeHTML(h, RS.clozeAllOpen) : h;
+  const chkBtn = id => {
+    const ok = RC_ST[id] === 'mastered';
+    return `<button type="button" class="ol-chk ${ok ? 'done' : ''}" data-oid="${id}">${ok ? '已背' : '未背'}</button>`;
+  };
+
+  const bindOutlineInteractions = (container, onItemToggle) => {
+    container.querySelectorAll('.rc-blank').forEach(bl => {
+      const tog = () => bl.classList.toggle('open');
+      bl.onclick = tog;
+      bl.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } };
+    });
+    container.querySelectorAll('.ol-chk').forEach(b => b.onclick = () => {
+      const id = b.dataset.oid;
+      const nowDone = RC_ST[id] !== 'mastered';
+      if (nowDone) RC_ST[id] = 'mastered'; else delete RC_ST[id];
+      saveRC();
+      b.classList.toggle('done', nowDone);
+      b.textContent = nowDone ? '已背' : '未背';
+      const row = b.parentNode;
+      if (row && row.classList && row.classList.contains('ol-row')) row.classList.toggle('done', nowDone);
+      refreshTopProgress();
+      if (onItemToggle) onItemToggle();
+    });
+  };
+
+  if (RS.scope === 'special') {
+    // 专题一：A卷简答与画图要点
+    const s1 = document.createElement('section');
+    s1.className = 'ol-chap';
+    s1.innerHTML = `<div class="ol-chhead"><h2>专题一　期末 A 卷必背简答与画图要点</h2><div class="ol-chmeta"><span class="ol-tag exam">A卷必背</span><span>共 ${RC_ASHORT.length} 题</span></div></div>
+      <p class="ol-brief">按考试踩分点分条列出，含作图纵横轴规范、公式推导与对比表格，建议逐条口述后切挖空模式自查。</p>
+      <div class="ol-list">${RC_ASHORT.map((it, i) => {
+        const done = RC_ST[it.id] === 'mastered';
+        return `<div class="ol-row ${done ? 'done' : ''}">
+          <div class="ol-row-main">
+            <div class="ol-row-title"><span>${i + 1}. ${it.q}</span><span class="ol-tag">${it.badge}</span></div>
+            <div class="ol-row-body">${fmt(it.ans)}${it.pit ? `<div class="ol-pit"><b>易错：</b>${fmt(it.pit)}</div>` : ''}</div>
+          </div>${chkBtn(it.id)}</div>`;
+      }).join('')}</div>`;
+    bodyWrap.appendChild(s1);
+
+    // 专题二：政策与冲击传导链
+    const s2 = document.createElement('section');
+    s2.className = 'ol-chap';
+    s2.innerHTML = `<div class="ol-chhead"><h2>专题二　全书高频政策与冲击传导链</h2><div class="ol-chmeta"><span class="ol-tag core">分析题主干</span><span>共 ${RC_CHAINS.length} 条</span></div></div>
+      <p class="ol-brief">覆盖封闭古典、小型/大型开放经济、IS-LM、AD-AS、预期通胀、索洛模型与金融危机 10 条核心机制。</p>
+      <div class="ol-list">${RC_CHAINS.map((it, i) => {
+        const done = RC_ST[it.id] === 'mastered';
+        return `<div class="ol-row ${done ? 'done' : ''}">
+          <div class="ol-row-main">
+            <div class="ol-row-title"><span>${i + 1}. ${it.q}</span><span class="ol-tag">${it.badge}</span></div>
+            <div class="ol-row-body">${fmt(it.ans)}${it.tip ? `<p class="dim">作图与对比要点：${fmt(it.tip)}</p>` : ''}</div>
+          </div>${chkBtn(it.id)}</div>`;
+      }).join('')}</div>`;
+    bodyWrap.appendChild(s2);
+
+    bindOutlineInteractions(bodyWrap);
+    reMJ(view);
+    return;
+  }
+
+  visibleChapters.forEach(ch => {
+    const kcard = KCARDS[ch.kIdx];
+    const formulaText = RC_FORMULA_MAP[ch.kIdx] || '';
+    const fmId = 'fm-k' + (ch.kIdx + 1);
+    const coreTermObjs = ch.coreTerms.map(id => termById[id]).filter(Boolean);
+    const allChapTerms = TERMS.filter(t => t.topic === ch.id);
+    const extraTerms = allChapTerms.filter(t => !ch.coreTerms.includes(t.id));
+    const chains = ch.chainIds.map(id => chainById[id]).filter(Boolean);
+    const shorts = ch.shortIds.map(id => shortById[id]).filter(Boolean);
+
+    // 仅看期末核心模式下，第1–5章精简展示（仅保留A卷高频简答+核心公式，次要概念折叠），第6–10章完整展开
+    const isTrimmedP1 = RS.coreOnly && ch.part === 'p1';
+    const shownCoreTerms = isTrimmedP1 ? coreTermObjs.filter(t => XTM.includes(t.id)) : coreTermObjs;
+    const chItemIds = [
+      ...shownCoreTerms.map(t => 'term:' + t.id),
+      fmId,
+      ...(isTrimmedP1 ? [] : chains.map(c => c.id)),
+      ...shorts.map(s => s.id)
+    ];
+
+    const sec = document.createElement('section');
+    sec.className = 'ol-chap' + (ch.part === 'p1' ? ' base' : '');
+    sec.id = 'ol-' + ch.id;
+
+    const chDone = () => chItemIds.filter(id => RC_ST[id] === 'mastered').length;
+    let html = `<div class="ol-chhead">
+        <h2>${ch.num}　${ch.name}</h2>
+        <div class="ol-chmeta"><span class="ol-tag ${ch.part === 'p2' ? 'core' : ''}">${ch.tag}</span><span class="ol-chcnt">已背 ${chDone()} / ${chItemIds.length}</span></div>
+      </div>
+      <p class="ol-brief">${ch.brief}</p>`;
+
+    // 一、核心名词
+    if (shownCoreTerms.length) {
+      html += `<div class="ol-sec"><div class="ol-sec-h">一、核心名词</div><div class="ol-list">
+        ${shownCoreTerms.map(t => {
+          const id = 'term:' + t.id, done = RC_ST[id] === 'mastered';
+          return `<div class="ol-row ${done ? 'done' : ''}">
+            <div class="ol-row-main">
+              <div class="ol-row-title"><span>${t.k}</span>${XTM.includes(t.id) ? '<span class="ol-tag core">高频</span>' : ''}</div>
+              <div class="ol-row-body"><p>${fmt(t.a)}</p>${t.tip ? `<p class="dim">要点：${fmt(t.tip)}</p>` : ''}</div>
+            </div>${chkBtn(id)}</div>`;
+        }).join('')}
+      </div>`;
+      if (!isTrimmedP1 && extraTerms.length) {
+        html += `<details class="ol-more"><summary>展开本章其余 ${extraTerms.length} 个概念（供通读查漏）</summary><div class="ol-list">
+          ${extraTerms.map(t => {
+            const id = 'term:' + t.id, done = RC_ST[id] === 'mastered';
+            return `<div class="ol-row ${done ? 'done' : ''}">
+              <div class="ol-row-main">
+                <div class="ol-row-title"><span>${t.k}</span></div>
+                <div class="ol-row-body"><p>${fmt(t.a)}</p></div>
+              </div>${chkBtn(id)}</div>`;
+          }).join('')}
+        </div></details>`;
+      }
+      html += `</div>`;
+    }
+
+    // 二、必背公式与传导链
+    const showChains = isTrimmedP1 ? [] : chains;
+    html += `<div class="ol-sec"><div class="ol-sec-h">二、必背公式与传导链</div>
+      <div class="ol-row ${RC_ST[fmId] === 'mastered' ? 'done' : ''}">
+        <div class="ol-row-main">
+          <div class="ol-fbox">
+            <p><b>核心公式：</b>${fmt(formulaText)}</p>
+            <p><b>主干结论：</b>${fmt(`<b>${kcard.v}</b>`)}</p>
+            <p class="dim"><b>速算例：</b>${fmt(kcard.ex)}</p>
+          </div>
+        </div>${chkBtn(fmId)}
+      </div>
+      ${showChains.length ? `<div class="ol-list">${showChains.map(c => {
+        const done = RC_ST[c.id] === 'mastered';
+        return `<div class="ol-row ${done ? 'done' : ''}">
+          <div class="ol-row-main">
+            <div class="ol-row-title"><span>${c.q}</span><span class="ol-tag">传导链</span></div>
+            <div class="ol-row-body">${fmt(c.ans)}${c.tip ? `<p class="dim">要点：${fmt(c.tip)}</p>` : ''}</div>
+          </div>${chkBtn(c.id)}</div>`;
+      }).join('')}</div>` : ''}
+    </div>`;
+
+    // 三、期末简答/画图要点与避坑
+    if (shorts.length || kcard.bad) {
+      html += `<div class="ol-sec"><div class="ol-sec-h">三、期末简答、画图要点与避坑</div>`;
+      if (shorts.length) {
+        html += `<div class="ol-list">${shorts.map(s => {
+          const done = RC_ST[s.id] === 'mastered';
+          return `<div class="ol-row ${done ? 'done' : ''}">
+            <div class="ol-row-main">
+              <div class="ol-row-title"><span>${s.q}</span><span class="ol-tag exam">A卷必背</span></div>
+              <div class="ol-row-body">${fmt(s.ans)}${s.tip ? `<p class="dim">速记：${fmt(s.tip)}</p>` : ''}</div>
+            </div>${chkBtn(s.id)}</div>`;
+        }).join('')}</div>`;
+      }
+      if (kcard.bad) {
+        html += `<div class="ol-pit"><b>易错提醒：</b>${fmt(kcard.bad)}</div>`;
+      }
+      html += `</div>`;
+    }
+
+    sec.innerHTML = html;
+    bodyWrap.appendChild(sec);
+    bindOutlineInteractions(sec, () => {
+      const cntEl = sec.querySelector('.ol-chcnt');
+      if (cntEl) cntEl.textContent = `已背 ${chDone()} / ${chItemIds.length}`;
+    });
+  });
+
+  reMJ(view);
+}
+
+function renderFlashMode(view) {
+  syncReciteQueue(false);
+  const { full, filtered } = getRecitePool();
+  const byId = Object.fromEntries(full.map(c => [c.id, c]));
+  const total = full.length;
+  const nOk = full.filter(c => RC_ST[c.id] === 'mastered').length;
+  const nHd = full.filter(c => RC_ST[c.id] === 'hard').length;
+  const nAg = full.filter(c => RC_ST[c.id] === 'again').length;
+  const pct = total ? Math.round((nOk / total) * 100) : 0;
+  const rem = Math.max(0, RS.queue.length - RS.idx);
+
+  const catCnt = id => buildReciteDeck(id, RS.termScope).length;
+  const head = card('背诵提纲', '抽卡自测', `
+    <div class="rc-bar">
+      <div class="rc-seg" role="tablist" aria-label="视图切换">
+        <button type="button" data-vm="outline">分章提纲</button>
+        <button type="button" class="on" data-vm="flash">抽卡自测</button>
+      </div>
+      ${(RS.cat === 'hot_terms' || RS.cat === 'all') ? `<div class="rc-seg" aria-label="名词范围">
+        <button type="button" class="${RS.termScope === 'hot' ? 'on' : ''}" data-scope="hot">核心 ${XTM.length} 词</button>
+        <button type="button" class="${RS.termScope === 'all' ? 'on' : ''}" data-scope="all">全部 ${TERMS.length} 词</button>
+      </div>` : ''}
+    </div>
+    <div class="chips">${RC_CATS.map(ct => `<button type="button" class="chip ${RS.cat === ct.id ? 'on' : ''}" data-cat="${ct.id}">${ct.label} <span class="dim">${catCnt(ct.id)}</span></button>`).join('')}</div>
+    <div class="rc-pwrap">
+      <div class="rc-pmeta">
+        <span class="rc-stat">已背熟 <b>${nOk} / ${total}</b>（${pct}%） · 模糊 ${nHd} · 没记住 ${nAg}</span>
+        <span class="dim rc-rem">本轮剩余 ${rem} 张</span>
+      </div>
+      <div class="rc-pbar" aria-label="抽卡进度">
+        <span class="seg-ok" style="width:${total ? (nOk / total) * 100 : 0}%"></span>
+        <span class="seg-hd" style="width:${total ? (nHd / total) * 100 : 0}%"></span>
+        <span class="seg-ag" style="width:${total ? (nAg / total) * 100 : 0}%"></span>
+      </div>
+    </div>
+    <div class="rc-bar">
+      <div class="chips">
+        <button type="button" class="chip rc-shuf">随机打乱</button>
+        <button type="button" class="chip rc-unm ${RS.onlyUnmastered ? 'on' : ''}">只背未背熟</button>
+      </div>
+      <button type="button" class="chip rc-reset">重置本组进度</button>
+    </div>`);
+  view.appendChild(head);
+
+  head.querySelectorAll('[data-vm]').forEach(b => b.onclick = () => {
+    RS.viewMode = b.dataset.vm;
+    saveRC();
+    render('recite');
+  });
+  head.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => {
+    RS.termScope = b.dataset.scope;
+    saveRC();
+    syncReciteQueue(true);
+    render('recite');
+  });
+  head.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+    RS.cat = b.dataset.cat;
+    saveRC();
+    syncReciteQueue(true);
+    render('recite');
+  });
+  head.querySelector('.rc-unm').onclick = () => {
+    RS.onlyUnmastered = !RS.onlyUnmastered;
+    saveRC();
+    syncReciteQueue(true);
+    render('recite');
+  };
+  head.querySelector('.rc-reset').onclick = () => {
+    full.forEach(c => { delete RC_ST[c.id]; });
+    RS.onlyUnmastered = false;
+    saveRC();
+    syncReciteQueue(true);
+    render('recite');
+  };
+
+  const stageWrap = document.createElement('div');
+  stageWrap.className = 'rc-stage-wrap';
+  view.appendChild(stageWrap);
+
+  const updateProgressUI = () => {
+    const ok = full.filter(c => RC_ST[c.id] === 'mastered').length;
+    const hd = full.filter(c => RC_ST[c.id] === 'hard').length;
+    const ag = full.filter(c => RC_ST[c.id] === 'again').length;
+    const p = total ? Math.round((ok / total) * 100) : 0;
+    const stEl = head.querySelector('.rc-stat');
+    if (stEl) stEl.innerHTML = `已背熟 <b>${ok} / ${total}</b>（${p}%） · 模糊 ${hd} · 没记住 ${ag}`;
+    const remEl = head.querySelector('.rc-rem');
+    if (remEl) remEl.textContent = `本轮剩余 ${Math.max(0, RS.queue.length - RS.idx)} 张`;
+    const sOk = head.querySelector('.seg-ok'), sHd = head.querySelector('.seg-hd'), sAg = head.querySelector('.seg-ag');
+    if (sOk) sOk.style.width = `${total ? (ok / total) * 100 : 0}%`;
+    if (sHd) sHd.style.width = `${total ? (hd / total) * 100 : 0}%`;
+    if (sAg) sAg.style.width = `${total ? (ag / total) * 100 : 0}%`;
+  };
+
+  const shufBtn = head.querySelector('.rc-shuf');
+  if (shufBtn) shufBtn.onclick = () => {
+    const rest = RS.queue.slice(RS.idx);
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    RS.queue = rest;
+    RS.idx = 0;
+    RS.flipped = false;
+    RS.hintOpen = false;
+    RS.toast = '已随机打乱本轮顺序';
+    drawFlash();
+  };
+
+  function drawFlash() {
+    stageWrap.innerHTML = '';
+    updateProgressUI();
+    if (!filtered.length) {
+      const empty = card('本组完成', '这一组已全部背熟', `<div class="rc-done"><h3>本组 ${total} 张卡片已全部标为「已背熟」</h3><p class="dim">可切回分章提纲通读，或关闭「只背未背熟」再抽查一遍。</p><div class="chips"><button type="button" class="rc-show-all-cat">查看本组全部卡片</button><button type="button" class="rc-restart-cat">重置本组重背</button></div></div>`);
+      stageWrap.appendChild(empty);
+      empty.querySelector('.rc-show-all-cat').onclick = () => { RS.onlyUnmastered = false; saveRC(); syncReciteQueue(true); render('recite'); };
+      empty.querySelector('.rc-restart-cat').onclick = () => { full.forEach(c => delete RC_ST[c.id]); RS.onlyUnmastered = false; saveRC(); syncReciteQueue(true); render('recite'); };
+      reMJ(stageWrap);
+      return;
+    }
+    if (RS.idx >= RS.queue.length) {
+      const leftBad = full.filter(c => RC_ST[c.id] !== 'mastered').length;
+      const doneCard = card('本轮完成', '本轮抽卡已结束', `<div class="rc-done"><h3>本轮 ${RS.queue.length} 次出卡已完成</h3><p class="dim">当前本组还有 <b>${leftBad}</b> 张未达到「已背熟」。</p><div class="chips">${leftBad ? `<button type="button" class="on rc-re-unm">只重背未背熟（${leftBad} 张）</button>` : ''}<button type="button" class="rc-re-all">再刷一整轮</button></div></div>`);
+      stageWrap.appendChild(doneCard);
+      const b1 = doneCard.querySelector('.rc-re-unm');
+      if (b1) b1.onclick = () => { RS.onlyUnmastered = true; saveRC(); syncReciteQueue(true); render('recite'); };
+      doneCard.querySelector('.rc-re-all').onclick = () => { syncReciteQueue(true); drawFlash(); };
+      reMJ(stageWrap);
+      return;
+    }
+    const cid = RS.queue[RS.idx];
+    const c = byId[cid];
+    if (!c) { RS.idx++; return drawFlash(); }
+    const st = RC_ST[c.id];
+    const box = document.createElement('section');
+    box.className = 'card';
+    box.innerHTML = `${RS.toast ? `<div class="rc-toast">${RS.toast}</div>` : ''}
+      <div class="rc-card ${RS.flipped ? 'flipped' : ''}">
+        <div class="rc-chead">
+          <div class="rc-badges"><span class="tt">${c.badge}</span>${rcStatusPill(st)}</div>
+          <span class="dim">第 ${RS.idx + 1} / ${RS.queue.length} 张</span>
+        </div>
+        <div class="rc-front" role="button" tabindex="0" aria-label="点击翻面查看标准答案">
+          <div class="rc-q">${c.q}</div>
+          ${c.subq ? `<div class="rc-subq">${c.subq}</div>` : ''}
+        </div>
+        ${c.hint ? `<div class="rc-hint-wrap"><button type="button" class="rc-hint-btn">${RS.hintOpen ? '收起提示' : '查看提示 / 公式锚点'}</button>${RS.hintOpen ? `<div class="rc-hint-box">${c.hint}</div>` : ''}</div>` : ''}
+        ${RS.flipped ? `<div class="rc-back">
+          <div class="rc-ans">${c.ans}</div>
+          ${c.tip ? `<div class="rc-tip"><b>记忆点：</b>${c.tip}</div>` : ''}
+          ${c.pit ? `<div class="rc-pit"><b>易错提醒：</b>${c.pit}</div>` : ''}
+        </div>` : `<div class="rc-flip-tip"><button type="button" class="rc-flip-btn">点击翻面核对答案（Space）</button></div>`}
+      </div>
+      <div class="rc-acts">
+        <button type="button" class="rc-act ag" data-act="again"><span>没记住</span><small>3 张后重考 (1)</small></button>
+        <button type="button" class="rc-act hd" data-act="hard"><span>模糊</span><small>留待复背 (2)</small></button>
+        <button type="button" class="rc-act ok" data-act="mastered"><span>已背熟</span><small>跳下一张 (3)</small></button>
+      </div>
+      <div class="rc-nav">
+        <button type="button" class="rc-prev" ${RS.idx <= 0 ? 'disabled' : ''}>上一张</button>
+        <span class="rc-kbd">快捷键：<kbd>Space</kbd> 翻面 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 标记 · <kbd>←</kbd><kbd>→</kbd> 切换</span>
+        <button type="button" class="rc-next">${RS.idx >= RS.queue.length - 1 ? '完成本轮' : '下一张'}</button>
+      </div>`;
+    stageWrap.appendChild(box);
+
+    const doFlip = () => {
+      RS.flipped = !RS.flipped;
+      RS.toast = '';
+      drawFlash();
+    };
+    box.querySelector('.rc-front').onclick = doFlip;
+    box.querySelector('.rc-front').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doFlip(); } };
+    const fb = box.querySelector('.rc-flip-btn');
+    if (fb) fb.onclick = doFlip;
+    const hb = box.querySelector('.rc-hint-btn');
+    if (hb) hb.onclick = e => { e.stopPropagation(); RS.hintOpen = !RS.hintOpen; drawFlash(); };
+
+    const grade = act => {
+      RC_ST[c.id] = act;
+      saveRC();
+      if (act === 'again') {
+        const restAhead = RS.queue.slice(RS.idx + 1, RS.idx + 4);
+        if (!restAhead.includes(c.id)) {
+          const pos = Math.min(RS.idx + 4, RS.queue.length);
+          RS.queue.splice(pos, 0, c.id);
+        }
+        const gap = RS.queue.indexOf(c.id, RS.idx + 1) - RS.idx - 1;
+        RS.toast = gap <= 0 ? '最后 1 张未记住，立刻重考一次' : `已标「没记住」：${gap} 张后自动重考`;
+      } else if (act === 'hard') {
+        RS.toast = '已标「模糊」，留待复背';
+      } else {
+        RS.toast = '已标「已背熟」';
+      }
+      RS.idx++;
+      RS.flipped = false;
+      RS.hintOpen = false;
+      drawFlash();
+    };
+    box.querySelectorAll('[data-act]').forEach(b => b.onclick = () => grade(b.dataset.act));
+    box.querySelector('.rc-prev').onclick = () => { if (RS.idx > 0) { RS.idx--; RS.flipped = false; RS.hintOpen = false; RS.toast = ''; drawFlash(); } };
+    box.querySelector('.rc-next').onclick = () => { RS.idx++; RS.flipped = false; RS.hintOpen = false; RS.toast = ''; drawFlash(); };
+
+    box.__rcActions = { doFlip, grade, prev: () => box.querySelector('.rc-prev').click(), next: () => box.querySelector('.rc-next').click(), toggleHint: () => { if (hb) hb.click(); } };
+    reMJ(stageWrap);
+  }
+  drawFlash();
+}
+
+function renderRecite(view) {
+  if (RS.viewMode === 'flash') return renderFlashMode(view);
+  return renderOutlineMode(view);
+}
+
+document.addEventListener('keydown', e => {
+  if (CURV !== 'recite' || RS.viewMode !== 'flash') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const host = document.querySelector('#view .rc-stage-wrap section.card');
+  const act = host && host.__rcActions;
+  if (!act) return;
+  if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); act.doFlip(); }
+  else if (e.key === '1') { e.preventDefault(); act.grade('again'); }
+  else if (e.key === '2') { e.preventDefault(); act.grade('hard'); }
+  else if (e.key === '3') { e.preventDefault(); act.grade('mastered'); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); act.prev(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); act.next(); }
+  else if (e.key === 'h' || e.key === 'H') { e.preventDefault(); act.toggleHint(); }
+});
 
 /* ======================= 启动 ======================= */
 {
@@ -2295,7 +3487,7 @@ const FSHEET = tb(['章', '公式', '用途'], [
   window.addEventListener('hashchange', go);
   go();
   initCloud();
-  window.__T = { L, PB, TF, TERMS, DS, render, MJ };
+  window.__T = { L, PB, TF, TERMS, DS, render, MJ, RS, RC_ST, buildReciteDeck, makeClozeHTML };
 }
 
 

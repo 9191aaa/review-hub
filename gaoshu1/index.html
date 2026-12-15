@@ -177,16 +177,142 @@ details.sol[open]>summary{margin-bottom:8px}
 .kcard{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--paper);display:flex;flex-direction:column;gap:7px;min-width:0}
 mjx-container{max-width:100%}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.35em 0!important}
+/* ===== 背诵提纲 (Study Manual) & 抽卡自测 (Flashcard Self-Test) ===== */
+.rc-home-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:1px solid var(--accent);border-left:4px solid var(--accent);background:var(--paper);
+  border-radius:8px;padding:14px 18px;
+}
+.rc-home-cta .rc-cta-copy{display:flex;flex-direction:column;gap:5px;min-width:220px;flex:1}
+.rc-home-cta .rc-cta-title{font-family:var(--font-display);font-size:1.08rem;font-weight:700;color:var(--ink)}
+.rc-home-cta .rc-cta-sub{font-size:.87rem;color:var(--muted)}
+.rc-home-cta .rc-cta-btn{
+  background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;
+  padding:8px 18px;font-size:.94rem;white-space:nowrap;
+}
+:root[data-theme="dark"] .rc-home-cta .rc-cta-btn{color:#11151E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rc-home-cta .rc-cta-btn{color:#11151E}}
+.rc-home-cta .rc-cta-btn:hover{opacity:.92;border-color:var(--accent)}
+.rc-top{display:flex;flex-direction:column;gap:11px}
+.rc-mode-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rc-seg{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.rc-seg button{border:1px solid transparent;background:transparent;padding:5px 14px;min-height:34px;font-size:.89rem;border-radius:6px}
+.rc-seg button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ol-toolbar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:2px}
+.ol-seg-inline{display:inline-flex;gap:4px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.ol-seg-inline button{border:1px solid transparent;background:transparent;padding:4px 11px;min-height:32px;font-size:.84rem;border-radius:6px}
+.ol-seg-inline button.on{background:var(--paper);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rc-stats-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}
+.rc-prog-wrap{display:flex;align-items:center;gap:10px}
+.rc-prog-wrap .meter{flex:1;height:7px}
+.rc-prog-num{font-family:var(--font-num);font-size:.84rem;color:var(--muted);white-space:nowrap}
+.ol-toc{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.ol-toc button{font-size:.83rem;padding:4px 10px;min-height:32px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ol-toc button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ol-toc button.core{color:var(--ink)}
+.ol-toc button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rc-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rc-tools button{font-size:.84rem;padding:4px 11px;min-height:34px}
+.rc-tools button.danger-arm{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:700}
+.rc-toast{font-size:.84rem;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);border-radius:6px;padding:3px 10px;font-weight:600}
+/* Study-manual chapter outline */
+.ol-chap{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ol-chap.base{border-top-color:var(--muted)}
+.ol-chhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.ol-chhead h2{font-family:var(--font-display);font-size:1.18rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ol-chmeta{font-size:.82rem;color:var(--muted);font-family:var(--font-num)}
+.ol-tag{font-family:var(--font-body);font-size:.73rem;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap;letter-spacing:.02em}
+.ol-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ol-tag.pit{border-color:var(--minus);color:var(--minus);background:var(--minus-soft)}
+.ol-list{display:flex;flex-direction:column}
+.ol-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--grid)}
+.ol-row:last-child{border-bottom:none;padding-bottom:2px}
+.ol-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ol-row-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;font-family:var(--font-display);font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.45}
+.ol-row-num{font-family:var(--font-num);font-size:.92rem;color:var(--accent);font-weight:600}
+.ol-row.done .ol-row-title{color:var(--muted)}
+.ol-intuition{font-size:.92rem;color:var(--ink);line-height:1.68}
+.ol-intuition .ol-lbl{font-weight:700;color:var(--plus);margin-right:4px}
+.ol-fbox{position:relative;background:var(--basic);border:1px solid var(--line);border-radius:7px;padding:9px 13px;overflow-x:auto;line-height:1.72;font-size:.94rem;min-width:0}
+.ol-fbox p{max-width:none}
+.ol-fbox p+p{margin-top:5px}
+.ol-pit{position:relative;border-left:2.5px solid var(--minus);background:var(--minus-soft);border-radius:0 6px 6px 0;padding:7px 12px;font-size:.89rem;line-height:1.65;color:var(--ink)}
+.ol-pit .ol-lbl{font-weight:700;color:var(--minus);margin-right:4px}
+/* LaTeX-safe workbook cloze blanks */
+.ol-mask{cursor:pointer;transition:background .15s,border-color .15s}
+.ol-mask.is-hidden{background:var(--basic);border:1px dashed var(--accent);border-bottom:2px solid var(--accent);border-radius:6px;user-select:none;overflow:hidden}
+.ol-pit.ol-mask.is-hidden{border-left:2.5px solid var(--accent);border-top:1px dashed var(--accent);border-right:1px dashed var(--accent);border-bottom:2px solid var(--accent);background:var(--basic)}
+.ol-mask.is-hidden .ol-mask-inner{opacity:0;visibility:hidden;pointer-events:none}
+.ol-mask.is-hidden::after{content:attr(data-placeholder);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 10px;color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.03em;pointer-events:none;text-align:center}
+.ol-mask.is-hidden:hover{background:var(--accent-soft)}
+.ol-mask.is-open{border-color:var(--accent)}
+.ol-chk{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:.8rem;border-radius:6px;color:var(--muted);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.ol-chk:hover{border-color:var(--accent);color:var(--accent)}
+.ol-chk.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:700}
+.ol-chk.fuzzy{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.ol-chk.again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+/* Flashcard stage */
+.rc-card{
+  border:1px solid var(--line);border-radius:10px;background:var(--paper);
+  padding:18px 20px;display:flex;flex-direction:column;gap:14px;
+  cursor:pointer;transition:border-color .18s;min-height:220px;
+}
+.rc-card:hover{border-color:var(--accent)}
+.rc-card.flipped{border-color:var(--accent);cursor:default}
+.rc-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-card-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rc-front-box{
+  padding:15px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px;min-height:110px;justify-content:center;
+}
+.rc-q-title{font-family:var(--font-display);font-size:1.13rem;font-weight:700;color:var(--ink);line-height:1.55;overflow-x:auto}
+.rc-hint-box{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:8px;padding:9px 12px;font-size:.92rem}
+.rc-hint-box b{color:var(--accent)}
+.rc-flip-cue{text-align:center;font-size:.85rem;color:var(--muted);padding-top:2px}
+.rc-back{display:flex;flex-direction:column;gap:11px;border-top:1px dashed var(--line);padding-top:13px}
+.rc-sec{border-radius:8px;padding:10px 14px;font-size:.94rem;overflow-x:auto}
+.rc-sec-label{font-weight:700;font-size:.84rem;margin-bottom:4px;display:block}
+.rc-sec.rc-plain{border-left:3px solid var(--plus);background:var(--plus-soft);border-radius:0 8px 8px 0}
+.rc-sec.rc-plain .rc-sec-label{color:var(--plus)}
+.rc-sec.rc-formula{border:1px solid var(--accent);background:var(--basic)}
+.rc-sec.rc-formula .rc-sec-label{color:var(--accent)}
+.rc-sec.rc-trap{border-left:3px solid var(--minus);background:var(--minus-soft);border-radius:0 8px 8px 0}
+.rc-sec.rc-trap .rc-sec-label{color:var(--minus)}
+.rc-grade-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rc-grade-bar button{font-weight:700;padding:10px 10px;min-height:44px;font-size:.9rem}
+.rc-btn-again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus)}
+.rc-btn-again:hover{filter:brightness(.97)}
+.rc-btn-fuzzy{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.rc-btn-fuzzy:hover{filter:brightness(.97)}
+.rc-btn-ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus)}
+.rc-btn-ok:hover{filter:brightness(.97)}
+.rc-nav-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-kbd-hint{font-size:.81rem;color:var(--muted)}
+.rc-kbd-hint kbd{
+  font-family:var(--font-num);font-size:.77rem;padding:1px 5px;border-radius:4px;
+  border:1px solid var(--line);background:var(--basic);color:var(--ink);
+}
+.rc-done-box{text-align:center;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
 @media (max-width:720px){
   .grid2,.kgrid{grid-template-columns:minmax(0,1fr)}
-  section.card{padding:16px 13px}
+  section.card,.ol-chap{padding:15px 13px}
   h1{font-size:1.48rem}
   .stepper{padding:11px}
+  .rc-grade-bar{grid-template-columns:minmax(0,1fr)}
+  .rc-card{padding:14px 13px}
+  .ol-row{flex-direction:column;gap:8px}
+  .ol-chk{align-self:flex-end}
 }
 @media print{
-  .topbar,nav.tabs,.ctrl,.markbar,.filters{display:none!important}
-  body{background:#fff;color:#000;padding:0}
+  @page{size:A4;margin:14mm}
+  .topbar,nav.tabs,.ctrl,.markbar,.filters,.rc-tools,.rc-seg,.ol-toolbar-row,.ol-toc,.ol-chk,.rc-nav-row,.rc-grade-bar,.rc-home-cta,header .lede{display:none!important}
+  body{background:#fff;color:#000;padding:0;font-size:13.5px;line-height:1.6}
+  main{max-width:none;gap:12px}
   section.card,.ditem{break-inside:avoid;border-color:#bbb}
+  .ol-chap{border:1px solid #bbb;border-top:2px solid #222;break-inside:auto;padding:12px 14px;gap:10px}
+  .ol-row,.ol-fbox,.ol-pit{break-inside:avoid}
+  .ol-mask.is-hidden{background:transparent!important;border:1px dashed #666!important;border-bottom:1.5px solid #333!important}
+  .ol-mask.is-hidden::after{color:#666!important}
 }
 </style>
 <script>
@@ -230,6 +356,7 @@ window.MathJax = {
 'use strict';
 const R = String.raw;
 const STORE_KEY = 'review_hub_gaoshu1_v1';
+const RECITE_KEY = 'review_hub_gaoshu1_recite_v1';
 const THEME_KEY = 'review_hub_gaoshu1_theme';
 
 /* ===== 主题切换 ===== */
@@ -268,6 +395,27 @@ function loadState() {
 let STATE = loadState();
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+function loadReciteState() {
+  try {
+    const raw = localStorage.getItem(RECITE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') {
+        return {
+          status: obj.status && typeof obj.status === 'object' ? obj.status : {},
+          mode: obj.mode === 'flash' ? 'flash' : 'outline',
+          cloze: Boolean(obj.cloze),
+          onlyCore: Boolean(obj.onlyCore)
+        };
+      }
+    }
+  } catch (e) {}
+  return { status: {}, mode: 'outline', cloze: false, onlyCore: false };
+}
+let RECITE_STATE = loadReciteState();
+function saveReciteState() {
+  try { localStorage.setItem(RECITE_KEY, JSON.stringify(RECITE_STATE)); } catch (e) {}
 }
 
 /* ===== MathJax 安全排版队列 ===== */
@@ -1590,9 +1738,481 @@ const DRILL = [
   }
 ];
 
+/* ======================= 背诵提纲：55 条核心公式与定理 ======================= */
+const B = s => `<span class="rc-blank" role="button" tabindex="0" title="点击显示或遮住">${s}</span>`;
+const RECITE_CATS = [
+  { id: 'lim_cont',  short: '一、极限与连续',       label: '一、极限、等价无穷小、泰勒展开与连续', hot: false },
+  { id: 'deriv_mvt', short: '二、导数与中值定理',   label: '二、求导法则、中值定理与极值拐点',     hot: false },
+  { id: 'indef',     short: '三、不定积分',         label: '三、不定积分基本公式与四大积分法',     hot: true  },
+  { id: 'def_imp',   short: '四、定积分与反常积分', label: '四、定积分、变限积分与反常积分',       hot: true  },
+  { id: 'geom',      short: '五、几何应用',         label: '五、定积分几何应用（面积、体积与弧长）', hot: true  }
+];
+const RECITE_CORE_IDS = new Set([
+  'rc-lim-03','rc-lim-05','rc-lim-07','rc-lim-08',
+  'rc-der-02','rc-der-06','rc-der-09','rc-der-10','rc-der-11'
+]);
+
+const RECITE_CARDS = [
+  /* ===== 1. lim_cont: 极限 / 等价无穷小 / 泰勒 / 连续 (12张) ===== */
+  {
+    id: 'rc-lim-01', cat: 'lim_cont', title: '两个重要极限',
+    front: R`默写微积分「两个重要极限」的标准形式与泛化框框形式。`,
+    plain: R`看到 \(\sin(\text{小东西})\) 除以同一个小东西就出 1；看到 \((1+\text{小东西})^{\text{倒数}}\) 就出 \(e\)！`,
+    formula: R`\[\lim_{x\to 0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^x = \lim_{x\to 0}(1+x)^{\frac{1}{x}} = e\]<p>泛化：只要 \(\square\to 0\)，就有 \(\frac{\sin\square}{\square}\to 1\) 且 \((1+\square)^{\frac{1}{\square}}\to e\)。</p>`,
+    trap: R`必须先看清趋势！\(\lim_{x\to\infty}\frac{\sin x}{x}=0\)（有界×无穷小），不是 1！只有里面趋于 0 才能套第一重要极限！`,
+    cloze: R`当 \(\square\to 0\) 时，\(\lim\frac{\sin\square}{\square}=\)${B(R`\(1\)`)}，\(\lim(1+\square)^{\frac{1}{\square}}=\)${B(R`\(e\)`)}；注意 \(\lim_{x\to\infty}\frac{\sin x}{x}=\)${B(R`\(0\)`)}。`
+  },
+  {
+    id: 'rc-lim-02', cat: 'lim_cont', title: '8 组一阶等价无穷小（x→0）',
+    front: R`当 \(x\to 0\) 时，哪 6 个常见函数直接等价于 \(x\)？\((1+x)^\alpha-1\) 和 \(a^x-1\) 分别等价于什么？`,
+    plain: R`三角/反三角/对数/指数这 6 兄弟在 0 附近全都长得像直线 \(x\)；幂次减 1 把指数搬下来；\(a^x-1\) 多乘一个 \(\ln a\)！`,
+    formula: R`<p>\(\sin x \sim \tan x \sim \arcsin x \sim \arctan x \sim \ln(1+x) \sim e^x-1 \sim x\)</p><p>\((1+x)^\alpha - 1 \sim \alpha x,\qquad a^x - 1 \sim x\ln a,\qquad \log_a(1+x)\sim \dfrac{x}{\ln a}\)</p>`,
+    trap: R`看清底数是不是 \(e\)！\(2^x-1\sim x\ln 2\) 别漏 \(\ln 2\)；\((1+2x)^{\frac13}-1\sim \frac13(2x)=\frac23 x\)，里面的系数千万别漏乘！`,
+    cloze: R`\(x\to 0\) 时：\(\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\sim e^x-1\sim\)${B(R`\(x\)`)}；\((1+x)^\alpha-1\sim\)${B(R`\(\alpha x\)`)}；\(a^x-1\sim\)${B(R`\(x\ln a\)`)}。`
+  },
+  {
+    id: 'rc-lim-03', cat: 'lim_cont', title: '4 组高阶等价无穷小（x→0）',
+    front: R`当 \(x\to 0\) 时，默写 \(1-\cos x,\; x-\sin x,\; \tan x-x,\; \tan x-\sin x\) 的等价无穷小！`,
+    plain: R`记分子分母口诀：\(1-\cos x\) 是「二分之一平方」；\(x-\sin x\) 是「六分之一立方」；\(\tan x-x\) 是「三分之一立方」；\(\tan x-\sin x\) 把 \(\frac13+\frac16\) 加起来得「二分之一立方」！`,
+    formula: R`<p>\(1-\cos x \sim \dfrac{1}{2}x^2,\qquad x-\sin x \sim \dfrac{1}{6}x^3\)</p><p>\(\tan x - x \sim \dfrac{1}{3}x^3,\qquad \tan x - \sin x \sim \dfrac{1}{2}x^3\)</p><p class="dim">顺带记：\(\arcsin x - x \sim \frac16 x^3\)，\(x - \arctan x \sim \frac13 x^3\)。</p>`,
+    trap: R`厦大填空/变限积分极限高频秒杀器！注意正负号：\(\sin x - x \sim -\frac16 x^3\)，\(x-\tan x\sim -\frac13 x^3\)，别把正负号写反！`,
+    cloze: R`\(x\to 0\) 时：\(1-\cos x\sim\)${B(R`\(\frac{1}{2}x^2\)`)}，\(x-\sin x\sim\)${B(R`\(\frac{1}{6}x^3\)`)}，\(\tan x-x\sim\)${B(R`\(\frac{1}{3}x^3\)`)}，\(\tan x-\sin x\sim\)${B(R`\(\frac{1}{2}x^3\)`)}。`
+  },
+  {
+    id: 'rc-lim-04', cat: 'lim_cont', title: '加减法等价替换何时禁用',
+    front: R`等价无穷小替换在乘除法和加减法中分别有什么限制？何时绝对禁用？`,
+    plain: R`乘除因子随便换；加减法里如果换完「一减变成 0」，说明低阶项抵消了，此时绝对禁止替换，立刻改用泰勒展开！`,
+    formula: R`<p><b>乘除合法：</b>若 \(\alpha\sim\alpha_1,\;\beta\sim\beta_1\)，则 \(\lim\frac{\alpha}{\beta}=\lim\frac{\alpha_1}{\beta_1}\)。</p><p><b>加减红线：</b>求 \(\lim\frac{\alpha-\beta}{\gamma}\) 时，若 \(\lim\frac{\alpha}{\beta}=1\)（主部抵消），<b>禁止</b>把 \(\alpha,\beta\) 分别替换为同阶首项！</p>`,
+    trap: R`最经典翻车：算 \(\lim_{x\to 0}\frac{\tan x-\sin x}{x^3}\) 时把 \(\tan x,\sin x\) 都换成 \(x\) 得出 0（错！真值是 \(\frac12\)）。只要加减相消，直接泰勒展开或提公因式！`,
+    cloze: R`等价无穷小在${B('乘除因子')}中可直接替换；在加减法中若替换后${B('主部相互抵消（比值趋于 1）')}则绝对禁用，应改用${B('泰勒展开或拆项')}。`
+  },
+  {
+    id: 'rc-lim-05', cat: 'lim_cont', title: '5 个必背麦克劳林展开（到 x³）',
+    front: R`一口气默写出 \(e^x,\;\sin x,\;\cos x,\;\ln(1+x),\;\frac{1}{1-x}\) 在 \(x=0\) 处的展开式（至少到 \(x^3\)）！`,
+    plain: R`\(e^x\) 全正阶乘；\(\sin\) 奇次正负交替带阶乘；\(\cos\) 偶次正负交替带阶乘；\(\ln(1+x)\) 正负交替<b>没有阶乘</b>；\(\frac{1}{1-x}\) 全是 1 的等比数列！`,
+    formula: R`<p>\(e^x = 1 + x + \frac{1}{2!}x^2 + \frac{1}{3!}x^3 + o(x^3)\)</p><p>\(\sin x = x - \frac{1}{3!}x^3 + o(x^3),\qquad \cos x = 1 - \frac{1}{2!}x^2 + \frac{1}{4!}x^4 + o(x^4)\)</p><p>\(\ln(1+x) = x - \frac{1}{2}x^2 + \frac{1}{3}x^3 + o(x^3),\qquad \frac{1}{1-x} = 1 + x + x^2 + x^3 + o(x^3)\)</p>`,
+    trap: R`第一大坑：\(\ln(1+x)\) 的三次项是 \(+\frac{1}{3}x^3\) 不是 \(\frac{1}{3!}x^3\)！第二大坑：展开阶数遵循「上下同阶」，分母是 \(x^3\) 分子就全展到 \(x^3\)！`,
+    cloze: R`\(e^x=\)${B(R`\(1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+o(x^3)\)`)}；\(\sin x=\)${B(R`\(x-\frac{x^3}{6}+o(x^3)\)`)}；\(\ln(1+x)=\)${B(R`\(x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)\)`)}(分母无阶乘!)。`
+  },
+  {
+    id: 'rc-lim-06', cat: 'lim_cont', title: 'tan x 与 (1+x)^α 麦克劳林展开',
+    front: R`写出 \(\tan x\)（到 \(x^3\)）与 \((1+x)^\alpha\)（到 \(x^2\)）的麦克劳林展开式。`,
+    plain: R`\(\tan x\) 就是把 \(\sin x\) 的负六分之一改成「正三分之一」；\((1+x)^\alpha\) 就是高中学过的二项式系数 \(\alpha,\;\frac{\alpha(\alpha-1)}{2}\)！`,
+    formula: R`\[\tan x = x + \frac{1}{3}x^3 + o(x^3),\qquad (1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + o(x^2)\]`,
+    trap: R`厦大填空常考 \(\sqrt{1+x} = 1+\frac12 x-\frac18 x^2+o(x^2)\) 或 \(\frac{1}{\sqrt{1+x}}\)，直接把 \(\alpha=\frac12\) 或 \(-\frac12\) 往里代，3 秒出答案！`,
+    cloze: R`\(\tan x=\)${B(R`\(x+\frac{1}{3}x^3+o(x^3)\)`)}；\((1+x)^\alpha=\)${B(R`\(1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2+o(x^2)\)`)}。`
+  },
+  {
+    id: 'rc-lim-07', cat: 'lim_cont', title: '洛必达法则 3 前提与失效避坑',
+    front: R`使用洛必达法则必须满足哪 3 个前提？什么情况下洛必达会失效或越洛越糟？`,
+    plain: R`先验明身份是 \(\frac00\) 或 \(\frac\infty\infty\) 才能上下分别求导；如果求导后极限震荡不存在，不代表原极限不存在，换招！`,
+    formula: R`<p>① <b>未定式前提</b>：\(\frac{0}{0}\) 或 \(\frac{\infty}{\infty}\) 型；② 去心邻域内 \(f,g\) 可导且 \(g'(x)\neq 0\)；③ \(\lim\frac{f'(x)}{g'(x)}\) 存在或为 \(\infty\)。</p><p>结论：\(\lim\frac{f(x)}{g(x)} = \lim\frac{f'(x)}{g'(x)}\)。</p>`,
+    trap: R`三大避坑：① 每次再洛之前必须重新检查是不是 \(\frac00\) 或 \(\frac\infty\infty\)，非未定式乱洛必错！② 遇到 \(\lim_{x\to\infty}\frac{x+\sin x}{x}\) 求导变成 \(1+\cos x\) 震荡失效，拆成 \(1+\frac{\sin x}{x}=1\)！③ 能先等价替换或拆出非零因子的先化简再洛！`,
+    cloze: R`洛必达仅适用于${B(R`\(\frac{0}{0}\) 或 \(\frac{\infty}{\infty}\)`)}型未定式；求导后若极限振荡不存在，${B('不代表原极限不存在')}（如 \(\lim_{x\to\infty}\frac{x+\sin x}{x}=1\)）。`
+  },
+  {
+    id: 'rc-lim-08', cat: 'lim_cont', title: '1^∞ 型未定式秒杀公式',
+    front: R`看到 \(1^\infty\) 型极限 \(\lim u(x)^{v(x)}\)（其中 \(u\to 1,\;v\to\infty\)），如何两步秒杀？`,
+    plain: R`底数减 1 乘上指数，算完极限直接挂到 \(e\) 的头顶！`,
+    formula: R`\[\lim u(x)^{v(x)} = e^{\,\lim\,[u(x)-1]\cdot v(x)}\]<p>通用幂指型（含 \(0^0,\infty^0\)）：一律写成 \(u(x)^{v(x)} = e^{v(x)\ln u(x)}\) 再求指数极限。</p>`,
+    trap: R`先确认真的是 \(1^\infty\)！如果是 \(2^\infty\) 直接趋于 \(\infty\)，不是未定式！另外算完指数极限 \(A\) 后，最终答案是 \(e^A\)，千万别忘了外面的 \(e\)！`,
+    cloze: R`当 \(u\to 1,\;v\to\infty\) 时，\(\lim u(x)^{v(x)}=\)${B(R`\(e^{\lim [u(x)-1]v(x)}\)`)}；一般幂指型一律改写为${B(R`\(e^{v(x)\ln u(x)}\)`)}。`
+  },
+  {
+    id: 'rc-lim-09', cat: 'lim_cont', title: '数列极限两大准则：夹逼 vs 单调有界',
+    front: R`看到数列极限题，怎么一眼区分该用「夹逼准则」还是「单调有界准则」？`,
+    plain: R`看到「\(n\) 项连加 / \(n\) 次根号下加和」就往大小两头夹；看到「递推公式 \(x_{n+1}=f(x_n)\)」就先证单调有界，再令极限为 \(a\) 解方程！`,
+    formula: R`<p><b>夹逼准则：</b>\(y_n\le x_n\le z_n\) 且 \(\lim y_n=\lim z_n=A \Rightarrow \lim x_n=A\)（口诀：缩放分母取最大与最小）。</p><p><b>单调有界：</b>单调增有上界（或单调减有下界）必收敛 \(\Rightarrow\) 设 \(\lim x_n=a\) 代入递推式解 \(a=f(a)\)。</p>`,
+    trap: R`用单调有界解题若直接跳过「证明极限存在」直接解 \(a=f(a)\)，大题会扣掉一半分！另外 \(n\) 项和若分母变化幅度大（如 \(\sum\frac{1}{n+k}\)），夹逼两头不相等，必须改用<b>定积分定义</b>！`,
+    cloze: R`\(n\) 项和微变 / \(\sqrt[n]{\sum a_k^n}\) 用${B('夹逼准则')}；递推数列 \(x_{n+1}=f(x_n)\) 用${B('单调有界准则')}，先证存在再解${B(R`\(a=f(a)\)`)}。`
+  },
+  {
+    id: 'rc-lim-10', cat: 'lim_cont', title: '间断点 4 类速判口诀',
+    front: R`第一类间断点和第二类间断点怎么区分？4 种具体间断点各自长什么样？`,
+    plain: R`先算左右极限：左右都存在叫「第一类」（相等是可去，不等是跳跃）；只要有一侧不存在叫「第二类」（奔向无穷是无穷，来回乱跳是振荡）！`,
+    formula: R`<p><b>第一类（左右极限均存在）：</b>① \(f(x_0^-)=f(x_0^+)\neq f(x_0)\) → <b>可去</b>；② \(f(x_0^-)\neq f(x_0^+)\) → <b>跳跃</b>（如 \(\arctan\frac1x, e^{\frac1x}\)）。</p><p><b>第二类（至少一侧极限不存在）：</b>③ 至少一侧为 \(\infty\) → <b>无穷</b>（如 \(\frac1x\)）；④ 剧烈震荡 → <b>振荡</b>（如 \(\sin\frac1x\)）。</p>`,
+    trap: R`高频必考两兄弟（都在 \(x=0\)）：\(\arctan\frac1x\) 左 \(-\frac\pi2\) 右 \(+\frac\pi2\) 是<b>跳跃</b>；\(e^{\frac1x}\) 左 \(0\) 右 \(+\infty\) 是<b>无穷</b>；\(\sin\frac1x\) 是<b>振荡</b>！别把 \(e^{\frac1x}\) 误判成跳跃！`,
+    cloze: R`左右极限存在且相等\(\neq f(x_0)\)为${B('可去')}；存在但不等为${B('跳跃')}（如 \(\arctan\frac1x\)）；一侧为 \(\infty\) 为${B('无穷')}（如 \(e^{\frac1x}\)）；剧烈震荡为${B('振荡')}（如 \(\sin\frac1x\)）。`
+  },
+  {
+    id: 'rc-lim-11', cat: 'lim_cont', title: '闭区间连续函数：零点定理与介值定理',
+    front: R`写出闭区间连续函数的「零点定理」和「介值定理」条件与结论。`,
+    plain: R`一条不断开的曲线，左头在 \(x\) 轴下面、右头在 \(x\) 轴上面，中间肯定至少穿过 \(x\) 轴一次！`,
+    formula: R`<p><b>零点定理：</b>若 \(f\in C[a,b]\) 且 \(f(a)f(b)<0\)，则 \(\exists\,\xi\in(a,b)\)，使 \(f(\xi)=0\)。</p><p><b>介值定理：</b>若 \(f\in C[a,b]\)，最小值为 \(m\)、最大值为 \(M\)，则对 \(\forall C\in[m,M]\)，\(\exists\,\xi\in[a,b]\) 使 \(f(\xi)=C\)。</p>`,
+    trap: R`必须强调是「闭区间 \([a,b]\) 连续」！要证明方程有「唯一」实根，需两步组合拳：① 零点定理证至少有一个；② \(f'(x)\) 恒正或恒负（严格单调）证至多有一个！`,
+    cloze: R`零点定理条件：\(f\in C[a,b]\) 且${B(R`\(f(a)f(b)<0\)`)} \(\Rightarrow \exists\,\xi\in(a,b)\) 使 \(f(\xi)=0\)；要证根唯一还需补充${B('严格单调性')}。`
+  },
+  {
+    id: 'rc-lim-12', cat: 'lim_cont', title: '可导 / 连续 / 极限 / 有界逻辑链',
+    front: R`「可导、连续、极限存在、有界」四者之间的单向推导关系是什么？哪些逆命题不成立？`,
+    plain: R`从强到弱像台阶：可导 \(\Rightarrow\) 连续 \(\Rightarrow\) 极限存在，只能往下走不能往上爬！闭区间连续还送「有界 + 最值 + 可积」大礼包！`,
+    formula: R`<p>点性质：<b>可导 \(\Rightarrow\) 连续 \(\Rightarrow\) 极限存在</b>（逆命题全假！）</p><p>闭区间 \([a,b]\) 连续 \(\Rightarrow\) 必有界、必有最值、必可积（开区间 \((a,b)\) 连续未必有界，如 \(f(x)=\frac1x\) 在 \((0,1)\)）。</p>`,
+    trap: R`三大秒杀反例必须刻进 DNA：① 连续不可导：\(f(x)=|x|\) 在 \(x=0\)；② 极限存在不连续：可去间断点；③ 开区间连续无界：\(\frac1x\) 在 \((0,1)\)。`,
+    cloze: R`单向链条：可导 \(\Rightarrow\) ${B('连续')} \(\Rightarrow\) ${B('极限存在')}（全不可逆！）；连续但不可导的经典反例是${B(R`\(f(x)=|x|\) 在 \(x=0\)`)}。`
+  },
+
+  /* ===== 2. deriv_mvt: 求导公式 / 中值定理 / 极值拐点 (12张) ===== */
+  {
+    id: 'rc-der-01', cat: 'deriv_mvt', title: '高频易忘导数表（反三角/割函数/指对）',
+    front: R`快速默写 \(\arcsin x,\;\arctan x,\;\sec x,\;\csc x,\;a^x,\;\log_a x\) 的导数公式！`,
+    plain: R`凡是「co-」开头的三角/反三角导数前面都带负号！\(\sec x\) 导数是自己乘 \(\tan x\)；\(a^x\) 乘 \(\ln a\)，\(\log_a x\) 除 \(\ln a\)！`,
+    formula: R`<p>\((\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}},\qquad (\arccos x)'=-\dfrac{1}{\sqrt{1-x^2}},\qquad (\arctan x)'=\dfrac{1}{1+x^2}\)</p><p>\((\sec x)'=\sec x\tan x,\qquad (\csc x)'=-\csc x\cot x\)</p><p>\((a^x)'=a^x\ln a,\qquad (\log_a x)'=\dfrac{1}{x\ln a},\qquad (\ln|x|)'=\dfrac{1}{x}\)</p>`,
+    trap: R`求导和积分是一对镜像！记牢 \((\arctan x)'=\frac{1}{1+x^2}\) 和 \((\arcsin x)'=\frac{1}{\sqrt{1-x^2}}\)，第四章不定积分直接白捡两道公式！`,
+    cloze: R`\((\arcsin x)'=\)${B(R`\(\frac{1}{\sqrt{1-x^2}}\)`)}；\((\arctan x)'=\)${B(R`\(\frac{1}{1+x^2}\)`)}；\((\sec x)'=\)${B(R`\(\sec x\tan x\)`)}；\((a^x)'=\)${B(R`\(a^x\ln a\)`)}。`
+  },
+  {
+    id: 'rc-der-02', cat: 'deriv_mvt', title: '隐函数求导铁律',
+    front: R`遇到方程 \(F(x,y)=0\) 求 \(\frac{\mathrm{d}y}{\mathrm{d}x}\)，最核心的操作铁律是什么？`,
+    plain: R`把 \(y\) 当成「藏着 \(x\) 的盒子」：方程两边同时对 \(x\) 求导，只要对 \(y\) 求了导，屁股后面必须立刻乘一个 \(y'\)！`,
+    formula: R`<p>示例：对 \(x^2 + xy + \sin y = 1\) 两边关于 \(x\) 求导：</p>\[2x + (y + x y') + (\cos y)\cdot y' = 0 \;\Longrightarrow\; y' = -\frac{2x+y}{x+\cos y}\]`,
+    trap: R`厦大填空高频！求某点 \((x_0,y_0)\) 处的切线斜率时，两边求导后<b>直接把具体数字 \((x_0,y_0)\) 代进去解 \(y'\)</b>，千万别傻傻先化成大长串分式再代数！`,
+    cloze: R`隐函数两边对 \(x\) 求导时，凡对含 \(y\) 的项求导必须补乘${B(R`\(y'\)`)}；求具体点斜率时应${B(R`求完导直接代点坐标解 \(y'\)`)}。`
+  },
+  {
+    id: 'rc-der-03', cat: 'deriv_mvt', title: '参数方程一阶导与二阶导（防漏除！）',
+    front: R`参数方程 \(\begin{cases}x=x(t)\\y=y(t)\end{cases}\) 的一阶导 \(\frac{\mathrm{d}y}{\mathrm{d}x}\) 和二阶导 \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}\) 怎么求？`,
+    plain: R`一阶导就是「\(y\) 的导除以 \(x\) 的导」；二阶导就是把一阶导再对 \(t\) 求导，<b>千万别忘了再除以一次 \(x'(t)\)</b>！`,
+    formula: R`\[\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y'(t)}{x'(t)},\qquad \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} = \frac{\dfrac{\mathrm{d}}{\mathrm{d}t}\!\left(\dfrac{y'(t)}{x'(t)}\right)}{x'(t)} = \frac{y''(t)x'(t)-y'(t)x''(t)}{[x'(t)]^3}\]`,
+    trap: R`90% 的失分点：求二阶导时错写成 \(\frac{y''(t)}{x''(t)}\) 或忘了再除以 \(x'(t)\)！记住分母最终是 \(x'(t)\) 的<b>三次方</b>！`,
+    cloze: R`参数方程一阶导 \(\frac{\mathrm{d}y}{\mathrm{d}x}=\)${B(R`\(\frac{y'(t)}{x'(t)}\)`)}；二阶导 \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\)${B(R`\(\frac{\mathrm{d}(y'_x)/\mathrm{d}t}{x'(t)}\)`)}（千万别漏除 ${B(R`\(x'(t)\)`)}！）。`
+  },
+  {
+    id: 'rc-der-04', cat: 'deriv_mvt', title: '对数求导法适用信号',
+    front: R`看到哪两类函数求导，应该第一时间用「对数求导法」？步骤是什么？`,
+    plain: R`看到「底数和指数都含 \(x\)」或「一长串乘除开方」，两边先套个 \(\ln\) 把乘除变加减、把指数拉下来，再两边求导！`,
+    formula: R`<p>适用：① 幂指函数 \(y=u(x)^{v(x)}\)；② 多项连乘除开方 \(y=\frac{(x-a)^p\sqrt{x-b}}{(x-c)^q}\)。</p><p>步骤：\(\ln|y| = v(x)\ln|u(x)| \xrightarrow{\text{对 }x\text{ 求导}} \frac{y'}{y} = \dots \Longrightarrow y' = y\cdot(\dots)\)。</p>`,
+    trap: R`致命低级错误：① 把 \(x^x\) 错套幂函数公式得 \(x\cdot x^{x-1}\) 或错套指数公式得 \(x^x\ln x\)（正解是 \(x^x(\ln x + 1)\)）！② 算完 \(\frac{y'}{y}\) 忘了最后把 \(y\) 乘回去！`,
+    cloze: R`遇${B(R`幂指函数 \(u(x)^{v(x)}\) 或多项连乘除开方`)}用对数求导法：两边取 \(\ln\) 求导得 \(\frac{y'}{y}\)，最后别忘${B(R`乘回原函数 \(y\)`)}；\((x^x)'=\)${B(R`\(x^x(\ln x+1)\)`)}。`
+  },
+  {
+    id: 'rc-der-05', cat: 'deriv_mvt', title: '高阶导莱布尼茨公式与常见 n 阶导',
+    front: R`写出乘积 \(n\) 阶导的莱布尼茨公式，以及 \(\sin x,\;\ln x,\;e^{ax}\) 的 \(n\) 阶导公式。`,
+    plain: R`莱布尼茨公式和二项式展开 \((a+b)^n\) 一模一样，只是把次方换成求导阶数！做题把多项式当 \(u\)，求两三下就归零！`,
+    formula: R`\[(uv)^{(n)} = \sum_{k=0}^{n} C_n^k u^{(k)}v^{(n-k)}\]<p>\((\sin x)^{(n)}=\sin\!\left(x+\frac{n\pi}{2}\right),\qquad (\ln x)^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n},\qquad (e^{ax})^{(n)}=a^n e^{ax}\)</p>`,
+    trap: R`计算 \((x^2 e^{2x})^{(n)}\) 时，令 \(u=x^2, v=e^{2x}\)，因为 \(u'''=0\)，只需要展开 \(k=0,1,2\) 三项就结束了！注意 \((\ln x)^{(n)}\) 分子是 \((n-1)!\) 不是 \(n!\)！`,
+    cloze: R`莱布尼茨公式：\((uv)^{(n)}=\)${B(R`\(\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}\)`)}；\((\sin x)^{(n)}=\)${B(R`\(\sin(x+\frac{n\pi}{2})\)`)}；\((\ln x)^{(n)}=\)${B(R`\((-1)^{n-1}\frac{(n-1)!}{x^n}\)`) }。`
+  },
+  {
+    id: 'rc-der-06', cat: 'deriv_mvt', title: '罗尔中值定理（证明压轴终点站）',
+    front: R`默写罗尔中值定理的 3 个条件和结论。`,
+    plain: R`爬山从山脚出发最后回到同一高度，中间肯定至少有一个山顶或山谷是平的（切线水平，斜率为 0）！`,
+    formula: R`<p>条件：① \(f\in C[a,b]\)（闭连）；② \(f\) 在 \((a,b)\) 可导（开导）；③ \(f(a)=f(b)\)（端点等）。</p><p>结论：\(\exists\,\xi\in(a,b)\)，使得 \(f'(\xi)=0\)。</p>`,
+    trap: R`证明题写罗尔定理时，3 个条件缺一不可都要写清！尤其要验证端点相等 \(\varphi(a)=\varphi(b)\)，否则会被扣条件分！`,
+    cloze: R`罗尔定理 3 条件：闭区间${B('连续')}、开区间${B('可导')}、端点${B(R`\(f(a)=f(b)\)`)} \(\Rightarrow \exists\,\xi\in(a,b)\) 使 ${B(R`\(f'(\xi)=0\)`)}。`
+  },
+  {
+    id: 'rc-der-07', cat: 'deriv_mvt', title: '拉格朗日中值定理（函数差↔导数桥梁）',
+    front: R`默写拉格朗日中值定理的条件、结论以及最常见的不等式证明用法。`,
+    plain: R`两小时开 200 公里（平均时速 100），路上肯定至少有一瞬间你的仪表盘正好指着 100！`,
+    formula: R`<p>条件：\(f\in C[a,b]\) 且在 \((a,b)\) 可导。</p>\[f(b)-f(a) = f'(\xi)(b-a)\qquad (\exists\,\xi\in(a,b))\]`,
+    trap: R`触发信号：题干出现同函数两点之差 \(f(b)-f(a)\) 或需要放缩 \(\ln\frac{b}{a},\;\arctan b-\arctan a\)，立刻用拉格朗日把函数差变成导数，再根据 \(a<\xi<b\) 放缩！`,
+    cloze: R`拉格朗日中值定理：\(f\in C[a,b]\) 且 \((a,b)\) 可导 \(\Rightarrow \exists\,\xi\in(a,b)\) 使${B(R`\(f(b)-f(a)=f'(\xi)(b-a)\)`)}。`
+  },
+  {
+    id: 'rc-der-08', cat: 'deriv_mvt', title: '柯西中值定理（双函数找 ξ）',
+    front: R`默写柯西中值定理的条件与结论，什么时候该优先选柯西而不是拉格朗日？`,
+    plain: R`拉格朗日的升级双人版：两个人同时跑，位移之比等于某一瞬间的速度之比！`,
+    formula: R`<p>条件：\(f,g\in C[a,b]\)，在 \((a,b)\) 可导且 \(g'(x)\neq 0\)。</p>\[\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(\xi)}{g'(\xi)}\qquad (\exists\,\xi\in(a,b))\]`,
+    trap: R`触发信号：要证的等式含<b>两个函数</b>或同时出现 \(f'(\xi)\) 与 \(\xi^2, e^\xi, \ln\xi\) 等且只要求存在<b>同一个</b> \(\xi\)，别分别用两次拉格朗日（会产生 \(\xi_1\neq\xi_2\)！），必须直接上柯西！`,
+    cloze: R`柯西中值定理：\(\frac{f(b)-f(a)}{g(b)-g(a)}=\)${B(R`\(\frac{f'(\xi)}{g'(\xi)}\)`)}（要求 \(g'(x)\neq 0\)）；双函数且要${B(R`同一个 \(\xi\)`)}时首选柯西！`
+  },
+  {
+    id: 'rc-der-09', cat: 'deriv_mvt', title: '证明题 6 招秒造辅助函数口诀',
+    front: R`看到欲证等式含 \(f'(\xi)\) 和 \(f(\xi)\)，如何根据 6 种常见结构 3 秒反推出罗尔辅助函数 \(\varphi(x)\)？`,
+    plain: R`「加号想乘、减号想除、常系数配 \(e^{kx}\)、带 \(x\) 乘 \(x^n\)、带 \(\ln x\) 乘 \(\ln x\)」！把 \(\xi\) 改回 \(x\)，反推「谁求导长这样」！`,
+    formula: R`<p>① \(f'+k f=0 \Rightarrow \varphi=e^{kx}f(x)\) &emsp; ② \(f'+g'f=0 \Rightarrow \varphi=e^{g(x)}f(x)\)</p><p>③ \(f'g+f g'=0 \Rightarrow \varphi=f(x)g(x)\) &emsp; ④ \(f'g-f g'=0 \Rightarrow \varphi=\dfrac{f(x)}{g(x)}\)</p><p>⑤ \(x f'+n f=0 \Rightarrow \varphi=x^n f(x)\) &emsp; ⑥ \(x\ln x\,f'+f=0 \Rightarrow \varphi=f(x)\ln x\)</p>`,
+    trap: R`厦大 2025-2026 期末压轴证明真题考的正是第 ⑥ 条 \(\xi\ln\xi\,f'(\xi)+f(\xi)=0\)！先用积分中值定理找到零点，再对 \(\varphi(x)=f(x)\ln x\) 用罗尔定理直接满分！`,
+    cloze: R`辅助函数速查：\(f'+kf=0\to\)${B(R`\(e^{kx}f(x)\)`)}；\(f'g-fg'=0\to\)${B(R`\(\frac{f(x)}{g(x)}\)`)}；\(xf'+nf=0\to\)${B(R`\(x^n f(x)\)`)}；\(x\ln x\,f'+f=0\to\)${B(R`\(f(x)\ln x\)`)}。`
+  },
+  {
+    id: 'rc-der-10', cat: 'deriv_mvt', title: '驻点 / 极值点 / 拐点定义与区别',
+    front: R`驻点、极值点、拐点各自的定义和判定条件是什么？有哪些极易混淆的坑？`,
+    plain: R`极值点看「一阶导左右变号」（先增后减是极大，先减后增是极小）；拐点看「二阶导左右变号」（凹变凸或凸变凹），而且<b>拐点必须写坐标 \((x_0,y_0)\)</b>！`,
+    formula: R`<p><b>驻点：</b>\(f'(x_0)=0\)；<b>可能极值点：</b>驻点 + <b>不可导点</b>；<b>极值判定：</b>\(f'\) 过 \(x_0\) 变号（或 \(f'(x_0)=0, f''(x_0)\neq 0\)）。</p><p><b>可能拐点：</b>\(f''(x_0)=0\) 点 + \(f''\) 不存在点；<b>拐点判定：</b>\(f''\) 过 \(x_0\) 变号，写法为点 \((x_0, f(x_0))\)。</p>`,
+    trap: R`三大避坑：① 驻点未必是极值点（\(y=x^3\) 在 \(x=0\)）；② 极值点未必可导（\(y=|x|\) 在 \(x=0\) 是极小值点）；③ 拐点同样允许二阶导不存在（如 \(y=x^{\frac13}\) 在 \((0,0)\)）！`,
+    cloze: R`极值点看${B(R`\(f'\) 左右变号`)}（含不可导点如 \(|x|\)）；拐点看${B(R`\(f''\) 左右变号`)}且必须写成${B(R`坐标 \((x_0,f(x_0))\)`)}；驻点\(x=0\)对 \(y=x^3\) ${B('不是')}极值点。`
+  },
+  {
+    id: 'rc-der-11', cat: 'deriv_mvt', title: '极值与拐点「偶次重根不变号」防坑',
+    front: R`当导数因式分解为 \(f'(x)=(x-a)^k\cdot g(x)\)（\(g(a)\neq 0\)）时，如何 1 秒判断 \(x=a\) 是不是极值点？`,
+    plain: R`口诀：<b>「奇穿偶不穿」</b>！奇数次方跨过去正负翻转（是极值/拐点）；偶数次方像撞墙反弹一样永远不变号（绝不是极值/拐点）！`,
+    formula: R`<p>若 \(f'(x)=(x-a)^k g(x)\;(g(a)\neq 0)\)：<b>\(k\) 为奇数</b> \(\Rightarrow\) \(f'\) 变号，是极值点；<b>\(k\) 为偶数</b> \(\Rightarrow\) \(f'\) 不变号，<b>不是极值点</b>！</p><p>同理对 \(f''(x)\) 看 \((x-a)^k\) 的奇偶次可 1 秒判拐点！</p>`,
+    trap: R`厦大连续三年选择题高频必考！如 \(f(x)=(x-1)^2(x-2)^3\)，求极值点与拐点个数时直接数因式的奇偶次，千万别把 \(f'(x_0)=0\) 的点全都当成极值点！`,
+    cloze: R`遇导数因式 \((x-a)^k\)，遵循「${B('奇穿偶不穿')}」：\(k\) 为${B('奇数')}时变号是极值/拐点；\(k\) 为${B('偶数')}时不变号，${B('不是')}极值/拐点！`
+  },
+  {
+    id: 'rc-der-12', cat: 'deriv_mvt', title: '三大渐近线求法（铅直/水平/斜）',
+    front: R`写出求曲线 \(y=f(x)\) 的铅直渐近线、水平渐近线、斜渐近线的标准公式。`,
+    plain: R`铅直找「分母为 0 冲上天」；水平算「\(x\) 跑向无穷大停在哪」；斜渐近线先算「除以 \(x\) 的斜率 \(k\)」，再减 \(kx\) 算截距 \(b\)！`,
+    formula: R`<p>① <b>铅直渐近线</b> \(x=x_0\)：\(\lim_{x\to x_0^+}f(x)=\infty\) 或 \(\lim_{x\to x_0^-}f(x)=\infty\)。</p><p>② <b>水平渐近线</b> \(y=C\)：\(\lim_{x\to+\infty}f(x)=C\) 或 \(\lim_{x\to-\infty}f(x)=C\)。</p><p>③ <b>斜渐近线</b> \(y=kx+b\)：\(k=\lim_{x\to\infty}\frac{f(x)}{x}\neq 0\)，\(b=\lim_{x\to\infty}[f(x)-kx]\)。</p>`,
+    trap: R`两大避坑：① 算水平/斜渐近线时，含 \(e^x,\;\arctan x,\;\sqrt{x^2}\) 的函数必须<b>把 \(+\infty\) 和 \(-\infty\) 分开算</b>（两边可能各有不同渐近线）！② 同一侧有水平渐近线就不可能有斜渐近线。`,
+    cloze: R`铅直渐近线找使 \(f(x)\to\infty\) 的 \(x_0\)；水平算 \(\lim_{x\to\pm\infty}f(x)=C\)；斜渐近线 \(y=kx+b\) 中 \(k=\)${B(R`\(\lim\frac{f(x)}{x}\)`)}，\(b=\)${B(R`\(\lim[f(x)-kx]\)`)}。`
+  },
+
+  /* ===== 3. indef: 不定积分必背公式与 4 大套路 ★ (11张) ===== */
+  {
+    id: 'rc-ind-01', cat: 'indef', title: '最易忘 4 条三角基本积分',
+    front: R`闭眼默写 \(\int\tan x\,\mathrm{d}x,\;\int\cot x\,\mathrm{d}x,\;\int\sec x\,\mathrm{d}x,\;\int\csc x\,\mathrm{d}x\)！`,
+    plain: R`\(\tan\) 配 \(-\ln|\cos|\)，\(\cot\) 配 \(+\ln|\sin|\)；\(\sec\) 里面是加号（\(\sec+\tan\)），\(\csc\) 里面是减号（\(\csc-\cot\)）！`,
+    formula: R`<p>\(\int\tan x\,\mathrm{d}x = -\ln|\cos x|+C = \ln|\sec x|+C,\qquad \int\cot x\,\mathrm{d}x = \ln|\sin x|+C\)</p><p>\(\int\sec x\,\mathrm{d}x = \ln|\sec x+\tan x|+C,\qquad \int\csc x\,\mathrm{d}x = \ln|\csc x-\cot x|+C\)</p>`,
+    trap: R`厦大做三角代换（尤其是 \(x=a\tan t\) 化出 \(\int\sec t\,\mathrm{d}t\)）几乎必用 \(\int\sec x\,\mathrm{d}x=\ln|\sec x+\tan x|+C\)！记不清时立刻对右边求导验算！`,
+    cloze: R`\(\int\tan x\,\mathrm{d}x=\)${B(R`\(-\ln|\cos x|+C\)`)}；\(\int\sec x\,\mathrm{d}x=\)${B(R`\(\ln|\sec x+\tan x|+C\)`)}；\(\int\csc x\,\mathrm{d}x=\)${B(R`\(\ln|\csc x-\cot x|+C\)`)}。`
+  },
+  {
+    id: 'rc-ind-02', cat: 'indef', title: '最易忘 4 条分式 / 根式基本积分',
+    front: R`闭眼默写 \(\int\frac{\mathrm{d}x}{a^2+x^2},\;\int\frac{\mathrm{d}x}{x^2-a^2},\;\int\frac{\mathrm{d}x}{\sqrt{a^2-x^2}},\;\int\frac{\mathrm{d}x}{\sqrt{x^2\pm a^2}}\)！`,
+    plain: R`平方和没根号出 \(\frac1a\arctan\frac xa\)；平方差没根号出 \(\frac{1}{2a}\ln\)；常数减平方带根号出 \(\arcsin\frac xa\)（<b>前面没有 \(\frac1a\)</b>！）；\(x^2\pm a^2\) 带根号直接 \(\ln|x+\text{原根式}|\)！`,
+    formula: R`<p>\(\int\frac{\mathrm{d}x}{a^2+x^2}=\dfrac{1}{a}\arctan\dfrac{x}{a}+C,\qquad \int\frac{\mathrm{d}x}{x^2-a^2}=\dfrac{1}{2a}\ln\left|\dfrac{x-a}{x+a}\right|+C\)</p><p>\(\int\frac{\mathrm{d}x}{\sqrt{a^2-x^2}}=\arcsin\dfrac{x}{a}+C,\qquad \int\frac{\mathrm{d}x}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|+C\)</p>`,
+    trap: R`最高频错点对比：\(\arctan\frac{x}{a}\) 前面<b>有</b> \(\frac{1}{a}\)，而 \(\arcsin\frac{x}{a}\) 前面<b>没有</b> \(\frac{1}{a}\)！\(\int\frac{\mathrm{d}x}{a^2-x^2}=\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|+C\) 分子是加号！`,
+    cloze: R`\(\int\frac{\mathrm{d}x}{a^2+x^2}=\)${B(R`\(\frac{1}{a}\arctan\frac{x}{a}+C\)`)}；\(\int\frac{\mathrm{d}x}{\sqrt{a^2-x^2}}=\)${B(R`\(\arcsin\frac{x}{a}+C\)`)}(无\(\frac1a\))；\(\int\frac{\mathrm{d}x}{\sqrt{x^2\pm a^2}}=\)${B(R`\(\ln|x+\sqrt{x^2\pm a^2}|+C\)`)}。`
+  },
+  {
+    id: 'rc-ind-03', cat: 'indef', title: '积分最高频：降幂与半角恒等式',
+    front: R`默写 \(\cos^2 x,\;\sin^2 x,\;1+\cos\theta,\;1-\cos\theta\) 的升角降幂公式！`,
+    plain: R`「\(\cos\) 亲加号、\(\sin\) 亲减号」：看到平方立刻降成一次二倍角，看到 \(1\pm\cos\theta\) 立刻缩成半角平方去根号！`,
+    formula: R`<p>\(\cos^2 x = \dfrac{1+\cos 2x}{2},\qquad \sin^2 x = \dfrac{1-\cos 2x}{2},\qquad \sin 2x = 2\sin x\cos x\)</p><p>\(1+\cos\theta = 2\cos^2\dfrac{\theta}{2},\qquad 1-\cos\theta = 2\sin^2\dfrac{\theta}{2}\)</p>`,
+    trap: R`厦大 24-25 柱壳法大题 \(\int x\cos^2 x\,\mathrm{d}x\) 和极坐标心形线弧长 \(\sqrt{2(1+\cos\theta)}\) 全靠这两组公式一步打开局面！`,
+    cloze: R`降幂：\(\cos^2 x=\)${B(R`\(\frac{1+\cos 2x}{2}\)`)}，\(\sin^2 x=\)${B(R`\(\frac{1-\cos 2x}{2}\)`)}；半角：\(1+\cos\theta=\)${B(R`\(2\cos^2\frac{\theta}{2}\)`)}。`
+  },
+  {
+    id: 'rc-ind-04', cat: 'indef', title: '倒数平方关系与万能代换',
+    front: R`默写 \(\sec^2 x\) 与 \(\tan^2 x\) 的关系，以及三角有理式「万能代换」\(t=\tan\frac{x}{2}\) 的 3 个替换公式。`,
+    plain: R`看到 \(\tan^2 x\) 立刻换成 \(\sec^2 x - 1\) 秒积；普通换元搞不定的 \(\sin x,\cos x\) 分式，祭出万能代换 \(t=\tan\frac{x}{2}\) 全变有理分式！`,
+    formula: R`<p><b>平方关系：</b>\(\sec^2 x = \tan^2 x + 1,\qquad \csc^2 x = \cot^2 x + 1\)</p><p><b>万能代换（令 \(t=\tan\frac{x}{2}\)）：</b>\(\sin x=\dfrac{2t}{1+t^2},\quad \cos x=\dfrac{1-t^2}{1+t^2},\quad \mathrm{d}x=\dfrac{2}{1+t^2}\,\mathrm{d}t\)</p>`,
+    trap: R`万能代换计算量偏大，只在「分母出现 \(a+b\sin x+c\cos x\) 且凑微分无解」时才用；别忘了 \(\mathrm{d}x\) 分子里有个 <b>2</b>！`,
+    cloze: R`\(\sec^2 x=\)${B(R`\(\tan^2 x+1\)`)}；万能代换 \(t=\tan\frac{x}{2}\) 时，\(\sin x=\)${B(R`\(\frac{2t}{1+t^2}\)`)}，\(\cos x=\)${B(R`\(\frac{1-t^2}{1+t^2}\)`)}，\(\mathrm{d}x=\)${B(R`\(\frac{2}{1+t^2}\mathrm{d}t\)`)}。`
+  },
+  {
+    id: 'rc-ind-05', cat: 'indef', title: '第一换元（凑微分）高频 6 组信号',
+    front: R`写出不定积分「凑微分」最常出现的 6 组 \(\mathrm{d}(\square)\) 信号！`,
+    plain: R`眼神锁定被积函数里「谁的导数正挂在外面」，顺手把它塞进 \(\mathrm{d}(\text{谁})\) 里，整个积分秒变基础表！`,
+    formula: R`<p>① \(\dfrac{\mathrm{d}x}{x}=\mathrm{d}(\ln x)\) &emsp; ② \(x\,\mathrm{d}x=\dfrac12\mathrm{d}(x^2)\) &emsp; ③ \(\dfrac{\mathrm{d}x}{\sqrt{x}}=2\mathrm{d}(\sqrt{x})\)</p><p>④ \(\sec^2 x\,\mathrm{d}x=\mathrm{d}(\tan x)\) &emsp; ⑤ \(e^x\mathrm{d}x=\mathrm{d}(e^x)\) &emsp; ⑥ \(\dfrac{\mathrm{d}x}{1+x^2}=\mathrm{d}(\arctan x)\)</p>`,
+    trap: R`凑微分最容易忘补<b>倒数系数</b>！比如 \(\mathrm{d}(3x+1)=3\mathrm{d}x\)，往里凑时外面必须乘 \(\frac13\)；\(\frac{\mathrm{d}x}{\sqrt{x}}=2\mathrm{d}(\sqrt{x})\) 外面是乘 <b>2</b> 不是 \(\frac12\)！`,
+    cloze: R`凑微分速配：\(\frac{\mathrm{d}x}{x}=\)${B(R`\(\mathrm{d}(\ln x)\)`) }；\(\frac{\mathrm{d}x}{\sqrt{x}}=\)${B(R`\(2\mathrm{d}(\sqrt{x})\)`)}；\(\sec^2 x\,\mathrm{d}x=\)${B(R`\(\mathrm{d}(\tan x)\)`)}；\(\frac{\mathrm{d}x}{1+x^2}=\)${B(R`\(\mathrm{d}(\arctan x)\)`)}。`
+  },
+  {
+    id: 'rc-ind-06', cat: 'indef', title: '分部积分与「反对幂指三」选 u 口诀',
+    front: R`默写分部积分公式，以及「反对幂指三」口诀到底是谁当 \(u\)、谁进 \(\mathrm{d}v\)？`,
+    plain: R`两类不同函数相乘就分部！按「反、对、幂、指、三」排队：<b>排在前面的当 \(u\)（求导变简单），排在后面的凑进 \(\mathrm{d}v\)（拿去积分）</b>！`,
+    formula: R`\[\int u\,\mathrm{d}v = uv - \int v\,\mathrm{d}u\]<p>选 \(u\) 优先级：<b>反</b>三角 &gt; <b>对</b>数 &gt; <b>幂</b>函数 &gt; <b>指</b>数 &gt; <b>三</b>角。</p>`,
+    trap: R`遇单个 \(\int\ln x\,\mathrm{d}x\) 或 \(\int\arctan x\,\mathrm{d}x\) 时，把隐藏的 \(1\cdot\mathrm{d}x\) 当成 \(\mathrm{d}v=\mathrm{d}x\)，对数/反三角当 \(u\)！如 \(\int\ln x\,\mathrm{d}x = x\ln x - x + C\) 直接背下来！`,
+    cloze: R`分部积分：\(\int u\,\mathrm{d}v=\)${B(R`\(uv-\int v\,\mathrm{d}u\)`)}；口诀「${B('反、对、幂、指、三')}」，排在${B('前面')}的选作 \(u\)，排在后面的凑进 \(\mathrm{d}v\)。`
+  },
+  {
+    id: 'rc-ind-07', cat: 'indef', title: '分部积分循环型与多项式表格法',
+    front: R`算 \(\int e^{ax}\cos bx\,\mathrm{d}x\)（指×三）和 \(\int x^2 e^x\,\mathrm{d}x\)（高次幂×指）各有什么不出错的绝招？`,
+    plain: R`「指×三」连续分部两次就会转圈回到原积分 \(I\)，移项解一次方程；「高次幂×指/三」用列表：左列一直求导到 0，右列一直积分，斜着乘再正负交替！`,
+    formula: R`\[\int e^{ax}\cos bx\,\mathrm{d}x = \frac{e^{ax}}{a^2+b^2}(a\cos bx + b\sin bx)+C\]<p>速记：\(\int x^2 e^x\,\mathrm{d}x = (x^2-2x+2)e^x + C\)（厦大 23-24 体积大题直接用到！）。</p>`,
+    trap: R`循环型大坑：两次分部必须<b>保持同类函数一直当 \(u\)</b>！如果第一次选指数当 \(u\)、第二次换成三角当 \(u\)，会直接抵消成 \(I=I\) 原地打转！`,
+    cloze: R`指×三型连续分部${B('2 次')}出现原积分 \(I\) 后移项求解（两次选 \(u\) 必须${B('保持一致')}）；\(\int x^2 e^x\,\mathrm{d}x=\)${B(R`\((x^2-2x+2)e^x+C\)`)}。`
+  },
+  {
+    id: 'rc-ind-08', cat: 'indef', title: '三大三角代换（厦大连续 3 年必考！）',
+    front: R`积分中遇到 \(\sqrt{a^2-x^2},\;\sqrt{a^2+x^2},\;\sqrt{x^2-a^2}\) 三种根式，分别该做什么三角代换？`,
+    plain: R`用三角平方公式把根号炸掉！常数减平方想 \(1-\sin^2=\cos^2\)；平方加平方想 \(1+\tan^2=\sec^2\)；平方减常数想 \(\sec^2-1=\tan^2\)！`,
+    formula: R`<p>① \(\sqrt{a^2-x^2}\) → 令 \(x=a\sin t\;(-\frac\pi2\le t\le\frac\pi2)\)，根式变 \(a\cos t\)</p><p>② \(\sqrt{a^2+x^2}\) → 令 \(x=a\tan t\;(-\frac\pi2<t<\frac\pi2)\)，根式变 \(a\sec t\)</p><p>③ \(\sqrt{x^2-a^2}\) → 令 \(x=a\sec t\)，根式变 \(a|\tan t|\)</p>`,
+    trap: R`厦大 2023-24、2024-25、2025-26 连续三年大题三必考一道三角代换！换完别忘同步替换 \(\mathrm{d}x\)（比如 \(x=a\tan t \Rightarrow \mathrm{d}x=a\sec^2 t\,\mathrm{d}t\)）！`,
+    cloze: R`三角代换速选：\(\sqrt{a^2-x^2}\to\)${B(R`\(x=a\sin t\)`)}；\(\sqrt{a^2+x^2}\to\)${B(R`\(x=a\tan t\)`)}；\(\sqrt{x^2-a^2}\to\)${B(R`\(x=a\sec t\)`)}。`
+  },
+  {
+    id: 'rc-ind-09', cat: 'indef', title: '三角代换回代神器：直角三角形法',
+    front: R`三角代换算完关于 \(t\) 的原函数后，如何稳准快地把 \(\sin t,\cos t,\tan t,\sec t\) 全回代成 \(x\)？`,
+    plain: R`千万别写 \(\cos(\arctan\frac xa)\) 这种丑东西！随手画一个直角三角形标上三条边，要哪个三角函数直接看边比读出来！`,
+    formula: R`<p>例：设 \(x=a\tan t\)，即 \(\tan t=\dfrac{x}{a}\) → 画直角三角形：<b>对边 \(x\)、邻边 \(a\)、斜边 \(\sqrt{a^2+x^2}\)</b>。</p><p>1 秒读出：\(\sin t=\dfrac{x}{\sqrt{a^2+x^2}},\quad \cos t=\dfrac{a}{\sqrt{a^2+x^2}},\quad \sec t=\dfrac{\sqrt{a^2+x^2}}{a}\)。</p>`,
+    trap: R`如果结果里出现 \(\sin 2t\) 或 \(\cos 2t\)，先用二倍角公式拆成 \(2\sin t\cos t\) 再查三角形！单个 \(t\) 直接写回 \(\arcsin\frac{x}{a}\) 或 \(\arctan\frac{x}{a}\)。`,
+    cloze: R`若 \(x=a\tan t\)，直角三角形对边为 \(x\)、邻边为 \(a\)、斜边为${B(R`\(\sqrt{a^2+x^2}\)`)}，故 \(\sec t=\)${B(R`\(\frac{\sqrt{a^2+x^2}}{a}\)`)}，\(\sin t=\)${B(R`\(\frac{x}{\sqrt{a^2+x^2}}\)`)}。`
+  },
+  {
+    id: 'rc-ind-10', cat: 'indef', title: '有理分式「配导 + 配方」套路',
+    front: R`遇到有理分式积分（尤其分母是不可分解的二次三项式 \(x^2+px+q\)），标准两步套路是什么？`,
+    plain: R`分子次数高就先长除变真分式；分母拆不开就把分子硬凑成「分母的导数 + 常数」，前一块出 \(\ln\)，后一块分母配方出 \(\arctan\)！`,
+    formula: R`\[\int\frac{Mx+N}{x^2+px+q}\,\mathrm{d}x = \frac{M}{2}\int\frac{2x+p}{x^2+px+q}\,\mathrm{d}x + \left(N-\frac{Mp}{2}\right)\int\frac{\mathrm{d}x}{\left(x+\frac{p}{2}\right)^2+k^2}\]<p>前项得 \(\frac{M}{2}\ln(x^2+px+q)\)，后项直接套 \(\frac{1}{k}\arctan\frac{x+p/2}{k}\)！</p>`,
+    trap: R`第一步检查是不是<b>假分式</b>（分子次数 \(\ge\) 分母次数）！比如 \(\frac{x^2}{x^2+1} = 1 - \frac{1}{x^2+1}\)，直接拆项降次比硬待定系数快 10 倍！`,
+    cloze: R`有理分式第一步：假分式先${B('长除/拆项降次')}；不可分二次分母 \(x^2+px+q\) 把分子配成${B(R`\(A(2x+p)+B\)`)}，前出${B(R`\(\ln\)`)}、后配方出${B(R`\(\arctan\)`)}。`
+  },
+  {
+    id: 'rc-ind-11', cat: 'indef', title: '不定积分三大防坑（回代 / +C / 绝对值）',
+    front: R`做完每一道不定积分大题，交卷前必须自查的 3 个防扣分项是什么？`,
+    plain: R`「变量回 \(x\)、尾巴加 \(C\)、对数加绝对值」——这三件事哪怕漏一件，全对的过程也要白丢 1–2 分！`,
+    formula: R`<p>① <b>彻底回代</b>：答案里绝对不能残留换元变量 \(t\) 或 \(u\)；</p><p>② <b>必写 \(+C\)</b>：不定积分是一族函数，结果末尾永远加 \(+C\)；</p><p>③ <b>对数绝对值</b>：\(\int\frac{\mathrm{d}u}{u}=\ln|u|+C\)（仅当 \(u\) 恒正如 \(x^2+1\) 时才可去绝对值）。</p>`,
+    trap: R`还有终极验算大法：不定积分做完如果不确定系数或正负号，<b>把你的答案顺手求一次导</b>，看能不能还原回被积函数，10 秒锁定满分！`,
+    cloze: R`不定积分三查：① 换元变量必须${B(R`全部回代成 \(x\)`)}；② 末尾必加${B(R`\(+C\)`)}；③ \(\int\frac{\mathrm{d}u}{u}=\)${B(R`\(\ln|u|+C\)`)}（勿漏绝对值）。`
+  },
+
+  /* ===== 4. def_imp: 定积分 / 变限积分 / 反常积分 ★★★ (11张) ===== */
+  {
+    id: 'rc-def-01', cat: 'def_imp', title: '闭区间可积性 3 条充分条件（厦大连续 3 年选择题！）',
+    front: R`函数 \(f(x)\) 在闭区间 \([a,b]\) 上可积的 3 条充分条件和 1 条必要条件分别是什么？`,
+    plain: R`闭区间可积三大通行证：「连续」、「有界且只有有限个间断点」、「单调有界」；反过来，只要「无界」就一定不可积！`,
+    formula: R`<p><b>三大充分条件（在 \([a,b]\) 上）：</b>① 连续；② 有界且只有<b>有限个</b>间断点；③ 单调（闭区间单调必有界）。</p><p><b>必要条件：</b>可积 \(\Rightarrow\) 必有界（即<b>无界必不可积</b>！）。</p>`,
+    trap: R`厦大 2023–2026 连续三年选择题第 2 题必考！两大陷阱：① 有界但有<b>无限个</b>间断点未必可积（如狄利克雷函数）；② 间断点是可去/跳跃都有限个照样可积，但出现<b>无穷间断点</b>（无界）直接不可积！`,
+    cloze: R`闭区间可积 3 条充分条件：①${B('连续')}；②${B('有界且只有有限个间断点')}；③${B('单调有界')}。必要条件：可积必${B('有界')}（无界必不可积！）。`
+  },
+  {
+    id: 'rc-def-02', cat: 'def_imp', title: '定积分保号比较与积分中值定理',
+    front: R`默写定积分的大小比较性质和「积分中值定理」的条件与结论。`,
+    plain: R`曲线一直压在另一条下面，围出来的面积也更小；闭区间上曲边梯形的面积，一定等于「底边长 × 中间某一点的高度」！`,
+    formula: R`<p><b>比较性：</b>\(x\in[a,b]\) 上 \(f(x)\le g(x) \Rightarrow \int_a^b f(x)\,\mathrm{d}x \le \int_a^b g(x)\,\mathrm{d}x\)（估值：\(m(b-a)\le\int_a^b f\le M(b-a)\)）。</p><p><b>积分中值定理：</b>\(f\in C[a,b]\Rightarrow \exists\,\xi\in(a,b)\)，使 \(\int_a^b f(x)\,\mathrm{d}x = f(\xi)(b-a)\)。</p>`,
+    trap: R`厦大选择题比大小高频武器：在 \((0,1)\) 上记住 \(x^2 < x < \sqrt{x}\)，且 \(\sin x < x < \tan x\)，直接比被积函数就能秒杀积分大小排序！`,
+    cloze: R`积分中值定理：若 \(f\in C[a,b]\)，则 \(\exists\,\xi\in(a,b)\) 使 \(\int_a^b f(x)\,\mathrm{d}x=\)${B(R`\(f(\xi)(b-a)\)`)}；在 \((0,1)\) 上大小关系为 \(x^2 < x <\)${B(R`\(\sqrt{x}\)`)}。`
+  },
+  {
+    id: 'rc-def-03', cat: 'def_imp', title: '变限积分求导链式公式（上下限都含 x！）',
+    front: R`上下限都含 \(x\) 的变限积分 \(\Phi(x)=\int_{\varphi(x)}^{\psi(x)} f(t)\,\mathrm{d}t\)，求导公式是什么？`,
+    plain: R`口诀：<b>「上限代入乘上限导，减去下限代入乘下限导」</b>！哪一端是常数，它的导数是 0，那一半直接消失！`,
+    formula: R`\[\frac{\mathrm{d}}{\mathrm{d}x}\int_{\varphi(x)}^{\psi(x)} f(t)\,\mathrm{d}t = f\bigl(\psi(x)\bigr)\cdot\psi'(x) - f\bigl(\varphi(x)\bigr)\cdot\varphi'(x)\]`,
+    trap: R`厦大连续三年填空必考！三大丢分点：① 忘了乘上限导 \(\psi'(x)\)（比如上限是 \(x^2\) 忘了乘 \(2x\)）；② 下限是 \(x\)、上限是常数时忘了<b>负号</b>；③ 把 \(f(t)\) 也顺手求导了（错！是直接把上限代进去，不是对 \(f\) 求导）！`,
+    cloze: R`\(\frac{\mathrm{d}}{\mathrm{d}x}\int_{\varphi(x)}^{\psi(x)}f(t)\,\mathrm{d}t=\)${B(R`\(f(\psi(x))\psi'(x)-f(\varphi(x))\varphi'(x)\)`)}；口诀：${B('代上限乘上限导，减代下限乘下限导')}。`
+  },
+  {
+    id: 'rc-def-04', cat: 'def_imp', title: '变限积分遇「被积函数含 x」怎么破',
+    front: R`对 \(\int_0^x (x-t)f(t)\,\mathrm{d}t\) 或 \(\int_0^x f(x-t)\,\mathrm{d}t\) 求导时，能直接套变限公式吗？怎么处理？`,
+    plain: R`绝对不能直接套！\(x\) 混在积分号里面必须先「赶出去」：能拆出来的直接提外面按乘法求导；拆不出来的令 \(u=x-t\) 换元！`,
+    formula: R`<p>① <b>能拆出 \(x\)：</b>\(\int_0^x (x-t)f(t)\,\mathrm{d}t = x\int_0^x f(t)\,\mathrm{d}t - \int_0^x t f(t)\,\mathrm{d}t \xrightarrow{\text{求导}} \int_0^x f(t)\,\mathrm{d}t\)。</p><p>② <b>拆不出 \(x\)：</b>对 \(\int_0^x f(x-t)\,\mathrm{d}t\)，令 \(u=x-t\) 化为 \(\int_0^x f(u)\,\mathrm{d}u\)，再求导得 \(f(x)\)！</p>`,
+    trap: R`记住超高频结论：\(\frac{\mathrm{d}}{\mathrm{d}x}\int_a^x (x-t)f(t)\,\mathrm{d}t = \int_a^x f(t)\,\mathrm{d}t\)（两项 \(x f(x)\) 恰好一正一负抵消！），再求一次导就是 \(f(x)\)！`,
+    cloze: R`被积函数含 \(x\) 时严禁直接套公式：能拆分则${B(R`把 \(x\) 提到积分外按乘法求导`)}；含 \(f(x-t)\) 则令${B(R`\(u=x-t\)`)}换元；\(\frac{\mathrm{d}}{\mathrm{d}x}\int_0^x(x-t)f(t)\,\mathrm{d}t=\)${B(R`\(\int_0^x f(t)\,\mathrm{d}t\)`)}。`
+  },
+  {
+    id: 'rc-def-05', cat: 'def_imp', title: '对称区间奇偶性 + 半圆面积秒杀（厦大连续 3 年填空！）',
+    front: R`看到对称区间 \(\int_{-a}^a f(x)\,\mathrm{d}x\) 和 \(\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm{d}x\)，如何 3 秒心算？`,
+    plain: R`「奇为零、偶翻倍」！看到 \(\sqrt{a^2-x^2}\) 别去硬做三角代换，它就是半径为 \(a\) 的上半圆，面积直接 \(\frac12\pi a^2\)！`,
+    formula: R`<p>① <b>奇偶性：</b>\(\int_{-a}^a \text{奇}\,\mathrm{d}x = 0\)；\(\int_{-a}^a \text{偶}\,\mathrm{d}x = 2\int_0^a \text{偶}\,\mathrm{d}x\)。</p><p>② <b>半圆面积：</b>\(\int_{-a}^a \sqrt{a^2-x^2}\,\mathrm{d}x = \dfrac{\pi a^2}{2}\)，\(\int_0^a \sqrt{a^2-x^2}\,\mathrm{d}x = \dfrac{\pi a^2}{4}\)。</p>`,
+    trap: R`厦大连续三年填空题必送 4 分！看到 \(\int_{-2}^2 (x^3\cos x + \sqrt{4-x^2})\,\mathrm{d}x\) 立刻拆开：奇函数 \(x^3\cos x\) 归零，后面是半径 2 的半圆面积 \(\frac12\pi\cdot 2^2 = 2\pi\)！`,
+    cloze: R`对称区间 \([-a,a]\)：\(\int_{-a}^a\text{奇}\,\mathrm{d}x=\)${B(R`\(0\)`)}，\(\int_{-a}^a\text{偶}\,\mathrm{d}x=\)${B(R`\(2\int_0^a\text{偶}\,\mathrm{d}x\)`)}；半圆面积 \(\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm{d}x=\)${B(R`\(\frac{\pi a^2}{2}\)`)}。`
+  },
+  {
+    id: 'rc-def-06', cat: 'def_imp', title: '周期函数定积分与区间再现公式',
+    front: R`写出周期函数定积分性质，以及能 1 秒消去乘数 \(x\) 的「区间再现公式」（\([0,\pi]\) 版）。`,
+    plain: R`周期函数「切满一个完整周期，从哪儿切面积都一样」；\([0,\pi]\) 上看见 \(x\) 乘着 \(\sin x\)（或 \(\cos^2 x\)）的家伙，直接把 \(x\) 换成区间中点 \(\frac{\pi}{2}\) 提出来！`,
+    formula: R`<p>① <b>周期性（周期 \(T\)）：</b>\(\int_a^{a+T} f(x)\,\mathrm{d}x = \int_0^T f(x)\,\mathrm{d}x\)。</p><p>② <b>区间再现（令 \(t=\pi-x\)）：</b>\[\int_0^\pi x\,f(\sin x)\,\mathrm{d}x = \frac{\pi}{2}\int_0^\pi f(\sin x)\,\mathrm{d}x\]</p>`,
+    trap: R`注意适用前提：被积函数除去 \(x\) 之后，把 \(x\) 换成 \(\pi-x\) 必须<b>值不变</b>！例如 \(f(\cos^2 x)\) 也满足（因 \(\cos^2(\pi-x)=\cos^2 x\)），但单个 \(\cos x\) 会变号不能直接套！`,
+    cloze: R`周期为 \(T\) 时 \(\int_a^{a+T}f(x)\,\mathrm{d}x=\)${B(R`\(\int_0^T f(x)\,\mathrm{d}x\)`)}；区间再现消 \(x\) 公式：\(\int_0^\pi x f(\sin x)\,\mathrm{d}x=\)${B(R`\(\frac{\pi}{2}\int_0^\pi f(\sin x)\,\mathrm{d}x\)`)}。`
+  },
+  {
+    id: 'rc-def-07', cat: 'def_imp', title: '华里士点火公式（奇偶次怎么背！）',
+    front: R`默写华里士公式（点火公式）\(\int_0^{\frac\pi2}\sin^n x\,\mathrm{d}x\) 的递推式与奇偶次展开法则！`,
+    plain: R`「上面从 \(n-1\) 起、下面从 \(n\) 起，每次减 2 乘到底；<b>奇数收尾乘 1，偶数收尾乘 \(\frac{\pi}{2}\)</b>！」`,
+    formula: R`\[I_n = \int_0^{\frac\pi2}\sin^n x\,\mathrm{d}x = \int_0^{\frac\pi2}\cos^n x\,\mathrm{d}x = \frac{n-1}{n}I_{n-2}\]<p>高频必背值：\(I_3=\dfrac{2}{3},\quad I_4=\dfrac{3\pi}{16},\quad I_5=\dfrac{8}{15},\quad I_6=\dfrac{5\pi}{32}\)。</p>`,
+    trap: R`两大必查坑：① 积分区间必须是 <b>\([0, \pi/2]\)</b>！如果是 \([0,\pi]\) 需先利用对称性变 \(2\int_0^{\frac\pi2}\)（偶次或 \(\sin^n\)），注意 \(\int_0^\pi\cos^{\text{奇}}x\,\mathrm{d}x=0\)！② 偶数次千万别忘末尾乘 <b>\(\pi/2\)</b>！`,
+    cloze: R`华里士递推 \(I_n=\)${B(R`\(\frac{n-1}{n}I_{n-2}\)`)}：奇数次收尾乘${B(R`\(1\)`)}，偶数次收尾乘${B(R`\(\frac{\pi}{2}\)`)}；速背 \(I_4=\)${B(R`\(\frac{3\pi}{16}\)`)}，\(I_5=\)${B(R`\(\frac{8}{15}\)`)}。`
+  },
+  {
+    id: 'rc-def-08', cat: 'def_imp', title: '定积分换元铁律：「换元必换限，换限不回代」',
+    front: R`定积分换元法与不定积分换元法最核心的区别是什么？`,
+    plain: R`「换元必换限，换限不回代」——一换变量就把上下限跟着换成新变量的值，算完直接代新限出数字，省去麻烦的回代！`,
+    formula: R`\[\int_a^b f(x)\,\mathrm{d}x \xlongequal{x=\varphi(t)} \int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm{d}t\quad (\varphi(\alpha)=a,\;\varphi(\beta)=b)\]`,
+    trap: R`厦大每年大题五必考根式/三角换元定积分！最冤枉的丢分就是换了变量 \(t\) 却忘了改上下限（照抄原 \(a,b\)），整题从第一步直接判错！`,
+    cloze: R`定积分换元八字铁律：「${B('换元必换限')}，${B('换限不回代')}」；若换完下限大于上限，可交换上下限并在前面${B('加负号')}。`
+  },
+  {
+    id: 'rc-def-09', cat: 'def_imp', title: '无穷限反常积分 p-判别法',
+    front: R`无穷限反常积分 \(\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\;(a>0)\) 在什么 \(p\) 范围收敛？如何用等价无穷小快速判别？`,
+    plain: R`口诀：<b>「无穷大要 \(p\) 大（\(p>1\)）」</b>——在无穷远处，分母次方必须严格大于 1，衰减得够快才兜得住面积！`,
+    formula: R`\[\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\;(a>0)\quad\begin{cases}\text{收敛}, & p>1,\\ \text{发散}, & p\le 1.\end{cases}\]<p>考场秒判：看 \(x\to+\infty\) 时被积函数抓大头等价于 \(\frac{C}{x^p}\)，只比指数 \(p\) 是否 \(>1\)！</p>`,
+    trap: R`临界点 \(p=1\)（即 \(\int_1^{+\infty}\frac{\mathrm{d}x}{x}=+\infty\)）是<b>发散</b>的！另外 \(\int_{-\infty}^{+\infty}\) 必须拆成 \(\int_{-\infty}^0+\int_0^{+\infty}\)，两侧<b>都</b>收敛才算收敛（绝不能用奇函数强行抵消成 0！）`,
+    cloze: R`无穷限 \(\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\;(a>0)\)：${B(R`\(p>1\)`)}收敛，${B(R`\(p\le 1\)`)}发散；口诀：「${B(R`无穷大要 \(p\) 大`)}」。`
+  },
+  {
+    id: 'rc-def-10', cat: 'def_imp', title: '瑕积分 p-判别法与内部瑕点避坑',
+    front: R`瑕积分 \(\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\) 在什么 \(q\) 范围收敛？遇到区间内部瑕点怎么办？`,
+    plain: R`口诀：<b>「瑕点小要 \(q\) 小（\(q<1\)）」</b>——正好和无穷限相反！看到区间跨过让分母为 0 的点，千万别盲套牛顿-莱布尼茨，先拆区间！`,
+    formula: R`\[\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\quad\begin{cases}\text{收敛}, & q<1,\\ \text{发散}, & q\ge 1.\end{cases}\]<p>混合区间 \([0,+\infty)\) 上 \(\int_0^{+\infty}\frac{\mathrm{d}x}{x^p}\) 对任何 \(p\) 都<b>发散</b>（0 处要 \(p<1\)，\(\infty\) 处要 \(p>1\)，互相打架！）。</p>`,
+    trap: R`经典送命选择题：\(\int_{-1}^1\frac{\mathrm{d}x}{x^2}\) 盲算 \([-1/x]_{-1}^1=-2\)（大错！正函数积分怎可能为负？）。内部含瑕点 \(x=0\)，因 \(q=2\ge 1\) 直接<b>发散</b>！`,
+    cloze: R`瑕积分 \(\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\)：${B(R`\(q<1\)`)}收敛，${B(R`\(q\ge 1\)`)}发散；口诀：「${B(R`瑕点小要 \(q\) 小`)}」；\(\int_{-1}^1\frac{\mathrm{d}x}{x^2}\) 因内部瑕点 \(x=0\) 而${B('发散')}。`
+  },
+  {
+    id: 'rc-def-11', cat: 'def_imp', title: '倒代换 t=1/x 破混合反常积分（厦大连考 2 年！）',
+    front: R`厦大 23-24 与 24-25 连续两年大题六（8分）都用了哪招一秒化简混合反常积分？`,
+    plain: R`看到积分限是 \([0,+\infty)\) 或 \([1,+\infty)\) 且分母挂着高次根式，直接甩一记<b>倒代换 \(t=\frac1x\)</b>，负号把上下限翻正，分母根式瞬间消掉一大半！`,
+    formula: R`<p>令 \(t=\dfrac{1}{x}\)（则 \(x=\dfrac{1}{t},\;\mathrm{d}x=-\dfrac{1}{t^2}\mathrm{d}t\)）：</p>\[\int_0^{+\infty}\frac{\mathrm{d}x}{\sqrt{x(x+1)^3}} \xlongequal{t=1/x} \int_0^{+\infty}(t+1)^{-\frac32}\,\mathrm{d}t = \Bigl[-2(t+1)^{-\frac12}\Bigr]_0^{+\infty} = 2\]`,
+    trap: R`做倒代换时注意两点：① 换限方向反转（\(0^+\to+\infty,\;+\infty\to 0^+\)），恰好和 \(\mathrm{d}x=-\frac{\mathrm{d}t}{t^2}\) 的负号抵消；② 往根号里塞 \(t\) 时利用 \(t>0\) 直接开方无正负困扰！`,
+    cloze: R`遇 \(\int_0^{+\infty}\) 或 \(\int_1^{+\infty}\) 带根式分母，第一时间试${B(R`倒代换 \(t=\frac{1}{x}\)`)}，此时 \(\mathrm{d}x=\)${B(R`\(-\frac{1}{t^2}\mathrm{d}t\)`)}，负号恰好把反转的积分限翻正！`
+  },
+
+  /* ===== 5. geom: 定积分几何应用 ★★★ (9张) ===== */
+  {
+    id: 'rc-geo-01', cat: 'geom', title: '直角坐标平面面积（上下减 / 左右减）',
+    front: R`直角坐标系下求两曲线围成的平面面积，\(X\)-型和 \(Y\)-型公式怎么写？怎么选更快？`,
+    plain: R`竖着切就「上减下 \(\mathrm{d}x\)」，横着切就「右减左 \(\mathrm{d}y\)」——<b>谁不用分段、一刀切到底就选谁</b>！`,
+    formula: R`<p>\(X\)-型：\(A = \displaystyle\int_a^b (y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\) &emsp; \(Y\)-型：\(A = \displaystyle\int_c^d (x_{\text{右}}-x_{\text{左}})\,\mathrm{d}y\)</p>`,
+    trap: R`必须先解交点画草图！如果不确定谁上谁下（或谁右谁左），在区间中间随便代一个数算一下函数值，彻底杜绝算成负面积！`,
+    cloze: R`直角坐标面积：\(X\)-型 \(A=\)${B(R`\(\int_a^b(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\)`)}；\(Y\)-型 \(A=\)${B(R`\(\int_c^d(x_{\text{右}}-x_{\text{左}})\,\mathrm{d}y\)`)}；选型原则：${B('谁不用分段就选谁')}。`
+  },
+  {
+    id: 'rc-geo-02', cat: 'geom', title: '极坐标平面面积公式',
+    front: R`默写极坐标曲线 \(\rho=\rho(\theta)\;(\alpha\le\theta\le\beta)\) 围成的扇形面积公式，并说出两个必避坑！`,
+    plain: R`想象把曲边扇形切成无数把小扇子，每把小扇子面积是 \(\frac12 r^2\mathrm{d}\theta\)，全部加起来就是公式！`,
+    formula: R`\[A = \frac{1}{2}\int_\alpha^\beta \rho^2(\theta)\,\mathrm{d}\theta\]`,
+    trap: R`厦大填空高频双坑：① 前面永远有个 <b>\(1/2\)</b>，千万别漏！② 遇双纽线 \(\rho^2=3\cos 2\theta\) 时，题目给的<b>已经是 \(\rho^2\)</b>，直接代入，绝不能再平方一次！另外别忘了先判 \(\rho\ge 0\) 找对 \(\theta\) 范围！`,
+    cloze: R`极坐标面积：\(A=\)${B(R`\(\frac{1}{2}\int_\alpha^\beta \rho^2(\theta)\,\mathrm{d}\theta\)`)}；避坑：① 勿漏系数${B(R`\(\frac{1}{2}\)`)}；② 双纽线给的已是 \(\rho^2\)，${B('不要再平方')}！`
+  },
+  {
+    id: 'rc-geo-03', cat: 'geom', title: '参数方程平面面积公式',
+    front: R`曲线由参数方程 \(\begin{cases}x=x(t)\\y=y(t)\end{cases}\) 给出时，平面面积怎么列积分？`,
+    plain: R`其实就是把直角坐标 \(\int y\,\mathrm{d}x\) 里的 \(y\) 和 \(\mathrm{d}x=x'(t)\mathrm{d}t\) 原样换进去，记住加绝对值保面积为正！`,
+    formula: R`\[A = \int_\alpha^\beta \bigl|y(t)\,x'(t)\bigr|\,\mathrm{d}t\]<p>注意：下限 \(\alpha\) 对应 \(x\) 的左端点 \(a\)，上限 \(\beta\) 对应 \(x\) 的右端点 \(b\)。</p>`,
+    trap: R`椭圆 \(x=a\cos t,\;y=b\sin t\) 当 \(x\) 从 \(0\) 到 \(a\) 时，\(t\) 是从 \(\frac\pi2\) 减到 \(0\)，且 \(x'(t)=-a\sin t<0\)，负负得正；不确定方向时直接套对称性算第一象限乘 4！`,
+    cloze: R`参数方程面积：\(A=\)${B(R`\(\int_\alpha^\beta |y(t)x'(t)|\,\mathrm{d}t\)`)}，本质是将 \(\int y\,\mathrm{d}x\) 中的 \(\mathrm{d}x\) 换成${B(R`\(x'(t)\mathrm{d}t\)`)}。`
+  },
+  {
+    id: 'rc-geo-04', cat: 'geom', title: '绕 x 轴旋转体体积（圆盘法 / 垫圈法）',
+    front: R`默写平面图形绕 \(x\) 轴旋转一周所得旋转体的体积公式（单曲线与双曲线垫圈法）。`,
+    plain: R`垂直于 \(x\) 轴切薄圆片，每片面积 \(\pi R^2\)；如果中间有空心，就「大圆盘面积减掉小圆盘面积」\(\pi(R^2-r^2)\)！`,
+    formula: R`\[V_x = \pi\int_a^b y^2\,\mathrm{d}x,\qquad \text{双曲线同侧垫圈法：}V_x = \pi\int_a^b \bigl(y_{\text{外}}^2 - y_{\text{内}}^2\bigr)\,\mathrm{d}x\]`,
+    trap: R`头号致命错：垫圈法是<b>平方差 \(y_{\text{外}}^2 - y_{\text{内}}^2\)</b>，绝对不是 \((y_{\text{外}}-y_{\text{内}})^2\)！另外厦大 23-24 真题中直线转出的是圆锥，直接用 \(\frac13\pi r^2 h\) 扣掉省一半计算量！`,
+    cloze: R`绕 \(x\) 轴垫圈法：\(V_x=\)${B(R`\(\pi\int_a^b(y_{\text{外}}^2-y_{\text{内}}^2)\,\mathrm{d}x\)`)}（绝不是 \((y_{\text{外}}-y_{\text{内}})^2\)！）；直线转出圆锥可直接用${B(R`\(\frac{1}{3}\pi r^2 h\)`)}。`
+  },
+  {
+    id: 'rc-geo-05', cat: 'geom', title: '绕 y 轴旋转体体积（柱壳法）',
+    front: R`区域完全在 \(y\) 轴同一侧（如 \(x\ge 0\)）时，绕 \(y\) 轴旋转体体积的「柱壳法」公式是什么？`,
+    plain: R`把旋转体剥成一层层套在一起的圆筒纸壳，把纸壳剪开铺平：长是圆周 \(2\pi x\)、高是 \(y_{\text{上}}-y_{\text{下}}\)、厚是 \(\mathrm{d}x\)！`,
+    formula: R`\[V_y = 2\pi\int_a^b x\,\bigl(y_{\text{上}}-y_{\text{下}}\bigr)\,\mathrm{d}x\qquad (0\le a<b)\]`,
+    trap: R`厦大 24-25 大题七（10 分）直接考柱壳法！两大防坑：① 前面系数是 <b>\(2\pi\)</b> 不是 \(\pi\)！② 必须确认区域<b>完全在 \(y\) 轴同侧不跨轴</b>才能用柱壳法！`,
+    cloze: R`同侧绕 \(y\) 轴柱壳法：\(V_y=\)${B(R`\(2\pi\int_a^b x(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\)`)}，系数是${B(R`\(2\pi\)`)}不是 \(\pi\)，前提是区域${B(R`完全在 \(y\) 轴同侧不跨轴`)}！`
+  },
+  {
+    id: 'rc-geo-06', cat: 'geom', title: '跨 y 轴旋转体体积防坑（厦大 25-26 压轴 14 分！）',
+    front: R`当平面区域<b>跨越 \(y\) 轴</b>（同时包含 \(x<0\) 和 \(x>0\)）时，求绕 \(y\) 轴旋转体体积为什么严禁盲套柱壳法？正解是什么？`,
+    plain: R`跨过 \(y\) 轴时左右两边转一圈会「撞车重叠」！不能算两遍重叠体积，老老实实改用<b>沿 \(y\) 轴切片法</b>，每一层只留离轴最远半径转出的大圆盘！`,
+    formula: R`\[V_y = \pi\int_c^d \bigl(x_{\text{最远}}^2 - x_{\text{内孔}}^2\bigr)\,\mathrm{d}y\]<p>例（厦大 25-26 大题七）：\(y=x^2\) 与 \(y=2x+3\) 跨 \(y\) 轴，\(y\in[0,3]\) 是实心圆盘（\(R=\sqrt{y}\)），\(y\in[3,9]\) 挖掉圆锥内孔（\(r=\frac{y-3}{2}\)），得 \(V_y=\frac{45}{2}\pi\)！</p>`,
+    trap: R`绕 \(y\) 轴求体积第一动作：<b>先画图看是否跨 \(y\) 轴</b>！不跨轴 → 柱壳法秒杀；跨轴 → 立刻切回沿 \(y\) 轴切片法分段算实心/空心！`,
+    cloze: R`区域跨 \(y\) 轴绕 \(y\) 轴旋转会${B('重叠')}，严禁盲套柱壳法！改用沿 \(y\) 轴切片法：\(V_y=\)${B(R`\(\pi\int_c^d(x_{\text{最远}}^2-x_{\text{内孔}}^2)\,\mathrm{d}y\)`)}。`
+  },
+  {
+    id: 'rc-geo-07', cat: 'geom', title: '已知平行截面面积立体体积',
+    front: R`已知垂直于 \(x\) 轴的截面面积函数为 \(A(x)\; (a\le x\le b)\)，立体体积公式是什么？`,
+    plain: R`像切吐司面包一样，把每一片面包的截面积 \(A(x)\) 乘上厚度 \(\mathrm{d}x\)，从头加到尾！`,
+    formula: R`\[V = \int_a^b A(x)\,\mathrm{d}x\]`,
+    trap: R`解题核心不是积分本身，而是<b>画清底面图形，把截面（正三角形/正方形/半圆）的边长或半径准确写成 \(x\) 的函数</b>，别忘了正三角形面积是 \(\frac{\sqrt{3}}{4}a^2\)、半圆是 \(\frac{\pi}{2}r^2\)！`,
+    cloze: R`已知平行截面面积立体体积：\(V=\)${B(R`\(\int_a^b A(x)\,\mathrm{d}x\)`)}；关键是把截面的边长或半径准确表成${B(R`\(x\) 的函数`)}。`
+  },
+  {
+    id: 'rc-geo-08', cat: 'geom', title: '直角坐标与参数方程曲线弧长',
+    front: R`默写直角坐标 \(y=f(x)\) 和参数方程 \(x(t),y(t)\) 的曲线弧长公式！`,
+    plain: R`把曲线放大成无数小斜边，勾股定理 \(\mathrm{d}s=\sqrt{(\mathrm{d}x)^2+(\mathrm{d}y)^2}\)：提 \(\mathrm{d}x\) 得直角式，提 \(\mathrm{d}t\) 得参数式！`,
+    formula: R`<p>直角坐标：\(s = \displaystyle\int_a^b \sqrt{1+(y')^2}\,\mathrm{d}x\)</p><p>参数方程：\(s = \displaystyle\int_\alpha^\beta \sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm{d}t\)</p>`,
+    trap: R`厦大 23-24 大题四 & 24-25 填空必考！遇到形如 \((a-b)^2\) 的导数平方，加 1 后必能靠 \((a-b)^2+4ab=(a+b)^2\) 凑成<b>完全平方</b>直接去掉根号！`,
+    cloze: R`直角坐标弧长 \(s=\)${B(R`\(\int_a^b\sqrt{1+(y')^2}\,\mathrm{d}x\)`)}；参数方程弧长 \(s=\)${B(R`\(\int_\alpha^\beta\sqrt{(x')^2+(y')^2}\,\mathrm{d}t\)`)}。`
+  },
+  {
+    id: 'rc-geo-09', cat: 'geom', title: '极坐标曲线弧长与去绝对值防坑',
+    front: R`默写极坐标曲线 \(\rho=\rho(\theta)\) 的弧长公式，以及算心形线全弧长时的致命防坑点！`,
+    plain: R`根号里面是「半径平方 + 半径导数平方」（没有 1！）；开根号化出三角函数时<b>必须套绝对值</b>，否则正负抵消积成 0！`,
+    formula: R`\[s = \int_\alpha^\beta \sqrt{\rho^2(\theta)+[\rho'(\theta)]^2}\,\mathrm{d}\theta\]<p>厦大 24-25 真题心形线 \(\rho=1+\cos\theta\)：\(\mathrm{d}s=\sqrt{2(1+\cos\theta)}\,\mathrm{d}\theta = 2\left|\cos\frac{\theta}{2}\right|\mathrm{d}\theta\)，取 \([0,\pi]\) 乘 2 得 \(s=8\)！</p>`,
+    trap: R`两大必查坑：① 别和直角弧长搞混写成 \(\sqrt{1+\rho'^2}\)（错！第一项是 \(\rho^2\)）！② \(\theta\in[0,2\pi]\) 时 \(\frac\theta2\in[0,\pi]\)，\(\cos\frac\theta2\) 后半段为负，<b>不加绝对值会积出 0</b>！`,
+    cloze: R`极坐标弧长 \(s=\)${B(R`\(\int_\alpha^\beta\sqrt{\rho^2+(\rho')^2}\,\mathrm{d}\theta\)`)}；心形线开方得 \(2|\cos\frac\theta2|\) 必须${B('加绝对值并利用对称区间去绝对值')}（全长为 ${B(R`\(8\)`)}）。`
+  }
+];
+
+RECITE_CARDS.forEach(c => {
+  const catObj = RECITE_CATS.find(x => x.id === c.cat);
+  c.hot = Boolean((catObj && catObj.hot) || RECITE_CORE_IDS.has(c.id));
+});
+
 /* ======================= 导航 & 全局统计 ======================= */
 const TABS = [
   { id: 'map', label: '考点地图' },
+  { id: 'recite', label: '背诵提纲' },
   ...CHAPTERS.map(c => ({ id: c.id, label: c.tab })),
   { id: 'drill', label: `⚡ 考前刷题 (${DRILL.length})` },
   { id: 'cards', label: '公式与口诀总卡' }
@@ -1600,6 +2220,26 @@ const TABS = [
 
 let CUR_TAB = 'map';
 const DRILL_FILTER = { ch: 'all', type: 'all', st: 'all' };
+
+function getReciteStats() {
+  let mastered = 0, fuzzy = 0, again = 0, coreTotal = 0, coreMastered = 0;
+  RECITE_CARDS.forEach(c => {
+    const st = RECITE_STATE.status[c.id];
+    if (c.hot) {
+      coreTotal++;
+      if (st === 'mastered') coreMastered++;
+    }
+    if (st === 'mastered') mastered++;
+    else if (st === 'fuzzy') fuzzy++;
+    else if (st === 'again') again++;
+  });
+  return {
+    total: RECITE_CARDS.length,
+    mastered, fuzzy, again,
+    todo: RECITE_CARDS.length - mastered - fuzzy - again,
+    coreTotal, coreMastered
+  };
+}
 
 function updateGlobalStats() {
   const box = $('#globalStats');
@@ -1612,11 +2252,13 @@ function updateGlobalStats() {
   });
   const totalQ = CHAPTERS.reduce((s, c) => s + c.quiz.length, 0);
   const doneQ = Object.keys(STATE.quiz).length;
+  const rs = getReciteStats();
   box.innerHTML = `
     <span class="badge ok">✓ 刷题已会 <b>${ok}/${totalD}</b></span>
     <span class="badge warn">⚑ 待复习 <b>${rev}</b></span>
     <span class="badge hot">✗ 还不会 <b>${no}</b></span>
     <span class="badge">章节自测 <b>${doneQ}/${totalQ}</b></span>
+    <span class="badge exam">背诵已熟 <b>${rs.mastered}/${rs.total}</b></span>
   `;
 }
 
@@ -1639,6 +2281,19 @@ function renderHome(view) {
     </table></div>
   `));
 
+  const rs = getReciteStats();
+  const rPct = rs.total ? Math.round(rs.mastered / rs.total * 100) : 0;
+  const ctaWrap = el('div', 'rc-home-cta', `
+    <div class="rc-cta-copy">
+      <div class="rc-cta-title">背诵提纲 · 微积分分章公式与定理手册（${rs.total} 条）</div>
+      <div class="rc-cta-sub">按五大专题直列必背公式、中值定理、可积性条件与几何体积/弧长公式，支持全文通读、挖空背诵、抽卡自测与 A4 打印 · 已背 <b>${rs.mastered}/${rs.total}</b>（${rPct}%）</div>
+      <div class="meter" style="max-width:340px"><i style="width:${rPct}%"></i></div>
+    </div>
+    <button type="button" class="rc-cta-btn" id="homeReciteBtn">进入背诵提纲</button>
+  `);
+  ctaWrap.querySelector('#homeReciteBtn').onclick = () => goTab('recite');
+  view.appendChild(ctaWrap);
+
   const mapCard = card('分章入口', '六章复习地图（点击直达精讲与例题动画）', '<div class="map"></div>');
   const mapEl = mapCard.querySelector('.map');
   CHAPTERS.forEach(ch => {
@@ -1660,9 +2315,10 @@ function renderHome(view) {
 
   view.appendChild(card('冲刺策略', '考前高效复习路线（目标 90+ / 保底稳过）', R`
     <ol class="rules">
+      <li><b>第 0 步（先通背基础公式 20 分钟）</b>：打开 <a href="#recite" data-jump="recite">背诵提纲</a>，用「分章提纲（全文 / 挖空背诵）」与「抽卡自测」把 55 条必背公式、三角代换、可积性条件与几何体积/弧长公式练成条件反射。</li>
       <li><b>第一优先（2 天拿下 70+ 分基本盘）</b>：精刷 <b>Ch.4 → Ch.5 → Ch.6</b>，把每个例题动画点一遍，亲手把 2023–2026 三年大题三、五、六、七全部在草稿纸上独立算一遍，确保<b>不跳步、不漏 \(+C\)、换元必换限、绕 \(y\) 轴先看是否跨轴</b>！</li>
       <li><b>第二优先（1 天攻克选填易丢分与压轴证明）</b>：过一遍 <b>Ch.3</b> 的极值/拐点偶次根坑、麦克劳林展开与三大压轴证明模板（罗尔构造辅助函数、变上限单调性、中点泰勒展开），以及 <b>Ch.1–2</b> 的变限积分求极限/隐函数求导。</li>
-      <li><b>考前一晚（30 分钟）</b>：打开 <a href="#drill" data-jump="drill">⚡ 考前刷题</a> 只筛选「待复习 / 还不会」过一遍错题，再把 <a href="#cards" data-jump="cards">公式与口诀总卡</a> 里的 18 条积分表、三角恒等式、华里士与弧长公式默背一遍！</li>
+      <li><b>考前一晚（30 分钟）</b>：打开 <a href="#drill" data-jump="drill">考前刷题</a> 只筛选「待复习 / 还不会」过一遍错题，再用 <a href="#recite" data-jump="recite">背诵提纲</a> 只看「未背」条目＋ <a href="#cards" data-jump="cards">公式与口诀总卡</a> 过最后一轮。</li>
     </ol>
   `));
   view.querySelectorAll('[data-jump]').forEach(a => {
@@ -1943,6 +2599,660 @@ function renderCards(view) {
   `));
 }
 
+/* ======================= 背诵提纲与抽卡自测引擎 ======================= */
+const RECITE_UI = {
+  mode: RECITE_STATE.mode || 'outline',
+  cloze: Boolean(RECITE_STATE.cloze),
+  onlyCore: Boolean(RECITE_STATE.onlyCore),
+  cat: 'all',
+  onlyTodo: false,
+  queue: [],
+  idx: 0,
+  flipped: false,
+  showHint: false,
+  requeuedMap: {},
+  toast: '',
+  resetArm: false,
+  clozeRevealed: {}
+};
+let reciteRefreshFn = null;
+
+function syncRecitePrefs() {
+  RECITE_STATE.mode = RECITE_UI.mode;
+  RECITE_STATE.cloze = RECITE_UI.cloze;
+  RECITE_STATE.onlyCore = RECITE_UI.onlyCore;
+  saveReciteState();
+}
+
+function getReciteFilteredCards() {
+  return RECITE_CARDS.filter(c => {
+    if (RECITE_UI.cat !== 'all' && c.cat !== RECITE_UI.cat) return false;
+    if (RECITE_UI.onlyCore && !c.hot) return false;
+    if (RECITE_UI.onlyTodo && RECITE_STATE.status[c.id] === 'mastered') return false;
+    return true;
+  });
+}
+
+function shuffleIds(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function rebuildReciteQueue(doShuffle) {
+  const ids = getReciteFilteredCards().map(c => c.id);
+  RECITE_UI.queue = doShuffle ? shuffleIds(ids) : ids;
+  RECITE_UI.idx = 0;
+  RECITE_UI.flipped = false;
+  RECITE_UI.showHint = false;
+  RECITE_UI.requeuedMap = {};
+  RECITE_UI.toast = doShuffle ? '已随机打乱当前自测队列。' : '';
+}
+
+function gradeReciteCurrent(grade) {
+  const cid = RECITE_UI.queue[RECITE_UI.idx];
+  if (!cid) return;
+  RECITE_STATE.status[cid] = grade;
+  saveReciteState();
+  updateGlobalStats();
+  if (grade === 'again') {
+    RECITE_UI.requeuedMap[cid] = (RECITE_UI.requeuedMap[cid] || 0) + 1;
+    let afterCount = 0;
+    if (RECITE_UI.queue.length < 500) {
+      const pos = Math.min(RECITE_UI.idx + 4, RECITE_UI.queue.length);
+      afterCount = pos - RECITE_UI.idx - 1;
+      RECITE_UI.queue.splice(pos, 0, cid);
+    }
+    RECITE_UI.toast = afterCount >= 3
+      ? '已标记「没记住」，该条已排入 3 张后重测。'
+      : afterCount > 0
+        ? `已标记「没记住」，该条已排入 ${afterCount} 张后重测。`
+        : '已标记「没记住」，下一轮立即重测。';
+  } else if (grade === 'fuzzy') {
+    RECITE_UI.toast = '已标记「模糊」，可稍后筛选未背项集中巩固。';
+  } else {
+    RECITE_UI.toast = '已标记「已背熟」，继续下一条。';
+  }
+  RECITE_UI.idx++;
+  RECITE_UI.flipped = false;
+  RECITE_UI.showHint = false;
+  RECITE_UI.resetArm = false;
+}
+
+function reciteStatusBadge(st) {
+  if (st === 'mastered') return '<span class="pill st-ok">已背熟</span>';
+  if (st === 'fuzzy') return '<span class="pill st-rev">模糊</span>';
+  if (st === 'again') return '<span class="pill st-no">待巩固</span>';
+  return '<span class="pill">未背</span>';
+}
+
+function renderRecite(view) {
+  if (!RECITE_UI.queue.length && RECITE_UI.idx === 0) {
+    rebuildReciteQueue(false);
+  }
+  const topCard = el('section', 'card rc-top');
+  const stageWrap = el('div', '', '');
+  stageWrap.style.display = 'flex';
+  stageWrap.style.flexDirection = 'column';
+  stageWrap.style.gap = '14px';
+  view.append(topCard, stageWrap);
+
+  function drawAll() {
+    drawTop();
+    drawStage();
+  }
+  reciteRefreshFn = drawAll;
+
+  function drawTop() {
+    const rs = getReciteStats();
+    const pct = rs.total ? Math.round(rs.mastered / rs.total * 100) : 0;
+    const isOutline = RECITE_UI.mode !== 'flash';
+    topCard.innerHTML = '';
+
+    const modeRow = el('div', 'rc-mode-row');
+    modeRow.appendChild(el('h2', '', `背诵提纲 <span class="tag">${rs.total} 条核心公式与定理</span>`));
+
+    const seg = el('div', 'rc-seg');
+    seg.setAttribute('role', 'tablist');
+    seg.setAttribute('aria-label', '视图切换');
+    const btnOutline = el('button', isOutline ? 'on' : '', '分章提纲');
+    btnOutline.type = 'button';
+    btnOutline.dataset.rcMode = 'outline';
+    btnOutline.onclick = () => {
+      RECITE_UI.mode = 'outline';
+      RECITE_UI.resetArm = false;
+      syncRecitePrefs();
+      drawAll();
+    };
+    const btnFlash = el('button', !isOutline ? 'on' : '', '抽卡自测');
+    btnFlash.type = 'button';
+    btnFlash.dataset.rcMode = 'flash';
+    btnFlash.onclick = () => {
+      RECITE_UI.mode = 'flash';
+      RECITE_UI.resetArm = false;
+      syncRecitePrefs();
+      if (!RECITE_UI.queue.length) rebuildReciteQueue(false);
+      drawAll();
+    };
+    seg.append(btnOutline, btnFlash);
+    modeRow.appendChild(seg);
+    topCard.appendChild(modeRow);
+
+    topCard.appendChild(el('p', 'lede', '依据厦大 2026–2027 教学大纲与 2023–2026 三年期末真题按五大专题直列：覆盖极限与泰勒、导数与中值定理、不定积分、定积分与反常积分及几何应用。进度保存在本地。'));
+
+    const statsRow = el('div', 'rc-stats-row', `
+      <span><b>背诵进度：</b>已背 <b>${rs.mastered} / ${rs.total}</b> 条（${pct}%） · 期末核心已背 ${rs.coreMastered}/${rs.coreTotal}</span>
+      <span class="dim">模糊 ${rs.fuzzy} · 待巩固 ${rs.again} · 未背 ${rs.todo}</span>
+    `);
+    topCard.appendChild(statsRow);
+
+    const prog = el('div', 'rc-prog-wrap', `
+      <div class="meter"><i style="width:${pct}%"></i></div>
+    `);
+    topCard.appendChild(prog);
+
+    const toolbarRow = el('div', 'ol-toolbar-row');
+    if (isOutline) {
+      const readSeg = el('div', 'ol-seg-inline');
+      readSeg.setAttribute('role', 'group');
+      readSeg.setAttribute('aria-label', '提纲阅读模式');
+      const fullBtn = el('button', !RECITE_UI.cloze ? 'on' : '', '显示全文');
+      fullBtn.type = 'button';
+      fullBtn.id = 'rcFullBtn';
+      fullBtn.onclick = () => {
+        RECITE_UI.cloze = false;
+        RECITE_UI.clozeRevealed = {};
+        RECITE_UI.resetArm = false;
+        syncRecitePrefs();
+        drawAll();
+      };
+      const clozeBtn = el('button', RECITE_UI.cloze ? 'on' : '', '挖空背诵');
+      clozeBtn.type = 'button';
+      clozeBtn.id = 'rcClozeBtn';
+      clozeBtn.onclick = () => {
+        RECITE_UI.cloze = true;
+        RECITE_UI.clozeRevealed = {};
+        RECITE_UI.resetArm = false;
+        syncRecitePrefs();
+        drawAll();
+      };
+      readSeg.append(fullBtn, clozeBtn);
+      toolbarRow.appendChild(readSeg);
+    }
+
+    const toolsRow = el('div', 'rc-tools');
+    if (isOutline && RECITE_UI.cloze) {
+      const hideAllBtn = el('button', '', '全部遮住');
+      hideAllBtn.type = 'button';
+      hideAllBtn.id = 'rcHideAllBtn';
+      hideAllBtn.onclick = () => {
+        RECITE_UI.clozeRevealed = {};
+        RECITE_UI.resetArm = false;
+        drawStage();
+      };
+      const showAllBtn = el('button', '', '全部展开');
+      showAllBtn.type = 'button';
+      showAllBtn.id = 'rcShowAllBtn';
+      showAllBtn.onclick = () => {
+        getReciteFilteredCards().forEach(c => {
+          RECITE_UI.clozeRevealed[c.id + '_f'] = true;
+          RECITE_UI.clozeRevealed[c.id + '_t'] = true;
+        });
+        RECITE_UI.resetArm = false;
+        drawStage();
+      };
+      toolsRow.append(hideAllBtn, showAllBtn);
+    }
+
+    const coreBtn = el('button', RECITE_UI.onlyCore ? 'on' : '', RECITE_UI.onlyCore ? '仅看期末核心：开' : '仅看期末核心');
+    coreBtn.type = 'button';
+    coreBtn.id = 'rcOnlyCoreBtn';
+    coreBtn.onclick = () => {
+      RECITE_UI.onlyCore = !RECITE_UI.onlyCore;
+      RECITE_UI.resetArm = false;
+      syncRecitePrefs();
+      rebuildReciteQueue(false);
+      drawAll();
+    };
+    toolsRow.appendChild(coreBtn);
+
+    const todoBtn = el('button', RECITE_UI.onlyTodo ? 'on' : '', RECITE_UI.onlyTodo ? (isOutline ? '只看未背：开' : '只背未背熟：开') : (isOutline ? '只看未背' : '只背未背熟'));
+    todoBtn.type = 'button';
+    todoBtn.id = 'rcOnlyTodoBtn';
+    todoBtn.onclick = () => {
+      RECITE_UI.onlyTodo = !RECITE_UI.onlyTodo;
+      RECITE_UI.resetArm = false;
+      rebuildReciteQueue(false);
+      drawAll();
+    };
+    toolsRow.appendChild(todoBtn);
+
+    if (isOutline) {
+      const printBtn = el('button', '', '打印 / 存PDF');
+      printBtn.type = 'button';
+      printBtn.id = 'rcPrintBtn';
+      printBtn.onclick = () => { if (window.print) window.print(); };
+      toolsRow.appendChild(printBtn);
+    } else {
+      const shufBtn = el('button', '', '随机打乱');
+      shufBtn.type = 'button';
+      shufBtn.id = 'rcShuffleBtn';
+      shufBtn.onclick = () => {
+        RECITE_UI.resetArm = false;
+        rebuildReciteQueue(true);
+        drawAll();
+      };
+      const restartBtn = el('button', '', '重开本轮');
+      restartBtn.type = 'button';
+      restartBtn.id = 'rcRestartBtn';
+      restartBtn.onclick = () => {
+        RECITE_UI.resetArm = false;
+        rebuildReciteQueue(false);
+        RECITE_UI.toast = '已重置本组队列，从第 1 张重新开始。';
+        drawAll();
+      };
+      toolsRow.append(shufBtn, restartBtn);
+    }
+
+    const resetBtn = el('button', RECITE_UI.resetArm ? 'danger-arm' : '', RECITE_UI.resetArm ? '再点一次确认清空' : '重置进度');
+    resetBtn.type = 'button';
+    resetBtn.id = 'rcResetBtn';
+    resetBtn.onclick = () => {
+      if (!RECITE_UI.resetArm) {
+        RECITE_UI.resetArm = true;
+        drawTop();
+        return;
+      }
+      RECITE_STATE.status = {};
+      RECITE_UI.onlyTodo = false;
+      RECITE_UI.clozeRevealed = {};
+      saveReciteState();
+      updateGlobalStats();
+      RECITE_UI.resetArm = false;
+      rebuildReciteQueue(false);
+      drawAll();
+    };
+    toolsRow.appendChild(resetBtn);
+    toolbarRow.appendChild(toolsRow);
+    topCard.appendChild(toolbarRow);
+
+    const catsRow = el('div', 'ol-toc');
+    catsRow.setAttribute('role', 'group');
+    catsRow.setAttribute('aria-label', '专题快速跳转');
+    const allBtn = el('button', RECITE_UI.cat === 'all' ? 'on' : '', `全部 (${rs.total})`);
+    allBtn.type = 'button';
+    allBtn.dataset.rcCat = 'all';
+    allBtn.onclick = () => {
+      RECITE_UI.cat = 'all';
+      RECITE_UI.resetArm = false;
+      rebuildReciteQueue(false);
+      drawAll();
+    };
+    catsRow.appendChild(allBtn);
+
+    RECITE_CATS.forEach(cat => {
+      const list = RECITE_CARDS.filter(c => c.cat === cat.id);
+      const b = el('button', (cat.hot ? 'core ' : '') + (RECITE_UI.cat === cat.id ? 'on' : ''), `${cat.short} (${list.length})`);
+      b.type = 'button';
+      b.dataset.rcCat = cat.id;
+      b.onclick = () => {
+        RECITE_UI.cat = cat.id;
+        RECITE_UI.resetArm = false;
+        rebuildReciteQueue(false);
+        drawAll();
+      };
+      catsRow.appendChild(b);
+    });
+    topCard.appendChild(catsRow);
+  }
+
+  function drawStage() {
+    if (window.MathJax && MathJax.typesetClear) {
+      try { MathJax.typesetClear([stageWrap]); } catch (e) {}
+    }
+    stageWrap.innerHTML = '';
+    if (RECITE_UI.mode === 'flash') drawFlash();
+    else drawOutline();
+    typeset(stageWrap);
+  }
+
+  function drawOutline() {
+    const items = getReciteFilteredCards();
+    if (!items.length) {
+      const empty = el('section', 'card rc-done-box', `
+        <h3>当前筛选条件下暂无条目</h3>
+        <p class="dim">可关闭「仅看期末核心」或「只看未背」，或切回「全部」专题查看完整提纲。</p>
+      `);
+      const act = el('div', 'rc-tools');
+      if (RECITE_UI.onlyTodo) {
+        const b1 = el('button', 'on', '显示已背与未背全部条目');
+        b1.type = 'button';
+        b1.onclick = () => { RECITE_UI.onlyTodo = false; rebuildReciteQueue(false); drawAll(); };
+        act.appendChild(b1);
+      }
+      if (RECITE_UI.onlyCore) {
+        const b2 = el('button', '', '显示全部考点');
+        b2.type = 'button';
+        b2.onclick = () => { RECITE_UI.onlyCore = false; syncRecitePrefs(); rebuildReciteQueue(false); drawAll(); };
+        act.appendChild(b2);
+      }
+      if (RECITE_UI.cat !== 'all') {
+        const b3 = el('button', '', '切回全部专题');
+        b3.type = 'button';
+        b3.onclick = () => { RECITE_UI.cat = 'all'; rebuildReciteQueue(false); drawAll(); };
+        act.appendChild(b3);
+      }
+      empty.appendChild(act);
+      stageWrap.appendChild(empty);
+      return;
+    }
+
+    const visibleCats = RECITE_UI.cat === 'all'
+      ? RECITE_CATS
+      : RECITE_CATS.filter(cat => cat.id === RECITE_UI.cat);
+
+    visibleCats.forEach(cat => {
+      const catItems = items.filter(c => c.cat === cat.id);
+      if (!catItems.length) return;
+      const catAll = RECITE_CARDS.filter(c => c.cat === cat.id);
+      const catDone = catAll.filter(c => RECITE_STATE.status[c.id] === 'mastered').length;
+
+      const sec = el('section', 'ol-chap' + (cat.hot ? '' : ' base'));
+      sec.id = 'ol-sec-' + cat.id;
+      const head = el('div', 'ol-chhead', `
+        <h2>${cat.label} <span class="ol-tag ${cat.hot ? 'core' : ''}">${cat.hot ? '期末核心' : '基础必背'}</span></h2>
+        <span class="ol-chmeta">已背 ${catDone} / ${catAll.length} 条</span>
+      `);
+      sec.appendChild(head);
+
+      const listEl = el('div', 'ol-list');
+      catItems.forEach((c, idx) => {
+        const st = RECITE_STATE.status[c.id] || '';
+        const isDone = st === 'mastered';
+        const btnCls = isDone ? 'done' : st === 'fuzzy' ? 'fuzzy' : st === 'again' ? 'again' : '';
+        const btnTxt = isDone ? '已背' : st === 'fuzzy' ? '模糊' : st === 'again' ? '待巩固' : '未背';
+        const isCloze = RECITE_UI.cloze;
+        const fOpen = !isCloze || Boolean(RECITE_UI.clozeRevealed[c.id + '_f']);
+        const tOpen = !isCloze || Boolean(RECITE_UI.clozeRevealed[c.id + '_t']);
+        const fCls = isCloze ? (fOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+        const tCls = isCloze ? (tOpen ? 'ol-mask is-open' : 'ol-mask is-hidden') : '';
+
+        const row = el('article', 'ol-row' + (isDone ? ' done' : ''));
+        row.dataset.cid = c.id;
+        row.innerHTML = `
+          <div class="ol-row-main">
+            <div class="ol-row-title">
+              <span class="ol-row-num">${idx + 1}.</span>
+              <span>${c.title}</span>
+              ${c.hot ? '<span class="ol-tag core">期末核心</span>' : '<span class="ol-tag">高频必背</span>'}
+            </div>
+            <div class="ol-intuition"><span class="ol-lbl">直觉：</span>${c.plain}</div>
+            <div class="ol-fbox ${fCls}" ${isCloze ? `role="button" tabindex="0" data-cloze="${c.id}_f" data-placeholder="点击核对核心公式与定理" aria-label="点击切换显示核心公式"` : ''}>
+              <div class="ol-mask-inner">${c.formula}</div>
+            </div>
+            <div class="ol-pit ${tCls}" ${isCloze ? `role="button" tabindex="0" data-cloze="${c.id}_t" data-placeholder="点击核对考场触发与防坑" aria-label="点击切换显示考场防坑"` : ''}>
+              <div class="ol-mask-inner"><span class="ol-lbl">考场防坑：</span>${c.trap}</div>
+            </div>
+          </div>
+          <button type="button" class="ol-chk ${btnCls}" data-olchk="${c.id}" aria-pressed="${isDone ? 'true' : 'false'}">${btnTxt}</button>
+        `;
+
+        row.querySelectorAll('[data-cloze]').forEach(box => {
+          const toggleMask = () => {
+            const key = box.dataset.cloze;
+            const isHidden = box.classList.contains('is-hidden');
+            RECITE_UI.clozeRevealed[key] = isHidden;
+            if (isHidden) {
+              box.classList.remove('is-hidden');
+              box.classList.add('is-open');
+            } else {
+              box.classList.remove('is-open');
+              box.classList.add('is-hidden');
+            }
+            typeset(box);
+          };
+          box.onclick = toggleMask;
+          box.onkeydown = e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleMask();
+            }
+          };
+        });
+
+        const chkBtn = row.querySelector('[data-olchk]');
+        chkBtn.onclick = () => {
+          if (RECITE_STATE.status[c.id] === 'mastered') delete RECITE_STATE.status[c.id];
+          else RECITE_STATE.status[c.id] = 'mastered';
+          saveReciteState();
+          updateGlobalStats();
+          drawAll();
+        };
+
+        listEl.appendChild(row);
+      });
+
+      sec.appendChild(listEl);
+      stageWrap.appendChild(sec);
+    });
+  }
+
+  function drawFlash() {
+    const q = RECITE_UI.queue;
+    if (!q.length) {
+      const empty = el('section', 'card rc-done-box', `
+        <h3>当前筛选下已无待测卡片</h3>
+        <p class="dim">这一组条目已全部标为「已背熟」，可切换其他专题、关闭「只背未背熟」，或切回「分章提纲」通读。</p>
+      `);
+      const act = el('div', 'rc-tools');
+      const b1 = el('button', 'on', '显示当前专题全部卡片');
+      b1.type = 'button';
+      b1.onclick = () => { RECITE_UI.onlyTodo = false; rebuildReciteQueue(false); drawAll(); };
+      const b2 = el('button', '', `切回全部 ${RECITE_CARDS.length} 条`);
+      b2.type = 'button';
+      b2.onclick = () => { RECITE_UI.cat = 'all'; RECITE_UI.onlyTodo = false; RECITE_UI.onlyCore = false; syncRecitePrefs(); rebuildReciteQueue(false); drawAll(); };
+      const b3 = el('button', '', '返回分章提纲');
+      b3.type = 'button';
+      b3.onclick = () => { RECITE_UI.mode = 'outline'; syncRecitePrefs(); drawAll(); };
+      act.append(b1, b2, b3);
+      empty.appendChild(act);
+      stageWrap.appendChild(empty);
+      return;
+    }
+
+    if (RECITE_UI.idx >= q.length) {
+      const rs = getReciteStats();
+      const done = el('section', 'card rc-done-box', `
+        <h3>本轮抽卡自测已完成（共 ${q.length} 次出题）</h3>
+        <p class="dim">累计已背熟 <b>${rs.mastered}/${rs.total}</b> 条 · 模糊 <b>${rs.fuzzy}</b> 条 · 待巩固 <b>${rs.again}</b> 条</p>
+      `);
+      const act = el('div', 'rc-tools');
+      const b1 = el('button', 'on', '只测未背熟条目');
+      b1.type = 'button';
+      b1.onclick = () => { RECITE_UI.onlyTodo = true; rebuildReciteQueue(true); drawAll(); };
+      const b2 = el('button', '', '随机再来一轮');
+      b2.type = 'button';
+      b2.onclick = () => { rebuildReciteQueue(true); drawAll(); };
+      const b3 = el('button', '', '返回分章提纲');
+      b3.type = 'button';
+      b3.onclick = () => { RECITE_UI.mode = 'outline'; syncRecitePrefs(); drawAll(); };
+      act.append(b1, b2, b3);
+      done.appendChild(act);
+      stageWrap.appendChild(done);
+      return;
+    }
+
+    const cid = q[RECITE_UI.idx];
+    const c = RECITE_CARDS.find(x => x.id === cid);
+    if (!c) { rebuildReciteQueue(false); drawStage(); return; }
+    const catObj = RECITE_CATS.find(x => x.id === c.cat);
+    const st = RECITE_STATE.status[c.id];
+    const reCnt = RECITE_UI.requeuedMap[c.id] || 0;
+
+    const cardEl = el('section', 'rc-card' + (RECITE_UI.flipped ? ' flipped' : ''));
+    cardEl.id = 'rcFlashCard';
+    cardEl.innerHTML = `
+      <div class="rc-card-head">
+        <div class="rc-card-meta">
+          <span class="pill src">${catObj ? catObj.short : c.cat}</span>
+          ${c.hot ? '<span class="ol-tag core">期末核心</span>' : ''}
+          <span class="pill">第 ${RECITE_UI.idx + 1} / ${q.length} 张</span>
+          ${reCnt > 0 ? `<span class="ol-tag pit">第 ${reCnt} 次重测</span>` : ''}
+          ${reciteStatusBadge(st)}
+        </div>
+        ${RECITE_UI.toast ? `<span class="rc-toast">${RECITE_UI.toast}</span>` : ''}
+      </div>
+      <div class="rc-front-box">
+        <div style="font-size:.85rem;color:var(--accent);font-weight:700">${c.title}</div>
+        <div class="rc-q-title">${c.front}</div>
+        ${!RECITE_UI.flipped && RECITE_UI.showHint ? `<div class="rc-hint-box"><b>口诀提示：</b>${c.plain}</div>` : ''}
+      </div>
+    `;
+
+    if (!RECITE_UI.flipped) {
+      const frontCtrl = el('div', 'rc-nav-row');
+      const hintBtn = el('button', '', RECITE_UI.showHint ? '收起提示 (H)' : '查看口诀提示 (H)');
+      hintBtn.type = 'button';
+      hintBtn.id = 'rcHintBtn';
+      hintBtn.onclick = e => {
+        e.stopPropagation();
+        RECITE_UI.showHint = !RECITE_UI.showHint;
+        drawStage();
+      };
+      const flipCue = el('span', 'rc-flip-cue', '点击卡片或按 Space 翻面核对公式');
+      frontCtrl.append(hintBtn, flipCue);
+      cardEl.appendChild(frontCtrl);
+      cardEl.onclick = () => {
+        RECITE_UI.flipped = true;
+        RECITE_UI.toast = '';
+        drawStage();
+      };
+    } else {
+      const back = el('div', 'rc-back', `
+        <div class="rc-sec rc-plain">
+          <div class="rc-sec-label">通俗直觉</div>
+          <div>${c.plain}</div>
+        </div>
+        <div class="rc-sec rc-formula">
+          <div class="rc-sec-label">核心公式与定理</div>
+          <div>${c.formula}</div>
+        </div>
+        <div class="rc-sec rc-trap">
+          <div class="rc-sec-label">考场触发与防坑</div>
+          <div>${c.trap}</div>
+        </div>
+      `);
+      cardEl.appendChild(back);
+    }
+    stageWrap.appendChild(cardEl);
+
+    if (!RECITE_UI.flipped) {
+      const flipBar = el('div', '', '');
+      const flipBtn = el('button', 'on', '翻面核对答案（Space）');
+      flipBtn.type = 'button';
+      flipBtn.id = 'rcFlipBtn';
+      flipBtn.style.width = '100%';
+      flipBtn.style.minHeight = '44px';
+      flipBtn.style.fontSize = '.95rem';
+      flipBtn.onclick = () => {
+        RECITE_UI.flipped = true;
+        RECITE_UI.toast = '';
+        drawStage();
+      };
+      flipBar.appendChild(flipBtn);
+      stageWrap.appendChild(flipBar);
+    } else {
+      const gBar = el('div', 'rc-grade-bar');
+      const bAgain = el('button', 'rc-btn-again', '没记住（3张后重测） [1]');
+      bAgain.type = 'button'; bAgain.id = 'rcBtnAgain';
+      bAgain.onclick = () => { gradeReciteCurrent('again'); drawAll(); };
+      const bFuzzy = el('button', 'rc-btn-fuzzy', '模糊 [2]');
+      bFuzzy.type = 'button'; bFuzzy.id = 'rcBtnFuzzy';
+      bFuzzy.onclick = () => { gradeReciteCurrent('fuzzy'); drawAll(); };
+      const bOk = el('button', 'rc-btn-ok', '已背熟 [3]');
+      bOk.type = 'button'; bOk.id = 'rcBtnOk';
+      bOk.onclick = () => { gradeReciteCurrent('mastered'); drawAll(); };
+      gBar.append(bAgain, bFuzzy, bOk);
+      stageWrap.appendChild(gBar);
+    }
+
+    const navRow = el('div', 'rc-nav-row');
+    const prevBtn = el('button', '', '上一张');
+    prevBtn.type = 'button'; prevBtn.disabled = RECITE_UI.idx === 0;
+    prevBtn.onclick = () => {
+      if (RECITE_UI.idx > 0) {
+        RECITE_UI.idx--;
+        RECITE_UI.flipped = false;
+        RECITE_UI.showHint = false;
+        RECITE_UI.toast = '';
+        drawStage();
+      }
+    };
+    const kbd = el('span', 'rc-kbd-hint', '快捷键：<kbd>Space</kbd> 翻面 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 打卡 · <kbd>H</kbd> 提示 · <kbd>左</kbd><kbd>右</kbd> 切卡');
+    const nextBtn = el('button', '', '跳过 / 下一张');
+    nextBtn.type = 'button'; nextBtn.disabled = RECITE_UI.idx >= q.length - 1;
+    nextBtn.onclick = () => {
+      if (RECITE_UI.idx < q.length - 1) {
+        RECITE_UI.idx++;
+        RECITE_UI.flipped = false;
+        RECITE_UI.showHint = false;
+        RECITE_UI.toast = '';
+        drawStage();
+      }
+    };
+    navRow.append(prevBtn, kbd, nextBtn);
+    stageWrap.appendChild(navRow);
+  }
+
+  drawAll();
+}
+
+document.addEventListener('keydown', e => {
+  if (CUR_TAB !== 'recite' || RECITE_UI.mode !== 'flash' || !reciteRefreshFn) return;
+  const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!RECITE_UI.queue.length || RECITE_UI.idx >= RECITE_UI.queue.length) return;
+  if (e.code === 'Space' || e.key === ' ') {
+    e.preventDefault();
+    RECITE_UI.flipped = !RECITE_UI.flipped;
+    RECITE_UI.toast = '';
+    reciteRefreshFn();
+  } else if (e.key === '1' && RECITE_UI.flipped) {
+    e.preventDefault();
+    gradeReciteCurrent('again');
+    reciteRefreshFn();
+  } else if (e.key === '2' && RECITE_UI.flipped) {
+    e.preventDefault();
+    gradeReciteCurrent('fuzzy');
+    reciteRefreshFn();
+  } else if (e.key === '3' && RECITE_UI.flipped) {
+    e.preventDefault();
+    gradeReciteCurrent('mastered');
+    reciteRefreshFn();
+  } else if ((e.key === 'h' || e.key === 'H') && !RECITE_UI.flipped) {
+    e.preventDefault();
+    RECITE_UI.showHint = !RECITE_UI.showHint;
+    reciteRefreshFn();
+  } else if (e.key === 'ArrowLeft' && RECITE_UI.idx > 0) {
+    e.preventDefault();
+    RECITE_UI.idx--;
+    RECITE_UI.flipped = false;
+    RECITE_UI.showHint = false;
+    RECITE_UI.toast = '';
+    reciteRefreshFn();
+  } else if (e.key === 'ArrowRight' && RECITE_UI.idx < RECITE_UI.queue.length - 1) {
+    e.preventDefault();
+    RECITE_UI.idx++;
+    RECITE_UI.flipped = false;
+    RECITE_UI.showHint = false;
+    RECITE_UI.toast = '';
+    reciteRefreshFn();
+  }
+});
+
 /* ======================= 路由与初始化 ======================= */
 function renderTabs() {
   const nav = $('#tabs');
@@ -1963,6 +3273,7 @@ function renderView(id) {
   if (window.MathJax && MathJax.typesetClear) { try { MathJax.typesetClear([view]); } catch (e) {} }
   view.innerHTML = '';
   if (CUR_TAB === 'map') renderHome(view);
+  else if (CUR_TAB === 'recite') renderRecite(view);
   else if (CUR_TAB === 'drill') renderDrill(view);
   else if (CUR_TAB === 'cards') renderCards(view);
   else {
@@ -1987,7 +3298,7 @@ window.addEventListener('hashchange', () => {
 
 renderTabs();
 renderView(location.hash.slice(1) || 'map');
-window.__GAOSHU1 = { CHAPTERS, DRILL, TABS, renderView, makeStepper, makeQuiz };
+window.__GAOSHU1 = { CHAPTERS, DRILL, TABS, RECITE_KEY, RECITE_STATE, RECITE_CATS, RECITE_CARDS, RECITE_UI, renderView, makeStepper, makeQuiz };
 })();</script>
 </body>
 </html>

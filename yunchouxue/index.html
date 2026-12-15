@@ -204,15 +204,15 @@ svg rect.chg{stroke:var(--flash);stroke-width:4}
 @keyframes pop{0%{transform:scale(1.6)}60%{transform:scale(.95)}100%{transform:scale(1)}}
 @keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ring{0%{stroke-width:9}100%{stroke-width:4}}
-nav.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-nav.modes .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border-radius:10px;min-height:64px}
-nav.modes .mode b{font-size:1.02rem}
-nav.modes .mode span{font-size:.8rem;color:var(--muted);font-weight:400}
+nav.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+nav.modes .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 11px;border-radius:10px;min-height:64px}
+nav.modes .mode b{font-size:.96rem}
+nav.modes .mode span{font-size:.78rem;color:var(--muted);font-weight:400}
 nav.modes .mode.hot{border-color:var(--accent);border-width:2px}
 nav.modes .mode.hot:not(.on){background:linear-gradient(var(--paper),var(--paper)) padding-box}
 nav.modes .mode.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 nav.modes .mode.on span{color:var(--paper);opacity:.85}
-@media (max-width:640px){nav.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:740px){nav.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hubq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hubq button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;min-height:60px}
 .hubq button span{font-size:.8rem;color:var(--muted)}
@@ -252,6 +252,131 @@ table.mx td.tickc{border-color:transparent;background:transparent}
 .backlink{display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:600;text-decoration:none;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
 .backlink:hover{border-color:var(--accent)}
 .exambadge{font-size:.82rem;font-family:var(--font-num);color:var(--muted);background:var(--basic);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* ---------- 背诵提纲与抽卡自测 (recite) ---------- */
+.ot-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.ot-head h2{font-family:var(--font-display);font-size:1.38rem;letter-spacing:.02em;gap:10px}
+.ot-head-meta{font-size:.84rem;color:var(--muted);font-family:var(--font-num)}
+.ot-bar{display:flex;flex-direction:column;gap:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.ot-bar-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.ot-seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px;gap:2px}
+.ot-seg button{border:0;background:transparent;border-radius:4px;padding:5px 12px;font-size:.88rem;font-weight:500;color:var(--muted);min-height:34px}
+.ot-seg button:hover{color:var(--ink)}
+.ot-seg button.on{background:var(--ink);color:var(--paper);font-weight:600}
+.ot-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ot-tools button{font-size:.84rem;padding:5px 11px;min-height:34px;border-radius:6px;background:var(--paper)}
+.ot-tools button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.ot-jump{display:flex;flex-wrap:wrap;gap:5px 6px;padding-top:8px;border-top:1px solid var(--grid)}
+.ot-jump button{font-size:.83rem;padding:4px 10px;min-height:30px;border-radius:4px;border-color:var(--line);background:var(--paper);color:var(--muted)}
+.ot-jump button:hover{color:var(--ink);border-color:var(--accent)}
+.ot-jump button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.ot-prog{display:flex;flex-direction:column;gap:6px}
+.ot-prog-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;font-size:.83rem;color:var(--muted)}
+.ot-prog-row b{font-family:var(--font-num);color:var(--ink)}
+.ot-meter{height:4px;border-radius:999px;background:var(--grid);overflow:hidden;display:flex}
+.ot-meter .m-ok{background:var(--plus);height:100%;transition:width .25s ease}
+.ot-meter .m-hard{background:var(--flash);height:100%;transition:width .25s ease}
+.ot-meter .m-again{background:var(--minus);height:100%;transition:width .25s ease}
+.ot-doc{display:flex;flex-direction:column;gap:22px}
+.ot-ch{display:flex;flex-direction:column}
+.ot-ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:9px 2px 7px;margin-bottom:2px}
+.ot-ch-head h3{font-family:var(--font-display);font-size:1.12rem;font-weight:700;color:var(--ink);margin:0}
+.ot-ch-stat{font-size:.8rem;color:var(--muted);font-family:var(--font-num);white-space:nowrap}
+.ot-item{padding:13px 2px 14px;border-bottom:1px solid var(--grid);display:flex;flex-direction:column;gap:8px}
+.ot-item:last-child{border-bottom:0}
+.ot-item.is-done .ot-q{color:var(--muted)}
+.ot-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ot-item-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;flex:1 1 auto;min-width:0}
+.ot-num{font-family:var(--font-num);font-weight:700;font-size:.92rem;color:var(--accent);min-width:1.6em}
+.ot-q{font-family:var(--font-display);font-weight:700;font-size:1.01rem;line-height:1.5;color:var(--ink)}
+.ot-tags{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;vertical-align:middle}
+.ot-tag{font-family:var(--font-body);font-size:.72rem;font-weight:500;line-height:1.45;padding:0 6px;border-radius:3px;border:1px solid var(--line);color:var(--muted);background:transparent;white-space:nowrap}
+.ot-tag.core{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.ot-mark{flex:0 0 auto;font-size:.78rem;padding:2px 10px;min-height:28px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--paper);white-space:nowrap}
+.ot-mark:hover{border-color:var(--plus);color:var(--plus)}
+.ot-mark.done{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:600}
+.ot-body{padding-left:1.6em;display:flex;flex-direction:column;gap:7px}
+.ot-line{display:flex;align-items:baseline;gap:8px;font-size:.92rem;line-height:1.72}
+.ot-k{flex:0 0 auto;font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:0 5px;border-radius:3px;border:1px solid var(--line);color:var(--muted);line-height:1.55}
+.ot-line.ot-plain .ot-k{border-color:var(--accent);color:var(--accent)}
+.ot-line.ot-cloze .ot-k{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ot-line.ot-trap{font-size:.87rem;color:var(--muted)}
+.ot-line.ot-trap .ot-k{border-color:var(--minus);color:var(--minus)}
+.ot-v{flex:1 1 auto;min-width:0}
+.ot-formula{position:relative;border-left:2.5px solid var(--line);background:var(--basic);padding:9px 13px;border-radius:0 6px 6px 0;font-size:.92rem;line-height:1.82;overflow-x:auto}
+.ot-formula.is-masked{cursor:pointer;border-left-color:var(--accent);border-top:1px dashed var(--line);border-right:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.ot-formula.is-masked .ot-formula-in{opacity:0;pointer-events:none;user-select:none;transition:opacity .16s ease}
+.ot-formula.is-masked.revealed{border-top:0;border-right:0;border-bottom:0;border-left-color:var(--plus)}
+.ot-formula.is-masked.revealed .ot-formula-in{opacity:1;pointer-events:auto;user-select:text}
+.ot-formula-mask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 12px;font-size:.84rem;color:var(--accent);font-weight:500;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;text-decoration-style:dashed}
+.ot-formula.is-masked.revealed .ot-formula-mask{display:none}
+.ot-blank{display:inline-block;padding:0 7px;margin:0 2px;border-radius:3px;border-bottom:1.5px solid var(--accent);background:var(--basic);cursor:pointer;user-select:none;transition:background .15s ease,border-color .15s ease;vertical-align:baseline}
+.ot-blank .ot-bi{opacity:0;transition:opacity .15s ease;pointer-events:none}
+.ot-blank.open{background:var(--accent-soft);border-bottom-color:var(--plus);user-select:text}
+.ot-blank.open .ot-bi{opacity:1}
+.ot-empty{text-align:center;padding:24px 16px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+/* Secondary flashcard sprint mode (zero-emoji) */
+.rc-card{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:20px 18px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s ease}
+.rc-card.flipped{border-color:var(--accent)}
+.rc-chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;color:var(--muted)}
+.rc-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rc-badge{font-size:.76rem;padding:1px 8px;border-radius:4px;border:1px solid var(--line);background:var(--basic);color:var(--ink)}
+.rc-badge.ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus);font-weight:600}
+.rc-badge.hard{background:var(--flash-soft);border-color:var(--flash);color:var(--ink);font-weight:600}
+.rc-badge.again,.rc-badge.requeue{background:var(--minus-soft);border-color:var(--minus);color:var(--minus);font-weight:600}
+.rc-front{display:flex;flex-direction:column;gap:12px;cursor:pointer;padding:4px 0}
+.rc-q{font-family:var(--font-display);font-size:1.18rem;font-weight:700;line-height:1.5;max-width:none}
+.rc-hint-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rc-hint-box{border-left:2.5px solid var(--accent);background:var(--basic);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.92rem}
+.rc-flip-cta{display:flex;justify-content:center;padding-top:4px}
+.rc-flip-btn{width:100%;min-height:42px;font-weight:600;background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:.96rem}
+.rc-flip-btn:hover{opacity:.92}
+.rc-back{display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
+.rc-sec{border-radius:0 6px 6px 0;padding:10px 13px;display:flex;flex-direction:column;gap:5px}
+.rc-sec h4{margin:0;font-size:.82rem;letter-spacing:.04em;font-weight:700}
+.rc-sec p{max-width:none;margin:0;font-size:.93rem}
+.rc-sec.s-plain{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.rc-sec.s-plain h4{color:var(--accent)}
+.rc-sec.s-formula{background:var(--basic);border:1px solid var(--line);border-radius:6px;line-height:1.85;overflow-x:auto;font-size:.93rem}
+.rc-sec.s-formula h4{color:var(--ink)}
+.rc-sec.s-trap{background:var(--minus-soft);border-left:3px solid var(--minus)}
+.rc-sec.s-trap h4{color:var(--minus)}
+.rc-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.rc-rate{min-height:44px;padding:8px;border-radius:8px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.9rem;line-height:1.3}
+.rc-rate small{font-size:.73rem;font-weight:400;opacity:.85}
+.rc-rate.r-again{background:var(--minus-soft);border-color:var(--minus);color:var(--minus)}
+.rc-rate.r-hard{background:var(--flash-soft);border-color:var(--flash);color:var(--ink)}
+.rc-rate.r-ok{background:var(--plus-soft);border-color:var(--plus);color:var(--plus)}
+.rc-rate.picked{box-shadow:0 0 0 2px currentColor}
+.rc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.rc-foot button{min-height:36px;font-size:.88rem}
+.rc-kbd{font-size:.78rem;color:var(--muted);text-align:center}
+.rc-done{text-align:center;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rc-done h3{font-family:var(--font-display);font-size:1.12rem;color:var(--ink)}
+.rc-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+@media (max-width:640px){
+  .ot-body{padding-left:0}
+  .rc-rates{grid-template-columns:1fr;gap:8px}
+  .rc-rate{flex-direction:row;gap:8px;min-height:42px}
+  .rc-q{font-size:1.08rem}
+  .rc-card{padding:16px 14px}
+}
+@media print{
+  @page{size:A4;margin:13mm 14mm}
+  body{background:#fff!important;color:#111!important;padding:0!important;font-size:10.5pt;line-height:1.6}
+  main{max-width:none!important;gap:10px!important}
+  header,nav.modes,nav.lessons,.ot-bar,.ot-prog,.ot-mark,.rc-foot,.rc-kbd,.rc-rates,.rc-hint-row,.rc-flip-cta{display:none!important}
+  section.card{border:0!important;padding:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+  .ot-head{border-bottom:1.5px solid #111!important;padding-bottom:6px;margin-bottom:6px}
+  .ot-ch-head{border-top:1.5px solid #111!important;border-bottom:1px solid #888!important;break-after:avoid}
+  .ot-item{break-inside:avoid;border-bottom:1px solid #ddd!important;padding:8px 0!important}
+  .ot-item.is-done .ot-q{color:#111!important}
+  .ot-formula{background:#f7f7f7!important;border-left:2px solid #444!important;padding:6px 10px!important}
+  .ot-formula.is-masked .ot-formula-in{opacity:1!important}
+  .ot-formula-mask{display:none!important}
+  .ot-blank{background:transparent!important;border-bottom:1px solid #222!important}
+  .ot-tag,.ot-k{border-color:#888!important;color:#333!important;background:transparent!important}
+}
 </style>
 
 <main>
@@ -311,7 +436,7 @@ const TEXIFY = (() => {
     });
     return changed ? out : null;
   }
-  const SKIP = 'svg, mjx-container, script, style, table.st, table.tp, nav, .chips, .ctrl, .count, .legend, .pnav, .tag, .vars, .mark, .dbar, .syncnote, .pill, .replay, .tt, h1';
+  const SKIP = 'svg, mjx-container, script, style, table.st, table.tp, nav, .chips, .ctrl, .count, .legend, .pnav, .tag, .vars, .mark, .dbar, .syncnote, .pill, .replay, .tt, h1, .ot-bar, .ot-jump, .ot-mark, .ot-tag';
   function texify(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
       const p = n.parentElement;
@@ -339,12 +464,20 @@ const TEXIFY = (() => {
     if (!any && !/\\[\[(]/.test(view.textContent)) return;
     chain = chain.then(() => window.MathJax.typesetPromise([view])).catch(() => {});
   }
+  function typeset(target) {
+    if (!ready) return;
+    const el = target || document.querySelector('main');
+    if (!el || !window.MathJax || typeof window.MathJax.typesetPromise !== 'function') return;
+    texify(el);
+    if (!/\\[\[(]/.test(el.textContent || '')) return;
+    chain = chain.then(() => window.MathJax.typesetPromise([el])).catch(() => {});
+  }
   function schedule() { clearTimeout(timer); timer = setTimeout(run, 20); }
   function start() {
     ready = true; run();
     new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 ? !n.closest('mjx-container') && n.tagName !== 'MJX-CONTAINER' : true))) schedule(); }).observe(document.querySelector('main'), { childList: true, subtree: true });
   }
-  return { start, texText, conv };
+  return { start, run, schedule, typeset, texText, conv };
 })();
 window.MathJax = {
   tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
@@ -3076,6 +3209,7 @@ L.unshift({
     ])));
     view.appendChild(card('顺序', '建议复习顺序', `<ol class="rules">
       <li><b>先过 ★ 章节</b>：${go('ip')} ${go('graph')} ${go('flow')} ${go('inv')} ${go('dp')}。每章看完动画，把"名词解释表"和证明题的"考试写法"背下来。</li>
+      <li><b>分章背诵提纲</b>：考前随时进 ${go('recite')}，54 条分章提纲（支持挖空背诵、仅看核心必背与抽卡自测），把单纯形、对偶、灵敏度、运输、整数规划、图论网络流、存储排队、对策论的核心公式与结论系统背熟。</li>
       <li><b>前半学期查漏</b>：${go('simplex')} ${go('dual')} ${go('sens')} ${go('transport')} ${go('goal')}，重点做"期中真题"来源的题。</li>
       <li><b>其余章节</b>：${go('assign')} ${go('np')} ${go('queue')} ${go('game')}，会基本算法即可。</li>
       <li>最后用 ${go('express')} 一路刷一遍，再看 ${go('cards')}。</li></ol>
@@ -4292,21 +4426,24 @@ function stepper(cfg) {
 }
 
 /* ================= 界面：顶部入口 ================= */
-const MODE_OF = id => { const l = L.find(x => x.id === id); return !l ? 'learn' : l.drill ? 'drill' : l.express ? 'express' : l.cards ? 'cards' : 'learn'; };
+const MODE_OF = id => { const l = L.find(x => x.id === id); return !l ? 'learn' : l.recite ? 'recite' : l.drill ? 'drill' : l.express ? 'express' : l.cards ? 'cards' : 'learn'; };
 let LAST_LESSON = 'final';
 function drawModes(cur) {
   const nav = $('#modes'); if (!nav) return;
   const all = PB.length + TF.length, ok = PB.filter(p => DST[p.id] === 'ok').length + TF.filter(t => DST[t.id] === 'ok').length;
   const wrong = PB.filter(p => WRONG[p.id] > 0).length + TF.filter(t => WRONG[t.id] > 0).length;
   const nles = L.filter(l => MODE_OF(l.id) === 'learn' && l.id !== 'final').length;
+  const rcOk = typeof RECITE_CARDS !== 'undefined' ? RECITE_CARDS.filter(c => RECITE_ST.status[c.id] === 'mastered').length : 0;
+  const rcAll = typeof RECITE_CARDS !== 'undefined' ? RECITE_CARDS.length : 0;
   const m = MODE_OF(cur);
   const items = [
     ['learn', '按章学习', `${nles - 1} 章 + 预备课 · 分步动画`],
+    ['recite', '背诵提纲', `${rcAll} 条考点 · 已背 ${rcOk}`],
     ['drill', '刷题区', `${all} 题 · 已掌握 ${ok}${wrong ? ` · 错题 ${wrong}` : ''}`],
     ['express', '考前速刷', '每类挑一道代表题'],
     ['cards', '口诀总卡', '考前只看这一页']
   ];
-  nav.innerHTML = items.map(([k, a, b]) => `<button type="button" class="mode ${k === 'drill' ? 'hot' : ''} ${m === k ? 'on' : ''}" data-m="${k}"><b>${a}</b><span>${b}</span></button>`).join('');
+  nav.innerHTML = items.map(([k, a, b]) => `<button type="button" class="mode ${k === 'drill' || k === 'recite' ? 'hot' : ''} ${m === k ? 'on' : ''}" data-m="${k}"><b>${a}</b><span>${b}</span></button>`).join('');
   nav.querySelectorAll('.mode').forEach(b => b.onclick = () => {
     const k = b.dataset.m;
     if (k === 'learn') { location.hash = LAST_LESSON; return; }
@@ -4353,11 +4490,14 @@ function renderDrill(view) {
       <button type="button" data-a="tf"><b>判断题快刷</b><span>${TF.length} 题</span></button>
       <button type="button" data-a="mid"><b>期中真题</b><span>${cntN(p => p.src === 'mid')} 题 · 看易错点</span></button>
       <button type="button" data-a="list"><b>全部题目</b><span>按章节 / 来源 / 题型筛选</span></button>
+      <button type="button" data-a="recite"><b>背诵提纲</b><span>${RECITE_CARDS.length} 条分章提纲 · 挖空与抽卡</span></button>
     </div>
     <p class="syncnote dim" data-st="${SYNC.state}">${SYNC_TXT[SYNC.state]}</p>`);
   view.appendChild(head);
   head.querySelectorAll('.hubq button').forEach(b => b.onclick = () => {
-    const a = b.dataset.a; Object.assign(DS, { topic: 'all', src: 'all', type: 'all', mark: 'all', list: true, cur: null });
+    const a = b.dataset.a;
+    if (a === 'recite') { location.hash = 'recite'; window.scrollTo({ top: 0 }); return; }
+    Object.assign(DS, { topic: 'all', src: 'all', type: 'all', mark: 'all', list: true, cur: null });
     if (a === 'wrong') DS.mark = 'wrong'; if (a === 'review') DS.mark = 'review'; if (a === 'tf') DS.type = 'tf'; if (a === 'mid') DS.src = 'mid';
     if (a === 'rnd') DS.cur = PB[Math.floor(Math.random() * PB.length)].id;
     render('drill'); window.scrollTo({ top: 0 });
@@ -4473,6 +4613,986 @@ function practiceCard(view, lid) {
     keys: ['先找鞍点：max min = min max', '没有鞍点：先用优超删行删列', '2×2 用公式，2×n 用图解法，一般用线性规划']
   });
 }
+
+/* ================= 背诵提纲与抽卡自测 ================= */
+const RECITE_KEY = 'review_hub_yunchouxue_recite_v1';
+const RECITE_CATS = [
+  { id: 'all', name: '全部' },
+  { id: 'lp', name: '一、单纯形与对偶灵敏度' },
+  { id: 'tp_ip', name: '二、运输·目标·整数规划' },
+  { id: 'graph', name: '三、图论·网络流·动态规划' },
+  { id: 'inv_q', name: '四、存储论与排队论' },
+  { id: 'game', name: '五、对策论' }
+];
+const RECITE_CARDS = [
+  /* ---------- 1. 单纯形 / 对偶 / 灵敏度 / 参数规划 (15 cards) ---------- */
+  {
+    id: 'lp-1', cat: 'lp', tag: '单纯形 · 标准化',
+    q: '线性规划化标准型必须满足哪 4 条？遇到不等式、负右端、自由变量怎么改？',
+    hint: '目标 max、约束全等号、右端 b≥0、变量全非负',
+    plain: '标准型就是把所有零件拧成统一规格，单纯形表才能直接开算。',
+    formula: '① 目标：\\(\\min z \\Rightarrow \\max (-z)\\)；<br>② 约束：\\(\\le\\) 加松弛变量 \\(+s\\)，\\(\\ge\\) 减剩余变量 \\(-s\\)；<br>③ 右端：若 \\(b_i < 0\\)，整行乘 \\(-1\\)（不等号顺手反向）；<br>④ 变量：\\(x_j \\le 0\\) 令 \\(x_j = -x_j\'\\)；无约束自由变量拆 \\(x_j = x_j\' - x_j\'\'\\)（\\(x_j\', x_j\'\' \\ge 0\\)）。',
+    trap: '看到“用单纯形法求解”第一步先查 4 条！最常忘：\\(b_i < 0\\) 没变号，或自由变量没拆成两个非负变量之差。',
+    cloze: '目标统一转 {{c::\\(\\max\\)}}；约束 \\(\\le\\) {{c::加松弛变量 \\(+s\\)}}、\\(\\ge\\) {{c::减剩余变量 \\(-s\\)}}；右端必须 {{c::\\(b_i \\ge 0\\)}}；自由变量拆成 {{c::\\(x_j = x_j\' - x_j\'\'\\)（均 \\(\\ge 0\\)）}}。'
+  },
+  {
+    id: 'lp-2', cat: 'lp', tag: '大 M 法 / 两阶段',
+    q: '什么时候必须加人工变量？大 M 法里 max 和 min 的 M 正负号怎么写？',
+    hint: '≥ 和 = 缺单位阵才补人工；max 减 M，min 加 M',
+    plain: '人工变量是“临时脚手架”，给极大惩罚 \\(M\\) 逼它滚出基变量，房子盖好它必须归零。',
+    formula: '① 化标准型后，\\(\\ge\\)（减剩余后系数 \\(-1\\)）和 \\(=\\) 约束没有现成单位列 \\(\\Rightarrow\\) 补人工变量 \\(+x_a\\)；<br>② 大 \\(M\\) 法目标：\\(\\max\\) 问题写 \\(-M x_a\\)，\\(\\min\\) 问题写 \\(+M x_a\\)（\\(M\\) 为任意大正数）；<br>③ 两阶段法：第一阶段 \\(\\min w = \\sum x_a\\)，仅当 \\(w^* = 0\\) 才进第二阶段并换回原目标重算 \\(\\sigma\\)。',
+    trap: '大坑：\\(\\max\\) 问题写成 \\(+M x_a\\) 会变成“奖励人工变量”！且算到 \\(\\sigma \\le 0\\) 时一定要看基里还有没有 \\(x_a > 0\\)。',
+    cloze: '缺单位阵的 {{c::\\(\\ge\\) 和 \\(=\\)}} 约束补人工变量 \\(x_a\\)；大 \\(M\\) 法中 \\(\\max\\) 目标写 {{c::\\(-M x_a\\)}}，\\(\\min\\) 目标写 {{c::\\(+M x_a\\)}}；两阶段第一阶段目标是 {{c::\\(\\min w = \\sum x_a\\)}}。'
+  },
+  {
+    id: 'lp-3', cat: 'lp', tag: '单纯形 · 换基',
+    q: 'max 型单纯形表的进基、出基和主元消元口诀是什么？',
+    hint: '大 σ 进，小 θ 出，主元化 1 列化 0',
+    plain: '挑最赚钱的新变量上台（最大正 \\(\\sigma\\)），再看哪条资源最先被榨干（最小正比值 \\(\\theta\\)）就让谁下台。',
+    formula: '① 检验数 \\(\\sigma_j = c_j - z_j = c_j - C_B B^{-1} P_j\\)；<br>② 进基：选最大 \\(\\sigma_k > 0\\)（全 \\(\\sigma_j \\le 0\\) 则停）；<br>③ 出基：只看主列中 \\(a_{ik} > 0\\) 的行，取最小比值 \\(\\theta = \\min_{a_{ik} > 0} \\frac{b_i}{a_{ik}}\\)；<br>④ 迭代：主元行同除主元化 1，主元列其余元素行变换化 0。',
+    trap: '千万别把 \\(a_{ik} \\le 0\\) 的行拿来算 \\(\\theta\\)！负数或 0 都不参与比值检验。',
+    cloze: '\\(\\max\\) 单纯形：选 {{c::最大正检验数 \\(\\sigma_k > 0\\)}} 进基；仅对 {{c::\\(a_{ik} > 0\\)}} 的行算 \\(\\theta = b_i / a_{ik}\\)，取 {{c::最小 \\(\\theta\\)}} 出基；当全部 {{c::\\(\\sigma_j \\le 0\\)}} 时停止。'
+  },
+  {
+    id: 'lp-4', cat: 'lp', tag: '单纯形 · 四结局',
+    q: '怎么在最终单纯形表上一秒识别 4 种结局（唯一 / 无穷多 / 无界 / 无解）？',
+    hint: '全负唯一、非基零无穷、正列全非正无界、人工留正无解',
+    plain: '表停下来先查人工变量，再看非基检验数有没有 0；没停下来但进基列全 \\(\\le 0\\) 就是没天花板。',
+    formula: '① 唯一最优：所有非基 \\(\\sigma_j < 0\\)（且无正人工变量）；<br>② 无穷多最优：所有 \\(\\sigma_j \\le 0\\)，且存在某个<b>非基变量</b> \\(\\sigma_j = 0\\)（让它进基可得另一顶点，两解凸组合即全部最优解）；<br>③ 无界解：存在 \\(\\sigma_k > 0\\)，且该列系数全部 \\(a_{ik} \\le 0\\)；<br>④ 无可行解：全部 \\(\\sigma_j \\le 0\\)，但基中仍有人工变量 \\(x_a > 0\\)。',
+    trap: '期中最高频扣分：算到 \\(\\sigma \\le 0\\) 就急着写最优解，没发现基里人工变量 \\(x_a = 1/2 > 0\\)（其实无可行解）！',
+    cloze: '非基全 \\(\\sigma_j < 0\\) \\(\\Rightarrow\\) {{c::唯一最优}}；\\(\\sigma \\le 0\\) 且非基有 \\(\\sigma_j = 0\\) \\(\\Rightarrow\\) {{c::无穷多最优解}}；\\(\\sigma_k > 0\\) 且该列全 \\(\\le 0\\) \\(\\Rightarrow\\) {{c::无界解}}；\\(\\sigma \\le 0\\) 但基含正人工变量 \\(\\Rightarrow\\) {{c::无可行解}}。'
+  },
+  {
+    id: 'lp-5', cat: 'lp', tag: '基本概念 · 几何代数',
+    q: '线性规划中，可行域的极点、基解、基可行解、退化解之间是什么对应关系？',
+    hint: '可行域是凸集；极点 ↔ 基可行解；基变量取 0 即退化',
+    plain: '画图看到的每一个“拐角（极点）”，在代数里正好对应一套合法的“基可行解”。',
+    formula: '① 可行域必为凸集；若 LP 有最优解，必在至少一个<b>极点</b>取到；<br>② <b>极点 \\(\\Leftrightarrow\\) 基可行解</b>（非基变量置 0，解 \\(BX_B = b\\) 且 \\(X_B \\ge 0\\)）；<br>③ 相邻极点 \\(\\Leftrightarrow\\) 仅相差一个基变量；<br>④ <b>退化基可行解</b>：基变量中至少有一个取值为 \\(0\\)（几何上多余约束过同一顶点）。',
+    trap: '辨析陷阱：“基解”允许 \\(X_B\\) 有负分量，只有 \\(X_B \\ge 0\\) 才叫基可行解；退化可能导致迭代停滞但不一定死循环。',
+    cloze: 'LP 可行域是 {{c::凸集}}；几何的 {{c::极点（顶点）}} 一一对应代数的 {{c::基可行解}}；若某个基变量取值为 {{c::\\(0\\)}}，则称该基可行解退化。'
+  },
+  {
+    id: 'lp-6', cat: 'lp', tag: '核心骨架 · B⁻¹',
+    q: '单纯形最终表里，\\(B^{-1}\\) 在哪几列？已知 \\(B^{-1}\\) 怎么一键算全表任意元素？',
+    hint: '初始单位阵在哪列，最终表同位置就是 B⁻¹',
+    plain: '\\(B^{-1}\\) 是你一路做行变换的“录像带”，初始表的任意一列左乘 \\(B^{-1}\\) 直接跳到最终表！',
+    formula: '① 找 \\(B^{-1}\\)：初始表的单位阵（松弛/人工变量列）在最终表的对应列就是 \\(B^{-1}\\)（按初始顺序排）；<br>② 右端项：\\(\\bar{b} = B^{-1}b\\)；<br>③ 任意列：\\(\\bar{P}_j = B^{-1}P_j\\)；<br>④ 单纯形乘子（对偶解）：\\(Y = C_B B^{-1}\\)；<br>⑤ 检验数：\\(\\sigma_j = c_j - C_B B^{-1}P_j = c_j - Y P_j\\)。',
+    trap: '残缺表填空必考！注意 \\(B^{-1}\\) 的行顺序跟着最终表的基变量顺序走，千万别自己按 \\(x_1, x_2\\) 重排！',
+    cloze: '初始单位阵所在列在最终表即为 {{c::\\(B^{-1}\\)}}；最终表右端列 = {{c::\\(B^{-1}b\\)}}；任意列 = {{c::\\(B^{-1}P_j\\)}}；检验数 \\(\\sigma_j =\\) {{c::\\(c_j - C_B B^{-1}P_j\\)}}。'
+  },
+  {
+    id: 'lp-7', cat: 'lp', tag: '对偶 · 变换规则',
+    q: '写原问题的对偶问题（对称 + 不对称形式）的万能速背口诀是什么？',
+    hint: '正常对正常，不正常对不正常，等号对无约束；b、c 互换，竖着读',
+    plain: '先记住谁是“正常”：\\(\\max\\) 怕资源超标所以 \\(\\le\\) 正常；\\(\\min\\) 要满足需求所以 \\(\\ge\\) 正常；变量 \\(\\ge 0\\) 永远正常。',
+    formula: '目标 \\(\\max \\leftrightarrow \\min\\)，\\(b, c\\) 互换，矩阵 \\(A \\to A^T\\)（竖着读列写行）：<br>• 原约束（以 \\(\\max\\) 为例）：\\(\\le\\)（正常）\\(\\leftrightarrow y_i \\ge 0\\)；\\(\\ge\\)（反常）\\(\\leftrightarrow y_i \\le 0\\)；\\(=\\) \\(\\leftrightarrow y_i\\) 无约束；<br>• 原变量 \\(x_j\\)（\\(\\max \\to \\min\\)）：\\(x_j \\ge 0\\) \\(\\leftrightarrow\\) 对偶约束 \\(\\ge\\)；\\(x_j \\le 0\\) \\(\\leftrightarrow\\) \\(\\le\\)；\\(x_j\\) 无约束 \\(\\leftrightarrow\\) \\(=\\)。',
+    trap: '最易反：如果原问题是 \\(\\min\\)，那么 \\(\\ge\\) 才是“正常”，对应对偶变量 \\(y_i \\ge 0\\)，别机械背成 \\(\\le\\) 对 \\(\\ge 0\\)！',
+    cloze: '口诀：{{c::正常对正常，不正常对不正常，等号对无约束}}；\\(\\max\\) 问题中 {{c::\\(\\le\\)}} 为正常约束，\\(\\min\\) 问题中 {{c::\\(\\ge\\)}} 为正常约束；变量与约束个数互换，系数矩阵 {{c::转置 \\(A^T\\)}}。'
+  },
+  {
+    id: 'lp-8', cat: 'lp', tag: '对偶 · 强弱定理',
+    q: '弱对偶定理、强对偶定理内容是什么？无界与无可行解之间能互推吗？',
+    hint: '弱对偶 CX ≤ Yb；强对偶最优相等；无界 ⇒ 对方无解，逆不真',
+    plain: '卖资源收的租金（\\(\\min Yb\\)）永远不低于自己生产的利润（\\(\\max CX\\)），最优时两头严丝合缝相等。',
+    formula: '① <b>弱对偶</b>：若 \\(X, Y\\) 分别为原（\\(\\max\\)）与对偶（\\(\\min\\)）可行解，则恒有 \\(CX \\le Yb\\)；<br>② <b>最优性判别</b>：若存在可行解使 \\(CX^* = Y^*b\\)，则二者必为各自最优解；<br>③ <b>强对偶</b>：一方有有限最优解 \\(\\Leftrightarrow\\) 另一方也有，且 \\(CX^* = Y^*b\\)；<br>④ <b>推论</b>：一方无界 \\(\\Rightarrow\\) 另一方无可行解；但<b>一方无可行解，另一方可能无界，也可能同样无可行解</b>！',
+    trap: '证明题常见漏一半：证“\\(w \\ge 0\\) 且能取到 0”时，“\\(\\ge 0\\)”用弱对偶，“能取到 0”必须再补强对偶！',
+    cloze: '弱对偶：任意可行解满足 {{c::\\(CX \\le Yb\\)}}；强对偶：最优值相等 {{c::\\(CX^* = Y^*b\\)}}；一方无界必推另一方 {{c::无可行解}}，但逆命题 {{c::不成立（可能双无可行解）}}。'
+  },
+  {
+    id: 'lp-9', cat: 'lp', tag: '对偶 · 互补松弛',
+    q: '互补松弛定理怎么写？考试里怎么用它“已知原最优解秒求对偶解”？',
+    hint: '一边有松，另一边必紧；非零变量配等号',
+    plain: '资源没用完（有剩），它的影子价格必为 0；产品真的生产了（\\(x_j^* > 0\\)），对应对偶约束必取等号。',
+    formula: '可行解 \\(X^*, Y^*\\) 同为最优解 \\(\\Leftrightarrow\\) 满足互补松弛条件：<br>\\[Y^*(b - AX^*) = 0, \\qquad (Y^*A - C)X^* = 0\\]<br>实战用法：① 把 \\(X^*\\) 代入原约束，严格不等（有松弛）\\(\\Rightarrow\\) 对应 \\(y_i^* = 0\\)；<br>② 挑 \\(x_j^* > 0\\) 的下标 \\(\\Rightarrow\\) 对应对偶约束取等号，直接解线性方程组得 \\(Y^*\\)！',
+    trap: '致命误区：若 \\(x_j^* = 0\\)，<b>推不出</b>对偶第 \\(j\\) 个约束是松的（可能松也可能紧），只能单向用“\\(>0 \\Rightarrow\\) 紧”！',
+    cloze: '互补松弛方程：{{c::\\(Y^*(b - AX^*) = 0\\)}} 且 {{c::\\((Y^*A - C)X^* = 0\\)}}；实战口诀：原约束严格松弛 \\(\\Rightarrow\\) {{c::\\(y_i^* = 0\\)}}，原变量 \\(x_j^* > 0\\) \\(\\Rightarrow\\) {{c::对应对偶约束取等号}}。'
+  },
+  {
+    id: 'lp-10', cat: 'lp', tag: '对偶单纯形法',
+    q: '什么时候用对偶单纯形法？进基和出基规则跟普通单纯形有什么相反？',
+    hint: 'σ 全 ≤0 但 b 有负；先出后进：最负 b 出，负系数里 σ/a 最小进',
+    plain: '普通单纯形是“可行但不最优（先找进再找谁出）”；对偶单纯形是“最优但不可行（先把负 \\(b\\) 踢出去，再挑最省亏的进来补位）”。',
+    formula: '适用条件（\\(\\max\\) 型）：全部检验数 \\(\\sigma_j \\le 0\\)，但右端项存在 \\(b_i < 0\\)。<br>① <b>先出基</b>：选最负的 \\(b_r = \\min\\{b_i < 0\\}\\) 对应基变量出基；<br>② <b>后进基</b>：仅在出基行中 \\(a_{rj} < 0\\) 的列算比值 \\(\\theta = \\min_{a_{rj} < 0} \\frac{\\sigma_j}{a_{rj}}\\)（均为非负），取最小者进基；<br>③ 若出基行所有 \\(a_{rj} \\ge 0\\) \\(\\Rightarrow\\) 原问题无可行解！',
+    trap: '两大坑：① 只能拿出基行里 <b>\\(a_{rj} < 0\\)</b> 的列算比值，正数千万别算；② 最终仍做“主元化 1 列化 0”的常规行变换。',
+    cloze: '对偶单纯形适用：{{c::\\(\\sigma_j \\le 0\\) 且存在 \\(b_i < 0\\)}}；先选 {{c::最负 \\(b_r\\)}} 出基，再在 {{c::\\(a_{rj} < 0\\)}} 的列中选 {{c::\\(\\min(\\sigma_j / a_{rj})\\)}} 进基；若该行全 \\(\\ge 0\\) 则 {{c::无可行解}}。'
+  },
+  {
+    id: 'lp-11', cat: 'lp', tag: '对偶 · 影子价格',
+    q: '影子价格怎么直接从最终单纯形表读出来？它的经济含义是什么？',
+    hint: 'Y* = C_B B⁻¹ = 松弛列检验数 σ 变号',
+    plain: '影子价格就是“你最多愿意花多少钱去多买 1 单位稀缺资源”；仓库里还有剩的资源，多 1 吨也不值钱（影子价格 = 0）。',
+    formula: '① 读法（\\(\\max\\) 问题标准松弛列）：\\(Y^* = C_B B^{-1} = -\\sigma_{\\text{松弛列}}\\)（即松弛变量检验数取相反数）；<br>② 含义：在最优基不变的范围内，第 \\(i\\) 种资源每增加 1 单位，目标函数最优值 \\(z^*\\) 的增量 \\(\\Delta z^* = y_i^* \\Delta b_i\\)；<br>③ 决策：若外购资源单价 \\(< y_i^*\\) 则值得买，\\(> y_i^*\\) 不买。',
+    trap: '看到“某资源卖价/租金是否划算”立刻读 \\(Y^*\\)！但一定记得：影子价格只在 \\(b_i\\) 的灵敏度有效区间内成立，超区间会变！',
+    cloze: '从 \\(\\max\\) 最终表读影子价格：\\(Y^* =\\) {{c::\\(C_B B^{-1} = -\\sigma_{\\text{松弛列}}\\)}}；含义是资源增 1 单位时 {{c::最优目标值的增量}}；有剩余的资源其影子价格必为 {{c::\\(0\\)}}。'
+  },
+  {
+    id: 'lp-12', cat: 'lp', tag: '灵敏度 · 总口诀',
+    q: '灵敏度分析 6 种情形（改 c、改 b、加新变量、加新约束、改列）的总应对口诀是什么？',
+    hint: 'σ 坏用单纯形，b 坏用对偶单纯形！',
+    plain: '最终表就怕坏两样东西：检验数 \\(\\sigma\\) 变正（坏了最优性）就补普通单纯形；右端 \\(b\\) 变负（坏了可行性）就补对偶单纯形。',
+    formula: '① 改 \\(c\\) \\(\\to\\) 只影响 \\(\\sigma\\)（坏了补单纯形）；<br>② 改 \\(b\\) \\(\\to\\) 只影响 \\(\\bar{b} = B^{-1}b\\)（坏了补对偶单纯形）；<br>③ 加新变量 \\(x_{n+1}\\) \\(\\to\\) 算 \\(\\sigma_{\\text{new}} = c_{\\text{new}} - Y^* P_{\\text{new}}\\)，\\(>0\\) 算 \\(B^{-1}P_{\\text{new}}\\) 进基；<br>④ 加新约束 \\(\\to\\) 把当前 \\(X^*\\) 代入，满足则不变；不满足加新行、消掉基变量后用对偶单纯形；<br>⑤ 改非基列 \\(\\to\\) 同新变量；⑥ 改基列 \\(\\to\\) 算 \\(B^{-1}P_k\'\\)，先恢复单位阵再判 \\(\\sigma\\) 和 \\(\\bar{b}\\)。',
+    trap: '加新约束时把新行直接塞进表里，忘了先把表里已有基变量的系数消成 0，导致右端 \\(b\\) 算错！',
+    cloze: '灵敏度核心口诀：{{c::\\(\\sigma\\) 坏（变正）用普通单纯形}}，{{c::\\(b\\) 坏（变负）用对偶单纯形}}；加新变量先算 {{c::\\(\\sigma_{\\text{new}} = c_{\\text{new}} - Y^* P_{\\text{new}}\\)}}；加新约束先 {{c::代入当前最优解检验}}。'
+  },
+  {
+    id: 'lp-13', cat: 'lp', tag: '灵敏度 · 改 c',
+    q: '目标系数 \\(c_j\\) 变化时，“非基变量”和“基变量”求最优解不变范围有什么区别？',
+    hint: '非基只看自己 σ_j；基变量牵一发而动全身，所有非基列取交集！',
+    plain: '没生产的产品涨价，只影响它自己值不值得开工；正在生产的产品调价，会改变所有没生产产品的相对吸引力。',
+    formula: '① <b>非基变量 \\(x_j\\)</b>（\\(c_j \\to c_j + \\Delta c_j\\)）：只查它自己<br>\\[\\sigma_j\' = \\sigma_j + \\Delta c_j \\le 0 \\implies \\Delta c_j \\le -\\sigma_j\\]<br>② <b>基变量 \\(x_k\\)</b>（第 \\(k\\) 行，\\(c_k \\to c_k + \\Delta c_k\\)）：对<b>每一个</b>非基列 \\(j\\) 都要满足<br>\\[\\sigma_j\' = \\sigma_j - \\Delta c_k \\cdot a\'_{kj} \\le 0\\]<br>联立全部非基列的不等式，<b>取交集</b>（下界取最大、上界取最小）！',
+    trap: '期中大坑：基变量 \\(c_k\\) 变化时只算了 1 个非基列，漏了松弛变量列的 \\(\\sigma\\) 条件！所有非基列（含松弛列）一个都不能漏！',
+    cloze: '非基 \\(c_j\\) 变只看 {{c::\\(\\sigma_j + \\Delta c_j \\le 0\\)}}；基变量 \\(c_k\\) 变须让所有非基列满足 {{c::\\(\\sigma_j - \\Delta c_k \\cdot a\'_{kj} \\le 0\\)}}，最后 {{c::取交集（下界取大、上界取小）}}。'
+  },
+  {
+    id: 'lp-14', cat: 'lp', tag: '灵敏度 · 改 b',
+    q: '右端资源 \\(b_i\\) 变化 \\(\\Delta b_i\\) 时，最优基不变的范围怎么算？最优解和最优值变不变？',
+    hint: 'B⁻¹(b + Δb) ≥ 0 取交集；最优基不变但 X*、z* 会变！',
+    plain: '原料变多变少，只要不让任何一个基变量变成负数，配方结构（最优基）就不换，但具体产量和利润会跟着变！',
+    formula: '设 \\(B^{-1}\\) 第 \\(i\\) 列为 \\(\\beta^{(i)} = (\\beta_{1i}, \\dots, \\beta_{mi})^T\\)，原右端列 \\(\\bar{b} = B^{-1}b\\)：<br>\\[\\bar{b}\' = \\bar{b} + \\Delta b_i \\cdot \\beta^{(i)} \\ge 0\\]<br>每行解出一个关于 \\(\\Delta b_i\\) 的不等式，取交集即最优基不变范围；<br>在此范围内：新最优解 \\(X_B\' = \\bar{b} + \\Delta b_i \\beta^{(i)}\\)，新最优值 \\(z\' = z^* + y_i^* \\Delta b_i\\)。',
+    trap: '审题区分：“最优基不变”≠“最优解不变”！\\(b_i\\) 变了，\\(X_B\' = B^{-1}b\'\\) 一定会跟着变；下界一定取所有下界里<b>最大</b>的！',
+    cloze: '改 \\(b_i\\) 查可行性：{{c::\\(\\bar{b} + \\Delta b_i \\cdot (B^{-1}\\text{第 }i\\text{ 列}) \\ge 0\\)}} 取交集；区间内最优基不变，但最优值变为 {{c::\\(z^* + y_i^* \\Delta b_i\\)}}。'
+  },
+  {
+    id: 'lp-15', cat: 'lp', tag: '参数线性规划',
+    q: '参数线性规划（\\(c(\\lambda) = c + \\lambda c\'\\) 或 \\(b(\\lambda) = b + \\lambda b\'\\)）怎么求临界值并换基？',
+    hint: '把 λ 当字母带进 σ(λ)≤0 或 b(λ)≥0，算出临界点 λ₁，跨过去立刻换基',
+    plain: '参数规划就是把“单点灵敏度”拉成“连续电影”：让 \\(\\lambda\\) 从 0 一路往大滑，每撞到一次临界墙就换一次基。',
+    formula: '① <b>目标参数 \\(c + \\lambda c\'\\)</b>：算检验数 \\(\\sigma_j(\\lambda) = \\sigma_j + \\lambda \\sigma_j\' \\le 0\\)，找最小正临界值 \\(\\lambda_1 = \\min_{\\sigma_j\'>0}(-\\sigma_j/\\sigma_j\')\\)；当 \\(\\lambda > \\lambda_1\\) 时，该列变正 \\(\\Rightarrow\\) 用普通单纯形让该列进基；<br>② <b>右端参数 \\(b + \\lambda b\'\\)</b>：算 \\(\\bar{b}(\\lambda) = B^{-1}b + \\lambda B^{-1}b\' \\ge 0\\)，找临界值 \\(\\lambda_1\\)；当 \\(\\lambda > \\lambda_1\\) 时该行变负 \\(\\Rightarrow\\) 用对偶单纯形让该行出基。',
+    trap: '若跨过临界值后找不到合法出基行（改 \\(c\\)）则无界；找不到合法进基列（改 \\(b\\)）则无可行解，参数分析到此终止！',
+    cloze: '参数改 \\(c\\) 看 {{c::\\(\\sigma_j(\\lambda) \\le 0\\)}}，过临界点用 {{c::普通单纯形进基}}；参数改 \\(b\\) 看 {{c::\\(\\bar{b}(\\lambda) \\ge 0\\)}}，过临界点用 {{c::对偶单纯形出基}}。'
+  },
+
+  /* ---------- 2. 运输 / 目标规划 / 整数规划 / 指派 (11 cards) ---------- */
+  {
+    id: 'tp-1', cat: 'tp_ip', tag: '运输 · 产销不平衡',
+    q: '运输问题产销不平衡怎么处理？遇到“必须运完”或“缺货罚款”怎么填运价？',
+    hint: '产大补虚销（列），销大补虚产（行）；默认填 0，必须运完填 M',
+    plain: '总产量和总销量必须凑成一模一样才能进表，谁少了就虚构一个“假仓库”或“假客户”兜底。',
+    formula: '① <b>产 > 销</b>（\\(\\sum a_i > \\sum b_j\\)）：增加 1 个<b>虚拟销地（列）</b>，销量 = \\(\\sum a_i - \\sum b_j\\)，运价填 \\(0\\)（若有库存保管费则填保管费）；<br>② <b>销 > 产</b>（\\(\\sum b_j > \\sum a_i\\)）：增加 1 个<b>虚拟产地（行）</b>，产量 = \\(\\sum b_j - \\sum a_i\\)，运价填 \\(0\\)（若有缺货罚款则填罚款额）；<br>③ 某产地必须运完 / 某销地必须满足：对应虚拟格运价填极大数 \\(M\\)；求最大利润时运价取负（或 \\(M - p_{ij}\\)）。',
+    trap: '极易反：产多加<b>列</b>（虚销地），销多加<b>行</b>（虚产地）！还有别忘了“最大利润运输问题”要先把利润转化成最小化！',
+    cloze: '产 > 销补 {{c::虚拟销地（列）}}；销 > 产补 {{c::虚拟产地（行）}}；普通虚格运价填 {{c::\\(0\\)}}（有存储费/罚金则填对应费），要求“必须运完/满足”则在虚格填 {{c::极大数 \\(M\\)}}。'
+  },
+  {
+    id: 'tp-2', cat: 'tp_ip', tag: '运输 · 基变量与退化',
+    q: '运输问题基变量个数为什么是 \\(m + n - 1\\)？出现退化怎么补 0？',
+    hint: 'm+n 条约束有 1 条冗余 → 恰 m+n−1 个基格；不够就在无圈空格补 0',
+    plain: '总产 = 总销让方程多出 1 条废话，所以必须凑够 \\(m + n - 1\\) 个格子当骨架，位势法才解得出全部 \\(u, v\\)。',
+    formula: '① \\(m\\) 产地 \\(n\\) 销地的独立约束数 = \\(m + n - 1\\)，故基可行解恰有 <b>\\(m + n - 1\\) 个基格</b>且不含闭回路；<br>② <b>退化处理</b>：调运或填初表时同时划掉一行一列导致数字格 \\(< m + n - 1\\)，必须在被划掉行列交叉处（或任意不与现有基格成闭回路的空格）补写一个基变量 <b>0</b>；<br>③ 补完 0 后该格视作有数基格，参与位势求解与闭回路拐弯。',
+    trap: '血泪教训：3×4 表只有 5 个数字格就开始算位势，肯定卡壳解不出来！画表前永远先数一遍“有数格 == \\(m+n-1\\)”！',
+    cloze: '\\(m\\times n\\) 运输问题基变量恰有 {{c::\\(m + n - 1\\)}} 个且 {{c::不含闭回路}}；若数字格不够（退化），必须在 {{c::不构成闭回路的空格}} 补写基变量 {{c::\\(0\\)}}。'
+  },
+  {
+    id: 'tp-3', cat: 'tp_ip', tag: '运输 · 初始方案三法',
+    q: '运输问题求初始基可行解的 3 种方法（西北角 / 最小元素 / 伏格尔法）各自怎么操作？',
+    hint: '西北角看左上；最小元素挑最便宜；伏格尔看“次小−最小”最大罚数',
+    plain: '西北角最傻但最慢，最小元素贪便宜，伏格尔法算“错过最便宜要多花多少钱（后悔值）”，抢救最肉痛的那行/列。',
+    formula: '① <b>西北角法</b>：无视运价，永远从当前最左上角格子塞满，划行或划列；<br>② <b>最小元素法</b>：每次在未划格里挑运价 \\(c_{ij}\\) 最小的塞满；<br>③ <b>伏格尔法（VAM）</b>：每行每列算“次小运价 − 最小运价”得罚数；选<b>罚数最大</b>的那一行或列，在其中挑运价最小的格优先塞满，划行/列后重算罚数。',
+    trap: '伏格尔法容易错：同一行里若有两个并列最小运价（如两个 2），罚数是 \\(2 - 2 = 0\\)，不是找严格次小！',
+    cloze: '西北角法从 {{c::最左上角}} 开始填；最小元素法优先填 {{c::运价最小格}}；伏格尔法计算每行/列的 {{c::次小运价 − 最小运价（罚数）}}，优先处理 {{c::罚数最大}} 的行/列中的最小运价格。'
+  },
+  {
+    id: 'tp-4', cat: 'tp_ip', tag: '运输 · 位势法与闭回路',
+    q: '运输问题怎么用位势法求检验数？怎么画闭回路调运？',
+    hint: 'u₁=0 推完 u,v；σ=c−u−v 全≥0停；最负进基，闭回路 +−+− 取“−”格最小 θ',
+    plain: '位势法给每个空格算“走这条新路每吨能省多少钱（\\(\\sigma < 0\\) 就是能省钱）”，能省就沿唯一闭回路挪货。',
+    formula: '① <b>位势法</b>：令 \\(u_1 = 0\\)，对每个基格用 \\(u_i + v_j = c_{ij}\\) 推出全部 \\(u_i, v_j\\)；<br>② <b>检验数</b>：对每个空格算 \\(\\sigma_{ij} = c_{ij} - u_i - v_j\\)；<br>③ <b>最优判别</b>：全部 \\(\\sigma_{ij} \\ge 0\\) 即最优（有空格 \\(\\sigma_{ij} = 0\\) 说明有无穷多最优解）；<br>④ <b>闭回路调运</b>：选最负 \\(\\sigma\\) 空格进基，找唯一闭回路（仅在基格处直角拐弯），交替标 \\(+, -, +, -\\)，取 \\(\\theta = \\min\\{\\text{所有 “}-\text{” 格运量}\\}\\) 调整。',
+    trap: '三大坑：① 运输问题是 min，<b>全 \\(\\ge 0\\) 才最优</b>（别跟 max 单纯形搞反）；② 闭回路只能在有数基格拐弯；③ 空格 \\(\\sigma = 0\\) 别漏写无穷多最优解！',
+    cloze: '位势法令 {{c::\\(u_1 = 0\\)}}，基格满足 {{c::\\(u_i + v_j = c_{ij}\\)}}；空格检验数 {{c::\\(\\sigma_{ij} = c_{ij} - u_i - v_j\\)}}，全 {{c::\\(\\ge 0\\)}} 最优；调运量 \\(\\theta\\) 取闭回路中 {{c::所有“\\(-\\)”格运量的最小值}}。'
+  },
+  {
+    id: 'tp-5', cat: 'tp_ip', tag: '目标规划 · 偏差变量',
+    q: '目标规划的正负偏差变量 \\(d^-, d^+\\) 怎么写进约束和目标？硬约束能加偏差变量吗？',
+    hint: '硬约束不加！软目标 +d⁻−d⁺=g；不超过压 d⁺，不少于压 d⁻，恰好全压',
+    plain: '\\(d^-\\) 是“没达标差了多少”，\\(d^+\\) 是“超额多了多少”，讨厌超标就最小化 \\(d^+\\)，讨厌不够就最小化 \\(d^-\\)。',
+    formula: '① <b>硬约束（绝对约束）</b>：必须严格满足（如原料上限），<b>绝不加偏差变量</b>；<br>② <b>软约束（目标约束）</b>：写成 \\(f(x) + d^- - d^+ = g\\)，且 \\(d^-, d^+ \\ge 0,\\; d^- \\cdot d^+ = 0\\)；<br>③ <b>目标函数写法（永远是 min）</b>：<br>• 不超过 \\(g\\)（怕多）\\(\\Rightarrow \\min d^+\\)；<br>• 不少于 \\(g\\)（怕少）\\(\\Rightarrow \\min d^-\\)；<br>• 恰好等于 \\(g\\) \\(\\Rightarrow \\min (d^- + d^+)\\)。',
+    trap: '千万别把符号写反：是 <b>\\(+d^- - d^+\\)</b>（不够就补上 \\(d^-\\)，超了就减去 \\(d^+\\)）！且“加班不超过 24”要写成 \\(= \\text{正常工时}+24\\) 再压 \\(d^+\\)！',
+    cloze: '硬约束 {{c::不加偏差变量}}；软目标固定写 {{c::\\(f(x) + d^- - d^+ = g\\)}} 且 {{c::\\(d^- \\cdot d^+ = 0\\)}}；“不超过”压 {{c::\\(d^+\\)}}，“不少于”压 {{c::\\(d^-\\)}}，“恰好”压 {{c::\\(d^- + d^+\\)}}。'
+  },
+  {
+    id: 'tp-6', cat: 'tp_ip', tag: '目标规划 · 优先级',
+    q: '目标规划的优先级 \\(P_1 \\gg P_2 \\gg P_3\\) 含义是什么？目标单纯形法怎么判进基？',
+    hint: '低级绝不能破坏高级；低级负 σ 只有头顶所有高级全为 0 才能进基',
+    plain: '就像装行李箱：先保身份证电脑（\\(P_1\\)），绝不为了塞一包零食（\\(P_2\\)）把电脑扔出去。',
+    formula: '① <b>优先因子</b>：\\(P_1 \\gg P_2 \\gg \\dots \\gg P_k\\)（任意倍低级目标都比不过高级目标）；同一级内可用权重 \\(w_i\\) 区分；<br>② <b>图解法</b>：先画硬约束可行域，再按 \\(P_1 \\to P_2 \\to \\dots\\) 逐级缩小区域；<br>③ <b>目标单纯形（min）</b>：按优先级分行写检验数 \\(\\sigma\\)；从最高级往下找负检验数进基，但低级行里的负 \\(\\sigma\\) 必须满足<b>它头顶所有更高级行的检验数全为 0</b> 才能进基！',
+    trap: '目标规划目标是 min，所以看<b>负检验数</b>进基；若低级为负但头顶高级为正，这一列被锁死，绝对不能进基！',
+    cloze: '优先级满足 {{c::\\(P_1 \\gg P_2 \\gg P_3\\)}}（低级绝不能破坏高级）；目标单纯形（\\(\\min\\)）找 {{c::负检验数}} 进基，且要求该列 {{c::头顶所有更高级检验数全为 0}}。'
+  },
+  {
+    id: 'ip-1', cat: 'tp_ip', tag: '整数规划 · 分支定界',
+    q: '分支定界法（以 max 为例）的上界、下界各是什么？剪枝的 3 个条件是什么？',
+    hint: '松弛=上界，整数=下界；剪枝 3 条：无解 / 得整数 / 上界≤下界',
+    plain: '把可行域切块找宝藏：松弛值是这块地“撑死能挖多少”，手里已有整数解是“保底”；撑死都比不过保底就直接放弃这块地！',
+    formula: '以 \\(\\max\\) 为例：<br>• <b>上界</b>：当前松弛 LP 最优值 \\(\\bar{z}\\)（去掉整数限制肯定更好或持平）；<br>• <b>下界</b>：已找到的最好整数可行解的目标值 \\(\\underline{z}\\)（初始 \\(-\\infty\\)）；<br>• <b>剪枝 3 条件</b>（满足任一条立刻剪掉该分支，不再往下分）：<br>  ① 子问题<b>无可行解</b>；<br>  ② 子问题得到<b>全整数解</b>（若更优则更新下界 \\(\\underline{z}\\)）；<br>  ③ 子问题松弛最优值 <b>\\(\\le\\) 当前下界 \\(\\underline{z}\\)</b>（\\(\\min\\) 问题则相反：\\(\\ge\\) 当前上界）。',
+    trap: '大坑：找到第一个整数解时<b>不能直接停</b>！必须等所有活节点全部处理完或剪完，才能宣布当前下界是最优解！',
+    cloze: '\\(\\max\\) 分支定界：松弛解给 {{c::上界}}，已有整数解给 {{c::下界}}；剪枝 3 条件：①{{c::无可行解}}；②{{c::得到整数解（更新下界）}}；③{{c::松弛最优值 \\(\\le\\) 当前下界}}。'
+  },
+  {
+    id: 'ip-2', cat: 'tp_ip', tag: '整数规划 · 分支切法',
+    q: '分支定界中，如何从松弛解里选分支变量并写出两条分支约束？',
+    hint: '挑非整数 x_k = 3.6 → 拆成 x_k ≤ 3 和 x_k ≥ 4 两支',
+    plain: '既然变量不能取 3.6，那就一刀把 (3, 4) 之间的小数空隙全挖掉，只留“\\(\\le 3\\)”和“\\(\\ge 4\\)”两块！',
+    formula: '若松弛解中变量 \\(x_k = b_k\\) 不是整数，记 \\(\\lfloor b_k \\rfloor\\) 为向下取整，拆成两个互不相交的子问题：<br>\\[\\text{左支：} x_k \\le \\lfloor b_k \\rfloor, \\qquad \\text{右支：} x_k \\ge \\lfloor b_k \\rfloor + 1\\]<br>（若多个变量为小数，通常选小数部分最接近 0.5 或目标系数较大的变量分支，并沿最优分支继续深入）。',
+    trap: '别忘了：新加的分支约束是“继承制”，子节点的子节点要保留祖先一路加下来的所有分支约束！',
+    cloze: '若松弛解 \\(x_k = b_k\\) 非整数，切出两支：{{c::\\(x_k \\le \\lfloor b_k \\rfloor\\)}} 与 {{c::\\(x_k \\ge \\lfloor b_k \\rfloor + 1\\)}}，把中间小数区彻底剔除，且后代节点须 {{c::继承祖先全部约束}}。'
+  },
+  {
+    id: 'ip-3', cat: 'tp_ip', tag: '整数规划 · 割平面',
+    q: '割平面法（Gomory 割）怎么从最终单纯形表里列出割平面方程？负系数怎么拆小数？',
+    hint: '所有数拆成 整数 + [0,1) 非负真小数；割平面 Σf_ij x_j ≥ f_i',
+    plain: '割平面像切水果削掉非整数尖角，绝不切伤任何整数格点；最关键是小数部分 \\(f\\) 必须永远在 \\([0, 1)\\) 非负！',
+    formula: '选右端 \\(b_i\\) 非整数的行 \\(x_i + \\sum a_{ij}x_j = b_i\\)：<br>① 把每个系数拆成 \\(a = \\lfloor a \\rfloor + f\\)，要求 <b>\\(0 \\le f < 1\\)</b>（例如 \\(-\\tfrac{1}{3} = -1 + \\tfrac{2}{3}\\)，故 \\(f = \\tfrac{2}{3}\\)）；<br>② 割平面约束：<br>\\[\\sum f_{ij} x_j \\ge f_i \\iff -\\sum f_{ij} x_j + s = -f_i\\]<br>③ 把新行加回最终表，右端为负 \\(-f_i\\)，直接用<b>对偶单纯形法</b>继续解！',
+    trap: '90% 的错都错在负数拆小数！\\(-\\tfrac{4}{3}\\) 的向下取整是 \\(-2\\)，非负真小数是 <b>\\(+\\tfrac{2}{3}\\)</b>，绝不是 \\(-\\tfrac{1}{3}\\)！',
+    cloze: '割平面把每个数拆成 {{c::\\(\\lfloor a \\rfloor + f\\)（\\(0 \\le f < 1\\)）}}，例如 \\(-\\tfrac{1}{3} =\\) {{c::\\(-1 + \\tfrac{2}{3}\\)}}；割平面写成 {{c::\\(\\sum f_{ij} x_j \\ge f_i\\)}}，加回表后用 {{c::对偶单纯形法}} 求解。'
+  },
+  {
+    id: 'ip-4', cat: 'tp_ip', tag: '0-1 整数规划建模',
+    q: '0-1 整数规划（选址 / 投资 / 固定费用）最常考的 5 种逻辑约束怎么写？',
+    hint: '互斥 ≤1；选 A 必选 B 写 x_A ≤ x_B；固定费 y ≤ Mx；至少 m 个加 M(1−y)',
+    plain: '把中文“如果…就…”翻译成 0-1 不等式，写完后代入 0 和 1 验算一下，绝对不会写反！',
+    formula: '设 \\(x_i \\in \\{0, 1\\}\\)：<br>① <b>互斥（最多选 1 个）</b>：\\(x_1 + x_2 \\le 1\\)；<b>二选一</b>：\\(x_1 + x_2 = 1\\)；<br>② <b>条件/依赖（选 A 必须选 B）</b>：\\(x_A \\le x_B\\)；<br>③ <b>固定费用/启动开关</b>（开工 \\(x=1\\) 才允许产量 \\(y>0\\)）：\\(0 \\le y \\le M x\\)，目标加固定费 \\(K x\\)；<br>④ <b>\\(k\\) 个约束至少满足 \\(m\\) 个</b>：第 \\(i\\) 条写成 \\(g_i(x) \\le b_i + M(1 - y_i)\\) 且 \\(\\sum_{i=1}^k y_i \\ge m\\)。',
+    trap: '极易写反：“选 A 必选 B” 是 \\(x_A \\le x_B\\)（代 \\(x_A=1\\) 逼出 \\(x_B=1\\)；代 \\(x_A=0\\) 则 \\(x_B\\) 可 0 可 1）！每次写完务必代 0/1 验证！',
+    cloze: '互斥：{{c::\\(x_1 + x_2 \\le 1\\)}}；“选 A 必选 B”：{{c::\\(x_A \\le x_B\\)}}；固定费用开工开关：{{c::\\(y \\le Mx\\)}}；多个约束选满足：右端加 {{c::\\(M(1 - y_i)\\)}}。'
+  },
+  {
+    id: 'ip-5', cat: 'tp_ip', tag: '指派问题 · 匈牙利法',
+    q: '指派问题匈牙利法 4 步流程是什么？求最大收益或人数≠任务数怎么变标准型？',
+    hint: '行减最小列减最小 → 圈独立 0 → 不够就画最少线覆盖 → 未覆盖减 θ 双覆盖加 θ',
+    plain: '整行或整列同减常数不改变谁最划算；一路造 0，直到能在不同行不同列挑出 \\(n\\) 个 0 就完事！',
+    formula: '① <b>化零</b>：每行减该行最小，再每列减该列最小；<br>② <b>试指派</b>：找最多独立 0（不同行不同列），若达 \\(n\\) 个则得最优解；<br>③ <b>画最少线覆盖所有 0</b>：对无圈 0 的行打勾 → 对打勾行中含 0 的列打勾 → 对打勾列中含圈 0 的行打勾（重复）；画线盖住<b>没打勾的行</b>和<b>打了勾的列</b>；<br>④ <b>改矩阵</b>：未覆盖元素最小值为 \\(\\theta\\)，未覆盖全 \\(-\\theta\\)，双线交点全 \\(+\\theta\\)，单覆盖不变，回第 ② 步。<br>• <b>变形</b>：求 \\(\\max\\) 用全局最大值减各元素；\\(m \\ne n\\) 补全 0 虚行/虚列；禁指派格填 \\(M\\)。',
+    trap: '最常画错覆盖线：是划掉<b>“没打勾的行”</b>和<b>“打了勾的列”</b>！且最后算总时间要回代<b>原效益矩阵</b>求和！',
+    cloze: '匈牙利法：先 {{c::行减最小、列减最小}} → 找独立 0 → 不够 \\(n\\) 个时画线盖住 {{c::未打勾的行 + 打勾的列}} → 未覆盖 {{c::减 \\(\\theta\\)}}、双覆盖 {{c::加 \\(\\theta\\)}}；求 \\(\\max\\) 时用 {{c::最大值减原矩阵}}。'
+  },
+
+  /* ---------- 3. 图论 / 网络流 / 动态规划 (11 cards) ---------- */
+  {
+    id: 'gr-1', cat: 'graph', tag: '图论 · 握手定理',
+    q: '握手定理的公式和核心推论是什么？为什么期末证明题最爱考它？',
+    hint: '所有顶点度数之和 = 2 倍边数；奇点个数必为偶数',
+    plain: '每条边都有两头，把所有点的出线头全加起来，每条边刚好被数了两次！',
+    formula: '对任意无向图 \\(G = (V, E)\\)：<br>\\[\\sum_{v \\in V} d(v) = 2|E|\\]<br><b>推论</b>：任意无向图中，度数为奇数的顶点（奇点）个数必为<b>偶数</b>。<br>（证明：把和拆成偶点之和 + 奇点之和 = \\(2|E|\\) 为偶数，故奇点之和必为偶数，从而奇点个数必为偶数。）',
+    trap: '有向图里则是“所有入度之和 = 所有出度之和 = 弧数 \\(|A|\\)”。考场遇“证明存在/不存在某度数序列的图”第一反应就是握手定理！',
+    cloze: '握手定理：{{c::\\(\\sum_{v \\in V} d(v) = 2|E|\\)}}；核心推论：任意图中 {{c::奇顶点个数必为偶数}}；有向图中 {{c::入度之和 = 出度之和 = 弧数}}。'
+  },
+  {
+    id: 'gr-2', cat: 'graph', tag: '图论 · 树的等价定义',
+    q: '含有 \\(n\\) 个顶点的图 \\(T\\) 是“树”，哪 4 个等价条件必须张口就来？',
+    hint: '连通无圈 / 无圈 n−1 边 / 连通 n−1 边 / 任意两点唯一路径',
+    plain: '树是最“抠门”的连通图：多加 1 条边就出圈，少删 1 条边就断成两半。',
+    formula: '含 \\(n\\) 个顶点的无向图 \\(T\\) 是树，以下 4 条两两等价：<br>① 连通且无圈；<br>② 无圈且恰有 \\(n - 1\\) 条边；<br>③ 连通且恰有 \\(n - 1\\) 条边；<br>④ 任意两个不同顶点之间存在<b>唯一</b>一条简单路径。<br>（附加性质：非平凡树至少有 2 片叶子，即度数 = 1 的点。）',
+    trap: '名词解释 & 简单证明高频！记住“连通”“无圈”“\\(n-1\\) 条边”三者中<b>任意两条</b>就能推出第三条！',
+    cloze: '\\(n\\) 个点的树 4 个等价条件：①{{c::连通且无圈}}；②无圈且恰有 {{c::\\(n - 1\\) 条边}}；③连通且恰有 {{c::\\(n - 1\\) 条边}}；④任意两点间有 {{c::唯一路径}}。'
+  },
+  {
+    id: 'gr-3', cat: 'graph', tag: '图论 · 最小支撑树',
+    q: '最小支撑树（MST）的 Kruskal（避圈法）、Prim（加点法）和破圈法怎么选、怎么算？',
+    hint: 'Kruskal 从小选边不凑圈；Prim 滚雪球加最近点；破圈法找圈删最大边',
+    plain: '修路把 \\(n\\) 个村子全连起来且总造价最低（不管绕不绕路），总共只需要挑 \\(n-1\\) 条边！',
+    formula: '① <b>Kruskal（避圈法）</b>：全部边按权从小到大排序，依次选入不与已选边构成圈的边，凑够 \\(n-1\\) 条停；<br>② <b>Prim（加点法）</b>：任选 1 点入已选集 \\(U\\)，每次挑连接 \\(U\\) 与 \\(V\\setminus U\\) 权最小的边并把新点拉入 \\(U\\)，直到 \\(U=V\\)；<br>③ <b>破圈法</b>：任找一个圈，删去圈里权最大的边，重复直到图里无圈为止。',
+    trap: '概念别混：最小支撑树是“总边权最小”，不保证任意两点间路径是最短的！手算稀疏图用 Kruskal/破圈法最快，稠密图用 Prim。',
+    cloze: 'Kruskal（避圈法）按边权 {{c::从小到大}} 选不构成圈的 {{c::\\(n - 1\\)}} 条边；Prim（加点法）每次选 {{c::连向未选点集权最小的边}}；破圈法每次在圈中 {{c::删去权最大的边}}。'
+  },
+  {
+    id: 'gr-4', cat: 'graph', tag: '图论 · Dijkstra',
+    q: 'Dijkstra 最短路怎么标号？为什么它绝对不能用于含负权边的图？',
+    hint: '每轮在所有 T 标号里挑最小转 P 并松弛；负权边会推翻已定死的 P 标号',
+    plain: 'Dijkstra 靠“已经选出的最近点以后绝不会被绕路反超”这一条贪心信念，一旦出现负权边，绕远路反而可能倒贴变短！',
+    formula: '① 初始化：起点 \\(P(v_s)=0\\)，其余 \\(T(v_j)=+\\infty\\)；<br>② 用刚得 \\(P\\) 标号的点 \\(v_k\\) 更新相邻 \\(T\\) 点：\\(T(v_j) = \\min\\{T(v_j),\\; P(v_k) + w_{kj}\\}\\)；<br>③ 在<b>所有</b>未固定 \\(T\\) 点中挑最小者改为 \\(P\\) 标号，重复直到终点得 \\(P\\) 标号。<br>• <b>忌负权边</b>：只要 \\(w_{ij} \\ge 0\\)，路径越走越长，故当前最小 \\(T\\) 点绝不可能再变小；有负权则此性质失效！',
+    trap: '手算最易漏：每轮挑最小 \\(T\\) 转 \\(P\\) 时，必须扫遍<b>全图所有 \\(T\\) 点</b>，不只是刚更新的邻居！',
+    cloze: 'Dijkstra 每轮用新 \\(P\\) 点松弛邻居：{{c::\\(T(v_j) = \\min\\{T(v_j),\\, P(v_k)+w_{kj}\\}\\)}}，再在 {{c::所有 \\(T\\) 标号点}} 中取最小转 \\(P\\)；不能有负权边是因为 {{c::负权会打破已定死 \\(P\\) 标号最优的贪心前提}}。'
+  },
+  {
+    id: 'gr-5', cat: 'graph', tag: '图论 · Floyd 算法',
+    q: 'Floyd 全源最短路的距离阵 \\(D^{(k)}\\) 和路由阵 \\(R^{(k)}\\) 怎么更新？允许负权边吗？',
+    hint: '看绕道点 k 能不能更短：d_ij = min(d_ij, d_ik + d_kj)；允许负边但忌负圈',
+    plain: '把每个城市轮流当一次“中转站 \\(k\\)”：看看从 \\(i\\) 经 \\(k\\) 到 \\(j\\) 会不会比原来直达更短，更短就改账本！',
+    formula: '对中转点 \\(k = 1, 2, \\dots, n\\) 依次迭代：<br>\\[d_{ij}^{(k)} = \\min\\big\\{d_{ij}^{(k-1)},\\; d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\big\\}\\]<br>• 同步更新路由阵：若经过 \\(k\\) 更短，则把 \\(r_{ij}^{(k)}\\) 改为 \\(r_{ik}^{(k-1)}\\)（后继法）或 \\(k\\)（中转点法）；<br>• <b>适用范围</b>：一次算出任意两点最短路，<b>允许负权边</b>，但不能有负权回路（若主对角线出现 \\(d_{ii} < 0\\) 即存在负圈）。',
+    trap: '算第 \\(k\\) 步时，第 \\(k\\) 行、第 \\(k\\) 列和对角线原样照抄；只更新其余格子，别漏同步改路由阵 \\(R\\)！',
+    cloze: 'Floyd 递推：{{c::\\(d_{ij}^{(k)} = \\min\\{d_{ij}^{(k-1)},\\, d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\}\\)}}；一次求 {{c::任意两点间}} 最短路；{{c::允许负权边}} 但不允许 {{c::负权回路}}。'
+  },
+  {
+    id: 'gr-6', cat: 'graph', tag: '图论 · 中国邮递员',
+    q: '欧拉回路的充要条件是什么？中国邮递员问题最优投递路线的 2 条充要条件是什么？',
+    hint: '无奇点才有欧拉回路；最优添重边：每边最多重 1 次，每圈重边长 ≤ 圈长一半',
+    plain: '邮递员走完所有街道回家，如果全图没有奇点就一笔走完不走回头路；有奇点就挑最短配对添重复边把奇点全变偶点。',
+    formula: '① <b>欧拉图（有欧拉回路）</b> \\(\\Leftrightarrow\\) 连通且<b>所有顶点度数为偶数</b>（无奇点）；<br>② <b>中国邮递员问题（奇偶点图上作业法）</b>最优方案两条充要条件：<br>  • 每条边最多重复走 <b>1 次</b>（不出现三重边）；<br>  • 对图中的任意一个圈，圈上重复边的总长度 <b>\\(\\le\\) 该圈总长的一半</b>（否则改走圈的另一半更短！）。',
+    trap: '考场检查：配对完奇点添好重边后，一定要顺着图里每一个圈查一遍“重复边总长是否超过半圈”，超过就调换到另一半！',
+    cloze: '连通图有欧拉回路 \\(\\Leftrightarrow\\) {{c::所有顶点度数为偶数}}；中国邮递员最优两条件：①每条边最多重复 {{c::1 次}}；②每个圈上重复边总长 {{c::\\(\\le\\) 该圈总长的一半}}。'
+  },
+  {
+    id: 'gr-7', cat: 'graph', tag: '图论 · 二分图匹配',
+    q: '二分图匹配中的 Berge（贝尔热）定理和 Hall（霍尔）婚配定理各说什么？',
+    hint: 'Berge：最大匹配 ⇔ 无增广链；Hall：覆盖 X 的完美匹配 ⇔ 任意子集 |N(S)| ≥ |S|',
+    plain: 'Berge 教你判断匹配到顶没（找不到“未匹配-已匹配-未匹配”交替路就到顶了）；Hall 说任意挑 \\(k\\) 个人，他们认识的候选人至少得有 \\(k\\) 个才配得完。',
+    formula: '① <b>Berge 定理</b>：匹配 \\(M\\) 是图 \\(G\\) 的最大匹配 \\(\\Leftrightarrow\\) \\(G\\) 中不存在关于 \\(M\\) 的<b>增广链</b>（两端都是非饱和点的交替路）；<br>② <b>Hall 婚配定理</b>：二分图 \\(G = (X, Y, E)\\) 存在饱和 \\(X\\) 的匹配 \\(\\Leftrightarrow\\) 对任意子集 \\(S \\subseteq X\\)，其邻域满足：<br>\\[|N(S)| \\ge |S|\\]',
+    trap: '常考名词解释与小证明！注意 Hall 条件是“对<b>任意</b>子集 \\(S \\subseteq X\\)”都成立，光 \\(|Y| \\ge |X|\\) 不够！',
+    cloze: 'Berge 定理：\\(M\\) 为最大匹配 \\(\\Leftrightarrow\\) 不存在 {{c::关于 \\(M\\) 的增广链}}；Hall 定理：存在饱和 \\(X\\) 的匹配 \\(\\Leftrightarrow\\) 对任意 \\(S \\subseteq X\\) 有 {{c::\\(|N(S)| \\ge |S|\\)}}。'
+  },
+  {
+    id: 'gr-8', cat: 'graph', tag: '网络流 · 最大流最小割',
+    q: '最大流标号法（Ford-Fulkerson）里前向弧、后向弧怎么走？怎么读出最小割？',
+    hint: '前向未饱和 f<c，后向有流 f>0；标不到汇点时，已标号点 S 到未标号点 S̄ 就是最小割',
+    plain: '送水可以顺着还没满的管子加压（前向弧），也可以把已经送错路的管子退点水挪去别处（后向弧）；直到彻底标不到终点，被卡死的那一圈管子就是最小割！',
+    formula: '① <b>增广链条件</b>：<br>• 前向弧 \\((i,j)\\)：要求未饱和 \\(f_{ij} < c_{ij}\\)，可增量 \\(c_{ij} - f_{ij}\\)；<br>• 后向弧 \\((j,i)\\)：要求有流量 \\(f_{ji} > 0\\)，可退量 \\(f_{ji}\\)；<br>② <b>整链调整量</b>：\\(\\theta = \\min\\{\\text{前向 }(c_{ij}-f_{ij}),\\; \\text{后向 }f_{ji}\\}\\)（前向 \\(+\\theta\\)，后向 \\(-\\theta\\)）；<br>③ <b>最大流最小割定理</b>：最大流量 = 最小割容量；标号终止时，已标号点集 \\(S\\) 与未标号点集 \\(\\bar{S}\\) 组成的割 \\((S,\\bar{S})\\) 即最小割！',
+    trap: '大坑：① 算最小割容量时，只加<b>从 \\(S\\) 指向 \\(\\bar{S}\\)</b> 的前向弧容量，从 \\(\\bar{S}\\) 指回 \\(S\\) 的弧不算！② 标号别忘检查后向弧！',
+    cloze: '增广链：前向弧须 {{c::未饱和 \\(f_{ij} < c_{ij}\\)}}，后向弧须 {{c::有流量 \\(f_{ji} > 0\\)}}；最大流 = {{c::最小割容量}}；标号终止时 {{c::已标号集 \\(S\\) 指向未标号集 \\(\\bar{S}\\)}} 的弧集即为最小割。'
+  },
+  {
+    id: 'gr-9', cat: 'graph', tag: '网络流 · 最小费用最大流',
+    q: '最小费用最大流怎么构造残量（费用）网络？反向弧的单位费用怎么定？',
+    hint: '前向未饱和费用 +b_ij，反向有流弧费用取负 −b_ij；每次沿最便宜路增广！',
+    plain: '顺着管子多送 1 吨水花 \\(+b\\) 元，倒着退回 1 吨水就等于把原来花的钱退回来（\\(-b\\) 元），每次专挑最便宜的路线送水！',
+    formula: '在当前流 \\(f\\) 下构造残量费用网络 \\(G_f\\)：<br>① 若 \\(f_{ij} < c_{ij}\\)，画<b>前向弧 \\((i,j)\\)</b>：残量 \\(c_{ij}-f_{ij}\\)，费用 <b>\\(+b_{ij}\\)</b>；<br>② 若 \\(f_{ij} > 0\\)，画<b>反向弧 \\((j,i)\\)</b>：残量 \\(f_{ij}\\)，费用 <b>\\(-b_{ij}\\)</b>；<br>③ 每次在 \\(G_f\\) 中求 \\(v_s \\to v_t\\) 的<b>最短（最小费用）路</b>，沿该路增广 \\(\\theta = \\min\\{\\text{链上残量}\\}\\)，重复直到无增广路。',
+    trap: '因为反向弧费用为负（\\(-b_{ij}\\)），求最小费用路不能盲用 Dijkstra，要用 <b>Bellman-Ford / 标号检查法</b>（或 Floyd），且每增广一步就更新一次残量网络！',
+    cloze: '残量网络中：前向未饱和弧费用 {{c::\\(+b_{ij}\\)}}（残量 \\(c_{ij}-f_{ij}\\)），反向有流弧费用 {{c::\\(-b_{ij}\\)}}（残量 \\(f_{ij}\\)）；每轮沿 {{c::最小费用路}} 增广。'
+  },
+  {
+    id: 'gr-10', cat: 'graph', tag: '网络计划 · CPM',
+    q: '网络计划（CPM）中，事件最早/最迟时间、总时差和关键路线怎么算？',
+    hint: '正推取大得 TE，反推取小得 TL；总时差 TF=0 的活动串成关键路线',
+    plain: '前置活全干完才能开工（所以最早时间取最大）；不能拖累任何后继活（所以最迟时间取最小）；一天都耽误不得的活就是关键工作！',
+    formula: '① <b>最早时间（正推取最大）</b>：\\(TE(1)=0,\\; TE(j) = \\max_i\\{TE(i) + t_{ij}\\}\\)；<br>② <b>最迟时间（反推取最小）</b>：\\(TL(n)=TE(n),\\; TL(i) = \\min_j\\{TL(j) - t_{ij}\\}\\)；<br>③ <b>活动总时差</b>：\\(TF(i,j) = TL(j) - TE(i) - t_{ij}\\)；<br>④ <b>关键路线</b>：从起点到终点全部由 \\(TF = 0\\) 活动组成的<b>最长路径</b>，其长度 = 总工期。',
+    trap: '画网络图规则：两点间最多画一条箭线，若有两个并行活动必须加<b>虚工作</b>（耗时为 0 的虚箭线）！',
+    cloze: '正推 {{c::取最大}} 得 \\(TE(j)\\)；反推 {{c::取最小}} 得 \\(TL(i)\\)；总时差 {{c::\\(TF(i,j) = TL(j) - TE(i) - t_{ij}\\)}}；{{c::\\(TF = 0\\)}} 的最长路径即为关键路线。'
+  },
+  {
+    id: 'gr-11', cat: 'graph', tag: '动态规划 · 核心原理',
+    q: '动态规划的“无后效性（马尔可夫性）”和“最优化原理”是什么？逆序递推方程怎么写？',
+    hint: '未来只看当前状态，不管怎么来的；f_k(s_k) = opt{本阶段收益 + 下阶段最优}',
+    plain: '站在今天手里剩 \\(s_k\\) 块钱，不管这钱是昨天中彩票还是搬砖赚的，以后怎么花最优只取决于今天手里这 \\(s_k\\) 块！',
+    formula: '① <b>无后效性</b>：某阶段状态 \\(s_k\\) 一旦确定，以后各阶段的发展只取决于 \\(s_k\\) 及当前决策，与之前如何到达 \\(s_k\\) 无关；<br>② <b>最优化原理</b>：最优策略的任意后缀子策略，对相应子问题也必是最优的；<br>③ <b>逆序递推方程</b>（终端 \\(f_{n+1}(s_{n+1})=0\\)）：<br>\\[f_k(s_k) = \\operatorname{opt}_{u_k \\in D_k(s_k)} \\Big\\{ v_k(s_k, u_k) + f_{k+1}\\big(T_k(s_k, u_k)\\big) \\Big\\}\\]<br>（<b>逆推算表求最优值，顺推回溯读方案</b>！）',
+    trap: '考场写 DP 必拿步骤分：四要素（阶段 \\(k\\)、状态 \\(s_k\\)、决策 \\(u_k\\)、状态转移方程 \\(s_{k+1}=T_k(s_k,u_k)\\)）+ 边界条件 + 逆推表 + 回溯最优策略（并列最优全要写）！',
+    cloze: '无后效性：未来只取决于 {{c::当前状态 \\(s_k\\)}}，与过去路径无关；逆序递推 {{c::\\(f_k(s_k) = \\operatorname{opt}\\{v_k(s_k,u_k) + f_{k+1}(s_{k+1})\\}\\)}}；做题口诀：{{c::逆推算数值，顺推回溯找方案}}。'
+  },
+
+  /* ---------- 4. 存储论 / 排队论 (11 cards) ---------- */
+  {
+    id: 'iq-1', cat: 'inv_q', tag: '存储论 · 经典 EOQ',
+    q: '经典 EOQ（模型一：不允许缺货、瞬时补货）的最优订货量、周期和总费用公式是什么？',
+    hint: 'Q* = √(2KD/h)，最优时订货费 = 存储费！',
+    plain: '订多了压仓库（存储费高），订少了跑断腿（订货费高），刚好在“订货费 = 存储费”的黄金点总费用最低！',
+    formula: '设需求率 \\(D\\)、每次订货费 \\(K\\)（或 \\(C_3\\)）、单位时间单位存储费 \\(h\\)（或 \\(C_1\\)）：<br>• 单位时间费用：\\(C(Q) = \\frac{KD}{Q} + \\frac{1}{2}hQ\\)<br>• 经济订货批量：\\[Q^* = \\sqrt{\\frac{2KD}{h}}\\]<br>• 最优订货周期：\\(T^* = \\frac{Q^*}{D} = \\sqrt{\\frac{2K}{Dh}}\\)<br>• 最小单位时间总费用（不含货款）：\\(C^* = \\sqrt{2KDh}\\)',
+    trap: '单位统一！如果题目给“年需求 \\(D\\)”和“<b>月</b>存储费”，一定要先乘 12 统一成同一时间单位，否则根号算出来差 \\(\\sqrt{12}\\) 倍！',
+    cloze: 'EOQ 批量 {{c::\\(Q^* = \\sqrt{\\frac{2KD}{h}}\\)}}；最优周期 {{c::\\(T^* = \\frac{Q^*}{D}\\)}}；最小总费用（不含货款）{{c::\\(C^* = \\sqrt{2KDh}\\)}}；最优时满足 {{c::订货费 = 存储费}}。'
+  },
+  {
+    id: 'iq-2', cat: 'inv_q', tag: '存储论 · 允许缺货',
+    q: '允许缺货存储模型（模型二）在 EOQ 基础上多了哪个修正因子？最高库存 \\(S^*\\) 怎么算？',
+    hint: '修正因子 √((h+b)/b)：Q* 变大，C* 变小，最高库存 S* = b/(h+b)·Q*',
+    plain: '允许偶尔缺货等于少囤了一段货，单次订货反而可以更大批量，而且总费用比不允许缺货更便宜！',
+    formula: '设单位时间单位缺货费为 \\(b\\)（或 \\(C_2\\)），与 EOQ 相比乘修正因子：<br>• 最优订货量（放大）：\\[Q^* = \\sqrt{\\frac{2KD}{h} \\cdot \\frac{h+b}{b}}\\]<br>• 最高库存（存货比例 \\(\\frac{b}{h+b}\\)）：\\(S^* = \\frac{b}{h+b} Q^*\\)<br>• 最大缺货量：\\(Q^* - S^* = \\frac{h}{h+b} Q^*\\)<br>• 最小总费用（缩小）：\\(C^* = \\sqrt{2KDh \\cdot \\frac{b}{h+b}}\\)',
+    trap: '记清谁放大谁缩小：因为 \\(\\frac{h+b}{b} > 1\\)，所以 \\(Q^*\\) 乘它变大，\\(C^*\\) 乘它的倒数 \\(\\frac{b}{h+b}\\) 变小！极限检验：\\(b \\to \\infty\\)（绝不许缺货）立刻退回经典 EOQ！',
+    cloze: '允许缺货：\\(Q^* =\\) {{c::\\(\\sqrt{\\frac{2KD}{h}\\cdot\\frac{h+b}{b}}\\)}}；最高库存 {{c::\\(S^* = \\frac{b}{h+b}Q^*\\)}}；最小总费用 {{c::\\(C^* = \\sqrt{2KDh\\cdot\\frac{b}{h+b}}\\)}}。'
+  },
+  {
+    id: 'iq-3', cat: 'inv_q', tag: '存储论 · 边生产边消耗',
+    q: '边生产边消耗模型（模型三/四，生产率 \\(P > D\\)）的修正因子是什么？最高库存怎么算？',
+    hint: '把 h 换成 h(1 − D/P) 就完事！最高库存 I_max = Q*(1 − D/P)',
+    plain: '工厂一边生产一边往外发货，库存只能按 \\(P - D\\) 慢慢爬坡，永远爬不到 \\(Q\\)，相当于存储费打了个 \\((1 - D/P)\\) 折！',
+    formula: '设生产率 \\(P > D\\)，引入系数 \\(1 - \\frac{D}{P}\\)：<br>• 不允许缺货（模型三）：\\[Q^* = \\sqrt{\\frac{2KD}{h\\left(1 - \\frac{D}{P}\\right)}}, \\qquad I_{\\max} = Q^*\\left(1 - \\frac{D}{P}\\right)\\]<br>• 最小费用：\\(C^* = \\sqrt{2KDh\\left(1 - \\frac{D}{P}\\right)}\\)；生产时长 \\(t_1 = Q^*/P\\)；<br>• 若同时允许缺货（模型四）：在模型三基础上再乘允许缺货因子 \\(\\sqrt{\\frac{h+b}{b}}\\) 即可！',
+    trap: '别把 \\(D/P\\) 写反成 \\(P/D\\)！因为 \\(P > D\\)，所以 \\(1 - D/P \\in (0, 1)\\) 必为正；当 \\(P \\to \\infty\\)（瞬时补货）立刻退回 EOQ！',
+    cloze: '边生产边消耗只需把 \\(h\\) 换成 {{c::\\(h(1 - D/P)\\)}}：\\(Q^* =\\) {{c::\\(\\sqrt{\\frac{2KD}{h(1 - D/P)}}\\)}}，最高库存 {{c::\\(I_{\\max} = Q^*(1 - D/P)\\)}}。'
+  },
+  {
+    id: 'iq-4', cat: 'inv_q', tag: '存储论 · 数量折扣',
+    q: '带数量折扣（分段单价）的存储模型，固定 3 步怎么求最优订货量？',
+    hint: '单价不同必须加货款 c_i D！从最低价区间往回算 EOQ，再比临界点总费用',
+    plain: '平时 EOQ 不算货款因为单价一样；一有批量打折，单价不一样了，必须把“货款 + 订货费 + 存储费”三项全加起来比总账！',
+    formula: '总费用函数：\\(TC(Q) = c_i D + \\frac{KD}{Q} + \\frac{1}{2} h_i Q\\)（注意若 \\(h_i = r c_i\\)，\\(h_i\\) 也随单价变）。<br>① <b>从最低单价区间开始</b>算该区间的 \\(Q_i^* = \\sqrt{2KD/h_i}\\)；<br>② 若 \\(Q_i^*\\) 落在其有效区间内，直接得全局最优停手！若太小落不进去，记录该区间的<b>左端点（折扣门槛）</b>，继续往次低价区间算，直到找到第一个“有效 \\(Q^*\\)”为止；<br>③ 把这个有效 \\(Q^*\\) 和所有更低价区间的左端点分别代入 \\(TC(Q)\\)，<b>选总费用最小者</b>！',
+    trap: '最常见扣分：忘加购置费 \\(c_i D\\)！或者算到低价区间的 \\(Q^*\\) 落不进去就直接丢掉该区间——错！该区间的折扣起点（左端点）很可能是全局最省的！',
+    cloze: '数量折扣总费用必须含货款 {{c::\\(c_i D\\)}}；从 {{c::最低价区间}} 开始算 \\(Q_i^*\\)，落不进区间就取其 {{c::左端点（折扣门槛）}}，最后与首个有效 \\(Q^*\\) {{c::比较总费用取最小}}。'
+  },
+  {
+    id: 'iq-5', cat: 'inv_q', tag: '存储论 · 报童模型',
+    q: '单周期随机存储（报童模型）的临界分位公式是什么？离散与连续需求怎么取 \\(Q^*\\)？',
+    hint: 'F(Q*) ≥ C_u / (C_u + C_o)（缺货损失 ÷ (缺货损失 + 超储损失)）',
+    plain: '多进 1 份卖不掉亏 \\(C_o\\)，少进 1 份缺货少赚 \\(C_u\\)；当卖掉的概率刚好平衡这两笔冤枉钱，就是最佳进货量！',
+    formula: '记少订 1 单位损失 \\(C_u\\)（单位利润或缺货罚金 \\(C_2 - K\\)），多订 1 单位滞销损失 \\(C_o\\)（进价 − 残值，或 \\(C_1 + K\\)）：<br>\\[F(Q^*) = P(D \\le Q^*) \\ge \\frac{C_u}{C_u + C_o}\\]<br>• <b>连续需求</b>：取等号 \\(F(Q^*) = \\frac{C_u}{C_u + C_o}\\) 解出 \\(Q^*\\)；<br>• <b>离散需求</b>：累加概率 \\(F(Q) = \\sum_{r \\le Q} P(r)\\)，找首次 <b>\\(\\ge\\)</b> 临界比值的最小 \\(Q^*\\)！',
+    trap: '极易把分子分母搞混：分子永远是<b>缺货/少订损失 \\(C_u\\)</b>！直觉检验：缺货亏得越惨（\\(C_u\\) 越大），临界分位越接近 1，越该多囤货！',
+    cloze: '报童模型临界分位：{{c::\\(F(Q^*) \\ge \\frac{C_u}{C_u + C_o}\\)}}，分子 \\(C_u\\) 是 {{c::少订/缺货损失}}，\\(C_o\\) 是 {{c::多订/超储损失}}；离散需求取首次满足不等式的 {{c::最小 \\(Q^*\\)}}。'
+  },
+  {
+    id: 'iq-6', cat: 'inv_q', tag: '存储论 · (s, S) 策略',
+    q: '多周期随机存储中，什么时候用 \\((s, S)\\) 策略？怎么执行订货判别？',
+    hint: '有固定订货费 K>0 用 (s,S)：库存 I ≤ s 补满到 S，I > s 不订！',
+    plain: '下单要交一笔固定手续费，如果库存只差一丁点，下单白交手续费不划算；必须等跌破警戒线 \\(s\\)，才一口气补满到天花板 \\(S\\)！',
+    formula: '① <b>执行规则</b>（检查当前库存 \\(I\\)，其中 \\(s \\le S\\)）：<br>• 若 \\(I \\le s\\)（跌破再订货点）：立刻订货，订货量 \\(Q = S - I\\)（补满到 \\(S\\)）；<br>• 若 \\(I > s\\)：<b>不订货</b>；<br>② <b>确定 \\(S\\) 与 \\(s\\)</b>：上限 \\(S\\) 用无固定费临界分位求；下限 \\(s\\) 满足 \\(g(s) = K + g(S)\\)（不订的期望费 \\(g(s)\\) 等于交固定费 \\(K\\) 补到 \\(S\\) 的期望费）；无固定费 \\(K=0\\) 时退化为单阈值 \\(s=S\\)。',
+    trap: '记清订货量不是固定订 \\(S\\)，而是补差额 <b>\\(Q = S - I\\)</b>！且只有存在固定订货费 \\(K > 0\\) 时才出现两个阈值 \\((s, S)\\)。',
+    cloze: '有固定订货费时采用 \\((s, S)\\) 策略：当库存 {{c::\\(I \\le s\\)}} 时订货 {{c::\\(Q = S - I\\)}} 补满到 \\(S\\)；当 {{c::\\(I > s\\)}} 时 {{c::不订货}}。'
+  },
+  {
+    id: 'iq-7', cat: 'inv_q', tag: '排队论 · Little 公式',
+    q: '排队论中放之四海而皆准的 Little 公式和 4 大指标通用换算关系是什么？',
+    hint: 'L = λW，L_q = λW_q，W_s = W_q + 1/μ，L_s = L_q + λ/μ',
+    plain: '店里平均有多少人 = 每小时来几个人 × 每个人平均待几小时；总停留时间 = 排队等的时间 + 接受服务的时间。',
+    formula: '稳态下任何排队模型恒成立（有拒客/有限源时用有效到达率 \\(\\lambda_{\\text{eff}}\\)）：<br>\\[L_s = \\lambda_{\\text{eff}} W_s, \\qquad L_q = \\lambda_{\\text{eff}} W_q\\]<br>\\[W_s = W_q + \\frac{1}{\\mu}, \\qquad L_s = L_q + \\frac{\\lambda_{\\text{eff}}}{\\mu}\\]',
+    trap: '超级高频坑：在 M/M/1/K（系统满员拒客）或有限源模型里，Little 公式里必须用<b>有效到达率 \\(\\lambda_{\\text{eff}} = \\lambda(1 - P_K)\\)</b>，直接代 \\(\\lambda\\) 全盘算错！',
+    cloze: 'Little 公式：{{c::\\(L_s = \\lambda_{\\text{eff}} W_s\\)}}、{{c::\\(L_q = \\lambda_{\\text{eff}} W_q\\)}}；系统与队列换算：{{c::\\(W_s = W_q + 1/\\mu\\)}}、{{c::\\(L_s = L_q + \\lambda_{\\text{eff}}/\\mu\\)}}。'
+  },
+  {
+    id: 'iq-8', cat: 'inv_q', tag: '排队论 · M/M/1 全家桶',
+    q: 'M/M/1/∞ 排队系统的稳态条件、状态概率 \\(P_n\\) 和 \\(L_s, L_q, W_s, W_q\\) 全部公式是什么？',
+    hint: '先查 ρ = λ/μ < 1！L_s = ρ/(1−ρ)，W_s = 1/(μ−λ)，带 q 的再乘一个 ρ！',
+    plain: '记住最核心的两个：\\(L_s = \\frac{\\rho}{1-\\rho}\\) 和 \\(W_s = \\frac{1}{\\mu-\\lambda}\\)，想求队列（下标 \\(q\\)）只要在前面多乘一个 \\(\\rho\\)！',
+    formula: '稳态前提：\\(\\rho = \\frac{\\lambda}{\\mu} < 1\\)。<br>• 空闲概率与队长分布：\\(P_0 = 1 - \\rho,\\quad P_n = (1-\\rho)\\rho^n\\)<br>• 系统指标：\\[L_s = \\frac{\\rho}{1-\\rho} = \\frac{\\lambda}{\\mu - \\lambda}, \\qquad W_s = \\frac{1}{\\mu - \\lambda}\\]<br>• 排队指标（多乘一个 \\(\\rho\\)）：\\[L_q = \\frac{\\rho^2}{1-\\rho} = \\rho L_s, \\qquad W_q = \\frac{\\rho}{\\mu - \\lambda} = \\rho W_s\\]',
+    trap: '审题先分清给的是“平均服务时间 \\(1/\\mu\\)”还是“服务率 \\(\\mu\\)”！例如“每人服务 5 分钟” \\(\\Rightarrow \\mu = 12\\) 人/小时，千万别代成 \\(\\mu = 5\\)！',
+    cloze: 'M/M/1 前提 {{c::\\(\\rho = \\lambda/\\mu < 1\\)}}；\\(P_n =\\) {{c::\\((1-\\rho)\\rho^n\\)}}；\\(L_s =\\) {{c::\\(\\frac{\\rho}{1-\\rho}\\)}}；\\(L_q =\\) {{c::\\(\\frac{\\rho^2}{1-\\rho}\\)}}；\\(W_s =\\) {{c::\\(\\frac{1}{\\mu-\\lambda}\\)}}；\\(W_q =\\) {{c::\\(\\frac{\\rho}{\\mu-\\lambda}\\)}}。'
+  },
+  {
+    id: 'iq-9', cat: 'inv_q', tag: '排队论 · M/M/1/K & M/M/c',
+    q: 'M/M/1/K（有限容量）和 M/M/c（多服务台）与 M/M/1 的核心区别是什么？',
+    hint: 'M/M/1/K 不要求 ρ<1、必用 λ_eff；M/M/c 要查 ρ_c = λ/(cμ) < 1，先算 P₀ 和 L_q',
+    plain: 'M/M/1/K 队伍长到 \\(K\\) 个人就关门拒客，所以永远不会排爆；M/M/c 开了 \\(c\\) 个窗口，总吞吐能力是 \\(c\\mu\\)！',
+    formula: '① <b>M/M/1/K</b>（容量 \\(K\\)，<b>不要求 \\(\\rho < 1\\)</b>）：<br>• \\(\\rho \\ne 1\\) 时 \\(P_0 = \\frac{1-\\rho}{1-\\rho^{K+1}}\\)（\\(\\rho=1\\) 时 \\(P_n = \\frac{1}{K+1}\\)）；<br>• 损失概率 \\(P_K = P_0 \\rho^K\\)，<b>有效到达率 \\(\\lambda_{\\text{eff}} = \\lambda(1 - P_K)\\)</b>；<br>② <b>M/M/c</b>（\\(c\\) 个服务台）：<br>• 稳态条件：\\(\\rho_c = \\frac{\\lambda}{c\\mu} < 1\\)（记 \\(\\rho = \\lambda/\\mu\\)）；<br>• 先算 \\(P_0 = \\left[\\sum_{k=0}^{c-1}\\frac{\\rho^k}{k!} + \\frac{\\rho^c}{c!(1-\\rho_c)}\\right]^{-1}\\)，再算 \\(L_q = \\frac{\\rho^c \\rho_c}{c!(1-\\rho_c)^2} P_0\\)，最后用 Little 公式推 \\(W_q, W_s, L_s\\)（注意 \\(L_s = L_q + \\lambda/\\mu\\)）！',
+    trap: '两大坑：① M/M/1/K 忘了用 \\(\\lambda_{\\text{eff}}\\) 算 \\(W_s\\)；② M/M/c 里把 \\(L_s = L_q + \\rho\\) 错写成 \\(L_q + \\rho_c\\)（应加 \\(\\lambda/\\mu\\)，不是 \\(\\lambda/(c\\mu)\\)）！',
+    cloze: 'M/M/1/K {{c::不要求 \\(\\rho < 1\\)}}，有效到达率 {{c::\\(\\lambda_{\\text{eff}} = \\lambda(1-P_K)\\)}}；M/M/c 稳态条件是 {{c::\\(\\rho_c = \\lambda/(c\\mu) < 1\\)}}，且 {{c::\\(L_s = L_q + \\lambda/\\mu\\)}}。'
+  },
+  {
+    id: 'iq-10', cat: 'inv_q', tag: '排队论 · M/G/1 & M/D/1',
+    q: 'M/G/1 的 P-K（波拉切克-欣钦）公式是什么？定长服务 M/D/1 有什么惊人结论？',
+    hint: 'L_q = (λ²σ² + ρ²) / (2(1−ρ))；定长服务 σ²=0，排队队长与等待时间直接减半！',
+    plain: '服务时间越不稳定（方差 \\(\\sigma^2\\) 越大），队伍排得越长；把人工手抖换成机器定长服务（\\(\\sigma^2 = 0\\)），排队时间直接砍半！',
+    formula: '设服务时间均值 \\(E(S) = 1/\\mu\\)、方差 \\(D(S) = \\sigma^2\\)（\\(\\rho = \\lambda/\\mu < 1\\)）：<br>• <b>M/G/1 P-K 公式</b>：\\[L_q = \\frac{\\lambda^2 \\sigma^2 + \\rho^2}{2(1 - \\rho)}\\]<br>再由 Little 公式得 \\(W_q = L_q/\\lambda,\\; W_s = W_q + 1/\\mu,\\; L_s = L_q + \\rho\\)。<br>• <b>特例 M/D/1（定长服务，\\(\\sigma^2 = 0\\)）</b>：\\[L_q = \\frac{\\rho^2}{2(1 - \\rho)}, \\qquad W_q = \\frac{\\rho}{2(\\mu - \\lambda)}\\] 恰好是 M/M/1 排队队长与排队时间的 <b>\\(\\tfrac{1}{2}\\)</b>！',
+    trap: '核对公式的绝招：指数分布方差 \\(\\sigma^2 = 1/\\mu^2\\)，代入 P-K 分子变 \\(\\rho^2 + \\rho^2 = 2\\rho^2\\)，跟分母 2 约掉立刻还原 M/M/1！考场忘系数就用这招秒验！',
+    cloze: 'M/G/1 P-K 公式：{{c::\\(L_q = \\frac{\\lambda^2 \\sigma^2 + \\rho^2}{2(1 - \\rho)}\\)}}；定长 M/D/1（\\(\\sigma^2 = 0\\)）的 \\(L_q\\) 与 \\(W_q\\) 恰好是 M/M/1 的 {{c::一半（\\(1/2\\)）}}。'
+  },
+  {
+    id: 'iq-11', cat: 'inv_q', tag: '排队论 · 最优服务率 μ*',
+    q: 'M/M/1 排队系统经济优化：单位时间总费用最小时，最优服务率 \\(\\mu^*\\) 怎么求？',
+    hint: 'Z(μ) = C_s μ + C_w L_s 求导得 μ* = λ + √(C_w λ / C_s)',
+    plain: '服务员干得越快工资越贵（\\(C_s \\mu\\)），顾客等得越久流失越惨（\\(C_w L_s\\)）；求导找平衡点，且必须比到达率 \\(\\lambda\\) 快！',
+    formula: '设单位服务率成本 \\(C_s\\)，每名顾客在系统停留单位时间的等待成本 \\(C_w\\)：<br>\\[Z(\\mu) = C_s \\mu + C_w L_s = C_s \\mu + C_w \\frac{\\lambda}{\\mu - \\lambda}\\]<br>对 \\(\\mu\\) 求导令 \\(Z\'(\\mu) = 0\\)，舍去 \\(\\mu < \\lambda\\) 的负根得：<br>\\[\\mu^* = \\lambda + \\sqrt{\\frac{C_w \\lambda}{C_s}}\\]<br>（若是优化窗口数 \\(c\\)，因 \\(c\\) 为离散整数，直接计算 \\(Z(c) = C_s c + C_w L_s(c)\\) 找谷底！）',
+    trap: '一定要看清题目给的 \\(C_w\\) 是按<b>系统内人数 \\(L_s\\)</b> 还是只按<b>排队人数 \\(L_q\\)</b> 算等待成本！两者差一个常数 \\(C_w \\lambda/\\mu\\)，求导时若按 \\(L_q\\) 要重新对 \\(Z(\\mu)\\) 求导！',
+    cloze: 'M/M/1 总费用 \\(Z(\\mu) =\\) {{c::\\(C_s \\mu + C_w \\frac{\\lambda}{\\mu - \\lambda}\\)}}；求导得最优服务率 {{c::\\(\\mu^* = \\lambda + \\sqrt{\\frac{C_w \\lambda}{C_s}}\\)}}（自动满足 \\(\\mu^* > \\lambda\\)）。'
+  },
+
+  /* ---------- 5. 对策论 (6 cards) ---------- */
+  {
+    id: 'gm-1', cat: 'game', tag: '对策论 · 纯策略鞍点',
+    q: '两人零和矩阵对策怎么一步判定有没有纯策略鞍点？',
+    hint: '每行找最小再取最大；每列找最大再取最小；相等就是鞍点！',
+    plain: '我出招先做最坏打算（行最小）再挑保底最高的；对手也做最坏打算（列最大）挑赔得最少的；两数一碰头就是死局（鞍点）！',
+    formula: '赢得矩阵 \\(A = (a_{ij})\\)（数字 = 局中人 I 赢得 = 局中人 II 损失）：<br>• I 的保底（下对策值）：\\(v_1 = \\max_i \\min_j a_{ij}\\)；<br>• II 的止损（上对策值）：\\(v_2 = \\min_j \\max_i a_{ij}\\)；<br>• 恒有 \\(v_1 \\le v_2\\)；当且仅当 <b>\\(v_1 = v_2 = V\\)</b> 时存在纯策略鞍点 \\((\\alpha_{i^*}, \\beta_{j^*})\\)，对策值 \\(V = a_{i^* j^*}\\)！',
+    trap: '别记反！I 选行想多赢所以先看行最小再取最大；II 选列想少输所以先看列最大再取最小。若有多个鞍点，它们的值必相等！',
+    cloze: '零和鞍点判定：{{c::\\(\\max_i \\min_j a_{ij} = \\min_j \\max_i a_{ij} = V\\)}}；即该格同时是 {{c::所在行最小}} 且 {{c::所在列最大}}。'
+  },
+  {
+    id: 'gm-2', cat: 'game', tag: '对策论 · 优超消去',
+    q: '矩阵对策没有鞍点时，劣势策略消去法（优超原则）该删哪行、删哪列？',
+    hint: 'I 想多赢 → 删小行；II 想少输 → 删大列；最后别忘给被删策略补 0！',
+    plain: '无论对手怎么出，我有一招永远比另一招赚得少，这招就是“傻招”直接划掉；对手永远输得更多的列也直接划掉！',
+    formula: '① <b>删小行（I 的劣策略）</b>：若某行每个元素都 \\(\\le\\) 另一行（或其他行的凸组合），删去该小行（其概率 \\(x_i = 0\\)）；<br>② <b>删大列（II 的劣策略）</b>：若某列每个元素都 \\(\\ge\\) 另一列（或其他列的凸组合），删去该大列（其概率 \\(y_j = 0\\)）；<br>③ 删行与删列可交替进行，把大矩阵一路缩到 2×2 或更小！',
+    trap: '两大高频扣分：① 删列方向搞反（矩阵是 II 的损失，II 要删<b>大</b>列不是小列！）；② 算完缩小矩阵后写原维度的 \\(X^*, Y^*\\) 时忘了给被删策略补 0！',
+    cloze: '优超口诀：I 想多赢 {{c::删小行}}，II 想少输 {{c::删大列}}（允许等于及凸组合）；最后写 \\(X^*, Y^*\\) 必须把被删策略的概率 {{c::补 0}}。'
+  },
+  {
+    id: 'gm-3', cat: 'game', tag: '对策论 · 2×2 混合策略',
+    q: '无鞍点的 2×2 矩阵对策，怎么用“期望相等法”和“交叉差公式”秒求混合策略？',
+    hint: '让对方选两列期望相等列一次方程！或“行差交叉放分子”',
+    plain: '我按某个概率随机出招，刚好让对手不管出左拳还是右拳结果都一模一样，对手就没法针对我了！',
+    formula: '对 \\(A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}\\)（无鞍点）：<br>• <b>期望相等法（最稳不易错）</b>：设 \\(X = (x, 1-x)\\)，令 II 选两列期望相等：<br>\\[a_{11}x + a_{21}(1-x) = a_{12}x + a_{22}(1-x) = V\\]<br>• <b>公式/交叉差法</b>：<br>\\[x_1^* = \\frac{a_{22}-a_{21}}{(a_{11}+a_{22})-(a_{12}+a_{21})}, \\quad y_1^* = \\frac{a_{22}-a_{12}}{(a_{11}+a_{22})-(a_{12}+a_{21})}\\]',
+    trap: '考场强烈建议用“期望相等一次方程”而不是硬背角标公式！并且第一步一定要先查鞍点——有鞍点硬套公式会算出负数或 >1 的假概率！',
+    cloze: '2×2 混合策略核心：让对方两纯策略的 {{c::期望收益相等}}，即 \\(a_{11}x + a_{21}(1-x) =\\) {{c::\\(a_{12}x + a_{22}(1-x) = V\\)}}；套公式前必须先确认 {{c::无纯策略鞍点}}。'
+  },
+  {
+    id: 'gm-4', cat: 'game', tag: '对策论 · 图解与化 LP',
+    q: '2×n / m×2 图解法怎么找包络点？≥3×3 矩阵对策怎么化成线性规划一表通解？',
+    hint: '2×n 下包络最高，m×2 上包络最低；化 LP 先加 k 全正，解 II 的 max 问题！',
+    plain: '谁只有 2 招就以谁的概率为横轴；≥3×3 加常数保证 \\(V\' > 0\\)，写 II 的 max 问题直接上普通单纯形，一张表把两人的解全读出来！',
+    formula: '① <b>图解法</b>：\\(2 \\times n\\)（I 有 2 招）取<b>下包络线最高点</b>；\\(m \\times 2\\)（II 有 2 招）取<b>上包络线最低点</b>；<br>② <b>一般 \\(m \\times n\\) 化 LP</b>：<br>• 若矩阵有 \\(\\le 0\\) 元素，先全加常数 \\(k\\) 使 \\(A\' = A + k > 0\\)（保 \\(V\' > 0\\)）；<br>• 令 \\(y_j\' = y_j / V\'\\)，解 II 的 \\(\\max w\' = \\sum y_j\'\\) s.t. \\(A\'y\' \\le \\mathbf{1},\\; y\' \\ge 0\\)；<br>• 最终表一表读出：\\(V\' = 1/w\'^*\\)，\\(V = V\' - k\\)，\\(Y^* = V\' \\cdot \\bar{b}\\)，\\(X^* = V\' \\cdot (-\\sigma_{\\text{松弛列}})\\)！',
+    trap: '三大坑：① 2×n 与 m×2 上下包络搞反；② 加了常数 \\(k\\) 最后算 \\(V\\) 忘了减回 \\(k\\)；③ 没参与交点的策略忘了补 0！',
+    cloze: '\\(2\\times n\\) 图解取 {{c::下包络线最高点}}，\\(m\\times 2\\) 取 {{c::上包络线最低点}}；化 LP 先全加 \\(k\\) 保证 {{c::\\(V\' > 0\\)}}，算完后 {{c::\\(V = 1/w\'^* - k\\)}}，松弛列 \\(-\\sigma\\) 乘 \\(V\'\\) 即得 {{c::\\(X^*\\)}}。'
+  },
+  {
+    id: 'gm-5', cat: 'game', tag: '对策论 · 双矩阵纳什均衡',
+    q: '非零和双矩阵对策 \\((A, B)\\) 怎么求纯策略和混合策略纳什均衡？',
+    hint: '纯策略用划线法找双下划线；混合策略“交叉用对方矩阵”让对方无差异！',
+    plain: '纳什均衡是“给定你的选法，我单方面换招赚不到更多，你也一样”；算混合概率时，必须拿对方的账本让对方纠结！',
+    formula: '每格写 \\((a_{ij}, b_{ij})\\)，分别为 I 和 II 的收益：<br>① <b>纯策略纳什均衡（划线法）</b>：固定每列给 I 的最大收益划线，固定每行给 II 的最大收益划线；<b>两个数都有下划线</b>的格子即纯策略纳什均衡；<br>② <b>混合策略纳什均衡</b>：<br>• 求 I 的概率 \\(X\\)：用 <b>II 的收益矩阵 \\(B\\)</b> 让 II 选各纯策略期望相等；<br>• 求 II 的概率 \\(Y\\)：用 <b>I 的收益矩阵 \\(A\\)</b> 让 I 选各纯策略期望相等！',
+    trap: '全章最大坑：双矩阵求混合纳什均衡时，<b>求 I 的 \\(x\\) 必须用 II 的矩阵 \\(B\\)</b>，<b>求 II 的 \\(y\\) 必须用 I 的矩阵 \\(A\\)</b>！用自己矩阵算出来完全是错的！',
+    cloze: '纯策略纳什均衡用 {{c::划线法（双下划线格）}}；混合策略纳什均衡：求 I 的概率 \\(x\\) 必须用 {{c::II 的收益矩阵 \\(B\\)}} 让 II 无差异，求 II 的概率 \\(y\\) 必须用 {{c::I 的收益矩阵 \\(A\\)}}。'
+  },
+  {
+    id: 'gm-6', cat: 'game', tag: '对策论 · 零和 vs 囚徒困境',
+    q: '零和博弈与非零和博弈（如囚徒困境）的本质区别是什么？囚徒困境揭示了什么？',
+    hint: '零和只有 1 个矩阵、V 唯一；非零和可共赢/共输，纳什均衡可能不唯一且非帕累托最优',
+    plain: '零和是“切固定大小的蛋糕，你多切一口我就少一口”；非零和是“蛋糕大小会变”，人人只顾自己反而把蛋糕一起砸了！',
+    formula: '① <b>零和博弈</b>：单矩阵 \\(A\\)（\\(B = -A\\)），纯冲突无合作空间，鞍点/混合对策值 \\(V\\) 唯一；<br>② <b>非零和博弈</b>：双矩阵 \\((A, B)\\)，可双赢也可双输；纳什定理保证有限博弈至少存在一个混合纳什均衡，但均衡<b>可能不唯一</b>；<br>③ <b>囚徒困境</b>：(坦白, 坦白) 是唯一占优策略纳什均衡，却严格差于合作解 (抵赖, 抵赖) —— 揭示了<b>个体理性与集体理性（帕累托最优）的冲突</b>！',
+    trap: '简答题直接答关键词：“唯一占优纳什均衡”“个体理性导致集体非最优（非帕累托最优）”“需要机制/契约约束”，稳拿满分！',
+    cloze: '零和对策值 \\(V\\) {{c::唯一}}；非零和博弈的纳什均衡可能 {{c::不唯一}} 且不一定 {{c::帕累托最优}}；囚徒困境揭示了 {{c::个体理性与集体理性的冲突}}。'
+  }
+];
+
+const RECITE_CORE = new Set([
+  'lp-1', 'lp-2', 'lp-3', 'lp-4', 'lp-6', 'lp-7', 'lp-8', 'lp-9', 'lp-10', 'lp-12', 'lp-13', 'lp-14',
+  'tp-1', 'tp-4', 'tp-5', 'ip-1', 'ip-4', 'ip-5',
+  'gr-1', 'gr-2', 'gr-3', 'gr-4', 'gr-8', 'gr-9', 'gr-11',
+  'iq-1', 'iq-2', 'iq-3', 'iq-4', 'iq-5', 'iq-7', 'iq-8',
+  'gm-1', 'gm-3', 'gm-5'
+]);
+
+const RECITE_ST = (() => {
+  const def = { status: {}, mode: 'outline', cat: 'all', masked: false, onlyCore: false, onlyUnmastered: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECITE_KEY) || '{}') || {};
+    const mode = raw.mode === 'flash' ? 'flash' : 'outline';
+    const masked = typeof raw.masked === 'boolean' ? raw.masked : (raw.mode === 'cloze');
+    return {
+      status: raw.status && typeof raw.status === 'object' ? raw.status : {},
+      mode,
+      cat: RECITE_CATS.some(c => c.id === raw.cat) ? raw.cat : 'all',
+      masked,
+      onlyCore: !!raw.onlyCore,
+      onlyUnmastered: !!raw.onlyUnmastered
+    };
+  } catch { return def; }
+})();
+function saveRecite() {
+  try { localStorage.setItem(RECITE_KEY, JSON.stringify(RECITE_ST)); } catch {}
+}
+function reciteTypeset(el) {
+  try {
+    if (typeof TEXIFY !== 'undefined' && TEXIFY && typeof TEXIFY.typeset === 'function') {
+      TEXIFY.typeset(el);
+    } else if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && el) {
+      Promise.resolve(window.MathJax.typesetPromise([el])).catch(() => {});
+    }
+  } catch {}
+}
+
+const RC_RT = {
+  queue: [],
+  idx: 0,
+  flipped: false,
+  hintOpen: false,
+  requeued: new Set(),
+  shuffled: false,
+  openBlanks: {},
+  openFormulas: {},
+  confirmReset: false,
+  viewEl: null,
+  redraw: null
+};
+
+function reciteFiltered() {
+  return RECITE_CARDS.filter(c => {
+    if (RECITE_ST.cat !== 'all' && c.cat !== RECITE_ST.cat) return false;
+    if (RECITE_ST.onlyCore && !RECITE_CORE.has(c.id)) return false;
+    if (RECITE_ST.onlyUnmastered && RECITE_ST.status[c.id] === 'mastered') return false;
+    return true;
+  });
+}
+function reciteBuildQueue(shuffle) {
+  const arr = reciteFiltered().map(c => c.id);
+  if (shuffle) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+  RC_RT.queue = arr;
+  RC_RT.idx = 0;
+  RC_RT.flipped = false;
+  RC_RT.hintOpen = false;
+  RC_RT.requeued = new Set();
+  RC_RT.shuffled = !!shuffle;
+}
+function reciteClozeHTML(text, cid) {
+  const s = String(text || '');
+  let out = '', i = 0, bi = 0;
+  while (i < s.length) {
+    const start = s.indexOf('{{c::', i);
+    if (start === -1) { out += s.slice(i); break; }
+    out += s.slice(i, start);
+    let j = start + 5;
+    let inInline = false, inDisp = false;
+    while (j < s.length) {
+      if (!inInline && !inDisp && s[j] === '\\' && s[j + 1] === '(') { inInline = true; j += 2; continue; }
+      if (inInline && s[j] === '\\' && s[j + 1] === ')') { inInline = false; j += 2; continue; }
+      if (!inInline && !inDisp && s[j] === '\\' && s[j + 1] === '[') { inDisp = true; j += 2; continue; }
+      if (inDisp && s[j] === '\\' && s[j + 1] === ']') { inDisp = false; j += 2; continue; }
+      if (!inInline && !inDisp && s[j] === '}' && s[j + 1] === '}') break;
+      j++;
+    }
+    if (j >= s.length) { out += s.slice(start); break; }
+    const inner = s.slice(start + 5, j);
+    const key = cid + '_' + (bi++);
+    const open = !!RC_RT.openBlanks[key];
+    out += `<span class="ot-blank${open ? ' open' : ''}" role="button" tabindex="0" data-blank="${key}" aria-expanded="${open ? 'true' : 'false'}" title="点击显示或遮住"><span class="ot-bi">${inner}</span></span>`;
+    i = j + 2;
+  }
+  return out;
+}
+function reciteRate(rate) {
+  if (RC_RT.idx < 0 || RC_RT.idx >= RC_RT.queue.length) return;
+  const cid = RC_RT.queue[RC_RT.idx];
+  RECITE_ST.status[cid] = rate;
+  if (rate === 'again') {
+    const insertAt = Math.min(RC_RT.idx + 4, RC_RT.queue.length);
+    RC_RT.queue.splice(insertAt, 0, cid);
+    RC_RT.requeued.add(cid);
+  }
+  saveRecite();
+  RC_RT.idx++;
+  RC_RT.flipped = false;
+  RC_RT.hintOpen = false;
+  if (typeof drawModes === 'function') drawModes(CURV);
+  if (RC_RT.redraw) RC_RT.redraw();
+}
+
+function renderRecite(view) {
+  RC_RT.viewEl = view;
+  if (!RC_RT.queue.length && RECITE_ST.mode === 'flash') reciteBuildQueue(false);
+
+  const shell = document.createElement('section');
+  shell.className = 'card';
+  shell.id = 'recite-root';
+  view.appendChild(shell);
+
+  function draw() {
+    const total = RECITE_CARDS.length;
+    const coreTotal = RECITE_CORE.size;
+    const cntOk = RECITE_CARDS.filter(c => RECITE_ST.status[c.id] === 'mastered').length;
+    const cntCoreOk = RECITE_CARDS.filter(c => RECITE_CORE.has(c.id) && RECITE_ST.status[c.id] === 'mastered').length;
+    const cntHard = RECITE_CARDS.filter(c => RECITE_ST.status[c.id] === 'hard').length;
+    const cntAgain = RECITE_CARDS.filter(c => RECITE_ST.status[c.id] === 'again').length;
+    const pctOk = total ? (cntOk / total * 100).toFixed(1) : '0';
+    const pctHard = total ? (cntHard / total * 100).toFixed(1) : '0';
+    const pctAgain = total ? (cntAgain / total * 100).toFixed(1) : '0';
+
+    const catJump = RECITE_CATS.map(cat => {
+      const n = cat.id === 'all' ? total : RECITE_CARDS.filter(c => c.cat === cat.id).length;
+      return `<button type="button" class="${RECITE_ST.cat === cat.id ? 'on' : ''}" data-cat="${cat.id}">${cat.name}（${n}）</button>`;
+    }).join('');
+
+    let bodyHTML = '';
+    if (RECITE_ST.mode === 'outline') {
+      const list = reciteFiltered();
+      if (!list.length) {
+        bodyHTML = `<div class="ot-empty">
+          <p>当前筛选条件下暂无条目。</p>
+          <div class="rc-actions">
+            ${RECITE_ST.onlyUnmastered ? '<button type="button" id="rc-show-all">取消只看未背</button>' : ''}
+            ${RECITE_ST.onlyCore ? '<button type="button" id="rc-all-core">显示全部条目</button>' : ''}
+          </div>
+        </div>`;
+      } else {
+        const chapters = RECITE_CATS.filter(c => c.id !== 'all' && (RECITE_ST.cat === 'all' || RECITE_ST.cat === c.id));
+        const sectionsHTML = chapters.map(ch => {
+          const items = list.filter(item => item.cat === ch.id);
+          if (!items.length) return '';
+          const chAll = RECITE_CARDS.filter(item => item.cat === ch.id);
+          const chDone = chAll.filter(item => RECITE_ST.status[item.id] === 'mastered').length;
+          const itemsHTML = items.map((c, idx) => {
+            const done = RECITE_ST.status[c.id] === 'mastered';
+            const isCore = RECITE_CORE.has(c.id);
+            const fRevealed = !!RC_RT.openFormulas[c.id];
+            const formulaBox = RECITE_ST.masked
+              ? `<div class="ot-line ot-cloze"><span class="ot-k">核心结论</span><div class="ot-v">${reciteClozeHTML(c.cloze, c.id)}</div></div>
+                 <div class="ot-formula is-masked${fRevealed ? ' revealed' : ''}" role="button" tabindex="0" data-fmask="${c.id}" aria-expanded="${fRevealed ? 'true' : 'false'}">
+                   <div class="ot-formula-mask">点击核对公式与规则</div>
+                   <div class="ot-formula-in">${c.formula}</div>
+                 </div>`
+              : `<div class="ot-formula">${c.formula}</div>`;
+            return `<article class="ot-item${done ? ' is-done' : ''}" data-cid="${c.id}">
+              <div class="ot-item-head">
+                <div class="ot-item-title">
+                  <span class="ot-num">${idx + 1}.</span>
+                  <span class="ot-q">${c.q}</span>
+                  <span class="ot-tags">${isCore ? '<span class="ot-tag core">期末核心</span>' : ''}<span class="ot-tag">${c.tag}</span></span>
+                </div>
+                <button type="button" class="ot-mark${done ? ' done' : ''}" data-ot-toggle="${c.id}" aria-pressed="${done ? 'true' : 'false'}">${done ? '已背' : '未背'}</button>
+              </div>
+              <div class="ot-body">
+                <div class="ot-line ot-plain"><span class="ot-k">要点</span><div class="ot-v">${c.plain}</div></div>
+                ${formulaBox}
+                <div class="ot-line ot-trap"><span class="ot-k">易错</span><div class="ot-v">${c.trap}</div></div>
+              </div>
+            </article>`;
+          }).join('');
+          return `<div class="ot-ch" id="ot-ch-${ch.id}">
+            <div class="ot-ch-head">
+              <h3>${ch.name}</h3>
+              <span class="ot-ch-stat">已背 ${chDone} / ${chAll.length}</span>
+            </div>
+            ${itemsHTML}
+          </div>`;
+        }).join('');
+        bodyHTML = `<div class="ot-doc">${sectionsHTML}</div>`;
+      }
+    } else {
+      const qLen = RC_RT.queue.length;
+      if (qLen === 0) {
+        bodyHTML = `<div class="rc-done">
+          <h3>当前筛选下已全部背熟</h3>
+          <p class="dim">可取消「只看未背」再次抽测，或返回分章提纲通读。</p>
+          <div class="rc-actions">
+            <button type="button" id="rc-show-all">显示全部条目</button>
+            <button type="button" id="rc-go-outline">返回分章提纲</button>
+          </div>
+        </div>`;
+      } else if (RC_RT.idx >= qLen) {
+        const remUnmastered = RECITE_CARDS.filter(c =>
+          (RECITE_ST.cat === 'all' || c.cat === RECITE_ST.cat) &&
+          (!RECITE_ST.onlyCore || RECITE_CORE.has(c.id)) &&
+          RECITE_ST.status[c.id] !== 'mastered'
+        ).length;
+        bodyHTML = `<div class="rc-done">
+          <h3>本轮 ${qLen} 张抽卡完成</h3>
+          <p class="dim">当前总进度：已背 <b>${cntOk}</b> / ${total} · 模糊 <b>${cntHard}</b> · 待重考 <b>${cntAgain}</b></p>
+          <div class="rc-actions">
+            ${remUnmastered > 0 ? `<button type="button" class="on" id="rc-retry-un">只抽剩余未背（${remUnmastered}）</button>` : ''}
+            <button type="button" id="rc-retry-all">重新抽测本范围</button>
+            <button type="button" id="rc-go-outline">返回分章提纲</button>
+          </div>
+        </div>`;
+      } else {
+        const cid = RC_RT.queue[RC_RT.idx];
+        const cardObj = RECITE_CARDS.find(c => c.id === cid) || RECITE_CARDS[0];
+        const st = RECITE_ST.status[cardObj.id] || 'new';
+        const stLabel = st === 'mastered' ? '已背' : st === 'hard' ? '模糊' : st === 'again' ? '待重考' : '未背';
+        const stCls = st === 'mastered' ? 'ok' : st === 'hard' ? 'hard' : st === 'again' ? 'again' : '';
+        const isRequeued = RC_RT.requeued.has(cardObj.id) && RC_RT.idx > RC_RT.queue.indexOf(cardObj.id);
+        bodyHTML = `<div class="rc-card${RC_RT.flipped ? ' flipped' : ''}" id="rc-card">
+          <div class="rc-chead">
+            <div class="rc-badges">
+              ${RECITE_CORE.has(cardObj.id) ? '<span class="ot-tag core">期末核心</span>' : ''}
+              <span class="rc-badge">${cardObj.tag}</span>
+              <span class="rc-badge ${stCls}">${stLabel}</span>
+              ${isRequeued ? '<span class="rc-badge requeue">3张后重考</span>' : ''}
+            </div>
+            <span class="m">队列 ${RC_RT.idx + 1} / ${qLen}</span>
+          </div>
+          <div class="rc-front" id="rc-front" title="点击翻面查看答案">
+            <div class="rc-q">${cardObj.q}</div>
+            ${!RC_RT.flipped ? `<div class="rc-hint-row">
+              <button type="button" id="rc-hint-btn">${RC_RT.hintOpen ? '收起口诀提示' : '查看口诀提示（H）'}</button>
+              <span class="dim" style="font-size:.83rem">先默背要点与公式，再点击卡片或按 Space 翻面</span>
+            </div>
+            ${RC_RT.hintOpen ? `<div class="rc-hint-box"><b>口诀提示：</b>${cardObj.hint}</div>` : ''}
+            <div class="rc-flip-cta"><button type="button" class="rc-flip-btn" id="rc-flip-btn">翻面查看答案（Space）</button></div>` : ''}
+          </div>
+          ${RC_RT.flipped ? `<div class="rc-back">
+            <div class="rc-sec s-plain">
+              <h4>要点与口诀</h4>
+              <p><b>口诀：</b>${cardObj.hint}</p>
+              <p>${cardObj.plain}</p>
+            </div>
+            <div class="rc-sec s-formula">
+              <h4>公式与核心规则</h4>
+              <div>${cardObj.formula}</div>
+            </div>
+            <div class="rc-sec s-trap">
+              <h4>考场触发与易错点</h4>
+              <p>${cardObj.trap}</p>
+            </div>
+            <div class="rc-rates">
+              <button type="button" class="rc-rate r-again${st === 'again' ? ' picked' : ''}" data-rate="again"><span>没记住</span><small>3张后重考（1）</small></button>
+              <button type="button" class="rc-rate r-hard${st === 'hard' ? ' picked' : ''}" data-rate="hard"><span>模糊</span><small>标记巩固（2）</small></button>
+              <button type="button" class="rc-rate r-ok${st === 'mastered' ? ' picked' : ''}" data-rate="mastered"><span>已背熟</span><small>标记已背（3）</small></button>
+            </div>
+          </div>` : ''}
+        </div>
+        <div class="rc-foot">
+          <button type="button" id="rc-prev"${RC_RT.idx <= 0 ? ' disabled' : ''}>上一张</button>
+          <span class="rc-kbd">快捷键：Space 翻面 · H 提示 · 1 没记住 · 2 模糊 · 3 已背熟 · 左右方向键切卡</span>
+          <button type="button" id="rc-next"${RC_RT.idx >= qLen - 1 ? ' disabled' : ''}>下一张</button>
+        </div>`;
+      }
+    }
+
+    const modeTools = RECITE_ST.mode === 'outline'
+      ? `<div class="ot-seg" role="group" aria-label="显示与挖空切换">
+           <button type="button" class="${!RECITE_ST.masked ? 'on' : ''}" data-mask="0">显示全文</button>
+           <button type="button" class="${RECITE_ST.masked ? 'on' : ''}" data-mask="1">挖空背诵</button>
+         </div>
+         <button type="button" class="${RECITE_ST.onlyCore ? 'on' : ''}" id="rc-only-core">仅看核心必背（${coreTotal}）</button>
+         <button type="button" class="${RECITE_ST.onlyUnmastered ? 'on' : ''}" id="rc-only-un">只看未背</button>
+         <button type="button" id="rc-print">打印 / 存PDF</button>`
+      : `<button type="button" class="${RECITE_ST.onlyCore ? 'on' : ''}" id="rc-only-core">仅看核心必背（${coreTotal}）</button>
+         <button type="button" class="${RECITE_ST.onlyUnmastered ? 'on' : ''}" id="rc-only-un">只背未背</button>
+         <button type="button" id="rc-shuffle">随机打乱</button>
+         <button type="button" id="rc-reset">${RC_RT.confirmReset ? '再次点击确认重置' : '重置进度'}</button>`;
+
+    shell.innerHTML = `
+      <div class="ot-head">
+        <h2>背诵提纲<span class="tag">运筹学 · 期末分章总纲</span></h2>
+        <span class="ot-head-meta">共 ${total} 条 · 核心必背 ${coreTotal} 条</span>
+      </div>
+      <div class="ot-bar">
+        <div class="ot-bar-top">
+          <div class="ot-seg" role="tablist" aria-label="视图切换">
+            <button type="button" class="${RECITE_ST.mode === 'outline' ? 'on' : ''}" data-rmode="outline">分章提纲</button>
+            <button type="button" class="${RECITE_ST.mode === 'flash' ? 'on' : ''}" data-rmode="flash">抽卡自测</button>
+          </div>
+          <div class="ot-tools">${modeTools}</div>
+        </div>
+        <div class="ot-jump" id="rc-cats" aria-label="专题章节快速跳转">${catJump}</div>
+      </div>
+      <div class="ot-prog">
+        <div class="ot-prog-row">
+          <span>已背 <b>${cntOk}</b> / ${total} 条 · 核心已背 <b>${cntCoreOk}</b> / ${coreTotal}${cntHard ? ` · 模糊 <b>${cntHard}</b>` : ''}${cntAgain ? ` · 待重考 <b>${cntAgain}</b>` : ''}</span>
+          <span>${RECITE_ST.mode === 'outline' && RECITE_ST.masked ? '点击下划线空格或公式区可逐块核对' : '进度自动本地保存'}</span>
+        </div>
+        <div class="ot-meter" role="img" aria-label="已背 ${cntOk} / ${total}">
+          <span class="m-ok" style="width:${pctOk}%"></span>
+          <span class="m-hard" style="width:${pctHard}%"></span>
+          <span class="m-again" style="width:${pctAgain}%"></span>
+        </div>
+      </div>
+      <div id="rc-stage">${bodyHTML}</div>
+    `;
+
+    shell.querySelectorAll('[data-rmode]').forEach(b => b.onclick = () => {
+      const m = b.dataset.rmode;
+      if (RECITE_ST.mode === m) return;
+      RECITE_ST.mode = m;
+      RC_RT.confirmReset = false;
+      saveRecite();
+      if (m === 'flash') reciteBuildQueue(RC_RT.shuffled);
+      draw();
+    });
+    shell.querySelectorAll('[data-mask]').forEach(b => b.onclick = () => {
+      const m = b.dataset.mask === '1';
+      if (RECITE_ST.masked === m) return;
+      RECITE_ST.masked = m;
+      if (!m) { RC_RT.openBlanks = {}; RC_RT.openFormulas = {}; }
+      saveRecite();
+      draw();
+    });
+    shell.querySelectorAll('#rc-cats [data-cat]').forEach(b => b.onclick = () => {
+      RECITE_ST.cat = b.dataset.cat;
+      RC_RT.confirmReset = false;
+      saveRecite();
+      reciteBuildQueue(RC_RT.shuffled);
+      draw();
+    });
+    const coreBtn = $('#rc-only-core', shell);
+    if (coreBtn) coreBtn.onclick = () => {
+      RECITE_ST.onlyCore = !RECITE_ST.onlyCore;
+      RC_RT.confirmReset = false;
+      saveRecite();
+      reciteBuildQueue(RC_RT.shuffled);
+      draw();
+    };
+    const onlyBtn = $('#rc-only-un', shell);
+    if (onlyBtn) onlyBtn.onclick = () => {
+      RECITE_ST.onlyUnmastered = !RECITE_ST.onlyUnmastered;
+      RC_RT.confirmReset = false;
+      saveRecite();
+      reciteBuildQueue(RC_RT.shuffled);
+      draw();
+    };
+    const printBtn = $('#rc-print', shell);
+    if (printBtn) printBtn.onclick = () => { if (typeof window.print === 'function') window.print(); };
+    const shufBtn = $('#rc-shuffle', shell);
+    if (shufBtn) shufBtn.onclick = () => {
+      RC_RT.confirmReset = false;
+      reciteBuildQueue(true);
+      draw();
+    };
+    const resetBtn = $('#rc-reset', shell);
+    if (resetBtn) resetBtn.onclick = () => {
+      if (!RC_RT.confirmReset) { RC_RT.confirmReset = true; draw(); return; }
+      RECITE_ST.status = {};
+      RECITE_ST.onlyUnmastered = false;
+      RC_RT.confirmReset = false;
+      RC_RT.openBlanks = {};
+      RC_RT.openFormulas = {};
+      saveRecite();
+      reciteBuildQueue(false);
+      if (typeof drawModes === 'function') drawModes(CURV);
+      draw();
+    };
+
+    shell.querySelectorAll('[data-ot-toggle]').forEach(b => b.onclick = () => {
+      const cid = b.dataset.otToggle;
+      if (RECITE_ST.status[cid] === 'mastered') delete RECITE_ST.status[cid];
+      else RECITE_ST.status[cid] = 'mastered';
+      saveRecite();
+      if (typeof drawModes === 'function') drawModes(CURV);
+      draw();
+    });
+    shell.querySelectorAll('.ot-blank').forEach(sp => {
+      const toggle = () => {
+        const key = sp.dataset.blank;
+        const on = sp.classList.toggle('open');
+        sp.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (on) { RC_RT.openBlanks[key] = true; reciteTypeset(sp); }
+        else delete RC_RT.openBlanks[key];
+      };
+      sp.onclick = toggle;
+      sp.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    });
+    shell.querySelectorAll('[data-fmask]').forEach(box => {
+      const toggle = () => {
+        const cid = box.dataset.fmask;
+        const on = box.classList.toggle('revealed');
+        box.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (on) { RC_RT.openFormulas[cid] = true; reciteTypeset(box); }
+        else delete RC_RT.openFormulas[cid];
+      };
+      box.onclick = toggle;
+      box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    });
+
+    const hintBtn = $('#rc-hint-btn', shell);
+    if (hintBtn) hintBtn.onclick = e => { e.stopPropagation(); RC_RT.hintOpen = !RC_RT.hintOpen; draw(); };
+    const flipBtn = $('#rc-flip-btn', shell);
+    if (flipBtn) flipBtn.onclick = e => { e.stopPropagation(); RC_RT.flipped = true; draw(); };
+    const frontEl = $('#rc-front', shell);
+    if (frontEl) frontEl.onclick = () => { RC_RT.flipped = !RC_RT.flipped; draw(); };
+    shell.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => reciteRate(b.dataset.rate));
+    const prevBtn = $('#rc-prev', shell);
+    if (prevBtn) prevBtn.onclick = () => { if (RC_RT.idx > 0) { RC_RT.idx--; RC_RT.flipped = false; RC_RT.hintOpen = false; draw(); } };
+    const nextBtn = $('#rc-next', shell);
+    if (nextBtn) nextBtn.onclick = () => { if (RC_RT.idx < RC_RT.queue.length - 1) { RC_RT.idx++; RC_RT.flipped = false; RC_RT.hintOpen = false; draw(); } };
+
+    const showAllBtn = $('#rc-show-all', shell);
+    if (showAllBtn) showAllBtn.onclick = () => { RECITE_ST.onlyUnmastered = false; saveRecite(); reciteBuildQueue(false); draw(); };
+    const allCoreBtn = $('#rc-all-core', shell);
+    if (allCoreBtn) allCoreBtn.onclick = () => { RECITE_ST.onlyCore = false; saveRecite(); reciteBuildQueue(false); draw(); };
+    const retryUnBtn = $('#rc-retry-un', shell);
+    if (retryUnBtn) retryUnBtn.onclick = () => { RECITE_ST.onlyUnmastered = true; saveRecite(); reciteBuildQueue(false); draw(); };
+    const retryAllBtn = $('#rc-retry-all', shell);
+    if (retryAllBtn) retryAllBtn.onclick = () => { RECITE_ST.onlyUnmastered = false; saveRecite(); reciteBuildQueue(false); draw(); };
+    const goOutlineBtn = $('#rc-go-outline', shell);
+    if (goOutlineBtn) goOutlineBtn.onclick = () => { RECITE_ST.mode = 'outline'; saveRecite(); draw(); };
+
+    reciteTypeset(shell);
+  }
+
+  RC_RT.redraw = draw;
+  draw();
+}
+
+if (!window.__RECITE_KBD__) {
+  window.__RECITE_KBD__ = true;
+  document.addEventListener('keydown', e => {
+    if (CURV !== 'recite' || RECITE_ST.mode !== 'flash') return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (RC_RT.idx >= RC_RT.queue.length || !RC_RT.queue.length) return;
+    if (e.code === 'Space' || e.key === ' ') {
+      e.preventDefault();
+      RC_RT.flipped = !RC_RT.flipped;
+      if (RC_RT.redraw) RC_RT.redraw();
+    } else if (e.key === '1') {
+      reciteRate('again');
+    } else if (e.key === '2') {
+      reciteRate('hard');
+    } else if (e.key === '3') {
+      reciteRate('mastered');
+    } else if (e.key === 'ArrowLeft') {
+      if (RC_RT.idx > 0) { RC_RT.idx--; RC_RT.flipped = false; RC_RT.hintOpen = false; if (RC_RT.redraw) RC_RT.redraw(); }
+    } else if (e.key === 'ArrowRight') {
+      if (RC_RT.idx < RC_RT.queue.length - 1) { RC_RT.idx++; RC_RT.flipped = false; RC_RT.hintOpen = false; if (RC_RT.redraw) RC_RT.redraw(); }
+    } else if (e.key === 'h' || e.key === 'H') {
+      if (!RC_RT.flipped) { RC_RT.hintOpen = !RC_RT.hintOpen; if (RC_RT.redraw) RC_RT.redraw(); }
+    }
+  });
+}
+
+L.splice(1, 0, { id: 'recite', tab: '背诵提纲', recite: true, page(view) { renderRecite(view); } });
 
 L.filter(l => !l.drill && !l.express && !l.cards).forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l.tab; b.dataset.id = l.id; b.onclick = () => { location.hash = l.id; }; $('#lessons').appendChild(b); });
 const go = () => { render(location.hash.slice(1)); };

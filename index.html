@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>厦大管科 · 期末 8 科复习总导航</title>
+<title>厦大管科 · 期末 9 科复习总导航</title>
 <style>
 :root{
   --bg:#f4f6fa; --paper:#ffffff; --ink:#1a2233; --muted:#5d6779; --line:#d9dfea;
@@ -158,9 +158,9 @@ footer{
 <main class="wrap">
   <header class="hero">
     <div>
-      <span class="kicker">2026–2027 第一学期 · 期末 8 科全收录 · 电脑/手机直开</span>
+      <span class="kicker">2026–2027 第一学期 · 期末 9 科全收录 · 电脑 / iPad / 手机直开</span>
       <h1>期末全科复习导航站</h1>
-      <p class="sub">按官方考试时间顺序收录全部 8 门期末课：每科均含精讲、分步例题/记忆动画、互动自测、刷题库与考前总卡，点开即学、进度本地保存。</p>
+      <p class="sub">按官方考试时间顺序收录全部 9 门期末课：每科均内置「分章背诵提纲（挖空 + 可打印）」、零基础生活直觉与分步动画、真题刷题库与考前总卡，进度本地保存。</p>
     </div>
     <button class="theme-btn" id="themeBtn" type="button">切换明暗</button>
   </header>
@@ -182,7 +182,7 @@ footer{
 
   <section class="sched-card" aria-label="期末考试时间表">
     <div class="sched-head">
-      <h2>2026–2027 第一学期期末考试日程表（全部线下）</h2>
+      <h2>2026–2027 第一学期期末考试日程表（含 1/2 嘉五 C 语言机考）</h2>
       <span class="sched-note" id="nowStr"></span>
     </div>
     <div class="scroll">
@@ -196,11 +196,11 @@ footer{
   </section>
 
   <div class="bar">
-    <h2>8 门课程复习站（按考期先后）</h2>
+    <h2>9 门课程复习站（按考期先后）</h2>
     <div class="pills" id="filterPills">
-      <button type="button" class="pill on" data-cat="all">全部 8 科</button>
+      <button type="button" class="pill on" data-cat="all">全部 9 科</button>
       <button type="button" class="pill" data-cat="math">数理计算 (4)</button>
-      <button type="button" class="pill" data-cat="major">经管专业 (2)</button>
+      <button type="button" class="pill" data-cat="major">经管编程 (3)</button>
       <button type="button" class="pill" data-cat="theory">思政军理 (2)</button>
     </div>
   </div>
@@ -221,72 +221,81 @@ footer{
       name: '线性代数 I', short: '线代 I',
       date: '2026-12-29', start: '08:00', end: '10:00', week: '周二',
       room: '海韵教学楼 204',
-      tags: ['12/29 首战', '第 1–6 章', '197 题库'],
-      desc: '覆盖行列式、矩阵、向量组、方程组、相似对角化与二次型（含无平方项配方法、惯性定理与课件习题五 31 证明）。',
-      lsKeys: ['la_state_v1', 'xiandai_state', 'review_hub_xiandai_v1']
+      tags: ['12/29 首战', 'Kira 速通提纲', '第 5–6 章直觉 + 197 题'],
+      desc: '覆盖第 1–6 章与 197 题库；新增融合一高数 Kira 板书与视频口诀的「背诵提纲」，并在第 5–6 章（特征值/二次型/线性空间）补齐生活直觉导读。',
+      lsKeys: ['review_hub_xiandai_recite_v1', 'la_state_v1', 'xiandai_state', 'review_hub_xiandai_v1']
     },
     {
       id: 'hongjing', href: './hongjing/', cat: 'major', tier: 'urgent',
       name: '宏观经济学', short: '宏经',
       date: '2026-12-29', start: '10:30', end: '12:30', week: '周二',
       room: '庄汉水楼（南强二）105',
-      tags: ['12/29 跨楼连考', 'SVG 联动图', '219 题库'],
-      desc: '全书 1–10 章精讲与自绘联动 SVG；专项补齐流动性陷阱（名义利率纵轴+通缩）、IS-LM 推 AD、超额准备金、索洛 6 行表与开放经济大题。',
-      lsKeys: ['macro_drill_v1', 'hj_state', 'review_hub_hongjing_v1']
+      tags: ['12/29 跨楼连考', '第 8–10 章大白话', '背诵提纲 + 219 题'],
+      desc: '全书 1–10 章精讲、SVG 联动图与 A 卷必背（流动性陷阱/IS-LM推AD/超额准备金/索洛6行表）；新增分章背诵提纲及第 8–10 章零基础生活直觉模块。',
+      lsKeys: ['review_hub_hongjing_recite_v1', 'macro-drill-status-v1', 'macro_drill_v1']
     },
     {
       id: 'gaitong', href: './gaitong/', cat: 'math', tier: 'urgent',
       name: '概率统计 I', short: '概率统计',
       date: '2026-12-30', start: '08:00', end: '10:00', week: '周三',
       room: '海韵教学楼 201',
-      tags: ['12/30 上午', '1–9 章含回归/ANOVA', '38 刷题 + 30 自测'],
-      desc: '紧贴厦大大纲与期末重点（CLT、矩/极大似然估计、区间估计、假设检验与 χ² 拟合、单因素方差分析、一元线性回归），针对期中薄弱点强化。',
-      lsKeys: ['review_hub_gaitong_v1']
+      tags: ['12/30 上午', '生活直觉 + 一秒代入', '背诵提纲 + 38 刷题'],
+      desc: '紧贴厦大大纲与期末重点（CLT、点/区间估计、假设检验、ANOVA、回归）；新增分章背诵提纲、Ch.5–9 场景直觉、3 秒选公式决策表与 9 个代入小例。',
+      lsKeys: ['review_hub_gaitong_recite_v1', 'review_hub_gaitong_v1']
     },
     {
       id: 'shangda', href: './shangda/', cat: 'major', tier: 'core',
       name: '商业大数据分析', short: '商大分析',
       date: '2026-12-30', start: '16:30', end: '18:30', week: '周三',
       room: '庄汉水楼（南强二）105',
-      tags: ['12/30 下午', '对齐 2025 考例', '40 题 + 6 套代码模板'],
-      desc: '覆盖 Python 容器/函数/蒙特卡罗、BS4/XPath 爬虫、Matplotlib/Pyecharts/词云、Pandas 清洗、Sklearn 混淆矩阵与 5 大分析题采分模板。',
-      lsKeys: ['review_hub_shangda_v1']
+      tags: ['12/30 下午', 'Pandas 效果实验室', '背诵提纲 + 40 题'],
+      desc: '对齐《考试范例2025》与 01–06 讲课件；新增 Pandas 聚合/透视/合并/分箱/标准化缩尾 6 组前后效果对照表、48 条分章背诵提纲与 6 套代码模板。',
+      lsKeys: ['review_hub_shangda_recite_v1', 'review_hub_shangda_v1']
     },
     {
       id: 'yunchouxue', href: './yunchouxue/', cat: 'math', tier: 'core',
       name: '运筹学', short: '运筹学',
       date: '2026-12-31', start: '08:00', end: '10:00', week: '周四',
       room: '庄汉水楼（南强二）108',
-      tags: ['12/31 上午', '清华 5 版全补齐', '160 题 + 76 判断'],
-      desc: '深度重写 9 大考点，按清华第 5 版补齐报童模型、(s,S)、M/G/1 P-K 公式、双矩阵纳什均衡、参数线性规划、中国邮递员与二分图匹配。',
-      lsKeys: ['or_drill_v1', 'ycx_state']
+      tags: ['12/31 上午', '清华 5 版全补齐', '背诵提纲 + 160 题'],
+      desc: '深度重写 9 大考点，按清华第 5 版补齐报童、(s,S)、M/G/1、纳什均衡、参数规划、邮递员与匹配；新增分章零基础背诵提纲与 76 判断题。',
+      lsKeys: ['review_hub_yunchouxue_recite_v1', 'or_drill_v1', 'ycx_state']
     },
     {
       id: 'maogai', href: './maogai/', cat: 'theory', tier: 'core',
       name: '毛概（概论）', short: '毛概',
       date: '2026-12-31', start: '14:00', end: '16:00', week: '周四',
       room: '海韵教学楼 101',
-      tags: ['12/31 下午', '厦大 SPOC + 202410 思考题', '235 题 + 22 大题'],
-      desc: '已融入厦大官方 SPOC 题库、2019 真题卷与《思考题汇总 202410》（导论/第五章不考思考题）；含 15 道必背思考题模板、遮词自背与 235 道刷题库。',
-      lsKeys: ['review_hub_maogai_v1']
+      tags: ['12/31 下午', '分章背诵提纲', '202410 思考题 + 235 题'],
+      desc: '融入厦大官方 SPOC 题库、2019 真题卷与《思考题汇总 202410》（导论/第五章不考思考题）；内置零干扰分章背诵提纲、挖空自测、22 大题模板与 235 刷题库。',
+      lsKeys: ['review_hub_maogai_recite_v1', 'review_hub_maogai_v1']
+    },
+    {
+      id: 'clang', href: './clang/', cat: 'major', tier: 'core',
+      name: 'C程序设计基础', short: 'C 语言机考',
+      date: '2027-01-02', start: '16:00', end: '17:40', week: '周六',
+      room: '嘉庚五号楼（嘉五）R502 机房',
+      tags: ['1/2 闭卷机考', '17 题程序填空专练', '含第15周指针测 + 70 题'],
+      desc: '紧贴张丽丽老师 1–11 章大纲、第 13–14 周讲义、PTA14 与第 15 周 20 道指针随堂测；专攻程序填空失分点，配指针内存追踪动画、分章背诵提纲与 8 套 PTA 代码模板。',
+      lsKeys: ['review_hub_clang_recite_v1', 'review_hub_clang_v1']
     },
     {
       id: 'gaoshu1', href: './gaoshu1/', cat: 'math', tier: 'late',
       name: '微积分 I-1', short: '微积分 I-1',
       date: '2027-01-05', start: '08:00', end: '10:00', week: '周二',
       room: '海韵教学楼 204',
-      tags: ['1/5 压轴数学', '3 年厦大期末真题', '公式总卡 + 刷题'],
-      desc: '紧扣 2023–2025 三年厦大期末真题与大纲：极限/等价/泰勒、求导、中值定理构造辅助函数、不定/定积分与反常积分、面积体积应用。',
-      lsKeys: ['review_hub_gaoshu1_v1']
+      tags: ['1/5 压轴数学', '3 年厦大期末真题', '背诵提纲 + 45 题'],
+      desc: '紧扣 2023–2025 三年厦大期末真题与大纲（Ch.1–6）：极限/求导/中值定理/不定定积分/反常积分与旋转体几何应用；新增 55 条分章背诵提纲与公式总卡。',
+      lsKeys: ['review_hub_gaoshu1_recite_v1', 'review_hub_gaoshu1_v1']
     },
     {
       id: 'junli', href: './junli/', cat: 'theory', tier: 'late',
       name: '军事理论', short: '军事理论',
       date: '2027-01-06', start: '10:30', end: '12:30', week: '周三',
       room: '庄汉水楼（南强二）401',
-      tags: ['1/6 收官战', '2017–2025 厦大真题汇总', '38 名解 + 小结工坊 + 110 题'],
-      desc: '对齐厦大 100 分全主观卷（名解 20+简答 30+论述 30+20 分 700 字公开必考小结），含 2025 新增习近平强军思想、挖空背诵、写作字数工坊与 8 处新规勘误。',
-      lsKeys: ['review_hub_junli_v1']
+      tags: ['1/6 收官战', '2017–2025 厦大真题', '背诵提纲 + 小结工坊'],
+      desc: '对齐厦大 100 分全主观卷（38 实考名解 + 36 高频简答含 2025 习强军思想 + 8 论述 + 20 分 700 字公开必考小结工坊），内置 120 条分章背诵提纲与 8 处新规勘误。',
+      lsKeys: ['review_hub_junli_recite_v1', 'review_hub_junli_v1']
     }
   ];
 
@@ -389,8 +398,8 @@ footer{
       nextCd.textContent = nextCourse.isLive ? '正在考试中！' : `距开考 ${fmtDiff(nextCourse.sTs - now)}`;
       nextMeta.textContent = `${nextCourse.date}（${nextCourse.week}）${nextCourse.start}–${nextCourse.end} · ${nextCourse.room}`;
     } else {
-      nextName.textContent = '全部 8 门期末考已结束！';
-      nextCd.textContent = '🎉 寒假快乐';
+      nextName.textContent = '全部 9 门期末考已结束！';
+      nextCd.textContent = '寒假快乐';
       nextMeta.textContent = '所有课程均已完成考核，辛苦了！';
     }
   }

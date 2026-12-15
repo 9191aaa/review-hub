@@ -195,6 +195,7 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
 {
   ch: 5, id: 'eigen', title: '特征值与特征向量', src: '课件 5-2',
   idea: String.raw`
+<div class="ol-kira" style="margin:0 0 10px"><b>先听懂人话：</b>矩阵 $A$ 作用在空间上又拉又转，绝大多数向量乘完 $A$ 都被转歪了；唯独极少数特殊方向 $x\ne 0$，乘完 $A$ <b>方向不歪、只在原地伸缩 $\lambda$ 倍</b>（$Ax=\lambda x$）——这个“不歪的方向”叫<b>特征向量</b>，“伸缩的倍数”叫<b>特征值</b>。</div>
 <p><b>$A\xi=\lambda\xi$（$\xi\ne0$）</b>：$A$ 作用在 $\xi$ 上只是把它拉伸 $\lambda$ 倍，方向不变。</p>
 <p>$A\xi=\lambda\xi\Leftrightarrow(A-\lambda E)\xi=0$ 有非零解 ⇔ $|A-\lambda E|=0$。所以先解<b>特征方程</b>求 $\lambda$，再对每个 $\lambda$ 解齐次方程求 $\xi$。</p>
 <p><b>两条必背性质：</b>$\sum\lambda_i=\mathrm{tr}A$（对角元之和），$\prod\lambda_i=|A|$。由此：$A$ 可逆 ⇔ 0 不是特征值。</p>
@@ -242,6 +243,7 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
 {
   ch: 5, id: 'diag', title: '相似对角化与实对称矩阵', src: '课件 5-3、5-4',
   idea: String.raw`
+<div class="ol-kira" style="margin:0 0 10px"><b>先听懂人话：</b>把坐标系换成这组“不歪的特征向量”（按列排成 $P$），原来复杂的矩阵 $A$ 在新坐标下立刻变成只有对角线有数的 $\Lambda$——于是算 $A^{100}$ 瞬间变成 $P\Lambda^{100}P^{-1}$，只需把对角线数字各自算 100 次方！而<b>实对称矩阵</b>（$A^T=A$）最听话，永远存在一套<b>两两垂直的单位坐标系 $Q$</b>（$Q^{-1}=Q^T$）直接对角化。</div>
 <p><b>相似</b> $P^{-1}AP=B$：同一个线性变换在不同基下的矩阵。相似矩阵有相同的特征多项式、特征值、迹、行列式、秩。</p>
 <p><b>可对角化</b> ⇔ 有 $n$ 个线性无关的特征向量 ⇔ 每个特征值的“几何重数”（基础解系个数 $n-R(A-\lambda E)$）等于代数重数。有 $n$ 个不同特征值则必可对角化。</p>
 <p>此时 $P=(\xi_1,\dots,\xi_n)$，$P^{-1}AP=\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$，<b>$\xi_i$ 与 $\lambda_i$ 顺序一一对应</b>。用处：$A^n=P\Lambda^nP^{-1}$。</p>
@@ -298,6 +300,7 @@ $$b_k=a_k-\sum_{j&lt;k}\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad e_k=\frac{b_k}{\|b_
 {
   ch: 5, id: 'quadform', title: '二次型与正定性', src: '课件 5-5、5-6',
   idea: String.raw`
+<div class="ol-kira" style="margin:0 0 10px"><b>先听懂人话：</b>二次型就是带着交叉项 $x_ix_j$ 的“歪椭圆 / 双曲面”；<b>化标准形 = 换一套坐标轴把交叉项全消掉，只留纯平方和</b>（正交变换 = 纯旋转不形变，系数恰好就是特征值 $\lambda_i$；配方法 = 允许拉扯坐标系、胜在手算快）。<b>正定</b>的意思最直观：无论非零向量 $x$ 往哪个方向走，碗口永远严格朝上（$f(x)\gt 0 \iff$ 特征值全 $\gt 0 \iff$ 各阶顺序主子式全 $\gt 0$）。</div>
 <p><b>二次型 $f=x^TAx$</b>，$A$ 必须<b>对称</b>：$x_ix_j$（$i\ne j$）项的系数要<b>平分</b>到 $a_{ij}$ 和 $a_{ji}$。例如 $x_1^2+6x_1x_2+2x_2^2$ 的矩阵是 $\begin{pmatrix}1&3\\3&2\end{pmatrix}$。</p>
 <p>做可逆线性替换 $x=Cy$，$f=y^T(C^TAC)y$。$C^TAC$ 叫与 $A$ <b>合同</b>。目标是化成只有平方项的<b>标准形</b>。</p>
 <p><b>两种化法：</b></p>

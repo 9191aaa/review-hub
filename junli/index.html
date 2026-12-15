@@ -159,6 +159,7 @@ td.mono{font-family:var(--font-num); font-variant-numeric:tabular-nums; white-sp
 .statbox .sl{font-size:.8rem; color:var(--muted)}
 .pbar{height:10px; background:var(--basic); border:1px solid var(--line); border-radius:999px; overflow:hidden; display:flex}
 .pbar .seg-ok{background:var(--plus); height:100%; transition:width .25s ease}
+.pbar .seg-warn{background:var(--warn); height:100%; transition:width .25s ease}
 .pbar .seg-no{background:var(--minus); height:100%; transition:width .25s ease}
 
 /* stepper */
@@ -205,8 +206,10 @@ td.mono{font-family:var(--font-num); font-variant-numeric:tabular-nums; white-sp
 .pill.no{background:var(--minus-soft); border-color:var(--minus); color:var(--minus); font-weight:600}
 .pill.tp{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600}
 .pill.hot{background:var(--minus-soft); border-color:var(--minus); color:var(--minus); font-weight:600}
+.pill.warn{background:var(--warn-soft); border-color:var(--warn); color:var(--warn); font-weight:600}
 .mark{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .mark .mk-ok.on{background:var(--plus-soft); border-color:var(--plus); color:var(--plus); font-weight:700}
+.mark .mk-warn.on{background:var(--warn-soft); border-color:var(--warn); color:var(--warn); font-weight:700}
 .mark .mk-no.on{background:var(--minus-soft); border-color:var(--minus); color:var(--minus); font-weight:700}
 details.ansbox{border:1px dashed var(--line); border-radius:8px; padding:10px 14px; background:var(--bg)}
 details.ansbox summary{cursor:pointer; color:var(--accent); font-weight:600; list-style:none}
@@ -222,6 +225,210 @@ textarea.draft{
 }
 textarea.draft:focus{outline:2px solid var(--accent); outline-offset:1px}
 
+/* 背诵提纲（分章政治手册风 + 抽卡自测，无装饰emoji） */
+.ol-topcard{gap:12px}
+.ol-headbar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.ol-seg{
+  display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--bg);
+}
+.ol-seg button{
+  border:none; border-radius:0; min-height:36px; padding:5px 14px; font-size:.9rem; font-weight:500;
+  background:transparent; color:var(--muted);
+}
+.ol-seg button + button{border-left:1px solid var(--line)}
+.ol-seg button.on{background:var(--accent); color:#fff; font-weight:600}
+:root[data-theme="dark"] .ol-seg button.on{color:#11141B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ol-seg button.on{color:#11141B}}
+.ol-tools{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.ol-tools button{min-height:34px; padding:4px 11px; font-size:.86rem}
+.ol-tools button.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600}
+.ol-chnav{
+  display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  border-top:1px solid var(--grid); padding-top:10px;
+}
+.ol-chnav button{
+  min-height:32px; padding:3px 10px; font-size:.84rem; border-radius:6px;
+}
+.ol-chnav button.on{
+  background:var(--ink); border-color:var(--ink); color:var(--paper); font-weight:600;
+}
+.ol-thinbar{height:5px; background:var(--basic); border-radius:999px; overflow:hidden; display:flex}
+.ol-thinbar .seg-ok{background:var(--plus); height:100%; transition:width .25s ease}
+.ol-thinbar .seg-warn{background:var(--warn); height:100%; transition:width .25s ease}
+.ol-thinbar .seg-no{background:var(--minus); height:100%; transition:width .25s ease}
+.outline-chapter{gap:16px}
+.ol-ch-head{
+  display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;
+  border-bottom:1.5px solid var(--ink); padding-bottom:8px;
+}
+.ol-ch-head h2{font-size:1.22rem; letter-spacing:.01em}
+.ol-ch-meta{font-size:.82rem; color:var(--muted); font-family:var(--font-num)}
+.ol-part{display:flex; flex-direction:column; gap:10px}
+.ol-subhead{
+  font-size:.98rem; font-weight:700; color:var(--ink);
+  border-left:3px solid var(--accent); padding:1px 0 1px 10px;
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+}
+.ol-subhead .subcnt{font-size:.8rem; font-weight:500; color:var(--muted); font-family:var(--font-num)}
+.ol-list{display:flex; flex-direction:column}
+.ol-item{
+  padding:11px 0; border-bottom:1px solid var(--grid);
+  display:flex; flex-direction:column; gap:6px; min-width:0;
+}
+.ol-item:first-child{padding-top:4px}
+.ol-item:last-child{border-bottom:none; padding-bottom:2px}
+.ol-item-head{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+}
+.ol-item-title{
+  display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; min-width:0; flex:1;
+  font-weight:700; font-size:.98rem; line-height:1.5; color:var(--ink);
+}
+.ol-tag{
+  display:inline-block; font-size:.73rem; font-weight:600; line-height:1.45;
+  padding:0 6px; border-radius:3px; border:1px solid var(--line);
+  color:var(--muted); background:var(--bg); white-space:nowrap; font-family:var(--font-num);
+}
+.ol-tag.hot{border-color:var(--minus); color:var(--minus); background:var(--minus-soft)}
+.ol-tag.new{border-color:var(--warn); color:var(--warn); background:var(--warn-soft)}
+.ol-tag.tp{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.ol-chk{
+  flex:0 0 auto; min-height:28px; padding:2px 9px; font-size:.78rem; border-radius:4px;
+  color:var(--muted); background:transparent; border:1px solid var(--line); line-height:1.3;
+}
+.ol-chk:hover{border-color:var(--plus); color:var(--plus)}
+.ol-chk.on{
+  color:var(--plus); border-color:var(--plus); background:var(--plus-soft); font-weight:600;
+}
+.ol-def{line-height:1.78; color:var(--ink); word-break:break-word}
+.ol-kw-hl{font-weight:700; color:var(--accent); text-decoration:underline; text-decoration-color:var(--accent-soft); text-decoration-thickness:2px; text-underline-offset:3px}
+.ol-subnote{font-size:.8rem; color:var(--muted)}
+.ol-memo{
+  font-size:.87rem; color:var(--accent); background:var(--bg);
+  border-left:2px solid var(--accent); padding:4px 10px; border-radius:0 4px 4px 0;
+}
+.ol-pts{display:flex; flex-direction:column; gap:4px; padding-left:2px}
+.ol-pt-line{line-height:1.72; word-break:break-word}
+.ol-pt-line b{color:var(--ink); font-weight:700}
+.ol-essay-rows{display:flex; flex-direction:column; gap:6px}
+.ol-essay-row{
+  background:var(--bg); border-left:2px solid var(--line); padding:6px 10px;
+  border-radius:0 4px 4px 0; line-height:1.7; word-break:break-word;
+}
+.ol-essay-row.r-theory{border-left-color:var(--accent)}
+.ol-essay-row.r-case{border-left-color:var(--warn)}
+.ol-essay-row.r-action{border-left-color:var(--plus)}
+.ol-essay-label{font-weight:700; color:var(--accent); margin-right:4px}
+.ol-essay-row.r-case .ol-essay-label{color:var(--warn)}
+.ol-essay-row.r-action .ol-essay-label{color:var(--plus)}
+.ol-rule-old{font-size:.85rem; color:var(--muted); text-decoration:line-through}
+.ol-group-label{
+  font-size:.86rem; font-weight:700; color:var(--muted); letter-spacing:.03em;
+  padding:4px 0 2px; border-bottom:1px dashed var(--line);
+}
+.outline-chapter .cloze.masked{
+  background:var(--basic); color:transparent; border:1px solid var(--line);
+  border-bottom:2px solid var(--ink); border-radius:3px; padding:0 6px;
+}
+.outline-chapter .cloze.masked:hover{border-color:var(--accent); background:var(--accent-soft)}
+
+/* 抽卡自测（副模式，无装饰emoji） */
+.recite-meta-row{
+  display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:.85rem; color:var(--muted);
+}
+.recite-toolbar{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+}
+.recite-toolbar-group{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.flashcard{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:10px;
+  padding:20px 20px; display:flex; flex-direction:column; gap:14px; min-width:0;
+  cursor:pointer; transition:border-color .15s ease, background .15s ease;
+}
+.flashcard:hover{border-color:var(--accent)}
+.flashcard.flipped{border-color:var(--accent)}
+.fc-top{
+  display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.fc-badges{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.fc-pos{font-family:var(--font-num); font-size:.84rem; color:var(--muted); white-space:nowrap}
+.fc-q{
+  font-family:var(--font-display); font-size:1.22rem; font-weight:700; line-height:1.5;
+  color:var(--ink); word-break:break-word;
+}
+.fc-sub{font-size:.84rem; color:var(--muted)}
+.fc-hintbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.fc-hintbox{
+  border:1px dashed var(--warn); background:var(--warn-soft); border-radius:8px;
+  padding:9px 12px; font-size:.9rem; color:var(--ink);
+}
+.fc-hintbox b{color:var(--warn)}
+.fc-tap-prompt{
+  border:1px dashed var(--line); background:var(--bg); border-radius:8px;
+  padding:12px 14px; text-align:center; color:var(--muted); font-size:.9rem; font-weight:500;
+}
+.fc-ans{
+  border-top:1px dashed var(--line); padding-top:14px;
+  display:flex; flex-direction:column; gap:10px; cursor:default;
+}
+.fc-ans-head{
+  display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:.84rem; color:var(--accent); font-weight:700;
+}
+.recite-hl{
+  background:var(--accent-soft); color:var(--accent); font-weight:700;
+  padding:1px 5px; border-radius:4px;
+}
+.recite-short-list{display:flex; flex-direction:column; gap:8px}
+.recite-short-item{
+  background:var(--bg); border:1px solid var(--grid); border-radius:8px;
+  padding:8px 11px; line-height:1.68; word-break:break-word;
+}
+.recite-short-item b, .recite-pt{color:var(--accent); font-weight:700}
+.recite-essay-seg{
+  background:var(--bg); border:1px solid var(--line); border-radius:8px;
+  padding:10px 12px; display:flex; flex-direction:column; gap:4px; line-height:1.68; word-break:break-word;
+}
+.recite-essay-seg.seg-theory{border-left:3px solid var(--accent)}
+.recite-essay-seg.seg-case{border-left:3px solid var(--warn)}
+.recite-essay-seg.seg-action{border-left:3px solid var(--plus)}
+.recite-seg-title{font-size:.82rem; font-weight:700; color:var(--muted)}
+.recite-rule-diff{display:flex; flex-direction:column; gap:8px}
+.fc-actions{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;
+}
+.fc-actions button{
+  min-height:48px; padding:9px 8px; border-radius:8px; font-weight:700;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  line-height:1.25; text-align:center;
+}
+.fc-actions button .sub{font-size:.76rem; font-weight:500; opacity:.9}
+.fc-actions .btn-again{
+  border-color:var(--minus); background:var(--minus-soft); color:var(--minus);
+}
+.fc-actions .btn-again:hover{border-color:var(--minus); filter:brightness(.97)}
+.fc-actions .btn-hard{
+  border-color:var(--warn); background:var(--warn-soft); color:var(--warn);
+}
+.fc-actions .btn-hard:hover{border-color:var(--warn); filter:brightness(.97)}
+.fc-actions .btn-mastered{
+  border-color:var(--plus); background:var(--plus-soft); color:var(--plus);
+}
+.fc-actions .btn-mastered:hover{border-color:var(--plus); filter:brightness(.97)}
+.fc-navrow{
+  display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.fc-notice{
+  font-size:.85rem; color:var(--accent); background:var(--accent-soft);
+  border-radius:6px; padding:6px 10px; text-align:center; font-weight:500;
+}
+.kbd-hint{font-size:.8rem; color:var(--muted); text-align:center}
+.recite-done-box{
+  text-align:center; padding:24px 16px; display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.recite-done-box h3{font-family:var(--font-display); font-size:1.24rem}
+
 @media (max-width:720px){
   .kgrid{grid-template-columns:minmax(0,1fr)}
   .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -232,11 +439,21 @@ textarea.draft:focus{outline:2px solid var(--accent); outline-offset:1px}
   .prow{flex-direction:column; align-items:flex-start}
   th,td{padding:6px 8px; font-size:.87rem}
   .stepper,.quiz{padding:11px}
+  .flashcard{padding:15px 13px}
+  .fc-q{font-size:1.08rem}
+  .fc-actions{gap:6px}
+  .fc-actions button{min-height:48px; padding:8px 4px; font-size:.88rem}
+  .fc-actions button .sub{font-size:.72rem}
+  .kbd-hint{display:none}
+  .ol-ch-head h2{font-size:1.1rem}
 }
 @media print{
-  nav.lessons, .topbar button, .backlink, .no-print{display:none!important}
-  body{background:#fff; color:#000; padding:0}
+  nav.lessons, .topbar button, .backlink, .no-print, .ol-topcard, .ol-chk, .fc-actions, .kbd-hint{display:none!important}
+  body{background:#fff; color:#000; padding:0; font-size:13.5px; line-height:1.6}
   section.card{border:1px solid #bbb; break-inside:avoid}
+  section.outline-chapter{border:none; border-radius:0; padding:6px 0; break-inside:auto}
+  .ol-item{break-inside:avoid; padding:7px 0}
+  .outline-chapter .cloze.masked{background:#eee!important; color:transparent!important; border:1px solid #999!important; border-bottom:1.5px solid #000!important}
 }
 </style>
 </head>
@@ -266,8 +483,9 @@ if (!B) {
   document.getElementById('view').innerHTML = '<section class="card"><p class="neg">题库脚本 bank.js 加载失败，请确认 bank.js 与 index.html 位于同一目录。</p></section>';
   return;
 }
-const { MODULES, TERMS, SHORT_ANS, LONG_ESSAYS, DRILLS, LEGACY_DIFF, LAWS, DATES, NUMS, VERSES } = B;
+const { MODULES, TERMS, SHORT_ANS, LONG_ESSAYS, DRILLS, LEGACY_DIFF, LAWS, DATES, NUMS, VERSES, SUMMARY_TIPS = [] } = B;
 const STORE_KEY = 'review_hub_junli_v1';
+const RECITE_STORE_KEY = 'review_hub_junli_recite_v1';
 const THEME_KEY = 'review_hub_junli_theme';
 
 /* ---------- 持久化状态（完全兼容旧版 review_hub_junli_v1 字段） ---------- */
@@ -291,6 +509,36 @@ function loadState() {
 let STATE = loadState();
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+
+/* ---------- 背诵提纲独立持久化状态（绝不影响 review_hub_junli_v1） ---------- */
+function loadReciteState() {
+  try {
+    const raw = localStorage.getItem(RECITE_STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      const legacyCloze = p.mode === 'cloze';
+      return {
+        marks: (p.marks && typeof p.marks === 'object') ? p.marks : {},
+        cat: ['all','terms','short','essay','rules'].includes(p.cat) ? p.cat : 'terms',
+        mode: p.mode === 'flashcard' ? 'flashcard' : 'outline',
+        outlineChapter: ['all','m1','m2','m3','m4','m5','s6'].includes(p.outlineChapter) ? p.outlineChapter : 'all',
+        outlineCloze: typeof p.outlineCloze === 'boolean' ? p.outlineCloze : legacyCloze,
+        outlineHighOnly: Boolean(p.outlineHighOnly),
+        onlyUnmastered: Boolean(p.onlyUnmastered),
+        sortMode: (p.sortMode === 'shuffle' || p.sortMode === 'freq') ? p.sortMode : 'freq'
+      };
+    }
+  } catch (e) {}
+  return {
+    marks: {}, cat: 'terms', mode: 'outline',
+    outlineChapter: 'all', outlineCloze: false, outlineHighOnly: false,
+    onlyUnmastered: false, sortMode: 'freq'
+  };
+}
+let RECITE_STATE = loadReciteState();
+function saveReciteState() {
+  try { localStorage.setItem(RECITE_STORE_KEY, JSON.stringify(RECITE_STATE)); } catch (e) {}
 }
 
 /* ---------- 主题切换 ---------- */
@@ -324,6 +572,36 @@ function renderClozeText(raw, masked) {
     return '<span class="cloze' + (masked ? ' masked' : '') + '" title="点击切换显隐">' + inner + '</span>';
   });
 }
+function renderHighlightText(raw) {
+  const safe = esc(raw);
+  return safe.replace(/\[\[([^\]]+)\]\]/g, (_, inner) => {
+    return '<span class="recite-hl">' + inner + '</span>';
+  });
+}
+function renderOutlineDefText(raw, cloze) {
+  if (cloze) return renderClozeText(raw, true);
+  const safe = esc(raw);
+  return safe.replace(/\[\[([^\]]+)\]\]/g, (_, inner) => {
+    return '<span class="ol-kw-hl">' + inner + '</span>';
+  });
+}
+function htmlBoldToCloze(htmlStr, masked, fallbackWhole) {
+  const cls = 'cloze' + (masked ? ' masked' : '');
+  const str = String(htmlStr || '');
+  if (/<b>[^<]+<\/b>/i.test(str)) {
+    return str.replace(/<b>([^<]+)<\/b>/gi, (_, inner) => {
+      return '<span class="' + cls + '" title="点击切换显隐">' + inner + '</span>';
+    });
+  }
+  if (fallbackWhole && str.trim()) {
+    const m = str.match(/^(\d+\.\s*(?:是)?)(.+)$/);
+    if (m) {
+      return m[1] + '<span class="' + cls + '" title="点击切换显隐">' + m[2] + '</span>';
+    }
+    return '<span class="' + cls + '" title="点击切换显隐">' + str + '</span>';
+  }
+  return str;
+}
 function countChineseAndChars(str) {
   return str.replace(/\s+/g, '').length;
 }
@@ -335,9 +613,330 @@ function typeName(t) {
   return '简答';
 }
 
+/* ---------- 背诵提纲与抽卡自测统一卡组（动态组装自 bank.js，零装饰emoji） ---------- */
+const DIFF_MOD_MAP = [1, 1, 1, 1, 1, 2, 1, 2];
+const LAW_MOD_MAP = [1, 1, 1, 1, 2, 2, 1];
+const LAW_HIGH_SET = new Set([0, 1, 2, 4]);
+const NUM_MOD_MAP = [6, 2, 2, 2, 2, 3, 5, 5, 5, 5];
+const DATE_MOD_MAP = [3, 3, 1, 5, 5, 4, 5, 2, 1, 1, 3];
+const DATE_HIGH_SET = new Set([0, 1, 5, 7, 8, 9, 10]);
+
+const OUTLINE_CHAPTERS = [
+  { id: 'all', mod: 0, label: '全部模块', title: '全部模块' },
+  { id: 'm1', mod: 1, label: '一、绪论与国防', title: '模块一　绪论（军事科学）与中国国防' },
+  { id: 'm2', mod: 2, label: '二、国安与格局', title: '模块二　国家安全形势与国际战略格局' },
+  { id: 'm3', mod: 3, label: '三、军事思想', title: '模块三　军事思想（习近平强军思想·毛泽东·孙子）' },
+  { id: 'm4', mod: 4, label: '四、信息化战争', title: '模块四　现代战争（信息化战争与智能化趋势）' },
+  { id: 'm5', mod: 5, label: '五、信息化装备', title: '模块五　信息化装备（平台·电子信息·精确制导）' },
+  { id: 's6', mod: 6, label: '六、论述与小结', title: '第六部分　15分论述母题骨架与20分小结提纲' }
+];
+
+function buildReciteDeck() {
+  const deck = [];
+
+  /* 1. 实考高频名解 (38)：按 2017–2024 真实考频降序 */
+  TERMS.map((t, idx) => ({ t, idx }))
+    .sort((a, b) => (b.t.freq - a.t.freq) || (a.idx - b.idx))
+    .forEach(({ t, idx }) => {
+      const isNew = t.years.includes('2025');
+      const kwCount = (t.def.match(/\[\[/g) || []).length;
+      deck.push({
+        id: 'r_term_' + t.id,
+        cat: 'terms',
+        catLabel: '名词解释',
+        mod: t.mod,
+        isHigh: isNew || t.freq >= 3 || t.years.includes('新热点'),
+        priority: 100 + t.freq * 10 - idx * 0.01,
+        catOrder: idx,
+        freq: t.freq,
+        isNew,
+        badgeText: isNew ? '2025新增' : (t.freq >= 3 ? ('考' + t.freq + '次') : (t.freq === 2 ? '考2次' : '考1次/提纲')),
+        badgeCls: isNew ? 'new' : (t.freq >= 3 ? 'hot' : (t.freq === 2 ? 'tp' : '')),
+        term: t.term,
+        years: t.years,
+        front: '名词解释：' + t.term,
+        sub: '真题年份：' + t.years + ' · ' + MODULES[t.mod - 1].short,
+        hint: '模块：' + MODULES[t.mod - 1].short + ' · 含 ' + kwCount + ' 处核心采分词（先默背教材原句，再翻卡核对高亮词）',
+        rawDef: t.def
+      });
+    });
+
+  /* 2. 必考简答 (36)：置顶 2025 新增习近平强军思想，其余按考频降序 */
+  SHORT_ANS.map((s, idx) => ({ s, idx, isNew: s.years.includes('2025') }))
+    .sort((a, b) => ((b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)) || (b.s.freq - a.s.freq) || (a.idx - b.idx))
+    .forEach(({ s, idx, isNew }, sortedIdx) => {
+      deck.push({
+        id: 'r_short_' + s.id,
+        cat: 'short',
+        catLabel: '高频简答',
+        mod: s.mod,
+        isHigh: isNew || s.freq >= 3,
+        priority: (isNew ? 220 : 100) + s.freq * 10 - sortedIdx * 0.01,
+        catOrder: sortedIdx,
+        freq: s.freq,
+        isNew,
+        badgeText: isNew ? '2025新增必考' : ('考' + s.freq + '次'),
+        badgeCls: isNew ? 'new' : (s.freq >= 4 ? 'hot' : 'tp'),
+        years: s.years,
+        front: s.title,
+        sub: '考情标注：' + s.years + ' · ' + MODULES[s.mod - 1].short,
+        hint: '口诀骨架：' + s.kw,
+        kw: s.kw,
+        ans: s.ans
+      });
+    });
+
+  /* 3. 8 大论述母题骨架 */
+  LONG_ESSAYS.forEach((l, idx) => {
+    const parts = String(l.template || '').split('<br>');
+    const rawSeg2 = (parts.find(p => p.trim().startsWith('②')) || '').replace(/^②\s*/, '');
+    const rawSeg3 = (parts.find(p => p.trim().startsWith('③')) || '').replace(/^③\s*/, '');
+    deck.push({
+      id: 'r_essay_' + l.id,
+      cat: 'essay',
+      catLabel: '论述母题',
+      mod: 6,
+      group: l.group,
+      isHigh: true,
+      priority: 135 - idx * 0.1,
+      catOrder: idx,
+      freq: 0,
+      isNew: false,
+      badgeText: l.group.includes('A') ? '15分·母题池A' : '15分·母题池B',
+      badgeCls: 'hot',
+      front: l.title,
+      sub: '历年真题热点：' + l.realCases,
+      hint: '三段速背骨架：① 教材核心理论(约250字) → ② 热点结合拆解(约250字) → ③ 对策建议(约150字)｜真题热点：' + l.realCases,
+      theory: l.theory,
+      seg2: rawSeg2,
+      seg3: rawSeg3,
+      realCases: l.realCases
+    });
+  });
+
+  /* 4. 2024 新规防坑 + 20分小结三段要点 + 高频数字法规日期 */
+  let ruleIdx = 0;
+  LEGACY_DIFF.forEach((r, idx) => {
+    deck.push({
+      id: 'r_rule_diff_' + (idx + 1),
+      cat: 'rules',
+      subType: 'diff',
+      catLabel: '2024新规防坑',
+      mod: DIFF_MOD_MAP[idx] || 1,
+      isHigh: true,
+      priority: 128 - ruleIdx * 0.05,
+      catOrder: ruleIdx++,
+      freq: 0,
+      isNew: true,
+      badgeText: '2024新规防坑',
+      badgeCls: 'new',
+      topic: r[0],
+      front: '【2024新规防坑】「' + r[0] + '」的现行权威正解是什么？',
+      sub: '防踩旧资料/网传题库错印雷区',
+      hint: '旧资料常见错印或过时写法：' + r[1],
+      oldText: r[1],
+      newHtml: r[2]
+    });
+  });
+  SUMMARY_TIPS.forEach((st) => {
+    deck.push({
+      id: 'r_rule_' + st.id,
+      cat: 'rules',
+      subType: 'summary',
+      catLabel: '20分小结',
+      mod: 6,
+      isHigh: true,
+      priority: 127 - ruleIdx * 0.05,
+      catOrder: ruleIdx++,
+      freq: 0,
+      isNew: true,
+      badgeText: '20分必考小结',
+      badgeCls: 'hot',
+      topic: st.title,
+      front: st.title,
+      sub: st.hint,
+      hint: '公开必考 20 分（≥700字），牢记三段字数分配与三大红线禁忌',
+      rawDef: st.def
+    });
+  });
+  LAWS.forEach((r, idx) => {
+    deck.push({
+      id: 'r_rule_law_' + (idx + 1),
+      cat: 'rules',
+      subType: 'law',
+      catLabel: '核心法规',
+      mod: LAW_MOD_MAP[idx] || 1,
+      isHigh: LAW_HIGH_SET.has(idx),
+      priority: 112 - ruleIdx * 0.05,
+      catOrder: ruleIdx++,
+      freq: 0,
+      isNew: false,
+      badgeText: '核心法规',
+      badgeCls: 'tp',
+      topic: r[0],
+      front: '【高频法规】' + r[0] + ' 的修订/施行时间与核心考点？',
+      sub: '核心国防与国家安全法律法规',
+      hint: '记住首颁/最新修订施行年份 + 最爱考核心条款',
+      dateHtml: r[1],
+      clauseHtml: r[2]
+    });
+  });
+  NUMS.forEach((r, idx) => {
+    deck.push({
+      id: 'r_rule_num_' + (idx + 1),
+      cat: 'rules',
+      subType: 'num',
+      catLabel: '高频数字',
+      mod: NUM_MOD_MAP[idx] || 1,
+      isHigh: true,
+      priority: 108 - ruleIdx * 0.05,
+      catOrder: ruleIdx++,
+      freq: 0,
+      isNew: false,
+      badgeText: '硬核数字',
+      badgeCls: 'tp',
+      topic: r[1],
+      front: '【高频数字】「' + r[1] + '」对应的核心数字与防错要点？',
+      sub: '卷面与客观题必背硬核数字',
+      hint: '防错提示：' + r[2],
+      numText: r[0],
+      tipText: r[2]
+    });
+  });
+  DATES.forEach((r, idx) => {
+    deck.push({
+      id: 'r_rule_date_' + (idx + 1),
+      cat: 'rules',
+      subType: 'date',
+      catLabel: '必背日期',
+      mod: DATE_MOD_MAP[idx] || 1,
+      isHigh: DATE_HIGH_SET.has(idx),
+      priority: 104 - ruleIdx * 0.05,
+      catOrder: ruleIdx++,
+      freq: 0,
+      isNew: false,
+      badgeText: '重要时间轴',
+      badgeCls: 'tp',
+      topic: r[1],
+      front: '【必背日期】「' + r[1] + '」对应的准确时间与考场关键点？',
+      sub: '必背纪念日与重大历史时间轴',
+      hint: '年份开头提示：' + String(r[0]).slice(0, 4) + '…',
+      dateText: r[0],
+      keyText: r[2]
+    });
+  });
+
+  return deck;
+}
+
+const RECITE_DECK = buildReciteDeck();
+const RECITE_BY_ID = {};
+RECITE_DECK.forEach(c => { RECITE_BY_ID[c.id] = c; });
+
+const RECITE_CATS = [
+  { id: 'all', label: '全部必背' },
+  { id: 'terms', label: '实考高频名解' },
+  { id: 'short', label: '必考简答' },
+  { id: 'essay', label: '论述母题骨架' },
+  { id: 'rules', label: '新规·小结·数字法规' }
+];
+
+const reciteSession = {
+  queue: [],
+  pos: 0,
+  flipped: false,
+  hintOpen: false,
+  requeued: {},
+  confirmReset: false,
+  lastNotice: ''
+};
+
+function getOutlineItems(chId, highOnly) {
+  const ch = OUTLINE_CHAPTERS.find(c => c.id === chId);
+  const modNum = ch ? ch.mod : 0;
+  return RECITE_DECK.filter(c => {
+    if (modNum && c.mod !== modNum) return false;
+    if (highOnly && !c.isHigh) return false;
+    return true;
+  });
+}
+
+function getOutlineStats(chId, highOnly) {
+  const list = getOutlineItems(chId, highOnly);
+  let mastered = 0, hard = 0, again = 0;
+  list.forEach(c => {
+    const st = RECITE_STATE.marks[c.id];
+    if (st === 'mastered') mastered++;
+    else if (st === 'hard') hard++;
+    else if (st === 'again') again++;
+  });
+  const total = list.length;
+  const pct = total ? Math.round((mastered / total) * 100) : 0;
+  const pctHard = total ? Math.round((hard / total) * 100) : 0;
+  const pctAgain = total ? Math.round((again / total) * 100) : 0;
+  return { total, mastered, hard, again, unseen: total - mastered - hard - again, pct, pctHard, pctAgain };
+}
+
+function getRecitePool(catId, onlyUnmastered) {
+  let list = catId === 'all' ? RECITE_DECK.slice() : RECITE_DECK.filter(c => c.cat === catId);
+  if (onlyUnmastered) {
+    list = list.filter(c => RECITE_STATE.marks[c.id] !== 'mastered');
+  }
+  return list;
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+function sortReciteCards(list, catId, sortMode) {
+  if (sortMode === 'shuffle') return shuffleArray(list);
+  const copy = list.slice();
+  if (catId === 'all') {
+    copy.sort((a, b) => b.priority - a.priority);
+  } else {
+    copy.sort((a, b) => a.catOrder - b.catOrder);
+  }
+  return copy;
+}
+
+function rebuildReciteQueue() {
+  const pool = getRecitePool(RECITE_STATE.cat, RECITE_STATE.onlyUnmastered);
+  const ordered = sortReciteCards(pool, RECITE_STATE.cat, RECITE_STATE.sortMode);
+  reciteSession.queue = ordered.map(c => c.id);
+  reciteSession.pos = 0;
+  reciteSession.flipped = false;
+  reciteSession.hintOpen = false;
+  reciteSession.requeued = {};
+  reciteSession.lastNotice = '';
+}
+rebuildReciteQueue();
+
+function getReciteStats(catId) {
+  const allInCat = getRecitePool(catId, false);
+  let mastered = 0, hard = 0, again = 0;
+  allInCat.forEach(c => {
+    const st = RECITE_STATE.marks[c.id];
+    if (st === 'mastered') mastered++;
+    else if (st === 'hard') hard++;
+    else if (st === 'again') again++;
+  });
+  const total = allInCat.length;
+  const pct = total ? Math.round((mastered / total) * 100) : 0;
+  const pctHard = total ? Math.round((hard / total) * 100) : 0;
+  const pctAgain = total ? Math.round((again / total) * 100) : 0;
+  return { total, mastered, hard, again, unseen: total - mastered - hard - again, pct, pctHard, pctAgain };
+}
+
 /* ---------- 路由与交互状态 ---------- */
 const TABS = [
   { id: 'home', label: '🗺 考纲与地图' },
+  { id: 'recite', label: '背诵提纲' },
   { id: 'm1', label: '1. 绪论与国防' },
   { id: 'm2', label: '2. 国安与格局' },
   { id: 'm3', label: '3. 军事思想' },
@@ -430,8 +1029,10 @@ function renderHome() {
   html += '</div>';
   html += '<div><div style="display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin-bottom:4px"><span>全站综合通关进度（含名解/简答/论述/题库，另：700字小结草稿当前 <b class="' + (draftLen >= 700 ? 'ok' : 'neg') + '">' + draftLen + '</b> 字）</span><span class="num">' + pctOk + '%</span></div>';
   html += '<div class="pbar"><div class="seg-ok" style="width:' + pctOk + '%"></div><div class="seg-no" style="width:' + pctNo + '%"></div></div></div>';
+  const rs = getReciteStats('all');
   html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
-  html += '<button type="button" class="primary" id="goTermsBtn">🏷 先背 38 个实考名词解释</button>';
+  html += '<button type="button" class="primary" id="goReciteBtn">背诵提纲（已背 ' + rs.mastered + '/' + rs.total + '）</button>';
+  html += '<button type="button" id="goTermsBtn">🏷 先背 38 个实考名词解释</button>';
   html += '<button type="button" id="goShortBtn">⚡ 冲刺 36 简答 + 8 论述</button>';
   html += '<button type="button" id="goSummaryBtn">✍ 提前写好 700 字小结(20分)</button>';
   html += '<button type="button" id="goDrillBtn">✎ 刷 110 题综合题库</button>';
@@ -469,6 +1070,7 @@ function renderHome() {
 
   viewEl.innerHTML = html;
   viewEl.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.go)));
+  document.getElementById('goReciteBtn').addEventListener('click', () => switchTab('recite'));
   document.getElementById('goTermsBtn').addEventListener('click', () => switchTab('terms'));
   document.getElementById('goShortBtn').addEventListener('click', () => { essaySubTab = 'short'; switchTab('essay'); });
   document.getElementById('goSummaryBtn').addEventListener('click', () => { essaySubTab = 'summary'; switchTab('essay'); });
@@ -1097,9 +1699,705 @@ function renderSheetView() {
   if (pBtn) pBtn.addEventListener('click', () => { if (typeof window.print === 'function') window.print(); });
 }
 
+/* ---------- 视图 7：背诵提纲（分章讲义体提纲 + 抽卡自测，零装饰emoji） ---------- */
+function formatEssayStageHtml(rawHtml, isCloze, masked) {
+  const cleaned = String(rawHtml || '').replace(/<b>(第[一二三]段[^<]*)<\/b>/g, '$1');
+  if (!isCloze) return cleaned;
+  if (/<b>[^<]+<\/b>/i.test(cleaned)) {
+    return htmlBoldToCloze(cleaned, masked, false);
+  }
+  const idx = cleaned.indexOf('：');
+  const cls = 'cloze' + (masked ? ' masked' : '');
+  if (idx >= 0 && idx < cleaned.length - 1) {
+    return cleaned.slice(0, idx + 1) + '<span class="' + cls + '" title="点击切换显隐">' + cleaned.slice(idx + 1) + '</span>';
+  }
+  return '<span class="' + cls + '" title="点击切换显隐">' + cleaned + '</span>';
+}
+
+function renderReciteAnswerBody(card, isCloze, masked) {
+  if (card.cat === 'terms') {
+    const content = isCloze ? renderClozeText(card.rawDef, masked) : renderHighlightText(card.rawDef);
+    return '<div class="calc"><p>' + content + '</p></div>';
+  }
+  if (card.cat === 'short') {
+    let out = '';
+    if (!isCloze) {
+      out += '<div class="dim" style="font-size:.82rem">厦大评分标准：<b style="color:var(--accent)">基本观点 3分（加粗）</b> + 简要说明 2分（展开句）</div>';
+    }
+    out += '<div class="recite-short-list">';
+    card.ans.forEach(line => {
+      const body = isCloze ? htmlBoldToCloze(line, masked, true) : line;
+      out += '<div class="recite-short-item">' + body + '</div>';
+    });
+    out += '</div>';
+    out += '<div class="essay-kw">口诀骨架：' + esc(card.kw) + '</div>';
+    return out;
+  }
+  if (card.cat === 'essay') {
+    const t1 = isCloze ? htmlBoldToCloze(card.theory, masked, true) : card.theory;
+    const t2 = formatEssayStageHtml(card.seg2, isCloze, masked);
+    const t3 = formatEssayStageHtml(card.seg3, isCloze, masked);
+    let out = '<div class="recite-essay-seg seg-theory"><div class="recite-seg-title">① 教材核心理论（稳拿基础分）</div><div>' + t1 + '</div></div>';
+    if (card.seg2) {
+      out += '<div class="recite-essay-seg seg-case"><div class="recite-seg-title">② 热点结合拆解（套题分析）</div><div>' + t2 + '</div></div>';
+    }
+    if (card.seg3) {
+      out += '<div class="recite-essay-seg seg-action"><div class="recite-seg-title">③ 对策与升华建议（收尾拔高）</div><div>' + t3 + '</div></div>';
+    }
+    return out;
+  }
+  /* rules */
+  if (card.subType === 'diff') {
+    const rightHtml = isCloze ? htmlBoldToCloze(card.newHtml, masked, true) : card.newHtml;
+    return '<div class="recite-rule-diff">' +
+      '<div class="badbox"><b>旧资料常见误区：</b>' + esc(card.oldText) + '</div>' +
+      '<div class="plain"><b>2024–2026 现行权威正解：</b>' + rightHtml + '</div>' +
+      '</div>';
+  }
+  if (card.subType === 'summary') {
+    const content = isCloze ? renderClozeText(card.rawDef, masked) : renderHighlightText(card.rawDef);
+    return '<div class="calc"><p>' + content + '</p></div>';
+  }
+  if (card.subType === 'law') {
+    const dHtml = isCloze ? htmlBoldToCloze(card.dateHtml, masked, true) : card.dateHtml;
+    const cHtml = isCloze ? htmlBoldToCloze(card.clauseHtml, masked, true) : card.clauseHtml;
+    return '<div class="calc"><p><b>首颁 / 修订施行：</b>' + dHtml + '</p><p><b>最爱考核心条款：</b>' + cHtml + '</p></div>';
+  }
+  if (card.subType === 'num') {
+    const numSpan = isCloze
+      ? renderClozeText('[[' + card.numText + ']]', masked)
+      : renderHighlightText('[[' + card.numText + ']]');
+    return '<div class="calc"><p><b>核心数字：</b>' + numSpan + '</p><p><b>防错提示：</b>' + esc(card.tipText) + '</p></div>';
+  }
+  const dateSpan = isCloze
+    ? renderClozeText('[[' + card.dateText + ']]', masked)
+    : renderHighlightText('[[' + card.dateText + ']]');
+  const keySpan = isCloze
+    ? renderClozeText('[[' + card.keyText + ']]', masked)
+    : renderHighlightText('[[' + card.keyText + ']]');
+  return '<div class="calc"><p><b>准确时间：</b>' + dateSpan + '</p><p><b>考场关键点：</b>' + keySpan + '</p></div>';
+}
+
+function reciteStatusPill(st) {
+  if (st === 'mastered') return '<span class="pill ok">已背熟</span>';
+  if (st === 'hard') return '<span class="pill warn">模糊</span>';
+  if (st === 'again') return '<span class="pill no">没记住</span>';
+  return '<span class="pill">未背</span>';
+}
+
+function rateCurrentReciteCard(rating) {
+  const curId = reciteSession.queue[reciteSession.pos];
+  if (!curId) return;
+  RECITE_STATE.marks[curId] = rating;
+  saveReciteState();
+  if (rating === 'again') {
+    reciteSession.requeued[curId] = true;
+    for (let i = reciteSession.queue.length - 1; i > reciteSession.pos; i--) {
+      if (reciteSession.queue[i] === curId) reciteSession.queue.splice(i, 1);
+    }
+    const remainingAfter = reciteSession.queue.length - 1 - reciteSession.pos;
+    const offset = Math.min(3, remainingAfter);
+    reciteSession.queue.splice(reciteSession.pos + 1 + offset, 0, curId);
+    reciteSession.lastNotice = remainingAfter === 0
+      ? '已标记「没记住」，这是本轮最后一张，已立即重排再考一次。'
+      : ('已标记「没记住」，该卡片将在 ' + offset + ' 张后重新抽考。');
+  } else if (rating === 'hard') {
+    reciteSession.lastNotice = '已标记「模糊」，留待后续复背。';
+  } else {
+    reciteSession.lastNotice = '已标记「已背熟」，继续下一张。';
+  }
+  reciteSession.pos++;
+  reciteSession.flipped = false;
+  reciteSession.hintOpen = false;
+  renderReciteView();
+}
+
+function renderOutlineCheckBtn(cardId) {
+  const done = RECITE_STATE.marks[cardId] === 'mastered';
+  return '<button type="button" class="ol-chk' + (done ? ' on' : '') + '" data-olchk="' + cardId + '">' + (done ? '已背' : '未背') + '</button>';
+}
+
+function renderOutlineRuleItem(card, idx, cloze) {
+  let html = '<div class="ol-item">';
+  html += '<div class="ol-item-head">';
+  html += '<div class="ol-item-title"><span>' + (idx + 1) + '. ' + esc(card.topic || card.front) + '</span>';
+  html += '<span class="ol-tag ' + esc(card.badgeCls) + '">' + esc(card.badgeText) + '</span></div>';
+  html += renderOutlineCheckBtn(card.id);
+  html += '</div>';
+
+  if (card.subType === 'diff') {
+    const rightHtml = cloze ? htmlBoldToCloze(card.newHtml, true, true) : card.newHtml;
+    html += '<div class="ol-rule-old">旧资料误区：' + esc(card.oldText) + '</div>';
+    html += '<div class="ol-def"><b>现行正解：</b>' + rightHtml + '</div>';
+  } else if (card.subType === 'summary') {
+    html += '<div class="ol-subnote">' + esc(card.sub) + '</div>';
+    html += '<div class="ol-def">' + renderOutlineDefText(card.rawDef, cloze) + '</div>';
+  } else if (card.subType === 'num') {
+    const numSpan = renderOutlineDefText('[[' + card.numText + ']]', cloze);
+    html += '<div class="ol-def"><b>核心数字：</b>' + numSpan + '　<span class="ol-subnote">防错：' + esc(card.tipText) + '</span></div>';
+  } else if (card.subType === 'law') {
+    const dHtml = cloze ? htmlBoldToCloze(card.dateHtml, true, true) : card.dateHtml;
+    const cHtml = cloze ? htmlBoldToCloze(card.clauseHtml, true, true) : card.clauseHtml;
+    html += '<div class="ol-def"><b>修订施行：</b>' + dHtml + '<br><b>核心条款：</b>' + cHtml + '</div>';
+  } else {
+    const dateSpan = renderOutlineDefText('[[' + card.dateText + ']]', cloze);
+    const keySpan = renderOutlineDefText('[[' + card.keyText + ']]', cloze);
+    html += '<div class="ol-def"><b>时间：</b>' + dateSpan + '　<b>要点：</b>' + keySpan + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderOutlineModuleSection(ch, cloze, highOnly) {
+  const modNum = ch.mod;
+  const terms = RECITE_DECK.filter(c => c.cat === 'terms' && c.mod === modNum && (!highOnly || c.isHigh));
+  const shorts = RECITE_DECK.filter(c => c.cat === 'short' && c.mod === modNum && (!highOnly || c.isHigh));
+  const ruleOrder = { diff: 0, num: 1, law: 2, date: 3 };
+  const rules = RECITE_DECK
+    .filter(c => c.cat === 'rules' && c.mod === modNum && (!highOnly || c.isHigh))
+    .sort((a, b) => (ruleOrder[a.subType] - ruleOrder[b.subType]) || (a.catOrder - b.catOrder));
+
+  const chItems = terms.concat(shorts, rules);
+  const doneCnt = chItems.filter(c => RECITE_STATE.marks[c.id] === 'mastered').length;
+
+  let html = '<section class="card outline-chapter" id="ol-' + ch.id + '">';
+  html += '<div class="ol-ch-head"><h2>' + esc(ch.title) + '</h2><span class="ol-ch-meta">本章已背 ' + doneCnt + ' / ' + chItems.length + '</span></div>';
+
+  /* （一）必背名词解释 */
+  if (terms.length) {
+    html += '<div class="ol-part">';
+    html += '<div class="ol-subhead">（一）必背名词解释 <span class="subcnt">' + terms.length + ' 项 · 按考频排序</span></div>';
+    html += '<div class="ol-list">';
+    terms.forEach((card, idx) => {
+      html += '<div class="ol-item">';
+      html += '<div class="ol-item-head">';
+      html += '<div class="ol-item-title"><span>' + (idx + 1) + '. ' + esc(card.term) + '</span>';
+      html += '<span class="ol-tag ' + esc(card.badgeCls) + '">' + esc(card.badgeText) + '</span></div>';
+      html += renderOutlineCheckBtn(card.id);
+      html += '</div>';
+      html += '<div class="ol-subnote">真题年份：' + esc(card.years) + '</div>';
+      html += '<div class="ol-def">' + renderOutlineDefText(card.rawDef, cloze) + '</div>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  /* （二）高频简答要点 */
+  if (shorts.length) {
+    html += '<div class="ol-part">';
+    html += '<div class="ol-subhead">（二）高频简答要点 <span class="subcnt">' + shorts.length + ' 题' + (modNum === 3 ? ' · 置顶2025习近平强军思想' : ' · 观点3分+说明2分') + '</span></div>';
+    html += '<div class="ol-list">';
+    shorts.forEach((card, idx) => {
+      html += '<div class="ol-item">';
+      html += '<div class="ol-item-head">';
+      html += '<div class="ol-item-title"><span>' + (idx + 1) + '. ' + esc(card.front) + '</span>';
+      html += '<span class="ol-tag ' + esc(card.badgeCls) + '">' + esc(card.badgeText) + '</span></div>';
+      html += renderOutlineCheckBtn(card.id);
+      html += '</div>';
+      html += '<div class="ol-subnote">考情标注：' + esc(card.years) + '</div>';
+      html += '<div class="ol-pts">';
+      card.ans.forEach(line => {
+        const body = cloze ? htmlBoldToCloze(line, true, true) : line;
+        html += '<div class="ol-pt-line">' + body + '</div>';
+      });
+      html += '</div>';
+      html += '<div class="ol-memo">口诀骨架：' + esc(card.kw) + '</div>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  /* （三）核心数字与新规防坑 */
+  if (rules.length) {
+    html += '<div class="ol-part">';
+    html += '<div class="ol-subhead">（三）核心数字与新规防坑 <span class="subcnt">' + rules.length + ' 项</span></div>';
+    html += '<div class="ol-list">';
+    rules.forEach((card, idx) => {
+      html += renderOutlineRuleItem(card, idx, cloze);
+    });
+    html += '</div></div>';
+  }
+
+  html += '</section>';
+  return html;
+}
+
+function renderOutlineSection6(ch, cloze, highOnly) {
+  const essays = RECITE_DECK.filter(c => c.cat === 'essay' && (!highOnly || c.isHigh));
+  const poolA = essays.filter(c => c.group && c.group.includes('A'));
+  const poolB = essays.filter(c => !c.group || !c.group.includes('A'));
+  const s6Rules = RECITE_DECK.filter(c => c.cat === 'rules' && c.mod === 6 && (!highOnly || c.isHigh));
+
+  const chItems = essays.concat(s6Rules);
+  const doneCnt = chItems.filter(c => RECITE_STATE.marks[c.id] === 'mastered').length;
+
+  function renderEssayGroup(list, groupTitle) {
+    if (!list.length) return '';
+    let out = '<div class="ol-group-label">' + esc(groupTitle) + '</div>';
+    out += '<div class="ol-list">';
+    list.forEach((card, idx) => {
+      const t1 = cloze ? htmlBoldToCloze(card.theory, true, true) : card.theory;
+      const t2 = formatEssayStageHtml(card.seg2, cloze, true);
+      const t3 = formatEssayStageHtml(card.seg3, cloze, true);
+      out += '<div class="ol-item">';
+      out += '<div class="ol-item-head">';
+      out += '<div class="ol-item-title"><span>' + (idx + 1) + '. ' + esc(card.front) + '</span>';
+      out += '<span class="ol-tag hot">' + esc(card.badgeText) + '</span></div>';
+      out += renderOutlineCheckBtn(card.id);
+      out += '</div>';
+      out += '<div class="ol-subnote">历年真题热点：' + esc(card.realCases) + '</div>';
+      out += '<div class="ol-essay-rows">';
+      out += '<div class="ol-essay-row r-theory"><span class="ol-essay-label">① 教材核心理论：</span>' + t1 + '</div>';
+      if (card.seg2) out += '<div class="ol-essay-row r-case"><span class="ol-essay-label">② 热点结合拆解：</span>' + t2 + '</div>';
+      if (card.seg3) out += '<div class="ol-essay-row r-action"><span class="ol-essay-label">③ 对策与升华：</span>' + t3 + '</div>';
+      out += '</div></div>';
+    });
+    out += '</div>';
+    return out;
+  }
+
+  let html = '<section class="card outline-chapter" id="ol-s6">';
+  html += '<div class="ol-ch-head"><h2>' + esc(ch.title) + '</h2><span class="ol-ch-meta">本节已背 ' + doneCnt + ' / ' + chItems.length + '</span></div>';
+
+  /* （一）15分论述母题骨架 */
+  html += '<div class="ol-part">';
+  html += '<div class="ol-subhead">（一）15分论述母题骨架 <span class="subcnt">' + essays.length + ' 大母题 · 理论250字+热点250字+对策150字</span></div>';
+  html += renderEssayGroup(poolA, '母题池 A · 毛泽东战争观与方法论（4题）');
+  html += renderEssayGroup(poolB, '母题池 B · 国家安全与国际战略格局（4题）');
+  html += '</div>';
+
+  /* （二）20分课程小结提纲与卷面分值 */
+  if (s6Rules.length) {
+    html += '<div class="ol-part">';
+    html += '<div class="ol-subhead">（二）20分 700字课程小结提纲与卷面分值 <span class="subcnt">' + s6Rules.length + ' 项 · 公开必考20分</span></div>';
+    html += '<div class="ol-list">';
+    s6Rules.forEach((card, idx) => {
+      html += renderOutlineRuleItem(card, idx, cloze);
+    });
+    html += '</div></div>';
+  }
+
+  /* （三）考场12条高分防坑口诀 */
+  html += '<div class="ol-part">';
+  html += '<div class="ol-subhead">（三）厦大考场 12 条高分防坑口诀 <span class="subcnt">考前最后一遍速记</span></div>';
+  html += '<div class="verse">';
+  VERSES.forEach(v => { html += '<p>' + v + '</p>'; });
+  html += '</div></div>';
+
+  html += '</section>';
+  return html;
+}
+
+function renderReciteView() {
+  const isOutline = RECITE_STATE.mode !== 'flashcard';
+  const olStats = getOutlineStats(RECITE_STATE.outlineChapter, RECITE_STATE.outlineHighOnly);
+  const fcStats = getReciteStats(RECITE_STATE.cat);
+  const topStats = isOutline ? olStats : fcStats;
+  const remaining = Math.max(0, reciteSession.queue.length - reciteSession.pos);
+
+  let html = '';
+  /* 顶栏控制卡（零装饰emoji，高中政治讲义风） */
+  html += '<section class="card ol-topcard">';
+  html += '<div class="ol-headbar">';
+  html += '<h2>军事理论背诵提纲 <span class="tag">' + (isOutline ? ('已背 ' + topStats.mastered + ' / ' + topStats.total + '（' + topStats.pct + '%）') : ('已背熟 ' + topStats.mastered + ' / ' + topStats.total + '（' + topStats.pct + '%）')) + '</span></h2>';
+  html += '<div class="ol-tools">';
+  if (reciteSession.confirmReset) {
+    html += '<button type="button" class="sm mk-no on" id="reciteResetConfirmBtn">确认清空进度</button>';
+    html += '<button type="button" class="sm" id="reciteResetCancelBtn">取消</button>';
+  } else {
+    html += '<button type="button" class="sm" id="reciteResetBtn">重置进度</button>';
+  }
+  html += '</div></div>';
+
+  /* 主模式切换 + 对应工具栏 */
+  html += '<div class="ol-headbar">';
+  html += '<div class="ol-seg" role="tablist" aria-label="背诵视图切换">';
+  html += '<button type="button" class="' + (isOutline ? 'on' : '') + '" data-rmode="outline">分章提纲</button>';
+  html += '<button type="button" class="' + (!isOutline ? 'on' : '') + '" data-rmode="flashcard">抽卡自测</button>';
+  html += '</div>';
+
+  if (isOutline) {
+    html += '<div class="ol-tools">';
+    html += '<div class="ol-seg" aria-label="挖空切换">';
+    html += '<button type="button" class="' + (!RECITE_STATE.outlineCloze ? 'on' : '') + '" data-ocloze="show">显示全文</button>';
+    html += '<button type="button" class="' + (RECITE_STATE.outlineCloze ? 'on' : '') + '" data-ocloze="mask">挖空背诵</button>';
+    html += '</div>';
+    html += '<button type="button" class="' + (RECITE_STATE.outlineHighOnly ? 'on' : '') + '" id="olHighOnlyBtn">仅看高频必背</button>';
+    html += '<button type="button" id="olPrintBtn">打印 / 存PDF</button>';
+    html += '</div>';
+  } else {
+    html += '<div class="ol-tools">';
+    html += '<button type="button" class="' + (RECITE_STATE.sortMode === 'freq' ? 'on' : '') + '" id="reciteSortFreq">按考频优先</button>';
+    html += '<button type="button" class="' + (RECITE_STATE.sortMode === 'shuffle' ? 'on' : '') + '" id="reciteSortShuffle">随机打乱</button>';
+    html += '<button type="button" class="' + (RECITE_STATE.onlyUnmastered ? 'on' : '') + '" id="reciteOnlyUnmastered">只背未背熟</button>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  /* 纤细进度条 */
+  html += '<div class="ol-thinbar" aria-label="背诵进度"><div class="seg-ok" style="width:' + topStats.pct + '%"></div><div class="seg-warn" style="width:' + topStats.pctHard + '%"></div><div class="seg-no" style="width:' + topStats.pctAgain + '%"></div></div>';
+
+  if (isOutline) {
+    /* 分章快速跳转 */
+    html += '<div class="ol-chnav" aria-label="模块筛选">';
+    OUTLINE_CHAPTERS.forEach(ch => {
+      html += '<button type="button" class="' + (RECITE_STATE.outlineChapter === ch.id ? 'on' : '') + '" data-och="' + ch.id + '">' + esc(ch.label) + '</button>';
+    });
+    html += '</div>';
+  }
+  html += '</section>';
+
+  if (isOutline) {
+    /* 默认模式：分章提纲（模块一至模块五 + 第六部分论述与小结） */
+    if (RECITE_STATE.outlineCloze) {
+      html += '<div class="dim no-print" style="font-size:.85rem;padding:0 4px">当前为「挖空背诵」模式：核心采分词已遮挡为灰块，点击任意空白处可单独显示核对。</div>';
+    }
+    const targetChs = OUTLINE_CHAPTERS.filter(ch => ch.id !== 'all' && (RECITE_STATE.outlineChapter === 'all' || RECITE_STATE.outlineChapter === ch.id));
+    targetChs.forEach(ch => {
+      if (ch.id === 's6') {
+        html += renderOutlineSection6(ch, RECITE_STATE.outlineCloze, RECITE_STATE.outlineHighOnly);
+      } else {
+        html += renderOutlineModuleSection(ch, RECITE_STATE.outlineCloze, RECITE_STATE.outlineHighOnly);
+      }
+    });
+  } else {
+    /* 副模式：抽卡自测（零表情） */
+    html += '<section class="card" style="gap:10px;padding:14px 16px">';
+    html += '<div class="chips" aria-label="自测分类">';
+    RECITE_CATS.forEach(c => {
+      const cs = getReciteStats(c.id);
+      html += '<button type="button" class="chip' + (RECITE_STATE.cat === c.id ? ' on' : '') + '" data-rcat="' + c.id + '">' + esc(c.label) + ' (' + cs.total + ')</button>';
+    });
+    html += '</div>';
+    html += '<div class="recite-meta-row">';
+    html += '<span>本分类已背熟 <b class="ok">' + fcStats.mastered + '</b> / ' + fcStats.total + '（<b class="num">' + fcStats.pct + '%</b>） · 本轮剩余 <b class="num">' + remaining + '</b> 张</span>';
+    html += '<span style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill ok">已背熟 ' + fcStats.mastered + '</span><span class="pill warn">模糊 ' + fcStats.hard + '</span><span class="pill no">没记住 ' + fcStats.again + '</span><span class="pill">未背 ' + fcStats.unseen + '</span></span>';
+    html += '</div>';
+    html += '</section>';
+
+    if (reciteSession.queue.length === 0) {
+      html += '<section class="card"><div class="recite-done-box">';
+      html += '<h3>当前筛选下的卡片已全部背熟</h3>';
+      html += '<p class="dim">可关闭「只背未背熟」再巩固一遍，或切换到其他分类继续自测。</p>';
+      html += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">';
+      html += '<button type="button" class="primary" id="reciteShowAllBtn">查看全部卡片</button>';
+      html += '<button type="button" id="reciteResetEmptyBtn">重置当前分类进度</button>';
+      html += '</div></div></section>';
+    } else if (reciteSession.pos >= reciteSession.queue.length) {
+      html += '<section class="card"><div class="recite-done-box">';
+      html += '<h3>本轮抽卡自测完成</h3>';
+      html += '<p class="dim">当前分类统计：已背熟 <b class="ok">' + fcStats.mastered + '</b> 张 · 模糊 <b style="color:var(--warn)">' + fcStats.hard + '</b> 张 · 没记住 <b class="neg">' + fcStats.again + '</b> 张（总计 ' + fcStats.total + ' 张）。</p>';
+      html += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">';
+      if (fcStats.mastered < fcStats.total) {
+        html += '<button type="button" class="primary" id="reciteRetryUnmasteredBtn">只背剩余未熟 (' + (fcStats.total - fcStats.mastered) + ' 张)</button>';
+      }
+      html += '<button type="button" id="reciteRestartFreqBtn">按考频再来一轮</button>';
+      html += '<button type="button" id="reciteRestartShuffleBtn">打乱顺序再来一轮</button>';
+      html += '</div></div></section>';
+    } else {
+      const cardId = reciteSession.queue[reciteSession.pos];
+      const card = RECITE_BY_ID[cardId];
+      const st = RECITE_STATE.marks[card.id] || '';
+      const isRequeued = Boolean(reciteSession.requeued[card.id]);
+
+      if (reciteSession.lastNotice) {
+        html += '<div class="fc-notice" id="reciteNotice">' + esc(reciteSession.lastNotice) + '</div>';
+      }
+
+      html += '<section class="flashcard' + (reciteSession.flipped ? ' flipped' : '') + '" id="flashcardBox" role="region" aria-label="背诵自测卡">';
+      html += '<div class="fc-top">';
+      html += '<div class="fc-badges">';
+      html += '<span class="pill ' + esc(card.badgeCls === 'new' ? 'warn' : card.badgeCls) + '">' + esc(card.badgeText) + '</span>';
+      html += '<span class="pill">' + esc(card.catLabel) + '</span>';
+      if (isRequeued) html += '<span class="pill no">重考</span>';
+      html += reciteStatusPill(st);
+      html += '</div>';
+      html += '<span class="fc-pos">' + (reciteSession.pos + 1) + ' / ' + reciteSession.queue.length + '</span>';
+      html += '</div>';
+
+      html += '<div class="fc-q">' + esc(card.front) + '</div>';
+      html += '<div class="fc-sub">' + esc(card.sub) + '</div>';
+
+      html += '<div class="fc-hintbar">';
+      html += '<button type="button" class="sm' + (reciteSession.hintOpen ? ' on' : '') + '" id="fcHintBtn">' + (reciteSession.hintOpen ? '收起口诀提示' : '查看口诀提示') + '</button>';
+      if (reciteSession.flipped) {
+        html += '<button type="button" class="sm" id="fcFlipToggleBtn">收起答案</button>';
+      }
+      html += '</div>';
+
+      if (reciteSession.hintOpen) {
+        html += '<div class="fc-hintbox" id="fcHintBox"><b>提示：</b>' + esc(card.hint) + '</div>';
+      }
+
+      if (!reciteSession.flipped) {
+        html += '<div class="fc-tap-prompt">先在脑中默背一遍，点击卡片任意处（或按 Space）翻面核对标准采分答案</div>';
+      } else {
+        html += '<div class="fc-ans" id="fcAnswerArea">';
+        html += '<div class="fc-ans-head"><span>标准采分答案</span><span class="dim" style="font-weight:500">对照回忆结果在下方打卡</span></div>';
+        html += renderReciteAnswerBody(card, false, false);
+        html += '</div>';
+      }
+      html += '</section>';
+
+      html += '<section class="card" style="gap:10px">';
+      html += '<div class="fc-actions">';
+      html += '<button type="button" class="btn-again" id="fcAgainBtn"><span>没记住</span><span class="sub">3张后重考 (1)</span></button>';
+      html += '<button type="button" class="btn-hard" id="fcHardBtn"><span>模糊</span><span class="sub">留待复背 (2)</span></button>';
+      html += '<button type="button" class="btn-mastered" id="fcMasteredBtn"><span>已背熟</span><span class="sub">下一张 (3)</span></button>';
+      html += '</div>';
+      html += '<div class="fc-navrow">';
+      html += '<button type="button" class="sm" id="fcPrevBtn"' + (reciteSession.pos <= 0 ? ' disabled' : '') + '>上一张</button>';
+      html += '<button type="button" class="sm" id="fcFlipBtn">' + (reciteSession.flipped ? '收起答案' : '翻面看答案') + '</button>';
+      html += '<button type="button" class="sm" id="fcNextBtn"' + (reciteSession.pos >= reciteSession.queue.length - 1 ? ' disabled' : '') + '>下一张</button>';
+      html += '</div>';
+      html += '<div class="kbd-hint">快捷键：Space 翻面 · 1 没记住 · 2 模糊 · 3 已背熟 · H 口诀提示 · 左/右方向键切换</div>';
+      html += '</section>';
+    }
+  }
+
+  viewEl.innerHTML = html;
+
+  /* 绑定顶栏与分章提纲事件 */
+  viewEl.querySelectorAll('[data-rmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      RECITE_STATE.mode = btn.dataset.rmode;
+      reciteSession.confirmReset = false;
+      saveReciteState();
+      if (RECITE_STATE.mode === 'flashcard' && reciteSession.queue.length === 0) {
+        rebuildReciteQueue();
+      }
+      renderReciteView();
+    });
+  });
+  viewEl.querySelectorAll('[data-ocloze]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      RECITE_STATE.outlineCloze = btn.dataset.ocloze === 'mask';
+      saveReciteState();
+      renderReciteView();
+    });
+  });
+  const highOnlyBtn = document.getElementById('olHighOnlyBtn');
+  if (highOnlyBtn) highOnlyBtn.addEventListener('click', () => {
+    RECITE_STATE.outlineHighOnly = !RECITE_STATE.outlineHighOnly;
+    saveReciteState();
+    renderReciteView();
+  });
+  const printBtn = document.getElementById('olPrintBtn');
+  if (printBtn) printBtn.addEventListener('click', () => {
+    if (typeof window.print === 'function') window.print();
+  });
+  viewEl.querySelectorAll('[data-och]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      RECITE_STATE.outlineChapter = btn.dataset.och;
+      reciteSession.confirmReset = false;
+      saveReciteState();
+      renderReciteView();
+    });
+  });
+  viewEl.querySelectorAll('[data-olchk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.olchk;
+      if (RECITE_STATE.marks[id] === 'mastered') delete RECITE_STATE.marks[id];
+      else RECITE_STATE.marks[id] = 'mastered';
+      saveReciteState();
+      renderReciteView();
+    });
+  });
+  viewEl.querySelectorAll('.cloze').forEach(sp => {
+    sp.addEventListener('click', () => { if (sp.classList) sp.classList.toggle('masked'); });
+  });
+
+  /* 绑定重置进度（二次确认） */
+  const rstBtn = document.getElementById('reciteResetBtn');
+  if (rstBtn) rstBtn.addEventListener('click', () => {
+    reciteSession.confirmReset = true;
+    renderReciteView();
+  });
+  const rstCancelBtn = document.getElementById('reciteResetCancelBtn');
+  if (rstCancelBtn) rstCancelBtn.addEventListener('click', () => {
+    reciteSession.confirmReset = false;
+    renderReciteView();
+  });
+  function doResetRecite() {
+    if (isOutline || RECITE_STATE.cat === 'all') {
+      RECITE_STATE.marks = {};
+    } else {
+      RECITE_DECK.forEach(c => {
+        if (c.cat === RECITE_STATE.cat) delete RECITE_STATE.marks[c.id];
+      });
+    }
+    reciteSession.confirmReset = false;
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  }
+  const rstConfirmBtn = document.getElementById('reciteResetConfirmBtn');
+  if (rstConfirmBtn) rstConfirmBtn.addEventListener('click', doResetRecite);
+  const rstEmptyBtn = document.getElementById('reciteResetEmptyBtn');
+  if (rstEmptyBtn) rstEmptyBtn.addEventListener('click', doResetRecite);
+
+  /* 绑定抽卡自测事件 */
+  viewEl.querySelectorAll('[data-rcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      RECITE_STATE.cat = btn.dataset.rcat;
+      reciteSession.confirmReset = false;
+      saveReciteState();
+      rebuildReciteQueue();
+      renderReciteView();
+    });
+  });
+  const sortFreqBtn = document.getElementById('reciteSortFreq');
+  if (sortFreqBtn) sortFreqBtn.addEventListener('click', () => {
+    RECITE_STATE.sortMode = 'freq';
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const sortShufBtn = document.getElementById('reciteSortShuffle');
+  if (sortShufBtn) sortShufBtn.addEventListener('click', () => {
+    RECITE_STATE.sortMode = 'shuffle';
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const onlyUnmBtn = document.getElementById('reciteOnlyUnmastered');
+  if (onlyUnmBtn) onlyUnmBtn.addEventListener('click', () => {
+    RECITE_STATE.onlyUnmastered = !RECITE_STATE.onlyUnmastered;
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const showAllBtn = document.getElementById('reciteShowAllBtn');
+  if (showAllBtn) showAllBtn.addEventListener('click', () => {
+    RECITE_STATE.onlyUnmastered = false;
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const retryUnmBtn = document.getElementById('reciteRetryUnmasteredBtn');
+  if (retryUnmBtn) retryUnmBtn.addEventListener('click', () => {
+    RECITE_STATE.onlyUnmastered = true;
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const restartFreqBtn = document.getElementById('reciteRestartFreqBtn');
+  if (restartFreqBtn) restartFreqBtn.addEventListener('click', () => {
+    RECITE_STATE.sortMode = 'freq';
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+  const restartShufBtn = document.getElementById('reciteRestartShuffleBtn');
+  if (restartShufBtn) restartShufBtn.addEventListener('click', () => {
+    RECITE_STATE.sortMode = 'shuffle';
+    saveReciteState();
+    rebuildReciteQueue();
+    renderReciteView();
+  });
+
+  const fcBox = document.getElementById('flashcardBox');
+  if (fcBox) {
+    fcBox.addEventListener('click', (e) => {
+      const target = e && e.target;
+      if (target && typeof target.closest === 'function') {
+        if (target.closest('button') || target.closest('#fcAnswerArea')) return;
+      }
+      reciteSession.flipped = !reciteSession.flipped;
+      renderReciteView();
+    });
+  }
+  const fcHintBtn = document.getElementById('fcHintBtn');
+  if (fcHintBtn) fcHintBtn.addEventListener('click', (e) => {
+    if (e && e.stopPropagation) e.stopPropagation();
+    reciteSession.hintOpen = !reciteSession.hintOpen;
+    renderReciteView();
+  });
+  const fcFlipToggleBtn = document.getElementById('fcFlipToggleBtn');
+  if (fcFlipToggleBtn) fcFlipToggleBtn.addEventListener('click', (e) => {
+    if (e && e.stopPropagation) e.stopPropagation();
+    reciteSession.flipped = !reciteSession.flipped;
+    renderReciteView();
+  });
+  const fcFlipBtn = document.getElementById('fcFlipBtn');
+  if (fcFlipBtn) fcFlipBtn.addEventListener('click', () => {
+    reciteSession.flipped = !reciteSession.flipped;
+    renderReciteView();
+  });
+  const fcAgainBtn = document.getElementById('fcAgainBtn');
+  if (fcAgainBtn) fcAgainBtn.addEventListener('click', () => rateCurrentReciteCard('again'));
+  const fcHardBtn = document.getElementById('fcHardBtn');
+  if (fcHardBtn) fcHardBtn.addEventListener('click', () => rateCurrentReciteCard('hard'));
+  const fcMasteredBtn = document.getElementById('fcMasteredBtn');
+  if (fcMasteredBtn) fcMasteredBtn.addEventListener('click', () => rateCurrentReciteCard('mastered'));
+  const fcPrevBtn = document.getElementById('fcPrevBtn');
+  if (fcPrevBtn) fcPrevBtn.addEventListener('click', () => {
+    if (reciteSession.pos > 0) {
+      reciteSession.pos--;
+      reciteSession.flipped = false;
+      reciteSession.hintOpen = false;
+      reciteSession.lastNotice = '';
+      renderReciteView();
+    }
+  });
+  const fcNextBtn = document.getElementById('fcNextBtn');
+  if (fcNextBtn) fcNextBtn.addEventListener('click', () => {
+    if (reciteSession.pos < reciteSession.queue.length - 1) {
+      reciteSession.pos++;
+      reciteSession.flipped = false;
+      reciteSession.hintOpen = false;
+      reciteSession.lastNotice = '';
+      renderReciteView();
+    }
+  });
+}
+
+/* ---------- 抽卡自测桌面键盘快捷键 ---------- */
+if (typeof document.addEventListener === 'function') {
+  document.addEventListener('keydown', (e) => {
+    if (curTab !== 'recite' || RECITE_STATE.mode !== 'flashcard') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName ? String(e.target.tagName).toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    if (reciteSession.pos >= reciteSession.queue.length || reciteSession.queue.length === 0) return;
+
+    if (e.code === 'Space' || e.key === ' ') {
+      if (e.preventDefault) e.preventDefault();
+      reciteSession.flipped = !reciteSession.flipped;
+      renderReciteView();
+    } else if (e.key === '1') {
+      rateCurrentReciteCard('again');
+    } else if (e.key === '2') {
+      rateCurrentReciteCard('hard');
+    } else if (e.key === '3') {
+      rateCurrentReciteCard('mastered');
+    } else if (e.key === 'h' || e.key === 'H') {
+      reciteSession.hintOpen = !reciteSession.hintOpen;
+      renderReciteView();
+    } else if (e.key === 'ArrowLeft') {
+      if (reciteSession.pos > 0) {
+        reciteSession.pos--;
+        reciteSession.flipped = false;
+        reciteSession.hintOpen = false;
+        reciteSession.lastNotice = '';
+        renderReciteView();
+      }
+    } else if (e.key === 'ArrowRight') {
+      if (reciteSession.pos < reciteSession.queue.length - 1) {
+        reciteSession.pos++;
+        reciteSession.flipped = false;
+        reciteSession.hintOpen = false;
+        reciteSession.lastNotice = '';
+        renderReciteView();
+      }
+    }
+  });
+}
+
 /* ---------- 总调度 ---------- */
 function renderView() {
   if (curTab === 'home') return renderHome();
+  if (curTab === 'recite') return renderReciteView();
   if (curTab === 'terms') return renderTermsView();
   if (curTab === 'essay') return renderEssayView();
   if (curTab === 'drill') return renderDrillView();
@@ -1110,13 +2408,18 @@ function renderView() {
 }
 
 window.__JUNLI_QA__ = {
-  TABS, MODULES, TERMS, SHORT_ANS, LONG_ESSAYS, DRILLS, LEGACY_DIFF,
-  switchTab,
+  TABS, MODULES, TERMS, SHORT_ANS, LONG_ESSAYS, DRILLS, LEGACY_DIFF, SUMMARY_TIPS,
+  RECITE_DECK, OUTLINE_CHAPTERS, RECITE_STORE_KEY, STORE_KEY,
+  switchTab, renderView, renderReciteView,
+  getOutlineStats, getReciteStats, rebuildReciteQueue, rateCurrentReciteCard, saveReciteState,
   getStepperState: () => stepperState,
   setTermFilter: (f) => { Object.assign(termFilter, f); },
   setEssaySubTab: (s) => { essaySubTab = s; },
   setDrillFilter: (f) => { Object.assign(drillFilter, f); },
-  openDrill: (id) => { activeDrillId = id; renderDrillView(); }
+  openDrill: (id) => { activeDrillId = id; renderDrillView(); },
+  getReciteState: () => RECITE_STATE,
+  getReciteSession: () => reciteSession,
+  getMainState: () => STATE
 };
 
 renderNav();
