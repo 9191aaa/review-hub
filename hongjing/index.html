@@ -360,9 +360,11 @@ const MJ = (() => {
   let ready = false, timer = null, chain = Promise.resolve(), needsClear = false;
   function checkWide(root) {
     if (!root) return;
-    root.querySelectorAll('mjx-container:not([display="true"]):not(.wide)').forEach(m => {
+    root.querySelectorAll('mjx-container:not([display="true"])').forEach(m => {
+      const svg = m.querySelector('svg');
+      const w = svg ? svg.getBoundingClientRect().width : m.getBoundingClientRect().width;
       const pw = m.parentElement && m.parentElement.clientWidth;
-      if (pw && m.getBoundingClientRect().width > pw) m.classList.add('wide');
+      if (pw) m.classList.toggle('wide', w > pw);
     });
   }
   function run() {
@@ -397,6 +399,8 @@ const MJ = (() => {
         if (/\\[(\[]/.test(t.textContent || '')) schedule(false);
       }
     }, true);
+    let rz = null;
+    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => checkWide(document.querySelector('main')), 120); });
   }
   return { start, schedule, done: () => chain };
 })();
@@ -1047,7 +1051,7 @@ L.push({
 });
 
 /* ======================= ⑦ 第 7 章 经济增长 ======================= */
-const GOLD = (o = {}) => eg({ y: [0, 10], xl: '人均资本 k', yl: '人均量', curves: [{ f: k => 3 * Math.sqrt(k), cls: 'cvm', lab: 'f(k)', d: [0, 10] }, { f: k => .6 * k, cls: 'cvg', lab: '(δ+n)k', d: [0, 10] }, ...(o.c || [])], pts: [{ x: 6.25, y: 7.5, cls: 'pt2', l: '斜率 = δ+n', lc: 'red', dx: -8, dy: -10, a: 'end' }, { x: 6.25, y: 3.75, cls: 'pt2', g: true, xt: 'k_gold', tcls: 'red' }], tx: [{ x: 6.7, y: 5.6, t: 'c 最大', cls: 'red', a: 'start' }], arr: [{ a: [6.5, 3.95], b: [6.5, 7.3] }], al: '黄金律' });
+const GOLD = (o = {}) => eg({ y: [0, 10], xl: '人均资本 k', yl: '人均量', curves: [{ f: k => 3 * Math.sqrt(k), cls: 'cvm', lab: 'f(k)', d: [0, 9.6], at: [9.5, 3 * Math.sqrt(9.5)], a: 'end', dx: -4, dy: -7 }, { f: k => .6 * k, cls: 'cvg', lab: '(δ+n)k', d: [0, 9.6], at: [9.5, 5.7], a: 'end', dx: -4, dy: -7 }, ...(o.c || [])], pts: [{ x: 6.25, y: 7.5, cls: 'pt2', l: '斜率 = δ+n', lc: 'red', dx: -8, dy: -10, a: 'end' }, { x: 6.25, y: 3.75, cls: 'pt2', g: true, xt: 'k_gold', tcls: 'red' }], tx: [{ x: 6.7, y: 5.6, t: 'c 最大', cls: 'red', a: 'start' }], arr: [{ a: [6.5, 3.95], b: [6.5, 7.3] }], al: '黄金律' });
 L.push({
   id: 'c7', topic: 'c7', tab: '⑦ 经济增长', title: '第 7 章：经济增长——索洛模型',
   lede: R`为什么有的国家人均收入是别国的几十倍？索洛模型的答案：长期看人均收入<b>水平</b>由储蓄率和人口增长率决定，而人均收入<b>持续增长</b>只能靠技术进步。这一章计算题最多：求稳态 \(k^*,y^*,c^*\)、黄金律、储蓄率或人口变化的影响。只要会一个方程 \(sf(k)=(\delta+n+g)k\)，大部分题都能做。`,
@@ -1191,7 +1195,7 @@ L.push({
 
 /* ======================= ⑨ 第 9 章 IS-LM ======================= */
 const ISD = (lo, hi) => eg({ xl: '收入 Y', yl: '利率 r', curves: [{ f: lin(9, -.8), lab: 'IS', d: [.8, 9.6] }], pts: [{ x: 3, y: 6.6, cls: 'pt2', g: true, xt: 'Y₂', yt: 'r₂', tcls: 'red' }, { x: 6, y: 4.2, cls: 'ptm', g: true, xt: 'Y₁', yt: 'r₁' }], mw: 320, al: 'IS 曲线' });
-const KCr = () => eg({ xl: '收入 Y', yl: '计划支出 PE', curves: [{ f: x => x, cls: 'cvm', lab: '45°', d: [0, 9.3] }, { f: lin(2.4, .6), cls: 'cv2', lab: 'PE(r₁)', d: [0, 9.6] }, { f: lin(1.2, .6), cls: 'cv3', lab: 'PE(r₂)', d: [0, 9.6] }], pts: [{ x: 6, y: 6, cls: 'ptm', g: true, xt: 'Y₁' }, { x: 3, y: 3, cls: 'pt2', g: true, xt: 'Y₂', tcls: 'red' }], arr: [{ a: [1, 3], b: [1, 1.9] }], mw: 320, al: '利率上升使计划支出下移' });
+const KCr = () => eg({ xl: '收入 Y', yl: '计划支出 PE', curves: [{ f: x => x, cls: 'cvm', lab: '45°', d: [0, 9.3] }, { f: lin(2.4, .6), cls: 'cv2', lab: 'PE(r₁)', d: [0, 9.5], at: [9.4, lin(2.4, .6)(9.4)], a: 'end', dx: -4, dy: -7 }, { f: lin(1.2, .6), cls: 'cv3', lab: 'PE(r₂)', d: [0, 9.5], at: [9.4, lin(1.2, .6)(9.4)], a: 'end', dx: -4, dy: 14 }], pts: [{ x: 6, y: 6, cls: 'ptm', g: true, xt: 'Y₁' }, { x: 3, y: 3, cls: 'pt2', g: true, xt: 'Y₂', tcls: 'red' }], arr: [{ a: [1, 3], b: [1, 1.9] }], mw: 320, al: '利率上升使计划支出下移' });
 L.push({
   id: 'c9', topic: 'c9', tab: '⑨ IS-LM', title: '第 9 章（上）：凯恩斯交叉、IS-LM 和总需求',
   lede: R`第 8 章说短期产出由需求决定，这一章把"需求"拆开：<b>IS 曲线</b>是产品市场（大家买东西），<b>LM 曲线</b>是货币市场（大家持有钱）。两条线一交就同时定出<b>收入 Y</b>和<b>利率 r</b>。这是期末计算题的重灾区：凯恩斯交叉求均衡和乘数、写 IS 和 LM 方程、解均衡、算财政政策的挤出效应。好消息是步骤非常固定。`,
