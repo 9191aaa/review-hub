@@ -331,8 +331,12 @@ mjx-container[jax="SVG"][display="true"]{margin:.3em 0 !important;overflow-x:aut
 .intuition-mini b.tag-acc{color:var(--accent)}
 .intuition-box table{width:100%;font-size:.9rem}
 .intuition-box table.wrap th,.intuition-box table.wrap td{padding:7px 10px;line-height:1.65}
-@media (max-width:640px){.intuition-box{padding:13px 12px}.intuition-blk{padding:10px 11px}.intuition-grid{grid-template-columns:minmax(0,1fr)}}
-@media print{.intuition-box{break-inside:avoid;background:#f8f9fc;border:1px solid #bbb;border-left:3px solid #222}}
+.fig-inline{margin:10px 0 4px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 10px 8px}
+.fig-inline svg.fig{max-width:440px}
+.fig-inline .figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:center}
+.fig-cap{text-align:center;font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.45}
+@media (max-width:640px){.intuition-box{padding:13px 12px}.intuition-blk{padding:10px 11px}.intuition-grid{grid-template-columns:minmax(0,1fr)}.fig-inline{padding:8px 6px}}
+@media print{.intuition-box{break-inside:avoid;background:#f8f9fc;border:1px solid #bbb;border-left:3px solid #222}.fig-inline{break-inside:avoid;border-color:#bbb}}
 </style>
 </head><body>
 <main>
@@ -1103,7 +1107,7 @@ L.push({
       ['总需求 AD', '向右下方倾斜', R`钱数固定时，物价 \(P\) 越贵，同样的钱买到的东西越少（\(Y=MV/P\)）。央行印钱（\(M\uparrow\)）或大家花钱变快（\(V\uparrow\)）时，AD 整条右移。`],
       ['长期总供给 LRAS', R`垂直竖线（立在 \(\bar Y\)）`, R`长期能生产多少，只取决于机器、工人和技术，和印多少钱、标价多高无关。`],
       ['短期总供给 SRAS', '水平横线（极端黏性）', R`短期内菜单价格锁死在旧物价 \(P_1\)，来多少单就按原价做多少，短期产出全由需求决定。`]
-    ], { cls: 'wrap' }) + R`
+    ], { cls: 'wrap' }) + `<div class="fig-inline">${ADAS({ pts: [{ x: 5, y: 5, g: true, l: 'A 均衡', xt: 'Ȳ', yt: 'P₁' }], e: { mw: 360 } })}<div class="fig-cap">AD-AS 全景：AD 向下、LRAS 竖在自然产出 Ȳ、SRAS 横在短期黏性物价 P₁</div></div>` + R`
     </div>
     <div class="intuition-blk">
       <div class="intuition-sub">3. 需求冲击 vs 供给冲击：为什么石油涨价时央行左右为难？</div>
@@ -1116,9 +1120,12 @@ L.push({
           <b class="tag-bad">供给冲击（央行两难：滞胀）</b>
           <span>石油暴涨推高全社会成本（SRAS 上移）→ 出现<b>物价涨 + 产出跌（滞胀）</b>。此时央行被迫二选一：<b>放水救经济</b>（AD 右移）→ 产出回来了，但物价永久飞上天；<b>不动或紧缩稳物价</b>→ 等衰退把物价压回去，失业飙升。</span>
         </div>
-      </div>
+      </div>` + `<div class="fig-inline">${two(ADAS({ ad2: 7.4, pts: [{ x: 5, y: 5, cls: 'ptm', l: 'A', lc: 'mut' }, { x: 3, y: 5, cls: 'pt2', l: '衰退', lc: 'red' }], e: { mw: 300, al: '需求冲击：AD 左移' } }), ADAS({ p2: 7, pts: [{ x: 5, y: 5, cls: 'ptm', l: 'A', lc: 'mut' }, { x: 2.5, y: 7, cls: 'pt2', l: '滞胀', lc: 'red' }], e: { mw: 300, al: '供给冲击：SRAS 上移' } }))}<div class="fig-cap">左：需求冲击（AD 左移，央行放水可双赢）｜ 右：供给冲击（SRAS 上移导致滞胀，央行两难）</div></div>` + R`
     </div>`,
   stepsTitle: '从零讲清楚',
+  stepFigs: {
+    4: ADAS({ ad2: 11, p2: 7, pts: [{ x: 5, y: 5, cls: 'ptm', l: 'A', lc: 'mut' }, { x: 7.5, y: 5, cls: 'ptm', l: 'B 短期', lc: 'mut' }, { x: 5, y: 7, cls: 'pt2', l: 'C 长期', lc: 'red' }], arr: [{ a: [7.3, 5.3], b: [5.3, 6.8], c: 'g' }], e: { mw: 360 } }) + '<div class="fig-cap">需求扩张路径：A → 短期 B（产出↑物价不变）→ 长期 C（回到 Ȳ，只剩物价↑）</div>'
+  },
   steps: [
     R`<b>经济周期的事实</b>：衰退时 GDP 下降、失业上升，消费和投资都下降（投资降得最猛）。<b>奥肯定律</b>：失业率和 GDP 反向变动，经验式 \[\%\Delta\text{实际 GDP}=3\%-2\times\Delta u\] 失业率每上升 1 个百分点，GDP 增长率比正常（约 3%）低约 2 个百分点。等价说法：产出每高于潜在水平 1%，失业率约低 0.5 个百分点。<b>领先指标</b>：能提前预示经济走向的数据（股价、新订单、建筑许可、消费者预期、首次申领失业金人数……）；<b>同步指标</b>与经济同时变动；<b>滞后指标</b>落后于经济。`,
     R`<b>短期黏性 vs 长期弹性</b>：很多价格（工资合同、菜单价格）短期内不调整。所以短期产出由<b>需求</b>决定；长期价格调整完毕，产出回到由供给决定的自然水平 \(\bar Y\)。`,
@@ -1178,18 +1185,24 @@ L.push({
           <span>凡是「央行印钱 \(M\uparrow\)」或「物价跌 \(P\downarrow\) 使手里的钱更值钱（\(M/P\uparrow\)）」，钱变宽松 → <b>LM 右移</b>。</span>
         </div>
       </div>
-      <p>两条线相交的那一点，就是实体商品市场和金融货币市场同时平衡时的<b>均衡收入 \(Y\) 和均衡利率 \(r\)</b>。</p>
+      <p>两条线相交的那一点，就是实体商品市场和金融货币市场同时平衡时的<b>均衡收入 \(Y\) 和均衡利率 \(r\)</b>。</p>` + `<div class="fig-inline">${ISLM({ e: { mw: 360 } })}<div class="fig-cap">IS（实体商品，向右下）与 LM（金融货币，向右上）交出均衡 (Y*, r*)</div></div>` + R`
     </div>
     <div class="intuition-blk">
       <div class="intuition-sub">2. 一句大白话讲透「挤出效应」</div>
-      <p>政府大兴土木（\(G\uparrow \to\) IS 右移），按凯恩斯交叉乘数 \(\frac{1}{1-b}\) 本来能拉动很大一截产出；但大家收入涨了就要多留现金、市场上的资金变紧 → <b>利率 \(r\) 被抬高</b> → 私人企业嫌借钱太贵，砍掉了一部分建厂投资（\(I\downarrow\)）。这就是<b>政府花钱把私人投资「挤出去了一块」</b>，所以 IS-LM 下收入涨得比凯恩斯交叉算出来的少。</p>
+      <p>政府大兴土木（\(G\uparrow \to\) IS 右移），按凯恩斯交叉乘数 \(\frac{1}{1-b}\) 本来能拉动很大一截产出；但大家收入涨了就要多留现金、市场上的资金变紧 → <b>利率 \(r\) 被抬高</b> → 私人企业嫌借钱太贵，砍掉了一部分建厂投资（\(I\downarrow\)）。这就是<b>政府花钱把私人投资「挤出去了一块」</b>，所以 IS-LM 下收入涨得比凯恩斯交叉算出来的少。</p>` + `<div class="fig-inline">${ISLM({ is2: 10.6, e: { mw: 360 } })}<div class="fig-cap">财政扩张 G↑ → IS 右移（虚线到红线）→ r₁ 升到 r₂，挤出部分私人投资</div></div>` + R`
     </div>
     <div class="intuition-blk">
       <div class="intuition-sub">3. 两句大白话讲透「IS-LM 推 AD」和「流动性陷阱」</div>
-      <p><b>IS-LM 怎么推出 AD</b>：物价 \(P\) 涨了 = 手里钞票实际缩水（\(M/P\downarrow\)）→ 市场钱变紧，<b>LM 左移</b> → 利率 \(r\uparrow\)、投资 \(I\downarrow\)、总产出 \(Y\downarrow\)。把不同物价 \(P\) 对应的产出 \(Y\) 连起来，就是向右下斜的 <b>AD 曲线</b>。</p>
-      <p><b>什么是流动性陷阱</b>：名义利率已经跌到 \(i=0\) 的地板上（存银行和揣现金都是 0 利息，不可能降成负利率）。央行再怎么印钱，大家也全揣兜里不买债、不借钱，LM 只在 \(i=0\) 水平段继续右移，<b>完全推不动产出</b>（画图时纵轴一定要改写为名义利率 \(i\)）。</p>
+      <p><b>IS-LM 怎么推出 AD</b>：物价 \(P\) 涨了 = 手里钞票实际缩水（\(M/P\downarrow\)）→ 市场钱变紧，<b>LM 左移</b> → 利率 \(r\uparrow\)、投资 \(I\downarrow\)、总产出 \(Y\downarrow\)。把不同物价 \(P\) 对应的产出 \(Y\) 连起来，就是向右下斜的 <b>AD 曲线</b>。</p>` + `<div class="fig-inline">${ISAD('both')}<div class="fig-cap">物价 P₁→P₂ 使 M/P↓、LM 左移、产出 Y₁→Y₂，连出向右下方倾斜的 AD 曲线</div></div>` + R`
+      <p><b>什么是流动性陷阱</b>：名义利率已经跌到 \(i=0\) 的地板上（存银行和揣现金都是 0 利息，不可能降成负利率）。央行再怎么印钱，大家也全揣兜里不买债、不借钱，LM 只在 \(i=0\) 水平段继续右移，<b>完全推不动产出</b>（画图时纵轴一定要改写为名义利率 \(i\)）。</p>` + `<div class="fig-inline">${LTF('trap')}<div class="fig-cap">流动性陷阱（纵轴必须是名义利率 i）：触及 i = 0 水平段后，LM 继续右移也推不动产出</div></div>` + R`
     </div>`,
   stepsTitle: '从零讲清楚（按这个顺序学）',
+  stepFigs: {
+    0: KC({ e: { mw: 340 } }) + '<div class="fig-cap">凯恩斯交叉：PE 线与 45° 线交点即为均衡产出 Y*</div>',
+    2: two(KCr(), ISD()) + '<div class="fig-cap">r 从 r₁ 升到 r₂ → 投资降、PE 下移 → Y 降，连成向右下斜的 IS 曲线</div>',
+    3: ISAD('money') + '<div class="fig-cap">实际货币余额供给 M/P（竖线）与货币需求 L(r,Y) 交出均衡利率 r</div>',
+    5: two(ISLM({ is2: 10.6, e: { mw: 300, al: '财政扩张 G↑：IS 右移' } }), ISLM({ lm2: -.6, e: { mw: 300, al: '货币扩张 M↑：LM 右移' } })) + '<div class="fig-cap">左：G↑ 使 IS 右移（Y↑ r↑，有挤出）｜ 右：M↑ 使 LM 右移（Y↑ r↓，刺激投资）</div>'
+  },
   steps: [
     R`<b>凯恩斯交叉</b>：计划支出 \(PE=C(Y-T)+I+G\)，均衡时实际产出 = 计划支出：\(Y=PE\)。图上是 \(PE\) 线和 45° 线的交点。为什么会回到均衡？产出多于需求 → 企业存货堆积 → 减产，反之增产。`,
     R`<b>乘数</b>（MPC 记作 \(b\)）：\(\dfrac{\Delta Y}{\Delta G}=\dfrac1{1-b}\)；\(\dfrac{\Delta Y}{\Delta T}=\dfrac{-b}{1-b}\)；\(G\) 和 \(T\) 等量增加：\(\Delta Y=\Delta G\)（<b>平衡预算乘数 = 1</b>）。为什么放大？政府多花 1 元 → 某人收入多 1 元 → 他多花 \(b\) 元 → 下一个人收入多 \(b\) 元……加起来 \(1+b+b^2+\cdots=\frac1{1-b}\)。`,
@@ -1271,7 +1284,7 @@ L.push({
     <div class="intuition-blk">
       <div class="intuition-sub">1. 核心直觉：「短期跷跷板，长期换不来」</div>
       <p><b>短期（向左下斜）</b>：物价涨得比大家猜的快一点（通胀 \(\pi\uparrow\)），老板卖货卖出高价，但工人的工资合同还没来得及涨 → 老板觉得划算就多招人 → <b>失业率 \(u\) 暂时下降</b>。</p>
-      <p><b>长期（垂直竖线）</b>：工人很快看穿物价涨了（预期通胀 \(E\pi\uparrow\)），要求同步涨工资 → 老板额外利润消失，又把人裁回原样 → <b>长期失业率一定退回自然失业率 \(u^n\)</b>。长期多印钱只换来更高通胀，换不来低失业。</p>
+      <p><b>长期（垂直竖线）</b>：工人很快看穿物价涨了（预期通胀 \(E\pi\uparrow\)），要求同步涨工资 → 老板额外利润消失，又把人裁回原样 → <b>长期失业率一定退回自然失业率 \(u^n\)</b>。长期多印钱只换来更高通胀，换不来低失业。</p>` + `<div class="fig-inline">${two(PC({ pts: [{ x: 5, y: 5, cls: 'ptm', l: 'A', lc: 'mut' }, { x: 3, y: 6.4, cls: 'pt2', l: 'B 短期', lc: 'red' }], arr: [{ a: [4.8, 5.3], b: [3.2, 6.2] }], ex: { mw: 300, al: '短期：沿线换低失业' } }), PC({ e2: 6.4, pts: [{ x: 3, y: 6.4, cls: 'ptm', l: 'B', lc: 'mut' }, { x: 5, y: 6.4, cls: 'pt2', l: 'C 长期', lc: 'red' }], arr: [{ a: [3.2, 6.4], b: [4.8, 6.4], c: 'g' }], ex: { mw: 300, al: '长期：预期上移回 uⁿ' } }))}<div class="fig-cap">左：短期刺激沿线到 B（低失业换高通胀）｜ 右：长期预期调整曲线上移到 C，退回自然失业率 uⁿ</div></div>` + R`
     </div>
     <div class="intuition-blk">
       <div class="intuition-sub">2. 把核心公式拆成 3 块人话翻译</div>
@@ -1354,7 +1367,7 @@ L.push({
           <span>国家不砍开支、靠借国债今天给你减税 100 元：</span>
           <span><b>传统观点</b>：你会花掉 \(MPC\times 100\)，刺激消费、减少国民储蓄；<b>李嘉图等价</b>：理性消费者看穿「国债迟早靠以后加税还」，把这 100 元原封不动存起来等交税，消费和国民储蓄<b>都不变</b>。</span>
         </div>
-      </div>
+      </div>` + `<div class="fig-inline"><svg class="fig" viewBox="0 0 560 116" role="img" aria-label="财政政策与货币政策时滞对比示意图" style="max-width:540px"><text class="lab" x="10" y="34" style="font-weight:700">财政政策</text><rect x="86" y="16" width="290" height="26" rx="4" fill="var(--minus)" fill-opacity=".22" stroke="var(--minus)" stroke-width="1.4"/><text class="lab" x="231" y="33" text-anchor="middle">内在时滞长（立法讨论、审批预算慢）</text><rect x="380" y="16" width="165" height="26" rx="4" fill="var(--plus)" fill-opacity=".22" stroke="var(--plus)" stroke-width="1.4"/><text class="lab" x="462" y="33" text-anchor="middle">外在时滞短（直接花）</text><text class="lab" x="10" y="76" style="font-weight:700">货币政策</text><rect x="86" y="58" width="125" height="26" rx="4" fill="var(--plus)" fill-opacity=".22" stroke="var(--plus)" stroke-width="1.4"/><text class="lab" x="148" y="75" text-anchor="middle">内在短（开短会定）</text><rect x="215" y="58" width="330" height="26" rx="4" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="1.4"/><text class="lab" x="380" y="75" text-anchor="middle">外在时滞长（降息传导至企业建厂需半年以上）</text><text class="lab mut" x="86" y="106">冲击发生 →</text><text class="lab mut" x="545" y="106" text-anchor="end">→ 影响实体经济</text></svg><div class="fig-cap">时滞对比一览：财政「开会拍板慢、发钱见效快」，货币「央行决策快、降息传导慢」</div></div>` + R`
     </div>`,
   stepsTitle: '五个问题',
   steps: [
@@ -2421,7 +2434,7 @@ function render(id) {
   if (les.drill) return renderDrill(view);
   if (les.express) return renderExpress(view);
   if (les.terms) return renderTermsPage(view);
-  view.appendChild(card('从零讲', les.title, `<p>${les.lede}</p>${les.intuition ? `<div class="intuition-box"><div class="intuition-hd"><b>先听懂人话：这一章到底在讲什么？</b><span>零基础直觉版 · 先看懂再看公式</span></div>${les.intuition}</div>` : ''}${glossary(les)}<h3>${les.stepsTitle || '解题步骤'}</h3><ol class="rules">${les.steps.map(s => `<li>${s}${legend(s, les.topic)}</li>`).join('')}</ol>${les.extra || ''}`));
+  view.appendChild(card('从零讲', les.title, `<p>${les.lede}</p>${les.intuition ? `<div class="intuition-box"><div class="intuition-hd"><b>先听懂人话：这一章到底在讲什么？</b><span>零基础直觉版 · 先看懂再看公式</span></div>${les.intuition}</div>` : ''}${glossary(les)}<h3>${les.stepsTitle || '解题步骤'}</h3><ol class="rules">${les.steps.map((s, idx) => `<li>${s}${legend(s, les.topic)}${les.stepFigs && les.stepFigs[idx] ? `<div class="fig-inline">${les.stepFigs[idx]}</div>` : ''}</li>`).join('')}</ol>${les.extra || ''}`));
   les.steppers.forEach(sp => { const c = card('例题', sp.title, ''); c.querySelector('h2').remove(); c.appendChild(stepper({ ...sp, topic: les.topic })); view.appendChild(c); });
   view.appendChild(card('记住', '口诀与易错点', `<div class="grid2"><div><h3>口诀</h3><div class="verse">${les.verse.map(v => `<p>${v}</p>`).join('')}</div></div><div><h3>易错点</h3><ul class="pit">${les.pits.map(p => `<li>${p}</li>`).join('')}</ul></div></div>`));
   view.appendChild(card('自测', '出题考我', quiz(les.quiz)));
