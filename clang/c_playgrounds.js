@@ -102,14 +102,14 @@
         const out = mount.querySelector("#pgGccOut");
         const curDiag = diagnose();
         if (window.gccState && window.gccState.ok) {
-          out.innerHTML = `<div class="run-output">⏳ 正在把当前拆改后的代码发给本机 GCC...</div>`;
+          out.innerHTML = `<div class="run-output">⏳ 正在发送给 ${window.gccState.mode === "cloud" ? "云端 GCC" : "本机 GCC"} 真实编译运行...</div>`;
           try {
             const res = await window.apiRunC(buildCode(), cfg.stdin || "");
-            out.innerHTML = window.renderRunBox(res);
+            out.innerHTML = window.renderRunBox({ ...res, mode: window.gccState.mode === "cloud" ? "cloud_gcc" : "local_gcc" });
             return;
           } catch (e) {}
         }
-        // 纯浏览器模式：直接给出高保真编译诊断或轻量运行输出
+        // 纯浏览器降级诊断
         if (!curDiag.ok) {
           out.innerHTML = `<div class="run-output err"><b>❌ 编译诊断拦截（纯浏览器模式）</b><div style="margin-top:6px;">${curDiag.msg}</div></div>`;
         } else {

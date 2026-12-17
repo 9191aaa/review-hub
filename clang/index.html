@@ -543,6 +543,22 @@
   .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
   .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
   .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .case-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .case-pill { font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+  .case-pill.AC { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+  .case-pill.WA { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+  .case-pill.TLE, .case-pill.RE { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 150;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    width: 580px; max-width: 96vw; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.35); padding: 20px 22px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font-size: 17px; color: var(--text); }
 </style>
 </head>
 <body>
@@ -565,7 +581,8 @@
       <a class="nav-link" href="./legacy.html#recite">背诵提纲</a>
     </nav>
     <div class="nav-right">
-      <span class="mode-pill" id="modePill"><span class="mode-dot"></span><span id="modeText">纯浏览器就绪</span></span>
+      <button class="menu-btn" onclick="openSyncModal()" title="导出或导入同步码，在机房和自己电脑间同步进度">☁️ 同步进度</button>
+      <span class="mode-pill" id="modePill"><span class="mode-dot"></span><span id="modeText">云端 GCC 检测中...</span></span>
       <button class="menu-btn" id="themeBtn" onclick="toggleTheme()">深色</button>
     </div>
   </div>
@@ -587,12 +604,12 @@
 
 <aside class="sandbox-drawer" id="sandboxDrawer">
   <div class="sandbox-head">
-    <b>🧪 C 语言轻量草稿本</b>
+    <b>🧪 C 语言在线草稿本（云端 GCC 实机编译）</b>
     <button class="btn btn-sm btn-ghost" onclick="toggleSandbox(false)">✕</button>
   </div>
   <div class="sandbox-body">
     <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">
-      纯浏览器可直接试跑基础 <code>printf</code> / 算术 / <code>scanf</code>；如果在电脑上开了本地 GCC 服务，会自动切换为实机 GCC 编译（<code>Ctrl+Enter</code> 运行）。
+      机房 / 电脑 / iPad 打开即用，支持任意 C99 代码（指针、结构体、宏、递归、数组）与 <code>scanf</code> 输入（按 <code>Ctrl+Enter</code> 立即编译运行）。
     </p>
     <div class="editor-box">
       <div class="editor-bar">
@@ -620,6 +637,38 @@ int main(void) {
   </div>
 </aside>
 
+<!-- ==================== 跨设备进度同步码弹窗（机房 ↔ 宿舍秒同步） ==================== -->
+<div class="modal-backdrop hidden" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>☁️ 跨设备进度同步（机房电脑 ↔ 宿舍电脑 / iPad）</h3>
+      <button class="btn btn-sm btn-ghost" onclick="closeSyncModal()">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-soft);">
+      一键打包你全部 3 份本地进度（<b>10 章古法互动课 + 28 题模拟卷 + 把握度校准 + 19 题填空 + 92 题刷题库 + 背诵提纲</b>）。把同步码发到微信「文件传输助手」，去机房或回宿舍粘进去即可恢复！
+    </p>
+    <div style="margin-bottom:14px;">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">第一步：导出当前设备进度</div>
+      <textarea class="code-editor" id="syncExportBox" readonly style="min-height:74px;background:var(--card-soft);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:12px;word-break:break-all;"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" onclick="copySyncCode()">📋 一键复制同步码</button>
+        <button class="btn btn-sm btn-ghost" onclick="downloadSyncFile()">💾 下载 .json 备份</button>
+      </div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+    <div>
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">第二步：导入另一台设备的同步码</div>
+      <textarea class="code-editor" id="syncImportBox" style="min-height:74px;background:var(--card);color:var(--text);border:1.5px solid var(--border);border-radius:8px;font-size:12px;" placeholder="把 XMU-C1-... 同步码（或导出的 JSON 内容）粘贴到这里..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-ok" onclick="importSyncCode('merge')">✨ 智能合并（保留两边所有已对题目）</button>
+        <button class="btn btn-sm btn-warn" onclick="importSyncCode('overwrite')">覆盖本机进度</button>
+        <label class="btn btn-sm btn-ghost" style="cursor:pointer;">📂 从 .json 文件导入<input type="file" accept=".json,application/json,text/plain" style="display:none;" onchange="handleSyncFileUpload(event)" /></label>
+      </div>
+      <div id="syncFeedback" style="margin-top:8px;"></div>
+    </div>
+  </div>
+</div>
+
 <script src="c_data_part1.js"></script>
 <script src="c_data_part2.js"></script>
 <script src="c_verified_snapshots.js"></script>
@@ -637,8 +686,8 @@ const ALL_CHAPTERS = [
   ...(window.C_CHAPTERS_PART2 || []),
 ];
 
-// 仅在 localhost 访问时静默探测可选的本机 GCC 服务；线上 Cloudflare Pages 完全纯浏览器运行零报错
-window.gccState = { ok: false, version: "" };
+// 云端 GCC（同域 /api/* Pages Function）与可选本地 GCC 自动探测
+window.gccState = { ok: false, mode: "browser", version: "", apiBase: "" };
 const LOCAL_GCC_BASE = "http://127.0.0.1:8765";
 
 let bookState = loadBookState();
@@ -719,25 +768,55 @@ function toggleSandbox(open) {
   document.getElementById("sandboxDrawer").classList.toggle("open", open);
 }
 
-// 可选本机 GCC 探测（仅 localhost 下触发）
-async function probeLocalGccIfLocal() {
-  if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") return;
-  try {
-    const resp = await fetch(LOCAL_GCC_BASE + "/api/health", { cache: "no-store" });
-    const data = await resp.json();
-    if (data && data.ok) {
-      window.gccState = { ok: true, version: data.gcc_version || "GCC" };
-      const txt = document.getElementById("modeText");
-      if (txt) txt.textContent = "本地 GCC 实机已连";
-    }
-  } catch (e) {}
+// 自动探测可用 GCC 编译引擎（线上同域云端 GCC 优先，本地 localhost 可连本地 GCC）
+async function probeGccEngine() {
+  const txt = document.getElementById("modeText");
+  // 1) 若在 HTTP(S) 下运行，先测同域 /api/health（Cloudflare Pages 云端 GCC 或本地 python 服务）
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    try {
+      const resp = await fetch("/api/health", { cache: "no-store" });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok) {
+          const isCloud = data.mode === "cloud";
+          window.gccState = { ok: true, mode: isCloud ? "cloud" : "local", version: data.engine || data.gcc_version || "GCC", apiBase: "" };
+          if (txt) txt.textContent = isCloud ? "云端 GCC 就绪" : "本地 GCC 已连";
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+  // 2) 本地 file:// 或 localhost 回退探测 127.0.0.1:8765
+  if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+    try {
+      const resp = await fetch(LOCAL_GCC_BASE + "/api/health", { cache: "no-store" });
+      const data = await resp.json();
+      if (data && data.ok) {
+        window.gccState = { ok: true, mode: "local", version: data.gcc_version || "GCC", apiBase: LOCAL_GCC_BASE };
+        if (txt) txt.textContent = "本地 GCC 已连";
+        return;
+      }
+    } catch (e) {}
+  }
+  if (txt) txt.textContent = "纯浏览器就绪";
 }
 
 window.apiRunC = async function (code, stdin = "") {
-  const resp = await fetch(LOCAL_GCC_BASE + "/api/run", {
+  const base = window.gccState.apiBase || "";
+  const resp = await fetch(base + "/api/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ code, stdin }),
+  });
+  return await resp.json();
+};
+
+window.apiJudgeC = async function (code, cases) {
+  const base = window.gccState.apiBase || "";
+  const resp = await fetch(base + "/api/judge", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, cases }),
   });
   return await resp.json();
 };
@@ -746,7 +825,7 @@ async function smartRunC(code, stdin = "", lessonId = null) {
   if (window.gccState.ok) {
     try {
       const r = await window.apiRunC(code, stdin);
-      return { ...r, mode: "local_gcc" };
+      return { ...r, mode: window.gccState.mode === "cloud" ? "cloud_gcc" : "local_gcc" };
     } catch (e) {}
   }
   return window.runBrowserC(code, stdin, lessonId);
@@ -755,25 +834,30 @@ async function smartRunC(code, stdin = "", lessonId = null) {
 window.renderRunBox = function (res, emptyTip = "（无标准输出）") {
   if (!res) return "";
   if (res.mode === "browser_info") {
-    return `<div class="run-output"><b>ℹ️ 纯浏览器模式提示</b><div style="margin-top:5px;">${escapeHtml(res.infoMsg)}</div></div>`;
+    return `<div class="run-output"><b>ℹ️ 提示</b><div style="margin-top:5px;">${escapeHtml(res.infoMsg)}</div></div>`;
   }
   if (!res.compiled) {
     const hintsHtml = (res.hints && res.hints.length)
       ? `<div class="err-hint-box"><b>🔍 报错翻译助手：</b><ul style="margin:4px 0 0;padding-left:18px;">${res.hints.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul></div>`
       : "";
-    return `<div class="run-output err"><b>❌ 编译/语法检查未通过</b><pre>${escapeHtml(res.compile_stderr || "语法错误")}</pre>${hintsHtml}</div>`;
+    return `<div class="run-output err"><b>❌ 编译失败（${escapeHtml(res.engine || "GCC")}）</b><pre>${escapeHtml(res.compile_stderr || "语法错误")}</pre>${hintsHtml}</div>`;
   }
   const tagMap = {
+    cloud_gcc: `☁️ ${escapeHtml(res.engine || "云端 GCC")} 编译运行成功（编译 ${res.compile_ms || 0}ms · 运行 ${res.run_ms || 0}ms）`,
     local_gcc: `⚡ 本地 GCC 实机运行成功（编译 ${res.compile_ms}ms · 运行 ${res.run_ms}ms）`,
     verified: `✅ TDM-GCC 4.9.2 预验运行输出（纯浏览器免配置）`,
     browser_eval: `🧪 浏览器轻量 C 解释器运行结果`,
   };
   const label = tagMap[res.mode] || "✅ 运行成功";
+  const warnHtml = (res.compile_stderr && res.compile_stderr.trim())
+    ? `<details style="margin-top:6px;font-size:12px;color:var(--warn);"><summary>查看编译器警告（-Wall）</summary><pre>${escapeHtml(res.compile_stderr)}</pre></details>`
+    : "";
   return `
-    <div class="run-output ok">
-      <b>${label}</b>
+    <div class="run-output ${res.timed_out || res.exit_code !== 0 ? "err" : "ok"}">
+      <b>${res.timed_out ? "⏱️ 运行超时（检查死循环）" : label}</b>
       <pre>${res.stdout ? escapeHtml(res.stdout) : `<span style="color:#64748b">${emptyTip}</span>`}</pre>
       ${res.stderr ? `<div class="err-hint-box">${escapeHtml(res.stderr)}</div>` : ""}
+      ${warnHtml}
     </div>`;
 };
 
@@ -781,6 +865,7 @@ async function runSandbox() {
   const code = document.getElementById("sandboxCode").value;
   const stdin = document.getElementById("sandboxStdin").value;
   const out = document.getElementById("sandboxOutput");
+  out.innerHTML = `<div class="run-output">⏳ 正在调用 ${window.gccState.ok ? (window.gccState.mode === "cloud" ? "云端 GCC" : "本地 GCC") : "浏览器引擎"} 编译运行...</div>`;
   const res = await smartRunC(code, stdin, null);
   out.innerHTML = window.renderRunBox(res);
 }
@@ -1285,8 +1370,10 @@ function resetMicroLab(lessonId) {
 async function runMicroLab(lessonId) {
   const code = document.getElementById("microCode").value;
   const stdin = document.getElementById("microStdin").value;
+  const out = document.getElementById("microOutput");
+  out.innerHTML = `<div class="run-output">⏳ 正在编译运行...</div>`;
   const res = await smartRunC(code, stdin, lessonId);
-  document.getElementById("microOutput").innerHTML = window.renderRunBox(res);
+  out.innerHTML = window.renderRunBox(res);
 }
 
 // ==================== 逐行单步追踪器 ====================
@@ -1431,8 +1518,8 @@ function renderExerciseCard(ownerId, ex, idx, isExam) {
 
       ${blankCfg && !isExam ? `
         <div class="mode-tabs">
-          <button class="mode-tab ${mode === "blanks" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','blanks')">✍️ 核心语句挖空（即时自动判分）</button>
-          <button class="mode-tab ${mode === "code" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','code')">💻 完整代码手写</button>
+          <button class="mode-tab ${mode === "blanks" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','blanks')">✍️ 核心语句挖空（秒判）</button>
+          <button class="mode-tab ${mode === "code" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','code')">💻 完整代码手写（云端 GCC 评测）</button>
         </div>` : ""}
 
       <div id="exBody_${ex.id}">${mode === "blanks" ? blanksHtml : codeEditorHtml}</div>
@@ -1441,8 +1528,8 @@ function renderExerciseCard(ownerId, ex, idx, isExam) {
       <div class="btn-row">
         ${mode === "blanks"
           ? `<button class="btn btn-ok" id="submitBtn_${confKey}" ${!isExam && !hasConf ? "disabled" : ""} onclick="submitExBlanks('${ownerId}','${ex.id}',${isExam})">🚀 提交批改（即时判分）</button>`
-          : `<button class="btn btn-primary" onclick="runExFree('${ownerId}','${ex.id}',${isExam})">▶ 运行/静态检查</button>
-             <button class="btn btn-ok" id="submitBtn_${confKey}" ${!isExam && !hasConf ? "disabled" : ""} onclick="selfPassEx('${ownerId}','${ex.id}')">✅ 对照解答自评通过</button>`
+          : `<button class="btn btn-primary" onclick="runExFree('${ownerId}','${ex.id}',${isExam})">▶ 跑样例 1（真机编译）</button>
+             <button class="btn btn-ok" id="submitBtn_${confKey}" ${!isExam && !hasConf ? "disabled" : ""} onclick="judgeExCloud('${ownerId}','${ex.id}',${isExam})">🚀 云端 GCC 提交评测（${(ex.cases || []).length} 组测点）</button>`
         }
         ${(!isExam && ex.hints && ex.hints.length) ? `<button class="btn btn-sm btn-ghost" id="hintBtn_${ex.id}" onclick="showNextHint('${ownerId}','${ex.id}')">💡 看提示（${hintsCount}/${ex.hints.length}）</button>` : ""}
         ${(!isExam && ex.solution) ? `<button class="btn btn-sm btn-ghost" onclick="toggleSolution('${ex.id}')">👀 完整参考程序</button>` : ""}
@@ -1514,8 +1601,52 @@ function submitExBlanks(ownerId, exId, isExam) {
 async function runExFree(ownerId, exId, isExam) {
   const ex = locateExercise(ownerId, exId, isExam);
   const code = document.getElementById("exCode_" + exId).value;
+  const out = document.getElementById("exOut_" + exId);
+  out.innerHTML = `<div class="run-output">⏳ 正在调用 GCC 编译并运行样例 1...</div>`;
   const res = await smartRunC(code, ex?.sampleIn || "", null);
-  document.getElementById("exOut_" + exId).innerHTML = window.renderRunBox(res);
+  const actualNorm = normOut(res.stdout);
+  const expNorm = normOut(ex?.sampleOut || "");
+  const match = res.compiled && !res.timed_out && res.exit_code === 0 && actualNorm === expNorm;
+  out.innerHTML = window.renderRunBox(res) + (res.compiled && res.mode !== "browser_info" ? `<div style="margin-top:6px;font-size:13px;font-weight:700;color:${match ? "var(--ok)" : "var(--warn)"};">${match ? "✅ 与样例 1 输出完全一致！选完把握度后可点「提交评测」。" : `⚠️ 与样例 1 不一致（期望：<code>${escapeHtml(expNorm)}</code>）`}</div>` : "");
+}
+
+async function judgeExCloud(ownerId, exId, isExam) {
+  const ex = locateExercise(ownerId, exId, isExam);
+  if (!ex) return;
+  const conf = uiTemp.conf["ex_" + exId];
+  if (!isExam && !conf) { showCoach("先选一下「有几成把握？」再提交评测！"); return; }
+  const code = document.getElementById("exCode_" + exId).value;
+  const out = document.getElementById("exOut_" + exId);
+  if (!window.gccState.ok) {
+    selfPassEx(ownerId, exId);
+    return;
+  }
+  out.innerHTML = `<div class="run-output">⏳ 正在提交云端 GCC 评测 ${(ex.cases || []).length} 组测试点（约 1~3 秒）...</div>`;
+  try {
+    const res = await window.apiJudgeC(code, ex.cases || []);
+    if (!res.compiled) {
+      out.innerHTML = window.renderRunBox({ ...res, mode: window.gccState.mode === "cloud" ? "cloud_gcc" : "local_gcc" });
+      if (!isExam) {
+        const prev = bookState.exercises[exId] || { passed: false, attempts: 0 };
+        bookState.exercises[exId] = { ...prev, code, attempts: prev.attempts + 1 };
+        recordCalibration("ex_" + exId, conf, false);
+      }
+      return;
+    }
+    const pills = (res.results || []).map(r => `<span class="case-pill ${r.status}">#${r.index} ${r.status} (${r.ms}ms)</span>`).join("");
+    const firstFail = (res.results || []).find(r => !r.pass);
+    const failHtml = firstFail ? `<div class="err-hint-box" style="margin-top:8px;"><b>首个未通过测点（#${firstFail.index} · ${firstFail.status}）：</b>${firstFail.input ? `<div>输入：<code>${escapeHtml(firstFail.input)}</code></div>` : ""}<div>期望：<code>${escapeHtml(firstFail.expected)}</code></div><div>实际：<code>${escapeHtml(firstFail.actual || "（空）")}</code></div></div>` : "";
+    out.innerHTML = `<div class="run-output ${res.all_pass ? "ok" : "err"}"><b>${res.all_pass ? `🎉 全部通过！${res.passed} / ${res.total} AC（${escapeHtml(res.engine || "GCC")}）` : `❌ 通过 ${res.passed} / ${res.total} 组测试点`}</b><div class="case-pills">${pills}</div>${failHtml}</div>`;
+    if (!isExam) {
+      const prev = bookState.exercises[exId] || { passed: false, attempts: 0 };
+      bookState.exercises[exId] = { ...prev, passed: prev.passed || res.all_pass, code, attempts: prev.attempts + 1 };
+      recordCalibration("ex_" + exId, conf, res.all_pass);
+      if (res.all_pass) document.getElementById("exCard_" + exId)?.classList.add("passed");
+      showCoach(res.all_pass ? "漂亮！云端 GCC 全部测试点 AC！" : "差一点，对照未通过测点改改再交！");
+    }
+  } catch (e) {
+    out.innerHTML = `<div class="run-output err">云端评测网络超时，请稍后再试或切回「核心语句挖空」秒判。</div>`;
+  }
 }
 function selfPassEx(ownerId, exId) {
   const conf = uiTemp.conf["ex_" + exId];
@@ -1760,6 +1891,7 @@ function renderMockExam(root) {
           </div>
           <div class="btn-row">
             <button class="btn btn-ok" onclick="submitMockProg('${item.id}')">🚀 提交核心代码判分</button>
+            <button class="btn btn-sm btn-primary" onclick="loadMockProgToSandbox('${item.id}')">🧪 载入草稿本真跑 GCC</button>
             <button class="btn btn-sm btn-ghost" onclick="document.getElementById('msol_${item.id}').classList.toggle('hidden')">👀 完整 AC 参考程序</button>
             ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
           </div>
@@ -1836,10 +1968,163 @@ function resetMockItem(id) {
   saveBookState();
   renderMockExam(document.getElementById("appRoot"));
 }
+function loadMockProgToSandbox(id) {
+  const item = window.C_FINAL_MOCK.progs.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById("sandboxCode").value = item.solution;
+  document.getElementById("sandboxStdin").value = item.sampleIn;
+  document.getElementById("sandboxOutput").innerHTML = "";
+  toggleSandbox(true);
+  showCoach(`已把「${item.title}」参考代码与样例输入载入草稿本，点「▶ 运行」即可用云端 GCC 实跑！`);
+}
+
+// ==================== 跨设备进度同步码（支持智能合并） ====================
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function b64ToUtf8(b64) {
+  const bin = atob(b64);
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function buildSyncPayload() {
+  return {
+    v: 1,
+    ts: Date.now(),
+    book: bookState,
+    clang: readJsonSafe(HUB_CLANG_KEY) || {},
+    recite: readJsonSafe(HUB_RECITE_KEY) || {},
+  };
+}
+
+function openSyncModal() {
+  const code = "XMU-C1-" + utf8ToB64(JSON.stringify(buildSyncPayload()));
+  document.getElementById("syncExportBox").value = code;
+  document.getElementById("syncImportBox").value = "";
+  document.getElementById("syncFeedback").innerHTML = "";
+  document.getElementById("syncModal").classList.remove("hidden");
+}
+function closeSyncModal() {
+  document.getElementById("syncModal").classList.add("hidden");
+}
+function copySyncCode() {
+  const val = document.getElementById("syncExportBox").value;
+  navigator.clipboard.writeText(val).then(() => {
+    showCoach("同步码已复制！发到微信文件传输助手，在机房打开网页粘贴即可同步。");
+  }).catch(() => {
+    document.getElementById("syncExportBox").select();
+    document.execCommand("copy");
+    showCoach("同步码已复制！");
+  });
+}
+function downloadSyncFile() {
+  const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `xmu-clang-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function handleSyncFileUpload(evt) {
+  const f = evt.target.files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById("syncImportBox").value = String(reader.result || "");
+    showCoach("已读取备份文件，点「✨ 智能合并」即可恢复进度！");
+  };
+  reader.readAsText(f);
+}
+
+function mergeBook(cur, inc) {
+  const out = {
+    lastLesson: inc.lastLesson || cur.lastLesson || "c1/1",
+    goals: { ...(cur.goals || {}) },
+    exercises: { ...(cur.exercises || {}) },
+    predicts: { ...(cur.predicts || {}), ...(inc.predicts || {}) },
+    exams: { ...(cur.exams || {}) },
+    calibration: [...(cur.calibration || [])],
+    mock: { ...(cur.mock || {}) },
+  };
+  for (const [k, arr] of Object.entries(inc.goals || {})) {
+    out.goals[k] = Array.from(new Set([...(out.goals[k] || []), ...(arr || [])]));
+  }
+  for (const [k, v] of Object.entries(inc.exercises || {})) {
+    const old = out.exercises[k];
+    out.exercises[k] = (!old || (v.passed && !old.passed) || (v.attempts || 0) >= (old.attempts || 0))
+      ? { ...old, ...v, passed: !!(old?.passed || v?.passed) }
+      : old;
+  }
+  for (const [k, v] of Object.entries(inc.exams || {})) {
+    const old = out.exams[k];
+    out.exams[k] = (!old || (v.passed && !old.passed) || (v.ts || 0) > (old.ts || 0))
+      ? { ...old, ...v, passed: !!(old?.passed || v?.passed) }
+      : old;
+  }
+  for (const [k, v] of Object.entries(inc.mock || {})) {
+    const old = out.mock[k];
+    out.mock[k] = (!old || (v.pass && !old.pass)) ? v : old;
+  }
+  const seenTs = new Set(out.calibration.map(x => `${x.ts}_${x.id}`));
+  for (const c of (inc.calibration || [])) {
+    const key = `${c.ts}_${c.id}`;
+    if (!seenTs.has(key)) { out.calibration.push(c); seenTs.add(key); }
+  }
+  out.calibration = out.calibration.slice(-400);
+  return out;
+}
+
+function importSyncCode(strategy) {
+  const raw = (document.getElementById("syncImportBox").value || "").trim();
+  const fb = document.getElementById("syncFeedback");
+  if (!raw) { fb.innerHTML = `<div class="run-output err">请先粘贴同步码（XMU-C1-...）或选择备份文件。</div>`; return; }
+  let parsed;
+  try {
+    if (raw.startsWith("XMU-C1-")) parsed = JSON.parse(b64ToUtf8(raw.slice(7).replace(/\s+/g, "")));
+    else parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.book) throw new Error("格式不匹配");
+  } catch (e) {
+    fb.innerHTML = `<div class="run-output err">同步码解析失败：请确认复制完整（以 <code>XMU-C1-</code> 开头）。</div>`;
+    return;
+  }
+
+  if (strategy === "overwrite") {
+    bookState = { lastLesson: "c1/1", goals: {}, exercises: {}, predicts: {}, exams: {}, calibration: [], mock: {}, ...parsed.book };
+    saveBookState();
+    try { localStorage.setItem(HUB_CLANG_KEY, JSON.stringify(parsed.clang || {})); } catch (e) {}
+    try { localStorage.setItem(HUB_RECITE_KEY, JSON.stringify(parsed.recite || {})); } catch (e) {}
+  } else {
+    bookState = mergeBook(bookState, parsed.book || {});
+    saveBookState();
+    const curClang = readJsonSafe(HUB_CLANG_KEY) || {};
+    const incClang = parsed.clang || {};
+    const mergedClang = {
+      ...curClang,
+      marks: { ...(curClang.marks || {}), ...(incClang.marks || {}) },
+      quiz: { ...(curClang.quiz || {}), ...(incClang.quiz || {}) },
+      drillAns: { ...(curClang.drillAns || {}), ...(incClang.drillAns || {}) },
+      blanksRec: { ...(curClang.blanksRec || {}), ...(incClang.blanksRec || {}) },
+      blanksMark: { ...(curClang.blanksMark || {}), ...(incClang.blanksMark || {}) },
+    };
+    try { localStorage.setItem(HUB_CLANG_KEY, JSON.stringify(mergedClang)); } catch (e) {}
+    const curRecite = readJsonSafe(HUB_RECITE_KEY) || {};
+    const incRecite = parsed.recite || {};
+    const mergedRecite = { ...curRecite, marks: { ...(curRecite.marks || {}), ...(incRecite.marks || {}) } };
+    try { localStorage.setItem(HUB_RECITE_KEY, JSON.stringify(mergedRecite)); } catch (e) {}
+  }
+
+  fb.innerHTML = `<div class="run-output ok">✅ 同步成功（${strategy === "merge" ? "智能合并" : "完全覆盖"}）！页面进度已实时刷新。</div>`;
+  handleRoute();
+  showCoach("跨设备进度同步完成！");
+}
 
 window.addEventListener("hashchange", handleRoute);
 document.getElementById("sandboxCode").addEventListener("keydown", e => handleEditorKey(e, runSandbox));
-probeLocalGccIfLocal();
+probeGccEngine();
 handleRoute();
 </script>
 </body>
