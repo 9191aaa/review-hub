@@ -390,6 +390,7 @@ details.sol .sbody{margin-top:8px;display:flex;flex-direction:column;gap:8px;fon
   <div id="view"></div>
 </main>
 
+<script src="c_past_papers.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1897,7 +1898,8 @@ ____(2)____
     ],
     trace:'① <code>fun</code> 写在 <code>main</code> 后面，空 (1) 需声明原型 <code>int fun(int a)</code>。<br>② 空 (2) 写函数首部 <code>int fun(int a)</code>。<br>③ <b>致命陷阱</b>：题目故意写了 <code>int i = 1;</code>，123 循环 3 次后 <code>i=4</code>，因此必须 <code>return i - 1</code>！',
     pitfall:'千万盯死题目已给初值 <code>int i = 1;</code>，顺手填 <code>return i</code> 会多算 1 位！'
-  }
+  },
+  ...(window.C_PAST_BLANKS || [])
 ];
 
 /* ---------- 5. 考前综合刷题库（60 题 · 吸收原有 36 题 + 第15周随堂测试 10 题 + 期末仿真） ---------- */
@@ -2426,7 +2428,8 @@ const DRILL = [
     q:'【模拟卷 阅读2】写出下面程序的完整两行输出结果：' + codeBlock('void proc(int a);\nint main()\n{\n    proc(10);\n    proc(10);\n}\nvoid proc(int a)\n{\n    static int y;\n    y = y + a;\n    printf("%d,%d\\n", a, y);\n}'),
     hint:'static int y 未写初值默认为 0，且只初始化一次！',
     sol:'第 1 行：<b><code>10,10</code></b><br>第 2 行：<b><code>10,20</code></b>（第二次调用保留 <code>y=10</code>，再加 10 得 20）。'
-  }
+  },
+  ...(window.C_PAST_DRILLS || [])
 ];
 
 /* ---------- 6. 考前代码模板卡（9 大机考速抄模板，1 键复制） ---------- */
@@ -3085,7 +3088,7 @@ function renderHome(){
         ${chCards}
         <button type="button" class="hot" data-go="drill">
           <b><span>综合刷题库</span><span class="pill src">${st.totalDrill} 题</span></b>
-          <span>含原自测 36 题 + 第 15 周指针随堂测 20 题（含多选）+ PTA #14 + 期末仿真</span>
+          <span>含 2021–2023 厦大期末真题 + 官方样卷 + 模拟机考 + 第 15 周指针测 + PTA #14</span>
           <span class="dim">已会 ${st.ok} / ${st.totalDrill}</span>
         </button>
         <button type="button" data-go="cheat">
@@ -3319,7 +3322,7 @@ function highlightBlanksInCode(code){
 }
 
 function renderBlanks(){
-  const cats = ['all','数组排序','二维矩阵','字符串','结构体与指针','递归与文件'];
+  const cats = ['all','循环与函数','数组排序','二维矩阵','字符串','结构体与指针','递归与文件'];
   const passCount = BLANKS_LAB.filter(b => STATE.blanksRec[b.id] && STATE.blanksRec[b.id].allOk).length;
   const failCount = BLANKS_LAB.filter(b => STATE.blanksRec[b.id] && !STATE.blanksRec[b.id].allOk).length;
   const todoCount = BLANKS_LAB.length - passCount - failCount;
@@ -3444,6 +3447,11 @@ function renderDrill(){
   const filtered = DRILL.filter(d => {
     if(DRILL_FILT.ch !== 'all' && d.ch !== DRILL_FILT.ch) return false;
     if(DRILL_FILT.type !== 'all' && d.type !== DRILL_FILT.type) return false;
+    if(DRILL_FILT.src === 'y23' && !d.src.includes('2023厦大期末')) return false;
+    if(DRILL_FILT.src === 'y22' && !d.src.includes('2022厦大期末')) return false;
+    if(DRILL_FILT.src === 'y21' && !d.src.includes('2021厦大期末')) return false;
+    if(DRILL_FILT.src === 'ys' && !d.src.includes('官方期末样卷')) return false;
+    if(DRILL_FILT.src === 'm26' && !d.src.includes('期末模拟机考')) return false;
     if(DRILL_FILT.src === 'w15' && !d.src.includes('第15周')) return false;
     if(DRILL_FILT.src === 'pta14' && !d.src.includes('PTA第14次')) return false;
     const mk = STATE.marks[d.id] || 'todo';
@@ -3452,7 +3460,7 @@ function renderDrill(){
   });
 
   const chOpts = [['all','全部章节'], ...CHAPTERS.map(c => [c.id, c.short])];
-  const typeOpts = [['all','全部题型'],['单选','单选'],['多选','多选'],['判断','判断'],['读程序写输出','读程序写输出'],['程序填空','程序填空'],['编程模板','编程模板']];
+  const typeOpts = [['all','全部题型'],['单选','单选'],['多选','多选'],['判断','判断'],['读程序写输出','读程序写输出'],['代码改错','代码改错'],['程序填空','程序填空'],['编程模板','编程模板']];
   const stOpts = [['all',`全部 (${st.totalDrill})`],['todo',`未标记 (${st.totalDrill-st.ok-st.no-st.rv})`],['no',`还不会 (${st.no})`],['rv',`需复习 (${st.rv})`],['ok',`会了 (${st.ok})`]];
 
   const itemsHtml = filtered.length ? filtered.map((d, idx) => {
@@ -3525,7 +3533,7 @@ function renderDrill(){
 
   return `
     <section class="card">
-      <h2>考前综合刷题库 <span class="tag hot">共 ${DRILL.length} 题 · 含第15周指针随堂测 20 题 &amp; 原自测 36 题 &amp; PTA #14</span></h2>
+      <h2>考前综合真题刷题库 <span class="tag hot">共 ${DRILL.length} 题 · 含 2021–2023 厦大期末真题 + 官方样卷 + 模拟机考 + 第15周指针测 + PTA #14</span></h2>
       <div class="chips" role="group" aria-label="按章节筛选">
         ${chOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.ch===k?'on':''}" data-fch="${k}">${l}</button>`).join('')}
       </div>
@@ -3533,9 +3541,14 @@ function renderDrill(){
         ${typeOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.type===k?'on':''}" data-ftype="${k}">${l}</button>`).join('')}
       </div>
       <div class="chips" role="group" aria-label="按专项来源筛选">
-        <button type="button" class="chip ${DRILL_FILT.src==='all'?'on':''}" data-fsrc="all">全部来源</button>
-        <button type="button" class="chip ${DRILL_FILT.src==='w15'?'on':''}" data-fsrc="w15">仅看第15周指针随堂测 (20题)</button>
-        <button type="button" class="chip ${DRILL_FILT.src==='pta14'?'on':''}" data-fsrc="pta14">仅看 PTA 第14次作业</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='all'?'on':''}" data-fsrc="all">全部来源 (${DRILL.length})</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='y23'?'on':''}" data-fsrc="y23">2023厦大真题 (24题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='y22'?'on':''}" data-fsrc="y22">2022厦大真题 (25题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='y21'?'on':''}" data-fsrc="y21">2021厦大真题 (27题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='ys'?'on':''}" data-fsrc="ys">官方期末样卷 (11题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='m26'?'on':''}" data-fsrc="m26">期末模拟机考 (22题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='w15'?'on':''}" data-fsrc="w15">第15周指针测 (20题)</button>
+        <button type="button" class="chip ${DRILL_FILT.src==='pta14'?'on':''}" data-fsrc="pta14">PTA 第14次作业</button>
       </div>
       <div class="chips" role="group" aria-label="按掌握状态筛选">
         ${stOpts.map(([k,l]) => `<button type="button" class="chip ${DRILL_FILT.st===k?'on':''}" data-fst="${k}">${l}</button>`).join('')}

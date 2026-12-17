@@ -576,8 +576,8 @@
       <button class="nav-link" id="navStudy" onclick="openLastLesson()">继续学习</button>
       <button class="nav-link" id="navMock" onclick="navigate('#mock')" style="color:#fde68a;">🏆 期末模拟卷(28题)</button>
       <button class="nav-link" id="navManual" onclick="navigate('#manual')">语法手册</button>
-      <a class="nav-link" href="./legacy.html#blanks">19题填空专练</a>
-      <a class="nav-link" href="./legacy.html#drill">92题刷题库</a>
+      <a class="nav-link" href="./legacy.html#blanks">25题填空专练</a>
+      <a class="nav-link" href="./legacy.html#drill">179题真题库</a>
       <a class="nav-link" href="./legacy.html#recite">背诵提纲</a>
     </nav>
     <div class="nav-right">
@@ -645,7 +645,7 @@ int main(void) {
       <button class="btn btn-sm btn-ghost" onclick="closeSyncModal()">✕</button>
     </div>
     <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-soft);">
-      一键打包你全部 3 份本地进度（<b>10 章古法互动课 + 28 题模拟卷 + 把握度校准 + 19 题填空 + 92 题刷题库 + 背诵提纲</b>）。把同步码发到微信「文件传输助手」，去机房或回宿舍粘进去即可恢复！
+      一键打包你全部 3 份本地进度（<b>10 章古法互动课 + 28 题模拟卷 + 把握度校准 + 25 题填空 + 179 题真题库 + 背诵提纲</b>）。把同步码发到微信「文件传输助手」，去机房或回宿舍粘进去即可恢复！
     </p>
     <div style="margin-bottom:14px;">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">第一步：导出当前设备进度</div>
@@ -959,9 +959,9 @@ function renderDrawer() {
     <button class="drawer-shortcut" onclick="navigate('#home')">🏠 首页总览与把握度校准</button>
     <button class="drawer-shortcut" onclick="navigate('#mock')" style="color:var(--warn);">🏆 期末机考模拟真卷（28 题全套）</button>
     <button class="drawer-shortcut" onclick="navigate('#manual')">📖 C 语法与函数速查手册</button>
-    <div class="drawer-group-title">厦大期末专项题库（含模拟真题）</div>
-    <a class="drawer-shortcut" href="./legacy.html#blanks">✍️ 程序填空专练 ★★★（19 题）</a>
-    <a class="drawer-shortcut" href="./legacy.html#drill">🎯 综合刷题库（92 题 · 含指针测+模拟卷）</a>
+    <div class="drawer-group-title">厦大期末历年真题库（含 21–23 真题）</div>
+    <a class="drawer-shortcut" href="./legacy.html#blanks">✍️ 程序填空专练 ★★★（25 题）</a>
+    <a class="drawer-shortcut" href="./legacy.html#drill">🎯 综合真题刷题库（179 题 · 含 21–23 真题）</a>
     <a class="drawer-shortcut" href="./legacy.html#recite">📚 分章背诵提纲（挖空 / 抽卡 / 打印）</a>
     <a class="drawer-shortcut" href="./legacy.html#cheat">📋 8 大 PTA 考前代码模板卡</a>
     <div class="drawer-group-title">古法学 C 互动教材（10 章 · 23 节）</div>
@@ -1055,12 +1055,12 @@ function renderHome(root) {
       <div class="stat-card"><div class="s-lbl">古法互动课通关</div><div class="s-val">${doneLessons} / ${flat.length}</div></div>
       <div class="stat-card"><div class="s-lbl">期末模拟真卷通过</div><div class="s-val" style="color:var(--warn);">${mockPass} / 28</div></div>
       <div class="stat-card"><div class="s-lbl">课内核心实战通过</div><div class="s-val" style="color:var(--ok);">${doneEx} / ${totalEx}</div></div>
-      <div class="stat-card"><div class="s-lbl">填空 / 综合题库进度</div><div class="s-val" style="font-size:17px;">填空 ${legacyBlankPass}/19 · 题库 ${legacyDrillOk}/92</div></div>
+      <div class="stat-card"><div class="s-lbl">填空 / 真题刷题库进度</div><div class="s-val" style="font-size:17px;">填空 ${legacyBlankPass}/25 · 题库 ${legacyDrillOk}/179</div></div>
     </div>
 
     <section class="section-card">
       <div class="section-title">
-        <span>⚡ 厦大机考提分直达（已收录最新 28 题期末模拟真卷 + 全部原版题库）</span>
+        <span>⚡ 厦大机考提分直达（已收录 2021–2023 厦大期末真题 + 官方样卷 + 28 题模拟真卷）</span>
       </div>
       <div class="legacy-strip">
         <button type="button" class="legacy-tile" style="text-align:left;cursor:pointer;border-color:var(--gold);background:var(--warn-bg);" onclick="navigate('#mock')">
@@ -1068,12 +1068,12 @@ function renderHome(root) {
           <span style="font-size:12.5px;color:var(--text-soft);">20单选 + 2阅读 + 2填空 + 4编程 · 已过 ${mockPass}/28</span>
         </button>
         <a class="legacy-tile" href="./legacy.html#blanks">
-          <b style="color:var(--warn);">✍️ 程序填空专练 ★★★（19 题）</b>
-          <span style="font-size:12.5px;color:var(--muted);">已加入模拟卷填空1~2：已全对 ${legacyBlankPass} / 19 题</span>
+          <b style="color:var(--warn);">✍️ 程序填空专练 ★★★（25 题）</b>
+          <span style="font-size:12.5px;color:var(--muted);">含 21–23 期末填空真题 + 模拟卷填空：已全对 ${legacyBlankPass} / 25 题</span>
         </a>
         <a class="legacy-tile" href="./legacy.html#drill">
-          <b style="color:var(--primary);">🎯 综合刷题库（92 题）</b>
-          <span style="font-size:12.5px;color:var(--muted);">含模拟卷22题 + 指针测20题 + PTA14：已会 ${legacyDrillOk} / 92</span>
+          <b style="color:var(--primary);">🎯 综合真题刷题库（179 题）</b>
+          <span style="font-size:12.5px;color:var(--muted);">含 21/22/23 真题 + 样卷 + 模拟卷 + 指针测：已会 ${legacyDrillOk} / 179</span>
         </a>
         <a class="legacy-tile" href="./legacy.html#recite">
           <b style="color:var(--ok);">📚 分章背诵提纲 & 模板卡</b>
@@ -1327,7 +1327,7 @@ function renderLesson(root, found) {
       <div>${prevItem ? `<button class="btn btn-ghost" onclick="navigate('#${prevItem.lesson.id}')">‹ 上一节：${prevItem.lesson.code}</button>` : `<button class="btn btn-ghost" onclick="navigate('#home')">‹ 返回首页</button>`}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         ${isLastInChap ? `<button class="btn btn-warn" onclick="navigate('#${chap.id}-exam')">🎯 进入第 ${chap.num} 章出门考</button>` : ""}
-        ${nextItem ? `<button class="btn btn-primary" onclick="navigate('#${nextItem.lesson.id}')">下一节：${nextItem.lesson.code} ›</button>` : `<a class="btn btn-ok" href="./legacy.html#blanks">🎉 去刷 17 题程序填空专练 ›</a>`}
+        ${nextItem ? `<button class="btn btn-primary" onclick="navigate('#${nextItem.lesson.id}')">下一节：${nextItem.lesson.code} ›</button>` : `<a class="btn btn-ok" href="./legacy.html#blanks">🎉 去刷 25 题程序填空专练 ›</a>`}
       </div>
     </div>
   `;
