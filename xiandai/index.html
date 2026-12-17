@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>线性代数 I 复习</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="script" href="../vendor/mathjax-tex-svg.js?v=full322">
 <style>
 /* 方向：蓝图纸 + 课本批注。蓝色是“讲解”，橙色是“这一步变了的地方”。 */
 :root{
@@ -219,9 +218,8 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],
   macros:{iddots:'{\\kern3mu\\raise1mu{.}\\kern3mu\\raise6mu{.}\\kern3mu\\raise12mu{.}}'}},
-  svg:{fontCache:'global'},options:{ignoreHtmlClass:'mj-skip'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();window.__mjReady=true;document.dispatchEvent(new Event('mj-ready'));}}};
+  svg:{fontCache:'global'},options:{ignoreHtmlClass:'mj-skip'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.__mjReady=true;document.dispatchEvent(new Event('mj-ready'));});}}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
 </head>
 <body>
 <div class="wrap">
@@ -251,5 +249,6 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\
 <script src="overview.js"></script>
 <script src="recite.js"></script>
 <script src="app.js"></script>
+<script src="../vendor/mathjax-tex-svg.js?v=full322" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js';s.async=true;document.head.appendChild(s);})();"></script>
 </body>
 </html>

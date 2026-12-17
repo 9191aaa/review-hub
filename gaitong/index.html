@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>概率统计 I 期末复习 · 厦门大学</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="preload" as="script" href="../vendor/mathjax-tex-svg.js?v=full322">
 <style>
 :root{
   --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
@@ -327,11 +325,16 @@ window.MathJax = {
   options: { enableMenu: false },
   startup: {
     typeset: false,
-    ready() { MathJax.startup.defaultReady(); window.__mjReady = true; if (window.__mjFlush) window.__mjFlush(); }
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => {
+        window.__mjReady = true;
+        if (window.__mjFlush) window.__mjFlush();
+      });
+    }
   }
 };
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
 </head>
 <body>
 <main>
@@ -359,12 +362,23 @@ window.MathJax = {
 /* ---------- 1. MathJax 安全渲染器 ---------- */
 let mjChain = Promise.resolve();
 function typeset(el){
-  if(!window.__mjReady || !window.MathJax || !MathJax.typesetPromise) return;
+  if(!window.__mjReady){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function') window.__mjReady = true;
+    else return;
+  }
+  if(!window.MathJax || !MathJax.typesetPromise) return;
   const target = el || document.getElementById('view');
   if(!target) return;
-  mjChain = mjChain.then(() => MathJax.typesetPromise([target])).catch(() => {});
+  mjChain = mjChain.then(() => {
+    if(MathJax.typesetClear){ try{ MathJax.typesetClear([target]); }catch(_){} }
+    return MathJax.typesetPromise([target]);
+  }).catch(e => console.error('MathJax', e));
 }
 window.__mjFlush = () => typeset(document.getElementById('view'));
+document.addEventListener('toggle', e => {
+  const t = e.target;
+  if(t && t.tagName === 'DETAILS' && t.open && /\\[(\[]/.test(t.textContent || '')) typeset(t);
+}, true);
 
 /* ---------- 2. 主题 & 本地状态 (review_hub_gaitong_v1) ---------- */
 const STORE_KEY = 'review_hub_gaitong_v1';
@@ -727,7 +741,7 @@ const CHAPTERS = [
           ['0-1 分布','\\(B(1,p)\\)','\\(P(X=k)=p^k(1-p)^{1-k},\\ k=0,1\\)','指示变量拆解期望（Ch.4）'],
           ['二项分布','\\(B(n,p)\\)','\\(C_n^k p^k(1-p)^{n-k}\\)','\\(n\\) 重独立伯努利；大 \\(n\\) 用 CLT 近似'],
           ['泊松分布','\\(P(\\lambda)\\)','\\(\\frac{\\lambda^k}{k!}e^{-\\lambda},\\ k=0,1,\\dots\\)','稀有事件计数；可加性 \\(P(\\lambda_1+\\lambda_2)\\)'],
-          ['均匀分布','\\(U(a,b)\\)','\\(\\frac{1}{b-a},\\ a<x<b\\)','区间内等可能，概率 = 长度比'],
+          ['均匀分布','\\(U(a,b)\\)','\\(\\frac{1}{b-a},\\ a< x< b\\)','区间内等可能，概率 = 长度比'],
           ['指数分布','\\(E(\\theta)\\)','\\(\\frac{1}{\\theta}e^{-x/\\theta},\\ x>0\\)','<b>无记忆性</b>：\\(P(X>s+t|X>s)=e^{-t/\\theta}\\)'],
           ['正态分布','\\(N(\\mu,\\sigma^2)\\)','\\(\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}\\)','<b>标准化</b> \\(Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)\\)']
         ], {wrap:true}
@@ -740,9 +754,9 @@ const CHAPTERS = [
           {
             t:'（1）正态区间概率：先标准化再查 Φ(x)',
             viz:() => svgNormal({title:'X ~ N(70, 8²) 标准化到 Z ~ N(0, 1)', shades:[{a:-1,b:1,cls:'sh'}], marks:[{x:-1,lab:'-1'},{x:1,lab:'1'}], labels:[{x:0,y:0.18,t:'2Φ(1)-1 = 0.6826'}]}),
-            note:`<p><b>题目（2627-1 期中大题五）：</b>\\(X\\sim N(70, 8^2)\\)，已知 \\(\\Phi(1)=0.8413,\\ \\Phi(2)=0.9772,\\ z_{0.05}=1.645\\)。求：(1) \\(P(62<X<78)\\)；(2) 使 \\(P(X>c)=0.05\\) 的 \\(c\\)；(3) \\(P(X<54)\\)。</p>` +
+            note:`<p><b>题目（2627-1 期中大题五）：</b>\\(X\\sim N(70, 8^2)\\)，已知 \\(\\Phi(1)=0.8413,\\ \\Phi(2)=0.9772,\\ z_{0.05}=1.645\\)。求：(1) \\(P(62< X<78)\\)；(2) 使 \\(P(X>c)=0.05\\) 的 \\(c\\)；(3) \\(P(X<54)\\)。</p>` +
             M(R`
-              P(62<X<78) &= P\!\left(\frac{62-70}{8} < \frac{X-70}{8} < \frac{78-70}{8}\right) = P(-1<Z<1) \\
+              P(62< X<78) &= P\!\left(\frac{62-70}{8} < \frac{X-70}{8} < \frac{78-70}{8}\right) = P(-1< Z<1) \\
               &= \Phi(1)-\Phi(-1) = 2\Phi(1)-1 = 2\times 0.8413 - 1 = 0.6826
             `)
           },
@@ -802,7 +816,7 @@ const CHAPTERS = [
       }
     ],
     mnemonics:[
-      '连续单点概率零，求 \\(P(a<X\\le b)=F(b)-F(a)\\)，等号加不加无所谓（离散型绝不能省等号！）。',
+      '连续单点概率零，求 \\(P(a< X\\le b)=F(b)-F(a)\\)，等号加不加无所谓（离散型绝不能省等号！）。',
       '正态做题三板斧：减均值、除标准差（不是除方差！）、查 \\(\\Phi\\)。',
       '函数分布不犯晕：先写值域范围，再写 \\(F_Y(y)=P(g(X)\\le y)\\)，最后对 \\(y\\) 求导。'
     ],
@@ -839,7 +853,7 @@ const CHAPTERS = [
     summary:'联合分布函数/密度、边缘分布（画图定限）、条件分布、独立性判定、Z=X+Y 卷积公式、M=max(X,Y) 与 N=min(X,Y)。',
     intro:[
       plain('二维连续题 80% 死在<b>积分上下限写错</b>！不要凭空想，一定在草稿纸上花 10 秒画出非零区域 \\(G\\)：求 \\(f_X(x)\\) 就画<b>竖条</b>（固定 \\(x\\) 找 \\(y\\) 的下界和上界），求 \\(f_Y(y)\\) 就画<b>横条</b>（固定 \\(y\\) 找 \\(x\\) 的左界和右界）。'),
-      focus('<b>四大必考公式速记：</b><ol class="rules"><li><b>矩形增量公式：</b>\\(P(x_1<X\\le x_2,\\ y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\)。</li><li><b>边缘与条件：</b>\\(f_X(x)=\\int_{-\\infty}^\\infty f(x,y)\\,dy\\)，\\(f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}\\)。</li><li><b>独立性判定：</b>\\(f(x,y)=f_X(x)f_Y(y)\\) <b>几乎处处成立</b>（先看非零区域是不是矩形！非矩形区域均匀分布一定不独立）。</li><li><b>独立极值分布（期中失分点重点补！）：</b>若 \\(X,Y\\) 独立，则<br>\\(F_{\\max}(z) = F_X(z)F_Y(z)\\)（都 \\(\\le z\\)）；<br>\\(F_{\\min}(z) = 1 - [1-F_X(z)][1-F_Y(z)]\\)（至少一个 \\(\\le z\\) = 1 减“都 \\(>z\\)”）。</li></ol>')
+      focus('<b>四大必考公式速记：</b><ol class="rules"><li><b>矩形增量公式：</b>\\(P(x_1< X\\le x_2,\\ y_1< Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\)。</li><li><b>边缘与条件：</b>\\(f_X(x)=\\int_{-\\infty}^\\infty f(x,y)\\,dy\\)，\\(f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}\\)。</li><li><b>独立性判定：</b>\\(f(x,y)=f_X(x)f_Y(y)\\) <b>几乎处处成立</b>（先看非零区域是不是矩形！非矩形区域均匀分布一定不独立）。</li><li><b>独立极值分布（期中失分点重点补！）：</b>若 \\(X,Y\\) 独立，则<br>\\(F_{\\max}(z) = F_X(z)F_Y(z)\\)（都 \\(\\le z\\)）；<br>\\(F_{\\min}(z) = 1 - [1-F_X(z)][1-F_Y(z)]\\)（至少一个 \\(\\le z\\) = 1 减“都 \\(>z\\)”）。</li></ol>')
     ],
     steppers:[
       {
@@ -848,7 +862,7 @@ const CHAPTERS = [
           {
             t:'（1）先画非零区域 G：平行四边形 0<u<1, u<v<u+1',
             viz:() => svgParallelogram('all'),
-            note:`<p><b>题目（2627-1 期中大题六 (2)）：</b>设 \\((U,V)\\) 联合密度 \\(f_{U,V}(u,v)=1\\ (0<u<1,\\ u<v<u+1)\\)，其他为 0，求边缘密度 \\(f_V(v)\\)。</p>
+            note:`<p><b>题目（2627-1 期中大题六 (2)）：</b>设 \\((U,V)\\) 联合密度 \\(f_{U,V}(u,v)=1\\ (0< u<1,\\ u< v< u+1)\\)，其他为 0，求边缘密度 \\(f_V(v)\\)。</p>
             <p><b>第一步：</b>画出边界线 \\(u=0, u=1, v=u, v=u+1\\)。看纵轴 \\(v\\) 的投影范围：\\(v\\in(0,2)\\)，且在 \\(v=1\\) 处左右边界发生切换，必须分两段画横条！</p>`
           },
           {
@@ -856,7 +870,7 @@ const CHAPTERS = [
             viz:() => svgParallelogram('low'),
             note:`<p>固定 \\(v\\in(0,1)\\)，横向穿过阴影区：左撞 \\(u=0\\)，右撞直线 \\(v=u\\) 即 \\(u=v\\)：</p>` +
             M(R`
-              f_V(v) = \int_0^v 1\,du = v, \qquad 0<v<1
+              f_V(v) = \int_0^v 1\,du = v, \qquad 0< v<1
             `)
           },
           {
@@ -866,7 +880,7 @@ const CHAPTERS = [
             M(R`
               f_V(v) = \int_{v-1}^{1} 1\,du = 1-(v-1) = 2-v, \qquad 1\le v<2
             `) +
-            `<p>（这其实和“独立 \\(X,Y\\sim U(0,1)\\) 求 \\(Z=X+Y\\)”结果一模一样！令 \\(U=X, V=X+Y\\) 就是它：三角分布，\\(0<z<1\\) 为 \\(z\\)，\\(1\\le z<2\\) 为 \\(2-z\\)。）</p>`
+            `<p>（这其实和“独立 \\(X,Y\\sim U(0,1)\\) 求 \\(Z=X+Y\\)”结果一模一样！令 \\(U=X, V=X+Y\\) 就是它：三角分布，\\(0< z<1\\) 为 \\(z\\)，\\(1\\le z<2\\) 为 \\(2-z\\)。）</p>`
           }
         ]
       },
@@ -880,22 +894,22 @@ const CHAPTERS = [
           },
           {
             t:'手算 N = min(X,Y)：转对立事件“两个都 > z”',
-            note:`<p>对 \\(X\\sim U(0,1)\\)，在 \\(0<z<1\\) 上 \\(F(z)=z\\)，\\(P(X>z)=1-z\\)。</p>` +
+            note:`<p>对 \\(X\\sim U(0,1)\\)，在 \\(0< z<1\\) 上 \\(F(z)=z\\)，\\(P(X>z)=1-z\\)。</p>` +
             M(R`
               F_N(z) &= P(\min(X,Y)\le z) = 1 - P(\min(X,Y)>z) \\
                      &= 1 - P(X>z,\ Y>z) \xlongequal{\text{独立}} 1 - P(X>z)P(Y>z) \\
-                     &= 1 - (1-z)^2 = 2z - z^2, \qquad 0<z<1
+                     &= 1 - (1-z)^2 = 2z - z^2, \qquad 0< z<1
             `) +
-            `<p>对 \\(z\\) 求导得密度：\\(f_N(z)=F_N'(z)=2(1-z)\\ (0<z<1)\\)，其他为 \\(0\\)。</p>`
+            `<p>对 \\(z\\) 求导得密度：\\(f_N(z)=F_N'(z)=2(1-z)\\ (0< z<1)\\)，其他为 \\(0\\)。</p>`
           },
           {
             t:'手算 M = max(X,Y)：直接拆成“两个都 ≤ z”',
             note:`<p>最大值 \\(\\le z\\) 等价于每一个都 \\(\\le z\\)，无需取补：</p>` +
             M(R`
               F_M(z) &= P(\max(X,Y)\le z) = P(X\le z,\ Y\le z) \\
-                     &\xlongequal{\text{独立}} F_X(z)F_Y(z) = z^2, \qquad 0<z<1
+                     &\xlongequal{\text{独立}} F_X(z)F_Y(z) = z^2, \qquad 0< z<1
             `) +
-            `<p>对 \\(z\\) 求导得密度：\\(f_M(z)=F_M'(z)=2z\\ (0<z<1)\\)，其他为 \\(0\\)。</p>`
+            `<p>对 \\(z\\) 求导得密度：\\(f_M(z)=F_M'(z)=2z\\ (0< z<1)\\)，其他为 \\(0\\)。</p>`
           }
         ]
       }
@@ -912,7 +926,7 @@ const CHAPTERS = [
     ],
     quiz:[
       {
-        q:'（2627-1 期中真题）已知联合分布函数 \\(F(3,4)=0.72,\\ F(3,1)=0.28,\\ F(1,4)=0.44,\\ F(1,1)=0.16\\)，则 \\(P(1<X\\le 3,\\ 1<Y\\le 4)\\) 等于（ ）。',
+        q:'（2627-1 期中真题）已知联合分布函数 \\(F(3,4)=0.72,\\ F(3,1)=0.28,\\ F(1,4)=0.44,\\ F(1,1)=0.16\\)，则 \\(P(1< X\\le 3,\\ 1< Y\\le 4)\\) 等于（ ）。',
         opts:['0.12','0.16','0.28','0.44'],
         ans:1,
         exp:'由矩形增量公式：\\(0.72 - 0.28 - 0.44 + 0.16 = 0.16\\)。'
@@ -984,10 +998,10 @@ const CHAPTERS = [
           {
             t:'画区域 G 并写出边缘密度',
             viz:() => svgTriangle(),
-            note:`<p><b>题目（XMU 第 4 章课件 p.30/83）：</b>设 \\((X,Y)\\) 联合密度为 \\(f(x,y)=2\\ (0<y<x<1)\\)，其他为 0。求 \\(E(X), E(Y), D(X), D(Y), \\text{Cov}(X,Y), \\rho_{XY}\\)。</p>` +
+            note:`<p><b>题目（XMU 第 4 章课件 p.30/83）：</b>设 \\((X,Y)\\) 联合密度为 \\(f(x,y)=2\\ (0< y< x<1)\\)，其他为 0。求 \\(E(X), E(Y), D(X), D(Y), \\text{Cov}(X,Y), \\rho_{XY}\\)。</p>` +
             M(R`
-              f_X(x) &= \int_0^x 2\,dy = 2x \quad (0<x<1), \\
-              f_Y(y) &= \int_y^1 2\,dx = 2(1-y) \quad (0<y<1).
+              f_X(x) &= \int_0^x 2\,dy = 2x \quad (0< x<1), \\
+              f_Y(y) &= \int_y^1 2\,dx = 2(1-y) \quad (0< y<1).
             `)
           },
           {
@@ -1285,7 +1299,7 @@ CHAPTERS.push(
         </ul>`
       ),
       plain('第 7 章是期末考<b>分值最重</b>的章节之一（末讲划重点直接点名 5 项：矩估计、最大似然估计、无偏性、有效性、区间估计）！点估计就是“用一个数猜未知参数 \\(\\theta\\)”，区间估计就是“给一个靠谱的范围 \\((\\hat{\\theta}_L, \\hat{\\theta}_U)\\)”。'),
-      focus('<b>点估计两大求法流程（一字不漏照着写就是满分）：</b><ol class="rules"><li><b>矩估计（替换法）：</b>算总体一阶矩 \\(\\mu_1(\\theta)=E(X)\\)（两参数再算 \\(\\mu_2=E(X^2)\\)） → 令 \\(\\mu_1(\\theta)=A_1=\\bar{X}\\)（\\(\\mu_2=A_2=\\frac{1}{n}\\sum X_i^2\\)） → 解出 \\(\\hat{\\theta}\\)。</li><li><b>极大似然估计 MLE：</b>写似然函数 \\(L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)\\) → <b>先看 \\(\\theta\\) 是否出现在定义域边界</b>（如 \\(U(0,\\theta)\\) 或 \\(x\\ge\\theta\\)）！<br>• 若不在边界：取对数 \\(\\ln L(\\theta)\\) → 对 \\(\\theta\\) 求导令为 0 → 解出 \\(\\hat{\\theta}\\)。<br>• 若在边界：<b>不可求导！</b>直接看 \\(L(\\theta)\\) 单调性，往边界极限推得 \\(X_{(n)}=\\max X_i\\) 或 \\(X_{(1)}=\\min X_i\\)！</li><li><b>评选标准：</b>无偏 \\(E(\\hat{\\theta})=\\theta\\)；有效（都是无偏时比方差，\\(D(\\hat{\\theta}_1)<D(\\hat{\\theta}_2)\\) 更有效）；相合 \\(\\hat{\\theta}_n\\xrightarrow{P}\\theta\\)（无偏且 \\(D(\\hat{\\theta}_n)\\to 0\\) 必相合）。</li></ol>'),
+      focus('<b>点估计两大求法流程（一字不漏照着写就是满分）：</b><ol class="rules"><li><b>矩估计（替换法）：</b>算总体一阶矩 \\(\\mu_1(\\theta)=E(X)\\)（两参数再算 \\(\\mu_2=E(X^2)\\)） → 令 \\(\\mu_1(\\theta)=A_1=\\bar{X}\\)（\\(\\mu_2=A_2=\\frac{1}{n}\\sum X_i^2\\)） → 解出 \\(\\hat{\\theta}\\)。</li><li><b>极大似然估计 MLE：</b>写似然函数 \\(L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)\\) → <b>先看 \\(\\theta\\) 是否出现在定义域边界</b>（如 \\(U(0,\\theta)\\) 或 \\(x\\ge\\theta\\)）！<br>• 若不在边界：取对数 \\(\\ln L(\\theta)\\) → 对 \\(\\theta\\) 求导令为 0 → 解出 \\(\\hat{\\theta}\\)。<br>• 若在边界：<b>不可求导！</b>直接看 \\(L(\\theta)\\) 单调性，往边界极限推得 \\(X_{(n)}=\\max X_i\\) 或 \\(X_{(1)}=\\min X_i\\)！</li><li><b>评选标准：</b>无偏 \\(E(\\hat{\\theta})=\\theta\\)；有效（都是无偏时比方差，\\(D(\\hat{\\theta}_1)< D(\\hat{\\theta}_2)\\) 更有效）；相合 \\(\\hat{\\theta}_n\\xrightarrow{P}\\theta\\)（无偏且 \\(D(\\hat{\\theta}_n)\\to 0\\) 必相合）。</li></ol>'),
       tb(
         ['待估参数','条件','枢轴量与分布','\\(1-\\alpha\\) 双侧置信区间（单侧将 \\(\\alpha/2\\) 改 \\(\\alpha\\)）'],
         [
@@ -1304,7 +1318,7 @@ CHAPTERS.push(
         frames:[
           {
             t:'题型 A（常规求导型）：f(x;θ)=(θ+1)x^θ (0<x<1)',
-            note:`<p><b>题目（经典必考型）：</b>设总体密度 \\(f(x;\\theta)=(\\theta+1)x^\\theta\\ (0<x<1,\\ \\theta>-1)\\)，样本 \\(X_1,\\dots,X_n\\)，求 \\(\\theta\\) 的矩估计与极大似然估计。</p>
+            note:`<p><b>题目（经典必考型）：</b>设总体密度 \\(f(x;\\theta)=(\\theta+1)x^\\theta\\ (0< x<1,\\ \\theta>-1)\\)，样本 \\(X_1,\\dots,X_n\\)，求 \\(\\theta\\) 的矩估计与极大似然估计。</p>
             <p><b>先算矩估计：</b>求一阶矩 \\(E(X)\\) 并令等于 \\(\\bar{X}\\)：</p>` +
             M(R`
               E(X) &= \int_0^1 x(\theta+1)x^\theta\,dx = (\theta+1)\cdot\frac{1}{\theta+2} = \frac{\theta+1}{\theta+2} \\
@@ -1738,15 +1752,15 @@ const DRILL = [
    sol:`<p>\\((X-2)^2=4\\iff X-2=\\pm 2\\iff X=0\\) 或 \\(X=4\\)。因此 \\(P(Y=4)=P(X=0)+P(X=4)=0.2+0.4=0.6\\)。</p>`},
   {id:'d08', ch:'c2', type:'计算', mode:'【手算到底】', src:'浙大五版改编',
    q:'设 \\(X\\sim U(0,2)\\)，求随机变量 \\(Y=X^2\\) 的概率密度函数 \\(f_Y(y)\\)。',
-   hint:'先确定 \\(Y\\) 的值域 \\((0,4)\\)，用分布函数法 \\(F_Y(y)=P(X^2\\le y)=P(0<X\\le\\sqrt{y})\\) 再求导。',
-   sol:M(R`F_Y(y) &= P(X^2\le y) = P(X\le \sqrt{y}) = \frac{\sqrt{y}}{2},\quad 0<y<4 \\ f_Y(y) &= F_Y'(y) = \begin{cases}\frac{1}{4\sqrt{y}}, & 0<y<4, \\ 0, & \text{其他.}\end{cases}`)},
+   hint:'先确定 \\(Y\\) 的值域 \\((0,4)\\)，用分布函数法 \\(F_Y(y)=P(X^2\\le y)=P(0< X\\le\\sqrt{y})\\) 再求导。',
+   sol:M(R`F_Y(y) &= P(X^2\le y) = P(X\le \sqrt{y}) = \frac{\sqrt{y}}{2},\quad 0< y<4 \\ f_Y(y) &= F_Y'(y) = \begin{cases}\frac{1}{4\sqrt{y}}, & 0< y<4, \\ 0, & \text{其他.}\end{cases}`)},
 
   // Ch3 (4 题)
   {id:'d09', ch:'c3', type:'计算', mode:'【手算到底】', src:'XMU 2526-1 期中真题',
    q:'设 \\((X,Y)\\) 服从由直线 \\(y=-x,\\ y=x\\) 与 \\(x=2\\) 围成区域 \\(G\\) 上的均匀分布。求：(1) 联合密度 \\(f(x,y)\\)；(2) 边缘密度 \\(f_X(x), f_Y(y)\\)；(3) 判断独立性；(4) 条件密度 \\(f_{X|Y}(x|y)\\)。',
    hint:'先算三角形面积（底 4 高 2 面积 4），求 \\(f_Y(y)\\) 需按 \\(y\\in[-2,0)\\) 与 \\(y\\in[0,2]\\) 分两段画横条！',
    sol:`<p>(1) 三角形面积 \\(S=\\frac{1}{2}\\times 4\\times 2=4\\)，故 \\(f(x,y)=\\frac{1}{4}\\ (0\\le x\\le 2,\\ -x\\le y\\le x)\\)。</p>` +
-   M(R`(2)\ f_X(x) &= \int_{-x}^x \frac{1}{4}\,dy = \frac{x}{2}\ (0\le x\le 2), \quad f_Y(y)=\begin{cases}\int_y^2 \frac{1}{4}\,dx = \frac{2-y}{4}, & 0\le y\le 2, \\ \int_{-y}^2 \frac{1}{4}\,dx = \frac{2+y}{4}, & -2\le y<0.\end{cases} \\ (3)\ f(x,y) &\ne f_X(x)f_Y(y)\implies \text{不独立（非矩形区域均匀分布必不独立）。} \\ (4)\ f_{X|Y}(x|y) &= \frac{f(x,y)}{f_Y(y)} = \begin{cases}\frac{1}{2-y}, & 0\le y<2,\ y\le x\le 2; \\ \frac{1}{2+y}, & -2<y<0,\ -y\le x\le 2.\end{cases}`)},
+   M(R`(2)\ f_X(x) &= \int_{-x}^x \frac{1}{4}\,dy = \frac{x}{2}\ (0\le x\le 2), \quad f_Y(y)=\begin{cases}\int_y^2 \frac{1}{4}\,dx = \frac{2-y}{4}, & 0\le y\le 2, \\ \int_{-y}^2 \frac{1}{4}\,dx = \frac{2+y}{4}, & -2\le y<0.\end{cases} \\ (3)\ f(x,y) &\ne f_X(x)f_Y(y)\implies \text{不独立（非矩形区域均匀分布必不独立）。} \\ (4)\ f_{X|Y}(x|y) &= \frac{f(x,y)}{f_Y(y)} = \begin{cases}\frac{1}{2-y}, & 0\le y<2,\ y\le x\le 2; \\ \frac{1}{2+y}, & -2< y<0,\ -y\le x\le 2.\end{cases}`)},
   {id:'d10', ch:'c3', type:'计算', mode:'【手算到底】', src:'XMU 2526-1 期中真题',
    q:'设 \\(X\\sim U(0,1)\\) 与 \\(Y\\sim E(1)\\)（即 \\(f_Y(y)=e^{-y},\\ y>0\\)）相互独立，求 \\(Z=X+Y\\) 的概率密度函数 \\(f_Z(z)\\)。',
    hint:'套卷积公式 \\(f_Z(z)=\\int_{-\\infty}^\\infty f_X(x)f_Y(z-x)\\,dx\\)，由 \\(0\\le x\\le 1\\) 且 \\(x\\le z\\) 分 \\(0\\le z\\le 1\\) 与 \\(z>1\\) 两段！',
@@ -1757,8 +1771,8 @@ const DRILL = [
    sol:`<p>\\((U,V)\\) 仅能取 \\((2,1),(3,1),(3,2)\\)，每个对应 2 种顺序故概率各为 \\(\\frac{2}{6}=\\frac{1}{3}\\)，而 \\(P(U=2,V=2)=0\\)。边缘：\\(P(U=2)=\\frac{1}{3}, P(U=3)=\\frac{2}{3}\\)；\\(P(V=1)=\\frac{2}{3}, P(V=2)=\\frac{1}{3}\\)。因 \\(P(U=2,V=2)=0\\ne \\frac{1}{3}\\cdot\\frac{1}{3}\\)，故<b>不独立</b>。</p>`},
   {id:'d12', ch:'c3', type:'计算', mode:'【手算到底】', src:'XMU 2627-1 期中真题',
    q:'设 \\(X,Y\\) 独立同服从 \\(U(0,1)\\)，令 \\(Z=X+Y\\)，求 \\(Z\\) 的密度 \\(f_Z(z)\\)。',
-   hint:'卷积 \\(\\int f_X(x)f_Y(z-x)\\,dx\\)，条件 \\(0<x<1\\) 且 \\(0<z-x<1\\Leftrightarrow z-1<x<z\\)，按 \\(0<z<1\\) 与 \\(1\\le z<2\\) 分段。',
-   sol:M(R`f_Z(z) = \begin{cases}\int_0^z 1\,dx = z, & 0<z<1, \\ \int_{z-1}^1 1\,dx = 2-z, & 1\le z<2, \\ 0, & \text{其他.}\end{cases}`)},
+   hint:'卷积 \\(\\int f_X(x)f_Y(z-x)\\,dx\\)，条件 \\(0< x<1\\) 且 \\(0< z-x<1\\Leftrightarrow z-1< x< z\\)，按 \\(0< z<1\\) 与 \\(1\\le z<2\\) 分段。',
+   sol:M(R`f_Z(z) = \begin{cases}\int_0^z 1\,dx = z, & 0< z<1, \\ \int_{z-1}^1 1\,dx = 2-z, & 1\le z<2, \\ 0, & \text{其他.}\end{cases}`)},
 
   // Ch4 (4 题)
   {id:'d13', ch:'c4', type:'计算', mode:'【手算到底】', src:'浙大五版改编',
@@ -1780,8 +1794,8 @@ const DRILL = [
    sol:M(R`E(X)=\int_{-1}^1 \frac{x}{2}\,dx = 0,\quad E(XY)=E(X^3)=\int_{-1}^1 \frac{x^3}{2}\,dx = 0 \implies \text{Cov}(X,Y)=0 \implies \rho_{XY}=0`) + `<p>但 \\(P(|X|\\le\\frac{1}{2}, Y>\\frac{1}{4})=0 \\ne P(|X|\\le\\frac{1}{2})P(Y>\\frac{1}{4})>0\\)，故显然不独立（\\(Y\\) 完全由 \\(X\\) 决定）。</p>`},
   {id:'d16', ch:'c4', type:'计算', mode:'【手算到底】', src:'期末模拟',
    q:'某车间日产次品数 \\(X\\) 满足 \\(E(X)=20,\\ D(X)=16\\)，用切比雪夫不等式估计某天次品数落在区间 \\((10,30)\\) 内的概率下界。',
-   hint:'把 \\(10<X<30\\) 改写成 \\(|X-20|<10\\)，直接套切比雪夫不等式。',
-   sol:M(R`P(10<X<30) = P(|X-20|<10) \ge 1 - \frac{D(X)}{10^2} = 1 - \frac{16}{100} = 0.84`)},
+   hint:'把 \\(10< X<30\\) 改写成 \\(|X-20|<10\\)，直接套切比雪夫不等式。',
+   sol:M(R`P(10< X<30) = P(|X-20|<10) \ge 1 - \frac{D(X)}{10^2} = 1 - \frac{16}{100} = 0.84`)},
 
   // Ch5 (4 题 · ★期末核心)
   {id:'d17', ch:'c5', type:'计算', mode:'【手算到底】', src:'XMU 第 5 章课件例题',
@@ -1996,7 +2010,7 @@ const RECITE_CARDS = [
     q:R`写出均匀分布 \(U(a,b)\) 的概率密度、期望 \(E(X)\) 与方差 \(D(X)\)。`,
     hint:R`区间上处处一样高，中点是期望，长度平方除以 12 是方差！`,
     plain:R`落在 \([a,b]\) 里哪一段的概率，就等于那一段的长度占总长度 \((b-a)\) 的比例，纯几何长度比。`,
-    formula:R`<div>• \(f(x)=\begin{cases}\dfrac{1}{b-a}, & a<x<b \\ 0, & \text{其他}\end{cases}\)</div><div>• \(E(X)=\dfrac{a+b}{2},\qquad D(X)=\dfrac{(b-a)^2}{12}\)</div>`,
+    formula:R`<div>• \(f(x)=\begin{cases}\dfrac{1}{b-a}, & a < x < b \\ 0, & \text{其他}\end{cases}\)</div><div>• \(E(X)=\dfrac{a+b}{2},\qquad D(X)=\dfrac{(b-a)^2}{12}\)</div>`,
     trap:R`记死分母是 <b>12</b> 不是 2 或 4！遇到求概率先看所求区间和 \((a,b)\) 的交集，超出 \((a,b)\) 的部分概率密度全为 0。`
   },
   {
@@ -2014,7 +2028,7 @@ const RECITE_CARDS = [
     q:R`如何把一般正态 \(X\sim N(\mu,\sigma^2)\) 标准化查表？线性组合服从什么分布？`,
     hint:R`减均值、除标准差（不是方差！）；负号用 \(\Phi(-x)=1-\Phi(x)\) 翻正！`,
     plain:R`所有正态钟形曲线拉平对齐都能变成标准正态 \(N(0,1)\)；独立正态不管怎么加减乘常数，结果还是正态！`,
-    formula:R`<div>• <b>标准化：</b>\(Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)\)，\(P\{a<X\le b\}=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)\)</div><div>• <b>对称查表：</b>\(\Phi(-x)=1-\Phi(x)\)，\(P\{|Z|\le c\}=2\Phi(c)-1\)</div><div>• <b>线性组合：</b>独立 \(X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)\implies aX+bY+c\sim N(a\mu_1+b\mu_2+c,\ a^2\sigma_1^2+b^2\sigma_2^2)\)</div>`,
+    formula:R`<div>• <b>标准化：</b>\(Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)\)，\(P\{a< X\le b\}=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)\)</div><div>• <b>对称查表：</b>\(\Phi(-x)=1-\Phi(x)\)，\(P\{|Z|\le c\}=2\Phi(c)-1\)</div><div>• <b>线性组合：</b>独立 \(X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)\implies aX+bY+c\sim N(a\mu_1+b\mu_2+c,\ a^2\sigma_1^2+b^2\sigma_2^2)\)</div>`,
     trap:R`<b>头号大坑：</b>\(N(\mu,\sigma^2)\) 第二个参数是<b>方差 \(\sigma^2\)</b>，标准化分母一定要开根号除 \(\sigma\)！比如 \(N(2,9)\) 分母除的是 <b>3</b> 不是 9！`
   },
   {
@@ -2023,7 +2037,7 @@ const RECITE_CARDS = [
     q:R`分布函数 \(F(x)\) 满足哪 3 条性质？概率密度 \(f(x)\) 满足哪 2 条充要条件？`,
     hint:R`\(F(x)\) 左 0 右 1、不减、右连续；\(f(x)\) 非负、全轴积分为 1！`,
     plain:R`\(F(x)\) 是“从负无穷一路累加到 \(x\) 的总概率”；\(f(x)\) 是这条累加曲线的斜率，曲线下面的总面积必须是 1。`,
-    formula:R`<div>• <b>\(F(x)=P\{X\le x\}\)：</b>① 单调不减；② \(F(-\infty)=0,F(+\infty)=1\)；③ 右连续。</div><div>• <b>区间概率：</b>\(P\{a<X\le b\}=F(b)-F(a)\)（连续型端点等号随便加减，单点概率为 0）。</div><div>• <b>密度 \(f(x)\)：</b>\(f(x)\ge 0\) 且 \(\int_{-\infty}^{+\infty} f(x)\,dx=1\)，在连续点处 \(F'(x)=f(x)\)。</div>`,
+    formula:R`<div>• <b>\(F(x)=P\{X\le x\}\)：</b>① 单调不减；② \(F(-\infty)=0,F(+\infty)=1\)；③ 右连续。</div><div>• <b>区间概率：</b>\(P\{a< X\le b\}=F(b)-F(a)\)（连续型端点等号随便加减，单点概率为 0）。</div><div>• <b>密度 \(f(x)\)：</b>\(f(x)\ge 0\) 且 \(\int_{-\infty}^{+\infty} f(x)\,dx=1\)，在连续点处 \(F'(x)=f(x)\)。</div>`,
     trap:R`题里出现“已知密度含未知常数 \(A\)，先求 \(A\)”——第一步无脑套规范性 \(\int_{-\infty}^{+\infty} f(x)\,dx=1\)！注意 \(f(x)\) 可以大于 1，它不是概率。`
   },
   {
@@ -2069,7 +2083,7 @@ const RECITE_CARDS = [
     title:'二维随机变量独立的判定',
     q:R`如何判断两个随机变量 \(X\) 与 \(Y\) 是否相互独立？有什么 1 秒秒杀的几何技巧？`,
     hint:R`联合等于边缘相乘；非零区域不是正放的矩形，1 秒判不独立！`,
-    plain:R`如果 \(X\) 的取值范围会受到 \(Y\) 的限制（比如三角形区域 \(0<x<y<1\)），那俩人互相牵制，绝对不可能独立！`,
+    plain:R`如果 \(X\) 的取值范围会受到 \(Y\) 的限制（比如三角形区域 \(0< x< y<1\)），那俩人互相牵制，绝对不可能独立！`,
     formula:R`<div>• <b>充要条件：</b>\(F(x,y)=F_X(x)F_Y(y)\)</div><div>• <b>离散型：</b>对所有 \((i,j)\) 都有 \(p_{ij}=p_{i\cdot}p_{\cdot j}\)；<b>连续型：</b>\(f(x,y)=f_X(x)f_Y(y)\)</div>`,
     trap:R`大题问“\(X,Y\) 是否独立”：① 先看定义域是不是矩形，不是矩形直接举区域或算完边缘一乘不等即可；② 即使区域是矩形，也要看 \(f(x,y)\) 能否因式分解成 \(g(x)h(y)\)。`
   },
@@ -2255,7 +2269,7 @@ const RECITE_CARDS = [
     hint:R`参数在定义域里，求导永远不为 0！看 \(L(\theta)\) 单增还是单减，紧贴样本最大/最小值取边界！`,
     plain:R`每个样本都必须落在合法区间里，先把 \(\theta\) 合法的范围用 \(x_{(1)}\) 或 \(x_{(n)}\) 卡死，再看 \(L(\theta)\) 是越往左越大还是越往右越大，直接取端点！`,
     formula:R`<div>• <b>例 1：\(U(0,\theta)\)</b>，\(L(\theta)=\theta^{-n}\ (\theta\ge x_{(n)})\)，关于 \(\theta\) 严格单减 \(\implies \hat{\theta}=X_{(n)}=\max(X_1,\dots,X_n)\)</div><div>• <b>例 2：\(f(x)=e^{-(x-\theta)}\ (x\ge\theta)\)</b>，\(L(\theta)=e^{-\sum x_i+n\theta}\ (\theta\le x_{(1)})\)，单增 \(\implies \hat{\theta}=X_{(1)}=\min(X_1,\dots,X_n)\)</div>`,
-    trap:R`<b>超高频送分/拉分题！</b>只要看到密度范围写着 \(0<x<\theta\)、\(\theta<x<\infty\)、\(-\theta<x<\theta\)，第一时间画下不等式约束，<b>绝对禁止傻傻求导令 0</b>！`
+    trap:R`<b>超高频送分/拉分题！</b>只要看到密度范围写着 \(0< x<\theta\)、\(\theta< x<\infty\)、\(-\theta< x<\theta\)，第一时间画下不等式约束，<b>绝对禁止傻傻求导令 0</b>！`
   },
   {
     id:'r37', cat:'est_test', hot:true,
@@ -3403,5 +3417,6 @@ renderView();
 window.__GAITONG_QA__ = { CHAPTERS, DRILL, NAV_ITEMS, STATE, RECITE_KEY, RECITE_CATS, RECITE_CARDS, RECITE_STATE, RECITE_RUNTIME, renderNav, renderView, renderHome, renderRecite, renderChapter, renderDrill, renderCheat, reciteFlip, reciteRate, reciteShuffle, reciteSetMode, reciteSetCloze, reciteToggleCore, reciteSetCat, reciteToggleUnmastered, reciteClozeAll, reciteToggleItemDone, svgNormal, svgSkew, svgBayesBulbs, svgParallelogram, svgTriangle, svgRegAlloy };
 })();
 </script>
+<script src="../vendor/mathjax-tex-svg.js?v=full322" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js';s.async=true;document.head.appendChild(s);})();"></script>
 </body>
 </html>

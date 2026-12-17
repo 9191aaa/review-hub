@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>商业大数据分析 · 期末复习</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="preload" as="script" href="../vendor/mathjax-tex-svg.js?v=full322">
 <style>
 :root{
   --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
@@ -400,13 +398,14 @@ window.MathJax = {
     typeset: false,
     ready() {
       MathJax.startup.defaultReady();
-      window.__mjReady = true;
-      document.dispatchEvent(new Event('mj-ready'));
+      MathJax.startup.promise.then(() => {
+        window.__mjReady = true;
+        document.dispatchEvent(new Event('mj-ready'));
+      });
     }
   }
 };
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
 </head>
 <body>
 <main>
@@ -489,14 +488,25 @@ if(themeBtnEl){
 
 /* ---------- MathJax 安全排版 ---------- */
 let mjChain = Promise.resolve();
-function typesetView(){
-  const v = document.getElementById('view');
+function typesetView(el){
+  const v = el || document.getElementById('view');
   if(!v) return;
-  if(window.MathJax && typeof window.MathJax.typesetPromise === 'function' && window.__mjReady){
-    mjChain = mjChain.then(() => window.MathJax.typesetPromise([v])).catch(() => {});
+  if(!window.__mjReady){
+    if(window.MathJax && typeof window.MathJax.typesetPromise === 'function') window.__mjReady = true;
+    else return;
+  }
+  if(window.MathJax && typeof window.MathJax.typesetPromise === 'function'){
+    mjChain = mjChain.then(() => {
+      if(window.MathJax.typesetClear){ try{ window.MathJax.typesetClear([v]); }catch(_){} }
+      return window.MathJax.typesetPromise([v]);
+    }).catch(e => console.error('MathJax', e));
   }
 }
-document.addEventListener('mj-ready', typesetView);
+document.addEventListener('mj-ready', () => typesetView());
+document.addEventListener('toggle', e => {
+  const t = e.target;
+  if(t && t.tagName === 'DETAILS' && t.open && /\\[(\[]/.test(t.textContent || '')) typesetView(t);
+}, true);
 
 /* ---------- 导航定义 ---------- */
 const TABS = [
@@ -3979,5 +3989,6 @@ window.__SHANGDA_QA = {
 render();
 })();
 </script>
+<script src="../vendor/mathjax-tex-svg.js?v=full322" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js';s.async=true;document.head.appendChild(s);})();"></script>
 </body>
 </html>

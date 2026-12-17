@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>微积分 I-1 期末复习 · 厦门大学</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="preload" as="script" href="../vendor/mathjax-tex-svg.js?v=full322">
 <style>
 :root{
   --bg:#F4F5F8; --paper:#FFFFFF; --ink:#1A2233; --muted:#5D6677; --line:#D5DBE5; --grid:#E5E9F0;
@@ -324,13 +322,14 @@ window.MathJax = {
     typeset: false,
     ready() {
       MathJax.startup.defaultReady();
-      window.__mjReady = true;
-      document.dispatchEvent(new Event('mj-ready'));
+      MathJax.startup.promise.then(() => {
+        window.__mjReady = true;
+        document.dispatchEvent(new Event('mj-ready'));
+      });
     }
   }
 };
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js" async></script>
 </head>
 <body>
 <main>
@@ -423,13 +422,24 @@ let mjTimer = null, mjChain = Promise.resolve();
 function typeset(el) {
   clearTimeout(mjTimer);
   mjTimer = setTimeout(() => {
+    if (!window.__mjReady) {
+      if (window.MathJax && typeof MathJax.typesetPromise === 'function') window.__mjReady = true;
+      else return;
+    }
     if (!window.MathJax || !MathJax.typesetPromise) return;
     const target = el || document.getElementById('view');
     if (!target) return;
-    mjChain = mjChain.then(() => MathJax.typesetPromise([target])).catch(err => console.warn('MathJax', err));
+    mjChain = mjChain.then(() => {
+      if (MathJax.typesetClear) { try { MathJax.typesetClear([target]); } catch (_) {} }
+      return MathJax.typesetPromise([target]);
+    }).catch(err => console.warn('MathJax', err));
   }, 15);
 }
 document.addEventListener('mj-ready', () => typeset(document.getElementById('view')));
+document.addEventListener('toggle', e => {
+  const t = e.target;
+  if (t && t.tagName === 'DETAILS' && t.open && /\\[(\[]/.test(t.textContent || '')) typeset(t);
+}, true);
 
 const $ = (s, r = document) => r.querySelector(s);
 function el(tag, cls, html) {
@@ -790,7 +800,7 @@ const CHAPTERS = [
     pits: [
       R`<b>参数方程求二阶导漏除 \(x'(t)\)</b>：误写成 \(\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{y''(t)}{x''(t)}\)（大错特错！）。正确应为 \(\frac{\mathrm{d}(y'_x)}{\mathrm{d}t}\Big/x'(t)\)。`,
       R`<b>微分漏写 \(\mathrm{d}x\)</b>：题目问“求 \(\mathrm{d}y\)”，答案必须带 \(\mathrm{d}x\)；若问“求 \(\frac{\mathrm{d}y}{\mathrm{d}x}\)”则不带。`,
-      R`<b>振荡型分段函数边界点判断</b>：\(f(x)=|x|^k\sin\frac1x\,(x\ne0),\,f(0)=0\)，连续需 \(k>0\)，可导需 \(k>1\)，因此“连续但不可导”的范围是 \(0<k\le 1\)（注意端点 \(k=1\) 包含在内！）。`
+      R`<b>振荡型分段函数边界点判断</b>：\(f(x)=|x|^k\sin\frac1x\,(x\ne0),\,f(0)=0\)，连续需 \(k>0\)，可导需 \(k>1\)，因此“连续但不可导”的范围是 \(0< k\le 1\)（注意端点 \(k=1\) 包含在内！）。`
     ],
     quiz: [
       {
@@ -805,7 +815,7 @@ const CHAPTERS = [
         q: R`若 \(f(x)=\begin{cases}|x|^k\sin\frac1x,&x\ne0\\0,&x=0\end{cases}\) 在 \(x=0\) 处连续但不可导，则常数 \(k\) 的取值范围是（ ）。`,
         opts: [R`\((0,1)\)`, R`\((0,1]\)`, R`\([0,1]\)`, R`\((1,+\infty)\)`],
         ans: 1,
-        why: R`连续要求 \(\lim_{x\to0}|x|^k\sin\frac1x=0\iff k>0\)；可导要求 \(\lim_{x\to0}\frac{|x|^k\sin\frac1x}{x}\) 存在 \(\iff k>1\)。故连续但不可导 \(\iff 0<k\le 1\)，即 \((0,1]\)。`
+        why: R`连续要求 \(\lim_{x\to0}|x|^k\sin\frac1x=0\iff k>0\)；可导要求 \(\lim_{x\to0}\frac{|x|^k\sin\frac1x}{x}\) 存在 \(\iff k>1\)。故连续但不可导 \(\iff 0< k\le 1\)，即 \((0,1]\)。`
       },
       {
         src: '自编巩固',
@@ -1140,7 +1150,7 @@ const CHAPTERS = [
       {
         src: '2025-2026 期末选 3',
         q: R`设 \(I_1=\int_0^{\frac\pi4}x\,\mathrm{d}x\)，\(I_2=\int_0^{\frac\pi4}\tan x\,\mathrm{d}x\)，\(I_3=\int_0^{\frac\pi4}\tan(\tan x)\,\mathrm{d}x\)，则（ ）。`,
-        opts: [R`\(I_1<I_2<I_3\)`, R`\(I_3<I_2<I_1\)`, R`\(I_2<I_3<I_1\)`, R`\(I_2<I_1<I_3\)`],
+        opts: [R`\(I_1< I_2< I_3\)`, R`\(I_3< I_2< I_1\)`, R`\(I_2< I_3< I_1\)`, R`\(I_2< I_1< I_3\)`],
         ans: 0,
         why: R`在 \((0,\frac\pi4)\) 上恒有 \(0 < x < \tan x < 1 < \frac\pi2\)。又因为 \(\tan u > u\) 对 \(u\in(0,\frac\pi2)\) 恒成立，代入 \(u=\tan x\) 得 \(\tan(\tan x) > \tan x > x\)。由定积分保号性，立刻得 \(I_1 < I_2 < I_3\)！`
       }
@@ -1207,7 +1217,7 @@ const CHAPTERS = [
       '弧长极坐 ρ 方加 ρ 撇方，半角开方必带绝对值。'
     ],
     pits: [
-      R`<b>跨旋转轴区域盲套柱壳法</b>：柱壳公式 \(2\pi\int_a^b x f(x)\,\mathrm{d}x\) 要求 \(0\le a<b\)（完全在 \(y\) 轴同侧），跨轴必须改用沿 \(y\) 轴切片法！`,
+      R`<b>跨旋转轴区域盲套柱壳法</b>：柱壳公式 \(2\pi\int_a^b x f(x)\,\mathrm{d}x\) 要求 \(0\le a< b\)（完全在 \(y\) 轴同侧），跨轴必须改用沿 \(y\) 轴切片法！`,
       R`<b>心形线/双纽线积分范围写错</b>：双纽线 \(\rho^2=3\cos 2\theta\) 不能从 \(0\) 积到 \(2\pi\)（因为 \(\cos 2\theta\) 有负区间无意义！），应取单侧一瓣 \([-\frac\pi4,\frac\pi4]\) 再乘以 2！`,
       R`<b>弧长公式漏平方或漏系数 1</b>：直角坐标是 \(\sqrt{1+(y')^2}\)，极坐标是 \(\sqrt{\rho^2+(\rho')^2}\)，两者千万别串台！`
     ],
@@ -1905,7 +1915,7 @@ const RECITE_CARDS = [
     front: R`默写拉格朗日中值定理的条件、结论以及最常见的不等式证明用法。`,
     plain: R`两小时开 200 公里（平均时速 100），路上肯定至少有一瞬间你的仪表盘正好指着 100！`,
     formula: R`<p>条件：\(f\in C[a,b]\) 且在 \((a,b)\) 可导。</p>\[f(b)-f(a) = f'(\xi)(b-a)\qquad (\exists\,\xi\in(a,b))\]`,
-    trap: R`触发信号：题干出现同函数两点之差 \(f(b)-f(a)\) 或需要放缩 \(\ln\frac{b}{a},\;\arctan b-\arctan a\)，立刻用拉格朗日把函数差变成导数，再根据 \(a<\xi<b\) 放缩！`,
+    trap: R`触发信号：题干出现同函数两点之差 \(f(b)-f(a)\) 或需要放缩 \(\ln\frac{b}{a},\;\arctan b-\arctan a\)，立刻用拉格朗日把函数差变成导数，再根据 \(a<\xi< b\) 放缩！`,
     cloze: R`拉格朗日中值定理：\(f\in C[a,b]\) 且 \((a,b)\) 可导 \(\Rightarrow \exists\,\xi\in(a,b)\) 使${B(R`\(f(b)-f(a)=f'(\xi)(b-a)\)`)}。`
   },
   {
@@ -2010,7 +2020,7 @@ const RECITE_CARDS = [
     id: 'rc-ind-08', cat: 'indef', title: '三大三角代换（厦大连续 3 年必考！）',
     front: R`积分中遇到 \(\sqrt{a^2-x^2},\;\sqrt{a^2+x^2},\;\sqrt{x^2-a^2}\) 三种根式，分别该做什么三角代换？`,
     plain: R`用三角平方公式把根号炸掉！常数减平方想 \(1-\sin^2=\cos^2\)；平方加平方想 \(1+\tan^2=\sec^2\)；平方减常数想 \(\sec^2-1=\tan^2\)！`,
-    formula: R`<p>① \(\sqrt{a^2-x^2}\) → 令 \(x=a\sin t\;(-\frac\pi2\le t\le\frac\pi2)\)，根式变 \(a\cos t\)</p><p>② \(\sqrt{a^2+x^2}\) → 令 \(x=a\tan t\;(-\frac\pi2<t<\frac\pi2)\)，根式变 \(a\sec t\)</p><p>③ \(\sqrt{x^2-a^2}\) → 令 \(x=a\sec t\)，根式变 \(a|\tan t|\)</p>`,
+    formula: R`<p>① \(\sqrt{a^2-x^2}\) → 令 \(x=a\sin t\;(-\frac\pi2\le t\le\frac\pi2)\)，根式变 \(a\cos t\)</p><p>② \(\sqrt{a^2+x^2}\) → 令 \(x=a\tan t\;(-\frac\pi2< t<\frac\pi2)\)，根式变 \(a\sec t\)</p><p>③ \(\sqrt{x^2-a^2}\) → 令 \(x=a\sec t\)，根式变 \(a|\tan t|\)</p>`,
     trap: R`厦大 2023-24、2024-25、2025-26 连续三年大题三必考一道三角代换！换完别忘同步替换 \(\mathrm{d}x\)（比如 \(x=a\tan t \Rightarrow \mathrm{d}x=a\sec^2 t\,\mathrm{d}t\)）！`,
     cloze: R`三角代换速选：\(\sqrt{a^2-x^2}\to\)${B(R`\(x=a\sin t\)`)}；\(\sqrt{a^2+x^2}\to\)${B(R`\(x=a\tan t\)`)}；\(\sqrt{x^2-a^2}\to\)${B(R`\(x=a\sec t\)`)}。`
   },
@@ -2166,7 +2176,7 @@ const RECITE_CARDS = [
     id: 'rc-geo-05', cat: 'geom', title: '绕 y 轴旋转体体积（柱壳法）',
     front: R`区域完全在 \(y\) 轴同一侧（如 \(x\ge 0\)）时，绕 \(y\) 轴旋转体体积的「柱壳法」公式是什么？`,
     plain: R`把旋转体剥成一层层套在一起的圆筒纸壳，把纸壳剪开铺平：长是圆周 \(2\pi x\)、高是 \(y_{\text{上}}-y_{\text{下}}\)、厚是 \(\mathrm{d}x\)！`,
-    formula: R`\[V_y = 2\pi\int_a^b x\,\bigl(y_{\text{上}}-y_{\text{下}}\bigr)\,\mathrm{d}x\qquad (0\le a<b)\]`,
+    formula: R`\[V_y = 2\pi\int_a^b x\,\bigl(y_{\text{上}}-y_{\text{下}}\bigr)\,\mathrm{d}x\qquad (0\le a< b)\]`,
     trap: R`厦大 24-25 大题七（10 分）直接考柱壳法！两大防坑：① 前面系数是 <b>\(2\pi\)</b> 不是 \(\pi\)！② 必须确认区域<b>完全在 \(y\) 轴同侧不跨轴</b>才能用柱壳法！`,
     cloze: R`同侧绕 \(y\) 轴柱壳法：\(V_y=\)${B(R`\(2\pi\int_a^b x(y_{\text{上}}-y_{\text{下}})\,\mathrm{d}x\)`)}，系数是${B(R`\(2\pi\)`)}不是 \(\pi\)，前提是区域${B(R`完全在 \(y\) 轴同侧不跨轴`)}！`
   },
@@ -3300,5 +3310,6 @@ renderTabs();
 renderView(location.hash.slice(1) || 'map');
 window.__GAOSHU1 = { CHAPTERS, DRILL, TABS, RECITE_KEY, RECITE_STATE, RECITE_CATS, RECITE_CARDS, RECITE_UI, renderView, makeStepper, makeQuiz };
 })();</script>
+<script src="../vendor/mathjax-tex-svg.js?v=full322" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js';s.async=true;document.head.appendChild(s);})();"></script>
 </body>
 </html>
