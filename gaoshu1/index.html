@@ -419,7 +419,13 @@ function saveReciteState() {
 
 /* ===== MathJax 安全排版队列 ===== */
 let mjTimer = null, mjChain = Promise.resolve();
+const mjPending = new Set();
 function typeset(el) {
+  const view = document.getElementById('view');
+  const target = el || view;
+  if (!target) return;
+  if (target === view) { mjPending.clear(); mjPending.add(view); }
+  else if (!mjPending.has(view)) { mjPending.add(target); }
   clearTimeout(mjTimer);
   mjTimer = setTimeout(() => {
     if (!window.__mjReady) {
@@ -427,11 +433,12 @@ function typeset(el) {
       else return;
     }
     if (!window.MathJax || !MathJax.typesetPromise) return;
-    const target = el || document.getElementById('view');
-    if (!target) return;
+    const targets = Array.from(mjPending).filter(n => n && n.isConnected);
+    mjPending.clear();
+    if (!targets.length) return;
     mjChain = mjChain.then(() => {
-      if (MathJax.typesetClear) { try { MathJax.typesetClear([target]); } catch (_) {} }
-      return MathJax.typesetPromise([target]);
+      if (MathJax.typesetClear) { try { MathJax.typesetClear(targets); } catch (_) {} }
+      return MathJax.typesetPromise(targets);
     }).catch(err => console.warn('MathJax', err));
   }, 15);
 }

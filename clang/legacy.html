@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>C程序设计基础 · 期末复习 · 厦门大学</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
 :root{
   --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1A2030; --muted:#5D6575; --line:#CDD2DC; --grid:#E3E6EC;
@@ -680,7 +677,7 @@ const RECITE_CARDS = [
     title:'字符串库函数与输入方式对比',
     q:'strcpy、strcmp、strcat 各自作用和返回值是什么？scanf("%s") 与 fgets 有什么区别？',
     hint:'strcmp 相等返回 0（不是 1！）；scanf 遇空格停，fgets 读整行但保留 \'\\n\'。',
-    plain:'字符数组不能用 = 赋值、不能用 == 判相等、不能用 + 拼接，全靠 <string.h> 库函数或手写循环完成。',
+    plain:'字符数组不能用 = 赋值、不能用 == 判相等、不能用 + 拼接，全靠 &lt;string.h&gt; 库函数或手写循环完成。',
     formula:'1. <code>strcpy(dst, src)</code>：拷贝含 <code>\'\\0\'</code>；<code>strcat(dst, src)</code>：拼接。<br>2. <code>strcmp(s1, s2)</code>：按字典序比较，<b>相等返回 0</b>，<code>s1 &gt; s2</code> 返回正数，<code>s1 &lt; s2</code> 返回负数。<br>3. <code>fgets(s, sizeof(s), stdin)</code> 读整行并保留末尾 <code>\'\\n\'</code>，需手动去换行。',
     trap:'头号大坑：写成 <code>if (strcmp(s1, s2))</code> 以为相等进分支！错！相等返回 <code>0</code>（假），必须写 <code>if (strcmp(s1, s2) == 0)</code>！'
   },
@@ -772,7 +769,7 @@ const RECITE_CARDS = [
   {
     id:'rc28', cat:'r_pre', hot:true,
     title:'文件包含 #include <> 与 "" 的查找顺序',
-    q:'#include <stdio.h> 与 #include "myhead.h" 的查找路径有什么区别？',
+    q:'#include &lt;stdio.h&gt; 与 #include "myhead.h" 的查找路径有什么区别？',
     hint:'尖括号直查系统目录；双引号先查当前目录，找不到再查系统目录。',
     plain:'系统标准库头文件用尖括号，自己写的同目录头文件用双引号。',
     formula:'<code>#include &lt;stdio.h&gt;</code>：直接在系统标准 include 目录查找。<br><code>#include "myhead.h"</code>：先在当前源文件所在目录查找，找不到再去系统目录查找。',

@@ -223,7 +223,7 @@ footer{
       room: '海韵教学楼 204',
       tags: ['12/29 首战', 'Kira 速通提纲', '第 5–6 章直觉 + 197 题'],
       desc: '覆盖第 1–6 章与 197 题库；新增融合一高数 Kira 板书与视频口诀的「背诵提纲」，并在第 5–6 章（特征值/二次型/线性空间）补齐生活直觉导读。',
-      lsKeys: ['review_hub_xiandai_recite_v1', 'la_state_v1', 'xiandai_state', 'review_hub_xiandai_v1']
+      lsKeys: ['review_hub_xiandai_recite_v1', 'la1-review-v1', 'la_state_v1', 'xiandai_state', 'review_hub_xiandai_v1']
     },
     {
       id: 'hongjing', href: './hongjing/', cat: 'major', tier: 'urgent',
@@ -259,7 +259,7 @@ footer{
       room: '庄汉水楼（南强二）108',
       tags: ['12/31 上午', '清华 5 版全补齐', '背诵提纲 + 160 题'],
       desc: '深度重写 9 大考点，按清华第 5 版补齐报童、(s,S)、M/G/1、纳什均衡、参数规划、邮递员与匹配；新增分章零基础背诵提纲与 76 判断题。',
-      lsKeys: ['review_hub_yunchouxue_recite_v1', 'or_drill_v1', 'ycx_state']
+      lsKeys: ['review_hub_yunchouxue_recite_v1', 'or-drill-status-v1', 'or_drill_v1', 'ycx_state']
     },
     {
       id: 'maogai', href: './maogai/', cat: 'theory', tier: 'core',
@@ -319,21 +319,31 @@ footer{
 
   /* Progress reader from localStorage */
   function readProgress(c) {
+    const OK_VALS = new Set(['ok', 'mastered', 'known', 'know', true]);
+    const MAP_FIELDS = ['marks', 'st', 'mastery', 'status', 'done', 'drill', 'doneLessons', 'solved', 'mock', 'past'];
+    const countMap = m => {
+      if (!m || typeof m !== 'object' || Array.isArray(m)) return 0;
+      return Object.values(m).filter(v => OK_VALS.has(v) || (v && typeof v === 'object' && v.pass === true)).length;
+    };
+    let best = 0;
     for (const k of c.lsKeys) {
       try {
         const raw = localStorage.getItem(k);
         if (!raw) continue;
         const obj = JSON.parse(raw);
         if (!obj || typeof obj !== 'object') continue;
-        const src = obj.mastery || obj.status || obj.done || obj.drill || obj;
-        if (src && typeof src === 'object') {
-          const vals = Object.values(src);
-          const ok = vals.filter(v => v === 'ok' || v === 'mastered' || v === 'know' || v === true).length;
-          if (ok > 0) return `已掌握 ${ok} 项`;
+        let cur = 0, matchedField = false;
+        for (const f of MAP_FIELDS) {
+          if (obj[f] && typeof obj[f] === 'object') {
+            matchedField = true;
+            cur += countMap(obj[f]);
+          }
         }
+        if (!matchedField) cur = countMap(obj);
+        if (cur > best) best = cur;
       } catch (e) {}
     }
-    return '点击开始复习';
+    return best > 0 ? `已掌握 ${best} 项` : '点击开始复习';
   }
 
   /* Time helpers (Asia/Shanghai fixed offset +08:00) */

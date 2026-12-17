@@ -1533,7 +1533,7 @@ int main(void) {
     return 0;
 }`,
           expected: "EOF = -1",
-          explain: "标准库 <stdio.h> 中 EOF 宏定义为 -1。"
+          explain: "标准库 &lt;stdio.h&gt; 中 EOF 宏定义为 -1。"
         },
         exercises: [
           {

@@ -377,7 +377,7 @@ function typeset(el){
 window.__mjFlush = () => typeset(document.getElementById('view'));
 document.addEventListener('toggle', e => {
   const t = e.target;
-  if(t && t.tagName === 'DETAILS' && t.open && /\\[(\[]/.test(t.textContent || '')) typeset(t);
+  if(t && t.tagName === 'DETAILS' && t.open && /\\[(\[]|\$/.test(t.textContent || '')) typeset(t);
 }, true);
 
 /* ---------- 2. 主题 & 本地状态 (review_hub_gaitong_v1) ---------- */

@@ -3002,7 +3002,7 @@ function makeClozeHTML(html, openAll) {
     return tok;
   });
   if (hasBold || blankCount >= 2) return pass1;
-  const parts = pass1.split(/(<span class="rc-blank[\s\S]*?<\/span>|<[^>]+>|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g);
+  const parts = pass1.split(/(<div class="rc-blank[\s\S]*?<\/div>|<span class="rc-blank[\s\S]*?<\/span>|<[^>]+>|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g);
   let textBlanks = 0;
   return parts.map(seg => {
     if (!seg || seg[0] === '<' || seg.startsWith('\\(') || seg.startsWith('\\[')) return seg;
