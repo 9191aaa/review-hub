@@ -1479,7 +1479,8 @@ function renderExerciseCard(ownerId, ex, idx, isExam) {
   const hasConf = !!uiTemp.conf[confKey];
   const hintsCount = uiTemp.hintsShown[ex.id] || 0;
   const blankCfg = window.C_EXERCISE_BLANKS?.[ex.id];
-  const mode = uiTemp.exMode[ex.id] || (blankCfg ? "blanks" : "code");
+  const hasRealGcc = window.gccState.ok || location.protocol !== "file:";
+  const mode = uiTemp.exMode[ex.id] || (hasRealGcc ? "code" : (blankCfg ? "blanks" : "code"));
 
   const blanksHtml = blankCfg ? `
     <pre class="step-code" style="padding:12px 15px;margin:8px 0 12px;">${escapeHtml(blankCfg.code)}</pre>
@@ -1516,10 +1517,10 @@ function renderExerciseCard(ownerId, ex, idx, isExam) {
         <div class="io-box"><b>样例输出：</b><pre>${escapeHtml(ex.sampleOut)}</pre></div>
       </div>
 
-      ${blankCfg && !isExam ? `
+      ${blankCfg ? `
         <div class="mode-tabs">
-          <button class="mode-tab ${mode === "blanks" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','blanks')">✍️ 核心语句挖空（秒判）</button>
-          <button class="mode-tab ${mode === "code" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','code')">💻 完整代码手写（云端 GCC 评测）</button>
+          <button class="mode-tab ${mode === "code" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','code')">💻 完整代码手写（GCC 按输出判题 · 推荐）</button>
+          <button class="mode-tab ${mode === "blanks" ? "active" : ""}" onclick="switchExMode('${ownerId}','${ex.id}','blanks')">✍️ 核心语句挖空（辅助提示）</button>
         </div>` : ""}
 
       <div id="exBody_${ex.id}">${mode === "blanks" ? blanksHtml : codeEditorHtml}</div>
@@ -1637,7 +1638,17 @@ async function judgeExCloud(ownerId, exId, isExam) {
     const firstFail = (res.results || []).find(r => !r.pass);
     const failHtml = firstFail ? `<div class="err-hint-box" style="margin-top:8px;"><b>首个未通过测点（#${firstFail.index} · ${firstFail.status}）：</b>${firstFail.input ? `<div>输入：<code>${escapeHtml(firstFail.input)}</code></div>` : ""}<div>期望：<code>${escapeHtml(firstFail.expected)}</code></div><div>实际：<code>${escapeHtml(firstFail.actual || "（空）")}</code></div></div>` : "";
     out.innerHTML = `<div class="run-output ${res.all_pass ? "ok" : "err"}"><b>${res.all_pass ? `🎉 全部通过！${res.passed} / ${res.total} AC（${escapeHtml(res.engine || "GCC")}）` : `❌ 通过 ${res.passed} / ${res.total} 组测试点`}</b><div class="case-pills">${pills}</div>${failHtml}</div>`;
-    if (!isExam) {
+    if (isExam && activeExam) {
+      activeExam.results[exId] = res.all_pass;
+      const doneCnt = Object.values(activeExam.results).filter(Boolean).length;
+      const el = document.getElementById("examProgressText");
+      if (el) el.textContent = `当前通过：${doneCnt} / ${activeExam.total} 题`;
+      if (doneCnt === activeExam.total) {
+        bookState.exams[ownerId] = { passed: true, score: doneCnt, total: activeExam.total, ts: Date.now() };
+        saveBookState();
+        showCoach(`🎉 恭喜满分通过第 ${ownerId.replace("c", "")} 章出门考！`);
+      }
+    } else {
       const prev = bookState.exercises[exId] || { passed: false, attempts: 0 };
       bookState.exercises[exId] = { ...prev, passed: prev.passed || res.all_pass, code, attempts: prev.attempts + 1 };
       recordCalibration("ex_" + exId, conf, res.all_pass);
@@ -1866,22 +1877,33 @@ function renderMockExam(root) {
 
   // 4. 编程题 4 题
   if (mockTab === "all" || mockTab === "prog") {
+    const hasRealGcc = window.gccState.ok || location.protocol !== "file:";
     bodyHtml += `<section class="section-card">
-      <div class="section-kicker">第四模块 · 机考编程压轴（纯浏览器核心挖空判分 + 实测 AC 完整代码）</div>
+      <div class="section-kicker">第四模块 · 机考编程压轴（默认云端 GCC 按运行输出判 AC · 任何正确写法均通过）</div>
       <div class="section-title"><span>四、编程题（4 题）</span><span style="font-size:13px;color:var(--ok);">已对 ${progOk} / 4</span></div>
       ${M.progs.map(item => {
         const rec = recMap[item.id];
-        return `<div class="ex-card ${rec?.pass ? "passed" : ""}">
-          <div class="ex-head"><span class="ex-tag">编程 ${item.num}</span><b>${escapeHtml(item.title)}</b>${rec?.pass ? `<span class="ex-tag ac">✅ 已通关</span>` : ""}</div>
-          <div style="font-size:14px;color:var(--text-soft);margin-bottom:8px;">${item.desc}</div>
-          <div class="io-grid">
-            <div class="io-box"><b>输入样例：</b><pre>${escapeHtml(item.sampleIn)}</pre></div>
-            <div class="io-box"><b>输出样例：</b><pre>${escapeHtml(item.sampleOut)}</pre></div>
+        const pMode = uiTemp.exMode["mock_" + item.id] || (hasRealGcc ? "code" : "blanks");
+        const codeHtml = `
+          <div class="editor-box">
+            <div class="editor-bar">
+              <span>${item.id}.c · 自由编写完整 C 程序（不限写法，按运行结果判分）</span>
+              <button class="btn btn-sm btn-ghost" onclick="document.getElementById('mprogCode_${item.id}').value=window.C_FINAL_MOCK.progs.find(x=>x.id==='${item.id}').starter">↺ 重置模板</button>
+            </div>
+            <textarea class="code-editor" id="mprogCode_${item.id}" onkeydown="handleEditorKey(event, () => runMockProgSample('${item.id}'))">${escapeHtml(rec?.code || item.starter || item.solution)}</textarea>
           </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="runMockProgSample('${item.id}')">▶ 跑样例（真机 GCC）</button>
+            <button class="btn btn-ok" onclick="judgeMockProgCloud('${item.id}')">🚀 云端 GCC 评测（${(item.cases || []).length} 组测点）</button>
+            <button class="btn btn-sm btn-ghost" onclick="document.getElementById('msol_${item.id}').classList.toggle('hidden')">👀 完整 AC 参考程序</button>
+            ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
+          </div>
+          <div id="mprogOut_${item.id}">${rec?.judgeHtml || ""}</div>`;
+        const blankHtml = `
           <pre class="step-code" style="padding:12px 15px;margin:8px 0 12px;">${escapeHtml(item.blankCode)}</pre>
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${item.blanks.map((b, i) => {
-              const cls = "blank-input" + (rec ? (rec.results[i] ? " correct" : " wrong") : "");
+              const cls = "blank-input" + (rec?.results ? (rec.results[i] ? " correct" : " wrong") : "");
               return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                 <b style="min-width:60px;">${b.label}：</b>
                 <input class="${cls}" id="mprog_${item.id}_${i}" value="${escapeHtml(rec?.vals?.[i] || "")}" placeholder="填入核心语句/格式串" onkeydown="if(event.key==='Enter') submitMockProg('${item.id}')" />
@@ -1891,18 +1913,29 @@ function renderMockExam(root) {
           </div>
           <div class="btn-row">
             <button class="btn btn-ok" onclick="submitMockProg('${item.id}')">🚀 提交核心代码判分</button>
-            <button class="btn btn-sm btn-primary" onclick="loadMockProgToSandbox('${item.id}')">🧪 载入草稿本真跑 GCC</button>
             <button class="btn btn-sm btn-ghost" onclick="document.getElementById('msol_${item.id}').classList.toggle('hidden')">👀 完整 AC 参考程序</button>
             ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
           </div>
+          ${rec?.results ? `<div class="run-output ${rec.pass ? "ok" : "err"}">
+            <b>${rec.pass ? "🎉 核心逻辑完全正确！" : "❌ 有空填错了，核对核心代码："}</b>
+            <div style="margin-top:5px;">${item.blanks.map((b, i) => `${b.label}：<code>${escapeHtml(b.ans[0])}</code> ${rec.results[i] ? "✅" : "❌"}`).join(" ｜ ")}</div>
+          </div>` : ""}`;
+        return `<div class="ex-card ${rec?.pass ? "passed" : ""}" id="mprogCard_${item.id}">
+          <div class="ex-head"><span class="ex-tag">编程 ${item.num}</span><b>${escapeHtml(item.title)}</b>${rec?.pass ? `<span class="ex-tag ac">✅ 已通关</span>` : ""}</div>
+          <div style="font-size:14px;color:var(--text-soft);margin-bottom:8px;">${item.desc}</div>
+          <div class="io-grid">
+            <div class="io-box"><b>输入样例：</b><pre>${escapeHtml(item.sampleIn)}</pre></div>
+            <div class="io-box"><b>输出样例：</b><pre>${escapeHtml(item.sampleOut)}</pre></div>
+          </div>
+          <div class="mode-tabs">
+            <button class="mode-tab ${pMode === "code" ? "active" : ""}" onclick="uiTemp.exMode['mock_${item.id}']='code';renderMockExam(document.getElementById('appRoot'));">💻 完整代码手写（GCC 按输出判题 · 推荐）</button>
+            <button class="mode-tab ${pMode === "blanks" ? "active" : ""}" onclick="uiTemp.exMode['mock_${item.id}']='blanks';renderMockExam(document.getElementById('appRoot'));">✍️ 核心挖空提示</button>
+          </div>
+          ${pMode === "code" ? codeHtml : blankHtml}
           <div id="msol_${item.id}" class="hidden" style="margin-top:10px;">
             <pre class="step-code" style="padding:12px 14px;">${escapeHtml(item.solution)}</pre>
           </div>
-          ${rec ? `<div class="run-output ${rec.pass ? "ok" : "err"}">
-            <b>${rec.pass ? "🎉 核心逻辑完全正确！" : "❌ 有空填错了，核对核心代码："}</b>
-            <div style="margin-top:5px;">${item.blanks.map((b, i) => `${b.label}：<code>${escapeHtml(b.ans[0])}</code> ${rec.results[i] ? "✅" : "❌"}`).join(" ｜ ")}</div>
-            <div class="err-hint-box" style="margin-top:6px;"><b>⚠️ 机考防丢分：</b>${item.pitfall}</div>
-          </div>` : `<div class="err-hint-box" style="margin-top:10px;"><b>⚠️ 机考防丢分提示：</b>${item.pitfall}</div>`}
+          <div class="err-hint-box" style="margin-top:10px;"><b>⚠️ 机考防丢分提示：</b>${item.pitfall}</div>
         </div>`;
       }).join("")}
     </section>`;
@@ -1959,9 +1992,53 @@ function submitMockProg(id) {
     if (a.includes("%")) return String(vals[i] || "") === a;
     return normMockBlank(a) === normMockBlank(vals[i]);
   }));
-  bookState.mock[id] = { vals, results, pass: results.every(Boolean) };
+  const prev = bookState.mock[id] || {};
+  bookState.mock[id] = { ...prev, vals, results, pass: prev.pass || results.every(Boolean) };
   saveBookState();
   renderMockExam(document.getElementById("appRoot"));
+}
+async function runMockProgSample(id) {
+  const item = window.C_FINAL_MOCK.progs.find(x => x.id === id); if (!item) return;
+  const code = document.getElementById(`mprogCode_${id}`).value;
+  const out = document.getElementById(`mprogOut_${id}`);
+  out.innerHTML = `<div class="run-output">⏳ 正在调用 GCC 编译并运行样例...</div>`;
+  const res = await smartRunC(code, item.sampleIn || "", null);
+  const actualNorm = normOut(res.stdout);
+  const expNorm = normOut(item.sampleOut || "");
+  const match = res.compiled && !res.timed_out && res.exit_code === 0 && actualNorm === expNorm;
+  out.innerHTML = window.renderRunBox(res) + (res.compiled && res.mode !== "browser_info" ? `<div style="margin-top:6px;font-size:13px;font-weight:700;color:${match ? "var(--ok)" : "var(--warn)"};">${match ? "✅ 与样例输出完全一致！点「云端 GCC 评测」验收全部测点。" : `⚠️ 与样例不一致（期望：<code>${escapeHtml(expNorm)}</code>）`}</div>` : "");
+}
+async function judgeMockProgCloud(id) {
+  const item = window.C_FINAL_MOCK.progs.find(x => x.id === id); if (!item) return;
+  const code = document.getElementById(`mprogCode_${id}`).value;
+  const out = document.getElementById(`mprogOut_${id}`);
+  const cases = item.cases || [{ input: item.sampleIn || "", expected: item.sampleOut || "" }];
+  out.innerHTML = `<div class="run-output">⏳ 正在提交云端 GCC 评测 ${cases.length} 组测试点...</div>`;
+  try {
+    const res = await window.apiJudgeC(code, cases);
+    if (!res.compiled) {
+      const html = window.renderRunBox({ ...res, mode: window.gccState.mode === "cloud" ? "cloud_gcc" : "local_gcc" });
+      out.innerHTML = html;
+      const prev = bookState.mock[id] || {};
+      bookState.mock[id] = { ...prev, code, judgeHtml: html };
+      saveBookState();
+      return;
+    }
+    const pills = (res.results || []).map(r => `<span class="case-pill ${r.status}">#${r.index} ${r.status} (${r.ms}ms)</span>`).join("");
+    const firstFail = (res.results || []).find(r => !r.pass);
+    const failHtml = firstFail ? `<div class="err-hint-box" style="margin-top:8px;"><b>首个未通过测点（#${firstFail.index} · ${firstFail.status}）：</b>${firstFail.input ? `<div>输入：<code>${escapeHtml(firstFail.input)}</code></div>` : ""}<div>期望：<code>${escapeHtml(firstFail.expected)}</code></div><div>实际：<code>${escapeHtml(firstFail.actual || "（空）")}</code></div></div>` : "";
+    const html = `<div class="run-output ${res.all_pass ? "ok" : "err"}"><b>${res.all_pass ? `🎉 全部通过！${res.passed} / ${res.total} AC（${escapeHtml(res.engine || "GCC")}）` : `❌ 通过 ${res.passed} / ${res.total} 组测试点`}</b><div class="case-pills">${pills}</div>${failHtml}</div>`;
+    out.innerHTML = html;
+    const prev = bookState.mock[id] || {};
+    bookState.mock[id] = { ...prev, code, pass: prev.pass || res.all_pass, judgeHtml: html };
+    saveBookState();
+    if (res.all_pass) {
+      document.getElementById(`mprogCard_${id}`)?.classList.add("passed");
+      showCoach(`🎉 模拟卷编程 ${item.num} 云端 GCC 全测点 AC！`);
+    }
+  } catch (e) {
+    out.innerHTML = `<div class="run-output err">云端评测网络超时，请稍后再试。</div>`;
+  }
 }
 function resetMockItem(id) {
   delete bookState.mock[id];

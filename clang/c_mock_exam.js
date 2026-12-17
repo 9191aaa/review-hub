@@ -230,6 +230,12 @@ window.C_FINAL_MOCK = {
       desc: "输入一个整数 <code>n</code>，按序输出 <code>A-Z</code> 中前 <code>n</code> 个字母，每个字母后带 <b>2 个空格</b>。",
       sampleIn: "5",
       sampleOut: "A  B  C  D  E",
+      starter: `#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf("%d", &n);\n    // TODO: 按序输出前 n 个大写字母，每个字母后带 2 个空格\n    \n    return 0;\n}\n`,
+      cases: [
+        { input: "5", expected: "A  B  C  D  E" },
+        { input: "1", expected: "A" },
+        { input: "10", expected: "A  B  C  D  E  F  G  H  I  J", hidden: true }
+      ],
       blankCode: `int n;\nscanf("%d", &n);\nfor (int i = 0; i < n; i++) {\n    printf("____(1)____", ____(2)____);\n}`,
       blanks: [
         { label: "空 (1)", ans: ["%c  "], hint: "输出字符并在后面跟 2 个空格（注意敲 2 个空格）" },
@@ -244,6 +250,12 @@ window.C_FINAL_MOCK = {
       desc: "输入一个整数 <code>n</code>（<code>1 &lt;= n &lt;= 30</code>），用数组 <code>b</code> 保存 Fibonacci 数列的前 <code>n</code> 项（1, 1, 2, 3, 5, 8……），并输出（每项之后空 1 格；各项必须存在数组 <code>b</code> 中）。",
       sampleIn: "10",
       sampleOut: "1 1 2 3 5 8 13 21 34 55",
+      starter: `#include <stdio.h>\n\nint main(void) {\n    int n, b[35];\n    scanf("%d", &n);\n    // TODO: 用数组 b 保存并输出 Fibonacci 数列前 n 项（每项后空 1 格）\n    \n    return 0;\n}\n`,
+      cases: [
+        { input: "10", expected: "1 1 2 3 5 8 13 21 34 55" },
+        { input: "1", expected: "1" },
+        { input: "15", expected: "1 1 2 3 5 8 13 21 34 55 89 144 233 377 610", hidden: true }
+      ],
       blankCode: `int n, b[35];\nscanf("%d", &n);\nb[0] = 1; b[1] = 1;\nfor (int i = 2; i < n; i++) {\n    ____(1)____;\n}\nfor (int i = 0; i < n; i++) printf("____(2)____", b[i]);`,
       blanks: [
         { label: "空 (1)", ans: ["b[i]=b[i-1]+b[i-2]", "b[i] = b[i-1] + b[i-2]", "b[i]=b[i-2]+b[i-1]"], hint: "后一项等于前两项之和" },
@@ -258,6 +270,12 @@ window.C_FINAL_MOCK = {
       desc: "第一行输入正整数 <code>n</code>，第二行输入 <code>n</code> 个不超过 20 个字符的字符串（空格间隔，每个字符串中数字字符个数为 0~10 个）。实现并调用 <code>conv</code> 函数提取每个字符串里的所有数字字符组装成整数，整数间以 <b>2 个空格</b> 间隔输出。<br><span style='font-size:12.5px;color:var(--muted);'>（注：实拍原图顶部关于 conv 函数名的具体原型描述被向上滚出视野，此处按常见 PTA 签名 <code>long long conv(const char s[])</code> 实现。）</span>",
       sampleIn: "4\nafd0d1cd2vda3cd43fd !zdcdvdacd   a2b0d1c3d4v5d6a7c8d9       3$2456#7",
       sampleOut: "12343  0  2013456789  324567",
+      starter: `#include <stdio.h>\n\nlong long conv(const char s[]) {\n    // TODO: 提取字符串 s 中的数字字符拼成整数并返回\n    \n}\n\nint main(void) {\n    int n;\n    char s[25];\n    scanf("%d", &n);\n    for (int i = 0; i < n; i++) {\n        scanf("%s", s);\n        if (i > 0) printf("  ");\n        printf("%lld", conv(s));\n    }\n    printf("\\n");\n    return 0;\n}\n`,
+      cases: [
+        { input: "4\nafd0d1cd2vda3cd43fd !zdcdvdacd   a2b0d1c3d4v5d6a7c8d9       3$2456#7", expected: "12343  0  2013456789  324567" },
+        { input: "2\nabc 9x8y7", expected: "0  987" },
+        { input: "3\n00a05 b9999999999c x1", expected: "5  9999999999  1", hidden: true }
+      ],
       blankCode: `long long conv(const char s[]) {\n    long long x = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (____(1)____)\n            x = ____(2)____;\n    }\n    return x;\n}`,
       blanks: [
         { label: "空 (1)", ans: ["s[i]>='0'&&s[i]<='9'", "'0'<=s[i]&&s[i]<='9'"], hint: "判断当前字符是否为数字字符" },
@@ -272,6 +290,12 @@ window.C_FINAL_MOCK = {
       desc: "输入若干行由英文字母和其他符号组成的字符串（每行长度 <= 128，可能含空格），统计这些字符串中共包含了多少个<b>不同</b>的英文字母。当输入字符串为 <code>end</code> 时结束输入且不统计 <code>end</code>。同一字母大小写视为不同字母。",
       sampleIn: "Hello Wo\nSlas\nend",
       sampleOut: "8",
+      starter: `#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[140];\n    // TODO: 逐行读入直到遇到 "end"，统计不同英文字母个数（区分大小写）\n    \n    return 0;\n}\n`,
+      cases: [
+        { input: "Hello Wo\nSlas\nend", expected: "8" },
+        { input: "AaBb\nAa\nend", expected: "4" },
+        { input: "12345 !@#\nend", expected: "0", hidden: true }
+      ],
       blankCode: `char line[140];\nint seen[128] = {0};\nwhile (fgets(line, sizeof(line), stdin)) {\n    size_t len = strlen(line);\n    while (len > 0 && (line[len-1] == '\\n' || line[len-1] == '\\r')) line[--len] = '\\0';\n    if (____(1)____) break;\n    for (size_t i = 0; i < len; i++) {\n        unsigned char c = (unsigned char)line[i];\n        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) ____(2)____;\n    }\n}`,
       blanks: [
         { label: "空 (1)", ans: ['strcmp(line,"end")==0', 'strcmp(line, "end") == 0', '!strcmp(line,"end")', '0==strcmp(line,"end")'], hint: "判断整行内容是否为 \"end\"（千万不能写 line == \"end\"！）" },
