@@ -535,6 +535,14 @@
   .mode-tabs { display: inline-flex; gap: 4px; background: var(--card-soft); padding: 3px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; }
   .mode-tab { border: none; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
   .mode-tab.active { background: var(--primary); color: #fff; }
+  .opt-btn {
+    width: 100%; text-align: left; border: 1.5px solid var(--border); background: var(--card);
+    color: var(--text); padding: 10px 13px; border-radius: 9px; font-size: 14px;
+    cursor: pointer; display: flex; gap: 10px; margin-bottom: 7px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
 </style>
 </head>
 <body>
@@ -550,9 +558,10 @@
     <nav class="nav-links">
       <button class="nav-link" id="navHome" onclick="navigate('#home')">首页与校准</button>
       <button class="nav-link" id="navStudy" onclick="openLastLesson()">继续学习</button>
+      <button class="nav-link" id="navMock" onclick="navigate('#mock')" style="color:#fde68a;">🏆 期末模拟卷(28题)</button>
       <button class="nav-link" id="navManual" onclick="navigate('#manual')">语法手册</button>
-      <a class="nav-link" href="./legacy.html#blanks">17题填空专练</a>
-      <a class="nav-link" href="./legacy.html#drill">70题刷题库</a>
+      <a class="nav-link" href="./legacy.html#blanks">19题填空专练</a>
+      <a class="nav-link" href="./legacy.html#drill">92题刷题库</a>
       <a class="nav-link" href="./legacy.html#recite">背诵提纲</a>
     </nav>
     <div class="nav-right">
@@ -616,6 +625,7 @@ int main(void) {
 <script src="c_verified_snapshots.js"></script>
 <script src="c_browser_eval.js"></script>
 <script src="c_playgrounds.js"></script>
+<script src="c_mock_exam.js"></script>
 
 <script>
 const BOOK_STORAGE_KEY = "xmu_c_textbook_v1";
@@ -651,10 +661,11 @@ function loadBookState() {
         predicts: p.predicts || {},
         exams: p.exams || {},
         calibration: p.calibration || [],
+        mock: p.mock || {},
       };
     }
   } catch (e) {}
-  return { lastLesson: "c1/1", goals: {}, exercises: {}, predicts: {}, exams: {}, calibration: [] };
+  return { lastLesson: "c1/1", goals: {}, exercises: {}, predicts: {}, exams: {}, calibration: [], mock: {} };
 }
 function saveBookState() {
   try { localStorage.setItem(BOOK_STORAGE_KEY, JSON.stringify(bookState)); } catch (e) {}
@@ -817,8 +828,8 @@ function stopTimers() {
   if (examTimerHandle) { clearInterval(examTimerHandle); examTimerHandle = null; }
 }
 function updateTopNavActive(mode) {
-  ["navHome", "navStudy", "navManual"].forEach(id => document.getElementById(id)?.classList.remove("active"));
-  const map = { home: "navHome", study: "navStudy", manual: "navManual" };
+  ["navHome", "navStudy", "navManual", "navMock"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  const map = { home: "navHome", study: "navStudy", manual: "navManual", mock: "navMock" };
   if (map[mode]) document.getElementById(map[mode])?.classList.add("active");
 }
 
@@ -832,6 +843,9 @@ function handleRoute() {
 
   if (!hash || hash === "home") {
     updateTopNavActive("home"); root.classList.add("wide"); renderHome(root); window.scrollTo(0, 0); return;
+  }
+  if (hash === "mock") {
+    updateTopNavActive("mock"); renderMockExam(root); window.scrollTo(0, 0); return;
   }
   if (hash === "manual") {
     updateTopNavActive("manual"); root.classList.add("wide"); renderManual(root); window.scrollTo(0, 0); return;
@@ -858,10 +872,11 @@ function renderDrawer() {
   let html = `
     <a class="drawer-shortcut" href="../">⬅ 返回期末 9 科总导航</a>
     <button class="drawer-shortcut" onclick="navigate('#home')">🏠 首页总览与把握度校准</button>
+    <button class="drawer-shortcut" onclick="navigate('#mock')" style="color:var(--warn);">🏆 期末机考模拟真卷（28 题全套）</button>
     <button class="drawer-shortcut" onclick="navigate('#manual')">📖 C 语法与函数速查手册</button>
-    <div class="drawer-group-title">厦大期末专项题库（原版完整保留）</div>
-    <a class="drawer-shortcut" href="./legacy.html#blanks">✍️ 程序填空专练 ★★★（17 题）</a>
-    <a class="drawer-shortcut" href="./legacy.html#drill">🎯 综合刷题库（70 题 · 含第15周指针测）</a>
+    <div class="drawer-group-title">厦大期末专项题库（含模拟真题）</div>
+    <a class="drawer-shortcut" href="./legacy.html#blanks">✍️ 程序填空专练 ★★★（19 题）</a>
+    <a class="drawer-shortcut" href="./legacy.html#drill">🎯 综合刷题库（92 题 · 含指针测+模拟卷）</a>
     <a class="drawer-shortcut" href="./legacy.html#recite">📚 分章背诵提纲（挖空 / 抽卡 / 打印）</a>
     <a class="drawer-shortcut" href="./legacy.html#cheat">📋 8 大 PTA 考前代码模板卡</a>
     <div class="drawer-group-title">古法学 C 互动教材（10 章 · 23 节）</div>
@@ -906,6 +921,7 @@ function renderHome(root) {
   const legacyBlankPass = Object.values(hubClang.blanksRec || {}).filter(x => x && x.allOk).length;
   const legacyDrillOk = Object.values(hubClang.marks || {}).filter(v => v === "ok").length;
   const legacyReciteKnown = Object.values(hubRecite.marks || {}).filter(v => v === "known").length;
+  const mockPass = Object.values(bookState.mock || {}).filter(x => x && x.pass).length;
 
   const levels = [
     { conf: 25, label: "瞎猜 (25%)" },
@@ -939,7 +955,8 @@ function renderHome(root) {
         <p>纯浏览器免配置直开（电脑 / iPad / 手机均可）：每节先亲手<b>把代码拆坏看报错</b> → <b>逐行看内存指针变化</b> → <b>先猜输出</b> → <b>选把握度后即时挖空批改</b>。</p>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn btn-primary" onclick="openLastLesson()">▶ 继续学习（${bookState.lastLesson}）</button>
-          <button class="btn btn-navy" onclick="navigate('#c1/1')">🚀 从 1.1 Hello World 开始</button>
+          <button class="btn btn-warn" onclick="navigate('#mock')">🏆 刷期末模拟真卷（28 题 · 已过 ${mockPass}/28）</button>
+          <button class="btn btn-navy" onclick="navigate('#c1/1')">🚀 从 1.1 开始</button>
           <button class="btn btn-ghost" onclick="copyLearningLog()">📋 复制做题记录</button>
         </div>
       </div>
@@ -951,31 +968,31 @@ function renderHome(root) {
 
     <div class="stats-grid">
       <div class="stat-card"><div class="s-lbl">古法互动课通关</div><div class="s-val">${doneLessons} / ${flat.length}</div></div>
+      <div class="stat-card"><div class="s-lbl">期末模拟真卷通过</div><div class="s-val" style="color:var(--warn);">${mockPass} / 28</div></div>
       <div class="stat-card"><div class="s-lbl">课内核心实战通过</div><div class="s-val" style="color:var(--ok);">${doneEx} / ${totalEx}</div></div>
-      <div class="stat-card"><div class="s-lbl">章节限时出门考</div><div class="s-val" style="color:var(--primary);">${examsPassed} / ${ALL_CHAPTERS.length}</div></div>
-      <div class="stat-card"><div class="s-lbl">原版填空 / 70题进度</div><div class="s-val" style="font-size:17px;">填空 ${legacyBlankPass}/17 · 题库 ${legacyDrillOk}/70</div></div>
+      <div class="stat-card"><div class="s-lbl">填空 / 综合题库进度</div><div class="s-val" style="font-size:17px;">填空 ${legacyBlankPass}/19 · 题库 ${legacyDrillOk}/92</div></div>
     </div>
 
     <section class="section-card">
       <div class="section-title">
-        <span>⚡ 厦大机考提分直达（原版全部题库与背诵提纲完整保留）</span>
+        <span>⚡ 厦大机考提分直达（已收录最新 28 题期末模拟真卷 + 全部原版题库）</span>
       </div>
       <div class="legacy-strip">
+        <button type="button" class="legacy-tile" style="text-align:left;cursor:pointer;border-color:var(--gold);background:var(--warn-bg);" onclick="navigate('#mock')">
+          <b style="color:var(--warn);">🏆 期末机考模拟真卷（28 题）</b>
+          <span style="font-size:12.5px;color:var(--text-soft);">20单选 + 2阅读 + 2填空 + 4编程 · 已过 ${mockPass}/28</span>
+        </button>
         <a class="legacy-tile" href="./legacy.html#blanks">
-          <b style="color:var(--warn);">✍️ 程序填空专练 ★★★（17 题）</b>
-          <span style="font-size:12.5px;color:var(--muted);">直击唯一薄弱点：已全对 ${legacyBlankPass} / 17 题</span>
+          <b style="color:var(--warn);">✍️ 程序填空专练 ★★★（19 题）</b>
+          <span style="font-size:12.5px;color:var(--muted);">已加入模拟卷填空1~2：已全对 ${legacyBlankPass} / 19 题</span>
         </a>
         <a class="legacy-tile" href="./legacy.html#drill">
-          <b style="color:var(--primary);">🎯 综合刷题库（70 题）</b>
-          <span style="font-size:12.5px;color:var(--muted);">含第15周指针测20题 + PTA14：已会 ${legacyDrillOk} / 70</span>
+          <b style="color:var(--primary);">🎯 综合刷题库（92 题）</b>
+          <span style="font-size:12.5px;color:var(--muted);">含模拟卷22题 + 指针测20题 + PTA14：已会 ${legacyDrillOk} / 92</span>
         </a>
         <a class="legacy-tile" href="./legacy.html#recite">
-          <b style="color:var(--ok);">📚 分章背诵提纲</b>
+          <b style="color:var(--ok);">📚 分章背诵提纲 & 模板卡</b>
           <span style="font-size:12.5px;color:var(--muted);">挖空 / 抽卡 / 可打印：已背 ${legacyReciteKnown} 条</span>
-        </a>
-        <a class="legacy-tile" href="./legacy.html#cheat">
-          <b>📋 考前代码模板卡</b>
-          <span style="font-size:12.5px;color:var(--muted);">8 大 PTA 速抄模板 + 运算符优先级表</span>
         </a>
       </div>
     </section>
@@ -1579,6 +1596,245 @@ function filterManual() {
       <div class="fn-row" style="color:var(--warn);"><b>⚠️ 坑点：</b>${escapeHtml(fn.tip)}</div>
       <div style="margin-top:6px;font-size:12px;"><a href="#${fn.lessonId}">来自 ${fn.lessonCode}（${escapeHtml(fn.chapTitle)}） ›</a></div>
     </div>`).join("") || `<div style="color:var(--muted);">无匹配项</div>`;
+}
+
+// ==================== 期末机考模拟真卷（28 题全真互动） ====================
+let mockTab = "all"; // all | mcq | read | fill | prog
+
+function normMockBlank(s) {
+  return String(s || "").trim().replace(/;+$/g, "").replace(/\s+/g, "");
+}
+function normMockExact(s) {
+  return String(s || "").trim();
+}
+
+function renderMockExam(root) {
+  const M = window.C_FINAL_MOCK;
+  if (!M) { root.innerHTML = `<div class="section-card">模拟卷数据未加载</div>`; return; }
+  const recMap = bookState.mock || {};
+  const mcqOk = M.mcqs.filter(x => recMap[x.id]?.pass).length;
+  const readOk = M.reads.filter(x => recMap[x.id]?.pass).length;
+  const fillOk = M.fills.filter(x => recMap[x.id]?.pass).length;
+  const progOk = M.progs.filter(x => recMap[x.id]?.pass).length;
+  const totalOk = mcqOk + readOk + fillOk + progOk;
+
+  const tabs = [
+    ["all", `全部 (28题)`],
+    ["mcq", `一、选择题 20题 (${mcqOk}/20)`],
+    ["read", `二、阅读题 2题 (${readOk}/2)`],
+    ["fill", `三、填空题 2题 (${fillOk}/2)`],
+    ["prog", `四、编程题 4题 (${progOk}/4)`],
+  ];
+
+  let bodyHtml = "";
+
+  // 1. 选择题 20 题
+  if (mockTab === "all" || mockTab === "mcq") {
+    bodyHtml += `<section class="section-card">
+      <div class="section-kicker">第一模块 · 共 40 分（每题 2 分）</div>
+      <div class="section-title"><span>一、选择题（20 题）</span><span style="font-size:13px;color:var(--ok);">已对 ${mcqOk} / 20</span></div>
+      ${M.mcqs.map(item => {
+        const rec = recMap[item.id];
+        const keys = ["A", "B", "C", "D"];
+        return `<div class="ex-card ${rec?.pass ? "passed" : ""}" id="mockCard_${item.id}">
+          <div class="ex-head">
+            <span class="ex-tag">单选 ${item.num}</span>
+            ${rec ? (rec.pass ? `<span class="ex-tag ac">✅ 正确</span>` : `<span class="ex-tag" style="background:var(--err-bg);color:var(--err);">❌ 有误</span>`) : ""}
+          </div>
+          <div style="font-weight:700;margin-bottom:10px;">${item.num}. ${item.q}</div>
+          <div>
+            ${item.opts.map((o, i) => {
+              let cls = "opt-btn";
+              if (rec) {
+                if (i === item.ans) cls += " correct";
+                else if (i === rec.choice && !rec.pass) cls += " wrong";
+              }
+              return `<button type="button" class="${cls}" ${rec ? "disabled" : ""} onclick="submitMockMcq('${item.id}',${i})"><b>${keys[i]}.</b><span>${o}</span></button>`;
+            }).join("")}
+          </div>
+          ${rec ? `<div class="run-output ${rec.pass ? "ok" : "err"}" style="margin-top:8px;">
+            <b>${rec.pass ? "✅ 回答正确！" : `❌ 正确答案是 ${keys[item.ans]}`}</b>
+            <div style="margin-top:5px;">${item.explain}</div>
+            <div class="err-hint-box" style="margin-top:6px;"><b>⚠️ 易错点：</b>${item.pitfall}</div>
+            <div class="btn-row"><button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做本题</button></div>
+          </div>` : ""}
+        </div>`;
+      }).join("")}
+    </section>`;
+  }
+
+  // 2. 阅读题 2 题
+  if (mockTab === "all" || mockTab === "read") {
+    bodyHtml += `<section class="section-card">
+      <div class="section-kicker">第二模块 · 共 12 分（read1.png / read2.png）</div>
+      <div class="section-title"><span>二、程序阅读写输出（2 题）</span><span style="font-size:13px;color:var(--ok);">已对 ${readOk} / 2</span></div>
+      ${M.reads.map(item => {
+        const rec = recMap[item.id];
+        return `<div class="ex-card ${rec?.pass ? "passed" : ""}">
+          <div class="ex-head"><span class="ex-tag">阅读 ${item.num}</span><b>${escapeHtml(item.title)}</b>${rec?.pass ? `<span class="ex-tag ac">✅ 全对</span>` : ""}</div>
+          <pre class="step-code" style="padding:12px 15px;margin:8px 0 12px;">${escapeHtml(item.code)}</pre>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${item.lines.map((ln, i) => {
+              const cls = "blank-input" + (rec ? (rec.results[i] ? " correct" : " wrong") : "");
+              return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <b style="min-width:90px;">${ln.label}：</b>
+                <input class="${cls}" id="mread_${item.id}_${i}" value="${escapeHtml(rec?.vals?.[i] || "")}" placeholder="写出该行精确输出（如 0,0）" onkeydown="if(event.key==='Enter') submitMockRead('${item.id}')" />
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ok" onclick="submitMockRead('${item.id}')">🚀 提交判分</button>
+            ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
+          </div>
+          ${rec ? `<div class="run-output ${rec.pass ? "ok" : "err"}">
+            <b>${rec.pass ? "🎉 完全正确！" : "❌ 有行输出不对，标准答案如下："}</b>
+            <div style="margin-top:5px;">${item.lines.map((l, i) => `${l.label}：<code>${escapeHtml(l.ans[0])}</code> ${rec.results[i] ? "✅" : "❌"}`).join(" ｜ ")}</div>
+            <div style="margin-top:6px;">${item.explain}</div>
+            <div class="err-hint-box" style="margin-top:6px;"><b>⚠️ 细节提醒：</b>${item.pitfall}</div>
+          </div>` : ""}
+        </div>`;
+      }).join("")}
+    </section>`;
+  }
+
+  // 3. 程序填空题 2 题
+  if (mockTab === "all" || mockTab === "fill") {
+    bodyHtml += `<section class="section-card">
+      <div class="section-kicker">第三模块 · 你的重点提分区（注意框外分号与暗藏初值陷阱！）</div>
+      <div class="section-title"><span>三、程序填空题（2 题）</span><span style="font-size:13px;color:var(--ok);">已对 ${fillOk} / 2</span></div>
+      ${M.fills.map(item => {
+        const rec = recMap[item.id];
+        return `<div class="ex-card ${rec?.pass ? "passed" : ""}">
+          <div class="ex-head"><span class="ex-tag">填空 ${item.num}</span><b>${escapeHtml(item.title)}</b>${rec?.pass ? `<span class="ex-tag ac">✅ 全对</span>` : ""}</div>
+          <div style="font-size:13.5px;color:var(--text-soft);margin-bottom:6px;">${item.desc}</div>
+          <pre class="step-code" style="padding:12px 15px;margin:8px 0 12px;">${escapeHtml(item.code)}</pre>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${item.blanks.map((b, i) => {
+              const cls = "blank-input" + (rec ? (rec.results[i] ? " correct" : " wrong") : "");
+              return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <b style="min-width:60px;">${b.label}：</b>
+                <input class="${cls}" id="mfill_${item.id}_${i}" value="${escapeHtml(rec?.vals?.[i] || "")}" placeholder="填入缺失代码" onkeydown="if(event.key==='Enter') submitMockFill('${item.id}')" />
+                <span style="font-size:12px;color:var(--muted);">${escapeHtml(b.hint)}</span>
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ok" onclick="submitMockFill('${item.id}')">🚀 提交判分</button>
+            ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
+          </div>
+          ${rec ? `<div class="run-output ${rec.pass ? "ok" : "err"}">
+            <b>${rec.pass ? "🎉 三空全部正确！" : "❌ 有空填错了，核对解析："}</b>
+            <div style="margin-top:5px;">${item.blanks.map((b, i) => `${b.label}：<code>${escapeHtml(b.ans[0])}</code> ${rec.results[i] ? "✅" : "❌"}`).join(" ｜ ")}</div>
+            <div style="margin-top:6px;">${item.explain}</div>
+            <div class="err-hint-box" style="margin-top:6px;"><b>⚠️ 高危陷阱：</b>${item.pitfall}</div>
+          </div>` : ""}
+        </div>`;
+      }).join("")}
+    </section>`;
+  }
+
+  // 4. 编程题 4 题
+  if (mockTab === "all" || mockTab === "prog") {
+    bodyHtml += `<section class="section-card">
+      <div class="section-kicker">第四模块 · 机考编程压轴（纯浏览器核心挖空判分 + 实测 AC 完整代码）</div>
+      <div class="section-title"><span>四、编程题（4 题）</span><span style="font-size:13px;color:var(--ok);">已对 ${progOk} / 4</span></div>
+      ${M.progs.map(item => {
+        const rec = recMap[item.id];
+        return `<div class="ex-card ${rec?.pass ? "passed" : ""}">
+          <div class="ex-head"><span class="ex-tag">编程 ${item.num}</span><b>${escapeHtml(item.title)}</b>${rec?.pass ? `<span class="ex-tag ac">✅ 已通关</span>` : ""}</div>
+          <div style="font-size:14px;color:var(--text-soft);margin-bottom:8px;">${item.desc}</div>
+          <div class="io-grid">
+            <div class="io-box"><b>输入样例：</b><pre>${escapeHtml(item.sampleIn)}</pre></div>
+            <div class="io-box"><b>输出样例：</b><pre>${escapeHtml(item.sampleOut)}</pre></div>
+          </div>
+          <pre class="step-code" style="padding:12px 15px;margin:8px 0 12px;">${escapeHtml(item.blankCode)}</pre>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${item.blanks.map((b, i) => {
+              const cls = "blank-input" + (rec ? (rec.results[i] ? " correct" : " wrong") : "");
+              return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <b style="min-width:60px;">${b.label}：</b>
+                <input class="${cls}" id="mprog_${item.id}_${i}" value="${escapeHtml(rec?.vals?.[i] || "")}" placeholder="填入核心语句/格式串" onkeydown="if(event.key==='Enter') submitMockProg('${item.id}')" />
+                <span style="font-size:12px;color:var(--muted);">${escapeHtml(b.hint)}</span>
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ok" onclick="submitMockProg('${item.id}')">🚀 提交核心代码判分</button>
+            <button class="btn btn-sm btn-ghost" onclick="document.getElementById('msol_${item.id}').classList.toggle('hidden')">👀 完整 AC 参考程序</button>
+            ${rec ? `<button class="btn btn-sm btn-ghost" onclick="resetMockItem('${item.id}')">重做</button>` : ""}
+          </div>
+          <div id="msol_${item.id}" class="hidden" style="margin-top:10px;">
+            <pre class="step-code" style="padding:12px 14px;">${escapeHtml(item.solution)}</pre>
+          </div>
+          ${rec ? `<div class="run-output ${rec.pass ? "ok" : "err"}">
+            <b>${rec.pass ? "🎉 核心逻辑完全正确！" : "❌ 有空填错了，核对核心代码："}</b>
+            <div style="margin-top:5px;">${item.blanks.map((b, i) => `${b.label}：<code>${escapeHtml(b.ans[0])}</code> ${rec.results[i] ? "✅" : "❌"}`).join(" ｜ ")}</div>
+            <div class="err-hint-box" style="margin-top:6px;"><b>⚠️ 机考防丢分：</b>${item.pitfall}</div>
+          </div>` : `<div class="err-hint-box" style="margin-top:10px;"><b>⚠️ 机考防丢分提示：</b>${item.pitfall}</div>`}
+        </div>`;
+      }).join("")}
+    </section>`;
+  }
+
+  root.innerHTML = `
+    <div class="breadcrumb"><a href="#home">首页</a> <span>›</span> <span>期末机考模拟真卷（28 题）</span></div>
+    <div class="lesson-hero">
+      <div>
+        <h1>🏆 ${escapeHtml(M.title)}</h1>
+        <p>${escapeHtml(M.subtitle)}</p>
+        <div class="btn-row" style="margin-top:10px;">
+          ${tabs.map(([k, lbl]) => `<button class="btn btn-sm ${mockTab === k ? "btn-primary" : "btn-ghost"}" onclick="mockTab='${k}';renderMockExam(document.getElementById('appRoot'));">${lbl}</button>`).join("")}
+          <button class="btn btn-sm btn-ghost" onclick="if(confirm('重置整套模拟卷记录？')){bookState.mock={};saveBookState();renderMockExam(document.getElementById('appRoot'));}">↺ 重置本卷</button>
+        </div>
+      </div>
+      <div class="hero-mascot">
+        <div class="m-code">${totalOk}/28</div>
+        <div class="m-sub">已通过</div>
+      </div>
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+function submitMockMcq(id, choice) {
+  const item = window.C_FINAL_MOCK.mcqs.find(x => x.id === id); if (!item) return;
+  const pass = choice === item.ans;
+  bookState.mock[id] = { choice, pass };
+  saveBookState();
+  renderMockExam(document.getElementById("appRoot"));
+}
+function submitMockRead(id) {
+  const item = window.C_FINAL_MOCK.reads.find(x => x.id === id); if (!item) return;
+  const vals = item.lines.map((_, i) => (document.getElementById(`mread_${id}_${i}`) || {}).value || "");
+  const results = item.lines.map((l, i) => l.ans.some(a => normMockBlank(a) === normMockBlank(vals[i])));
+  bookState.mock[id] = { vals, results, pass: results.every(Boolean) };
+  saveBookState();
+  renderMockExam(document.getElementById("appRoot"));
+}
+function submitMockFill(id) {
+  const item = window.C_FINAL_MOCK.fills.find(x => x.id === id); if (!item) return;
+  const vals = item.blanks.map((_, i) => (document.getElementById(`mfill_${id}_${i}`) || {}).value || "");
+  const results = item.blanks.map((b, i) => b.ans.some(a => normMockBlank(a) === normMockBlank(vals[i])));
+  bookState.mock[id] = { vals, results, pass: results.every(Boolean) };
+  saveBookState();
+  renderMockExam(document.getElementById("appRoot"));
+}
+function submitMockProg(id) {
+  const item = window.C_FINAL_MOCK.progs.find(x => x.id === id); if (!item) return;
+  const vals = item.blanks.map((_, i) => (document.getElementById(`mprog_${id}_${i}`) || {}).value || "");
+  const results = item.blanks.map((b, i) => b.ans.some(a => {
+    // 含格式串的保留空格精确对比，其余按 C 表达式去空白对比
+    if (a.includes("%")) return String(vals[i] || "") === a;
+    return normMockBlank(a) === normMockBlank(vals[i]);
+  }));
+  bookState.mock[id] = { vals, results, pass: results.every(Boolean) };
+  saveBookState();
+  renderMockExam(document.getElementById("appRoot"));
+}
+function resetMockItem(id) {
+  delete bookState.mock[id];
+  saveBookState();
+  renderMockExam(document.getElementById("appRoot"));
 }
 
 window.addEventListener("hashchange", handleRoute);
